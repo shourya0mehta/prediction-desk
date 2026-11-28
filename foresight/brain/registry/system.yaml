@@ -19,9 +19,9 @@ nodes:
   - id: kalshi_history
     name: Kalshi settled policy markets
     status: running
-    what: Every settled Kalshi market in policy categories since 2021, with daily price paths, for the history lab. First pull is 3,182 events.
-    internal: history pull (being ported to collect/history.py), analysis/history.py
-    where: cloud thread now; runner monthly once ported
+    what: "Every settled Kalshi market in policy categories since 2021 (17,460 markets, 4,837 events), with daily price paths for the 14,447 that traded. Kalshi allows about 45 price-history calls a minute per machine, so the pull runs from two ends at once and checkpoints to two branches."
+    internal: history/pull_runner.py, history/checkpoint.sh, history/merge_history.py, analysis/history.py; branches foresight-history and foresight-history-runner
+    where: cloud thread (most-traded first) and the foresight-history workflow (least-traded first)
     page: pages/history-lab.md
   - id: polymarket
     name: Polymarket prices and trades
@@ -81,9 +81,9 @@ nodes:
     page: pages/data-sources.md
   - id: social
     name: Social posts
-    status: blocked
-    what: Posts by tracked reporters and pundits. Bluesky author feeds work; Bluesky search began refusing logged-out callers; X has no free API. Reddit search is the fallback.
-    internal: collect/news.py bluesky_author, bluesky_search
+    status: live
+    what: "Posts by 30 tracked outlets and analysts on Bluesky, each verified before use (domain handles by their own resolution, others by display name), read once per run and filtered per case. Author feeds work from the runner; when the public AppView refuses, posts are read straight from each account's data server. Bluesky search refuses logged-out callers; X has no free API; Reddit refuses the runner."
+    internal: collect/bluesky.py, config/feeds.yaml bluesky_accounts
     where: GitHub runner
     page: pages/data-sources.md
   - id: pundit_calls
