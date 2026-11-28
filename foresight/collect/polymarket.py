@@ -167,24 +167,49 @@ class Polymarket:
             d = d.get("data")
         return d if isinstance(d, list) else []
 
-    # The v2 trades endpoint has rejected both spellings we know (400 on
-    # market= and condition_id= with limit=500). Try smaller pages and the
-    # other spelling, remember the first combination that works, and stop
-    # after a full round fails so one bad endpoint costs a few calls, not
-    # hundreds. The fetcher keeps the 400 body, which names the problem.
-    TRADE_VARIANTS = [("market", 500), ("market", 100), ("condition_id", 100), ("market", 50)]
+    # The v2 trades endpoint names its own rules in the 400 body: filter with
+    # 'condition' (aliases 'condition_id', ...) and page with the 'cursor' the
+    # previous response returned; 'market' and 'offset' are rejected. Try the
+    # page sizes in turn, remember the first that works, and stop after a full
+    # round fails so one bad endpoint costs a few calls, not hundreds.
+    TRADE_VARIANTS = [("condition", 500), ("condition", 100), ("condition_id", 100)]
     trade_variant: tuple | None = None
     trade_dead = False
+    trade_shape: list | None = None
 
-    def _trade_page(self, condition_id: str, limit: int, offset: int):
+    @staticmethod
+    def _cursor(d):
+        if not isinstance(d, dict):
+            return None
+        for k in ("next_cursor", "nextCursor", "cursor", "next"):
+            c = d.get(k)
+            if isinstance(c, str) and c and c not in ("LTE=", "-1", "0"):
+                return c
+        return None
+
+    @staticmethod
+    def _trade_rows(d):
+        if isinstance(d, list):
+            return d
+        if isinstance(d, dict):
+            for k in ("data", "trades", "items", "results"):
+                if isinstance(d.get(k), list):
+                    return d[k]
+        return []
+
+    def _trade_page(self, condition_id: str, limit: int, cursor: str | None):
         if self.trade_dead:
             return None
         variants = [self.trade_variant] if self.trade_variant else self.TRADE_VARIANTS
         for name, lim in variants:
-            d = self.fx.get(f"{DATA}/trades", {name: condition_id, "limit": min(limit, lim), "offset": offset},
-                            tries=2)
+            params = {name: condition_id, "limit": min(limit, lim)}
+            if cursor:
+                params["cursor"] = cursor
+            d = self.fx.get(f"{DATA}/trades", params, tries=2)
             if d is not None:
                 self.trade_variant = (name, lim)
+                if self.trade_shape is None:
+                    self.trade_shape = sorted(d.keys()) if isinstance(d, dict) else ["<list>"]
                 return d
         if not self.trade_variant:
             self.trade_dead = True
@@ -192,28 +217,37 @@ class Polymarket:
 
     def trades(self, condition_id: str, limit: int = 500, pages: int = 6) -> list[dict]:
         out, seen = [], set()
-        offset = 0
+        cursor = None
         for _ in range(pages):
-            rows = self._rows(self._trade_page(condition_id, limit, offset))
-            page = min(limit, (self.trade_variant or (None, limit))[1])
-            offset += page
+            d = self._trade_page(condition_id, limit, cursor)
+            rows = self._trade_rows(d)
             new = 0
             for t in rows:
-                key = (t.get("transaction_hash"), t.get("timestamp"), t.get("proxy_wallet"), t.get("size"))
+                g = lambda *ks: next((t.get(k) for k in ks if t.get(k) is not None), None)
+                key = (g("transaction_hash", "transactionHash"), g("timestamp"), g("proxy_wallet", "proxyWallet"),
+                       g("size"))
                 if key in seen:
                     continue
                 seen.add(key)
                 new += 1
-                size, price = fnum(t.get("size"), 0.0), fnum(t.get("price"), 0.0)
+                size, price = fnum(g("size"), 0.0), fnum(g("price"), 0.0)
+                ts = g("timestamp") or 0
+                try:
+                    ts = int(float(ts))
+                except (TypeError, ValueError):
+                    ts = 0
+                if ts > 10**12:          # milliseconds
+                    ts //= 1000
                 out.append({
-                    "ts": int(t.get("timestamp") or 0),
-                    "wallet": (t.get("proxy_wallet") or "").lower(),
-                    "name": t.get("name") or t.get("pseudonym") or "",
-                    "side": t.get("side"), "outcome": t.get("outcome"),
-                    "outcome_index": t.get("outcome_index"),
+                    "ts": ts,
+                    "wallet": (g("proxy_wallet", "proxyWallet") or "").lower(),
+                    "name": g("name", "pseudonym") or "",
+                    "side": g("side"), "outcome": g("outcome"),
+                    "outcome_index": g("outcome_index", "outcomeIndex"),
                     "price": price, "size": size, "usd": round(size * price, 2),
                 })
-            if new == 0 or len(rows) < page:
+            cursor = self._cursor(d)
+            if new == 0 or not cursor:
                 break
         return out
 

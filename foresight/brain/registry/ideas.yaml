@@ -95,8 +95,8 @@ ideas:
      verdict: The engine holds no trading credentials by design; every trade is placed by hand.}
   - {id: I-37, title: Calibrated market price, status: building, from: literature, area: history,
      verdict: Correct the raw price for the bias measured in the history lab before blending.}
-  - {id: I-38, title: District pressure, status: candidate, from: Claude, area: model,
-     verdict: "Utility rate hikes, data-center growth and transmission projects by district as a swing term for energy bills."}
+  - {id: I-38, title: District pressure, status: partial, from: Claude, area: model,
+     verdict: "Seat lean (Cook PVI) is live as a display: drawer, crossover-seat filter, SPEED Act votes by party and seat lean (D-19). Still to do: utility rate hikes, data-center growth and transmission projects by district, and a fitted term once the table shows crossovers the analog vote misses."}
   - {id: I-39, title: Lobbying and donor signal, status: candidate, from: Claude, area: signals,
      verdict: "Lobbying registrations and spending on the bill (LDA filings) as a sign of who is still fighting."}
   - {id: I-40, title: Public polling on the issue, status: candidate, from: Shourya, area: signals,

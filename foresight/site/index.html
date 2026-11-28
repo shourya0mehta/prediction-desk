@@ -672,9 +672,10 @@ function memberDetail(m, c) {
   const analogs = Object.entries(m.analog || {});
   return h('div', {},
     h('div', { style: 'margin-top:4px' }, h('div', { style: 'font-size:20px;font-weight:700;line-height:1.2' }, m.name),
-      h('div', { class: 'muted small' }, `${m.party === 'I' ? 'Independent (sits with Republicans)' : m.party === 'R' ? 'Republican' : 'Democrat'} · ${m.state}${m.district != null && m.district !== '' ? '-' + m.district : ''} · ${m.bloc}`)),
+      h('div', { class: 'muted small' }, `${m.party === 'I' ? 'Independent (sits with Republicans)' : m.party === 'R' ? 'Republican' : 'Democrat'} · ${m.state}${m.district != null && m.district !== '' ? '-' + m.district : ''}${m.pvi_txt ? ' · seat ' + m.pvi_txt : ''} · ${m.bloc}`)),
     h('div', { class: 'chips', style: 'margin-top:8px' },
       m.lame_duck ? h('span', { class: 'chip warn' }, 'Lame duck: ' + m.lame_duck.replace('_', ' ')) : null,
+      m.crossover ? h('span', { class: 'chip' }, `Crossover seat: ${m.pvi_txt}`) : null,
       m.stance ? h('span', { class: 'chip accent' }, 'Stated on the bill: ' + m.stance) : null,
       m.stance_rule ? h('span', { class: 'chip accent' }, 'Stated on the rule: ' + m.stance_rule) : null,
       (m.caucuses || []).map(x => h('span', { class: 'chip' }, x))),
@@ -1019,7 +1020,7 @@ function tabWhip(c, body) {
   q.addEventListener('input', () => { W.q = q.value; drawTable(); });
   const party = h('select', { 'aria-label': 'Party' }, [['all', 'Both parties'], ['D', 'Democrats'], ['R', 'Republican conference']].map(([v, t]) => h('option', { value: v, selected: W.party === v ? '' : null }, t)));
   party.addEventListener('change', () => { W.party = party.value; drawTable(); });
-  const only = h('select', { 'aria-label': 'Show' }, [['all', 'Everyone'], ['middle', 'The middle (swing and leaners)'], ['lame', 'Lame ducks'], ['att', 'Attendance risk'], ['stance', 'Public stance on record']].map(([v, t]) => h('option', { value: v, selected: W.only === v ? '' : null }, t)));
+  const only = h('select', { 'aria-label': 'Show' }, [['all', 'Everyone'], ['middle', 'The middle (swing and leaners)'], ['lame', 'Lame ducks'], ['att', 'Attendance risk'], ['stance', 'Public stance on record'], ['cross', 'Crossover seats (district leans to the other party)']].map(([v, t]) => h('option', { value: v, selected: W.only === v ? '' : null }, t)));
   only.addEventListener('change', () => { W.only = only.value; drawTable(); });
   function redraw() {
     modeSeg.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', (i === 0) === (W.mode === 'rule') ? 'true' : 'false'));
@@ -1042,6 +1043,7 @@ function tabWhip(c, body) {
       if (W.only === 'lame' && !m.lame_duck) return false;
       if (W.only === 'att' && !(m.p_vote < 0.9)) return false;
       if (W.only === 'stance' && !(m.stance || m.stance_rule)) return false;
+      if (W.only === 'cross' && !m.crossover) return false;
       return true;
     }).sort((a, b) => {
       if (W.mode !== 'rule') return Math.abs(a[key] - 0.5) - Math.abs(b[key] - 0.5);
@@ -1055,7 +1057,7 @@ function tabWhip(c, body) {
     const rows = filtered();
     tblBox.replaceChildren(h('div', { class: 'small muted', style: 'margin:6px 0' }, `${rows.length} members · sorted ${W.mode === 'rule' ? 'Republicans first, by chance of a yes that counts (yes × shows up), lowest first; then Democrats most likely to help' : 'closest to 50-50 first'} · click a row for the full profile`),
       tableOf([
-        { label: 'Member', v: m => h('span', {}, h('b', {}, m.name), h('div', { class: 'tiny muted' }, `${m.party}-${m.state}${m.district != null && m.district !== '' ? '-' + m.district : ''} · ${m.bloc}`)) },
+        { label: 'Member', v: m => h('span', {}, h('b', {}, m.name), h('div', { class: 'tiny muted' }, `${m.party}-${m.state}${m.district != null && m.district !== '' ? '-' + m.district : ''}${m.pvi_txt ? ' · ' + m.pvi_txt : ''} · ${m.bloc}`)) },
         { label: W.mode === 'rule' ? 'Yes on rule' : 'Yes on bill', r: true, v: m => h('span', {}, h('span', { class: 'sw', style: `background:${tierVar(m[tk])};margin-right:6px` }), pct(m[key], 1)) },
         { label: 'Shows up', r: true, v: m => pct(m.p_vote, 0) },
         { label: 'Pivotal', r: true, v: m => isNum(m[pk]) ? (m[pk] * 100).toFixed(1) : '–', title: 'Share of simulations where flipping this member flips the outcome (×100)' },
@@ -1078,9 +1080,31 @@ function tabWhip(c, body) {
     h('div', { class: 'card', style: 'margin-top:12px' }, segBox, h('div', { style: 'max-width:820px;margin:8px auto 0' }, hemiBox)),
     h('h2', {}, 'Republicans who could sink the rule'),
     h('p', { class: 'small muted' }, 'A no vote or an absence counts the same when Democrats all vote no. Ranked by the model\'s rule risk.'), riskBox,
+    districtEffect(c),
     h('h2', {}, 'Every member'),
     h('div', { class: 'row' }, q, party, only), tblBox);
   redraw();
+}
+
+function districtEffect(c) {
+  const de = c.district_effect || {};
+  const rolls = Object.keys(de.by_roll || {});
+  if (!de.n_with_pvi || !rolls.length) return null;
+  const meta = ((c.model || {}).analog_meta) || {};
+  const main = rolls.includes('speed_act') ? 'speed_act' : rolls[0];
+  const title = ((meta[main] || {}).title || main).split(/\s*[(,:]/)[0];
+  const rows = de.by_roll[main] || [];
+  const cell = (party, b) => rows.find(x => x.party === party && x.bucket === b) || {};
+  const show = x => x.yes + x.no ? `${x.yes} of ${x.yes + x.no}` : (x.members ? 'no vote' : '–');
+  const cs = de.crossover_seats || {};
+  return h('div', {},
+    h('h2', {}, 'Does the district matter?'),
+    h('p', { class: 'small muted' }, `Yes votes on the ${title} by how each member's seat leans (Cook PVI). ${cs.D_in_R_seats ?? 0} Democrats sit in Republican-leaning seats and ${cs.R_in_D_seats ?? 0} Republicans in Democratic-leaning ones; the "Crossover seats" filter below lists them.`),
+    tableOf([
+      { label: 'Seat lean', v: r => r.bucket },
+      { label: 'Democrats yes', r: true, v: r => show(cell('D', r.bucket)) },
+      { label: 'Republicans yes', r: true, v: r => show(cell('R', r.bucket)) }
+    ], (de.buckets || []).map(b => ({ bucket: b }))));
 }
 
 /* ---------------------------------------------------------------- simulator */
@@ -1478,7 +1502,7 @@ async function viewHistory(app) {
   const cov = (H && H.coverage) || {};
   const head = h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'History lab'), h('p', { class: 'sub' }, 'Every settled Kalshi politics and policy market: how often a price actually came true, when the crowd was wrong, how shocks behave and how "by date" markets decay into their deadline. The fair value uses this table to correct the market price.')),
     H ? h('div', { class: 'chips' }, H.span ? h('span', { class: 'chip' }, `${fmtDayY(H.span.first)} to ${fmtDayY(H.span.last)}`) : null,
-      cov.eligible_by_volume && cov.with_price_history < cov.eligible_by_volume ? h('span', { class: 'chip warn', title: cov.note || '' }, `Price histories for ${fmtNum(cov.with_price_history)} of ${fmtNum(cov.eligible_by_volume)} markets so far, most-traded first`) : null) : null);
+      cov.eligible_by_volume && cov.with_price_history < cov.eligible_by_volume ? h('span', { class: 'chip warn', title: cov.note || '', style: 'white-space:normal;max-width:100%' }, `${fmtNum(cov.with_price_history)} of ${fmtNum(cov.eligible_by_volume)} price histories so far`) : null) : null);
   if (!H) {
     setKids(app, head, h('div', { class: 'card' }, h('h3', {}, 'The full pull is still running'),
       h('p', { class: 'small' }, 'The collector is reading every settled market in Kalshi\'s politics, economics-policy and world categories (about 2,900 series), then their daily price histories. This page fills in automatically when it finishes.'),
@@ -1490,7 +1514,10 @@ async function viewHistory(app) {
   const relBox = h('div', { class: 'svgbox' }), decayBox = h('div', { class: 'svgbox' });
   const S = H.shocks || {};
   const up = H.upset_rate_T7 || {};
+  const partial = cov.eligible_by_volume && cov.with_price_history < 0.9 * cov.eligible_by_volume;
   setKids(app, head,
+    partial ? h('div', { class: 'card', style: 'margin-bottom:14px' }, h('h3', { class: 'warnTxt' }, 'Provisional: the pull is still running'),
+      h('p', { class: 'small', style: 'margin:4px 0 0' }, cov.note || 'A partial pull is not a random sample.')) : null,
     h('div', { class: 'kpis' },
       kpi('Settled markets', fmtNum(H.n_markets), fmtNum(H.n_events) + ' events'),
       kpi('Favorite won (7 days out)', pct(cal7.favorite_right), 'price above 55% or below 45%'),

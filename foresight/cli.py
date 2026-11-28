@@ -289,7 +289,9 @@ def collect_web(args) -> int:
                     uniq.append(it)
             write_json(f"venues/{c['id']}.json", {"as_of": stamp(), "items": uniq})
         run["sections"]["venues"] = {"predictit_markets": len(pi_markets)}
-        run["sections"]["polymarket"] = {"leaderboard": len(lb), "wallets": len(wallets)}
+        run["sections"]["polymarket"] = {"leaderboard": len(lb), "wallets": len(wallets),
+                                         "trades_variant": list(pm.trade_variant or []), "trades_dead": pm.trade_dead,
+                                         "trades_shape": pm.trade_shape}
 
     # --- Congress
     if "congress" in args.only:
@@ -392,6 +394,13 @@ def collect_web(args) -> int:
             wiki[cname] = ((j or {}).get("parse") or {}).get("wikitext") or ""
         write_json("congress/caucus_wikitext.json", {"as_of": stamp(), "pages": wiki}, compact=True)
         run["sections"]["caucus_pages"] = {k: len(v) for k, v in wiki.items()}
+        # District partisanship (Cook PVI): the re-election pressure each House member feels at home.
+        from .collect.district import cook_pvi
+        pvi, note = cook_pvi(fx)
+        if pvi:
+            write_json("congress/pvi.json", {"as_of": stamp(), "source": "Wikipedia: Cook Partisan Voting Index",
+                                             "pvi": pvi})
+        run["sections"]["pvi"] = note
         # House floor schedule ("bills this week") for the next two Mondays, plus watched pages.
         floor = {}
         today = datetime.now(timezone.utc).date()

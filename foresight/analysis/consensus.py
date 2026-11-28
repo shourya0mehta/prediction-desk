@@ -50,11 +50,15 @@ SYN = {"gov": "government", "govt": "government", "shut": "shutdown", "shuts": "
        "impeachment": "impeach", "indicted": "indict", "indictment": "indict", "charged": "charge",
        "charges": "charge", "office": "role", "post": "role", "position": "role", "job": "role",
        "leaves": "leave", "leaving": "leave", "departs": "leave", "depart": "leave", "out": "leave",
-       "exits": "leave", "exit": "leave", "fired": "leave", "ousted": "leave"}
+       "exits": "leave", "exit": "leave", "fired": "leave", "ousted": "leave", "increases": "hike",
+       "decreases": "cut", "lower": "cut", "maintains": "nochange", "maintain": "nochange", "hold": "nochange",
+       "holds": "nochange", "unchanged": "nochange", "pause": "nochange", "pauses": "nochange"}
 YEAR = re.compile(r"^(19|20)\d\d$")
 NUM = re.compile(r"^\d+(?:\.\d+)?$")
 
 STAGES = [({"law", "sign"}, {"pass"}), ({"confirm"}, {"nominate"})]
+# Words that change what is being counted ("emergency rate cuts" are not all rate cuts).
+QUALIFIERS = {"emergency", "temporary", "permanent", "partial", "acting", "interim", "special", "intermeeting"}
 CHAMBERS = ({"house"}, {"senate"})
 
 
@@ -69,6 +73,9 @@ def _norm(text: str) -> str:
     t = re.sub(r"\b(before (?:jan(?:uary)? 1,? )?|by jan(?:uary)? 1,? )(20\d\d)\b", _before_year, t)
     t = re.sub(r"\bby dec(?:ember)? 31,? (20\d\d)\b", r" in \1 ", t)
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
+    t = re.sub(r"\bno change\b", " nochange ", t)
+    t = re.sub(r"\bthis year\b", f" in {datetime.now(timezone.utc).year} ", t)
+    t = re.sub(r"(\d)(bps?|pct|k|m|b|x)\b", r"\1 \2", t)
     t = re.sub(r"\$(\d)", r"\1", t)
     t = t.replace("’", "'").replace("'s", "")
     return t
@@ -124,6 +131,46 @@ def entities(text: str) -> set:
     return out
 
 
+_N = r"\$?\d+(?:\.\d+)?"
+_UNIT = r"\s*(?:%|pct|bps|bp|k|m|b|million|billion|points?)?"
+DIR_RX = {
+    "gt": re.compile(rf"\b(?:above|over|more than|greater than|at least|exceeds?|exceeding|higher than)\s*{_N}|"
+                     rf">\s*=?\s*{_N}|\u2265\s*{_N}|\d{_UNIT}\s*(?:\+|or (?:more|higher|above|greater))", re.I),
+    "lt": re.compile(rf"\b(?:below|under|less than|fewer than|at most|lower than)\s*{_N}|"
+                     rf"<\s*=?\s*{_N}|\u2264\s*{_N}|\d{_UNIT}\s*or (?:less|lower|below|fewer)", re.I),
+    "range": re.compile(rf"\d(?:\.\d+)?{_UNIT}\s*(?:to|-|\u2013)\s*{_N}|\bbetween\s*{_N}", re.I),
+}
+_MON = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
+MONTH_RANGE = re.compile(rf"\b{_MON}\s*(?:\d{{1,2}},?\s*)?(?:20\d\d\s*)?(?:to|through|thru|-|\u2013)\s*{_MON}", re.I)
+
+
+def direction(text: str) -> str | None:
+    """'gt' for "above 2.9%" / "4+", 'lt' for "below" / "<1.5%", 'range' for
+    "1.5% to 2.0%", None when no number carries a direction. A threshold
+    market and a bucket market on the same number are different questions."""
+    t = re.sub(r"\b(?:19|20)\d\d\b", " ", text or "")
+    for k in ("range", "gt", "lt"):
+        if DIR_RX[k].search(t):
+            return k
+    return None
+
+
+def horizons(text: str) -> dict:
+    """{year: 'in' | 'by'}: "in 2027" is a calendar year; "before 2028",
+    "before Jan 1, 2028" and "by end of 2027" run from now through 2027."""
+    t = (text or "").lower()
+    out = {}
+    for m in re.finditer(r"\b(?:before|by)\s+(?:jan(?:uary)?\.?\s+1,?\s+)?(20\d\d)\b", t):
+        if "by" == m.group(0)[:2] and "jan" not in m.group(0):
+            continue                      # bare "by 2027" is ambiguous
+        out[int(m.group(1)) - 1] = "by"
+    for m in re.finditer(r"\bby\s+(?:the\s+)?end\s+of\s+(20\d\d)\b|\bby\s+dec(?:ember)?\.?\s+31,?\s+(20\d\d)\b", t):
+        out[int(m.group(1) or m.group(2))] = "by"
+    for m in re.finditer(r"\b(?:in|during)\s+(20\d\d)\b", t):
+        out.setdefault(int(m.group(1)), "in")
+    return out
+
+
 def _numbers(toks) -> set:
     return {float(t) for t in toks if NUM.match(t)}
 
@@ -149,8 +196,11 @@ def compatible(a: dict, b: dict) -> tuple[bool, str]:
         return False, "numbers differ"
     if ("not" in ta) != ("not" in tb):
         return False, "negation differs"
-    if ("how many" in a.get("text", "").lower()) != ("how many" in b.get("text", "").lower()):
+    count = lambda x: bool(re.search(r"\bhow many\b|\bnumber of\b", x.get("text", "").lower()))
+    if count(a) != count(b):
         return False, "count question on one side"
+    if (ta & QUALIFIERS) != (tb & QUALIFIERS):
+        return False, "qualifier differs"
     for w in ("next", "first"):            # a race ("who leaves next") is not a deadline ("leaves in 2026")
         if (w in ta) != (w in tb):
             return False, "race vs deadline"
@@ -166,6 +216,17 @@ def compatible(a: dict, b: dict) -> tuple[bool, str]:
     ya, yb = a.get("years") or set(), b.get("years") or set()
     if ya and yb and not (ya & yb):
         return False, "years differ"
+    if na and nb:
+        da, db = direction(a.get("text", "")), direction(b.get("text", ""))
+        if da != db:
+            return False, "threshold vs bucket"
+    ha_, hb_ = horizons(a.get("text", "")), horizons(b.get("text", ""))
+    now_year = datetime.now(timezone.utc).year
+    for y in set(ha_) & set(hb_):
+        if ha_[y] != hb_[y] and y > now_year:
+            return False, "calendar year vs running deadline"
+    if bool(MONTH_RANGE.search(a.get("text", ""))) != bool(MONTH_RANGE.search(b.get("text", ""))):
+        return False, "month range vs single month"
     ca, cb = a.get("close"), b.get("close")
     if ca and cb and abs(ca - cb) > 40 * 86400:
         return False, "close dates differ"
@@ -309,7 +370,7 @@ def kalshi_items(board: list[dict], min_volume: float = 2000, min_vol24: float =
             continue
         sub = (m.get("subtitle") or "").strip()
         title = m.get("event_title") or m.get("title") or ""
-        outcome = "" if not sub or sub.lower() in ("yes", title.lower()) else sub
+        outcome = "" if not sub or sub.lower() in ("yes", "starts", "happens", "occurs", title.lower()) else sub
         # Date ladders put the deadline in the subtitle: that is part of the question.
         if outcome and re.match(r"^(before|by|after|on|in) ", outcome.lower()):
             title, outcome = f"{title} {outcome}", ""

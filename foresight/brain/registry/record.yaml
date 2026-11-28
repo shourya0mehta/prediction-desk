@@ -2,6 +2,22 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-19
+    date: 2026-11-28
+    who: Claude
+    title: Seat lean is shown, not modeled
+    status: in-force
+    decision: "Each House member carries the Cook PVI of their seat (Wikipedia table, parsed on the runner). The app shows it in the member drawer and the whip table, adds a crossover-seat filter, and tabulates SPEED Act votes by party and seat lean. It is not a term in the vote model."
+    why: "The SPEED Act vote already sits in every member's odds and captures most of what district lean would add. A separate term would double count until it is fitted on members without an analog vote."
+    alternatives: "A fitted PVI term (deferred until the table shows crossovers that the analog vote misses)."
+  - id: D-18
+    date: 2026-11-28
+    who: Claude
+    title: The history table waits for 90% coverage
+    status: in-force
+    decision: "Calibrated fair values switch from the literature prior to the history lab only when the pull covers at least 3,000 markets and 90% of eligible markets (blend.history_min_coverage)."
+    why: "The pull runs most-traded first, and in a many-outcome event the eventual winner draws most of the trading, so volume order over-samples winners. In the first 1,522 markets, YES came in more often than its price a week out in all 14 price bands (34% of markets resolved YES). A volume-ordered sample is not a random one."
+    alternatives: "Count-only gate at 3,000 markets (the earlier rule); a random-order pull with stratum weights (not needed, because the full pull finishes in about five hours)."
   - id: D-17
     date: 2026-11-28
     who: Claude

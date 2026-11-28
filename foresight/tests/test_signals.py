@@ -104,3 +104,48 @@ def test_race_is_not_a_deadline():
     board = [kal("K-RFK", "Who will leave their role in the Trump administration in 2026?", "Robert F. Kennedy Jr.", 0.05)]
     pi = [pi_market(4, "Who will be the next Cabinet member to leave office?", [(41, "Robert F. Kennedy Jr.", 0.08), (42, "Pete Hegseth", 0.17)])]
     assert C.build(board, [], pi)["n_rows"] == 0
+
+
+def _poly(cid, question, event, mid, close="2027-01-01T04:59:00Z", group=None):
+    return {"condition_id": cid, "question": question, "event_title": event, "group_title": group,
+            "best_bid": mid - 0.005, "best_ask": mid + 0.005, "yes_price": mid, "volume": 900000,
+            "end_date": close, "closed": False, "url": "https://polymarket.com/event/x"}
+
+
+def test_threshold_market_is_not_a_bucket_market():
+    assert C.direction("Above 4.25%") == "gt" and C.direction("<1.5%") == "lt"
+    assert C.direction("1.5% to 2.0%") == "range" and C.direction("4.25%") is None
+    assert C.direction("Government shutdown on Dec 12, 2026?") is None
+    board = [kal("K-FED", "Fed funds rate after Dec 2026 meeting?", "Above 4.25%", 0.035, "2026-12-10T00:00:00Z")]
+    poly = [_poly("0xf", "What will the Fed rate be at the end of 2026? 4.25%", "What will the Fed rate be at the end of 2026?",
+                  0.94, "2026-12-31T00:00:00Z", group="4.25%")]
+    assert C.build(board, poly, [])["n_rows"] == 0
+
+
+def test_calendar_year_is_not_a_running_deadline():
+    assert C.horizons("before 2028") == {2027: "by"} and C.horizons("Before Jan 1, 2028") == {2027: "by"}
+    assert C.horizons("Recession in 2027?") == {2027: "in"} and C.horizons("by end of 2027") == {2027: "by"}
+    board = [kal("K-OUT", "Who will leave the Trump administration before 2028?", "Pete Hegseth", 0.65, "2028-01-01T00:00:00Z")]
+    pi = [pi_market(5, "Will Pete Hegseth leave office in 2027?", [(51, "Will Pete Hegseth leave office in 2027?", 0.68)])]
+    assert C.build(board, [], pi)["n_rows"] == 0
+
+
+def test_month_range_is_not_one_meeting():
+    board = [kal("K-MAR", "Fed decision in Mar 2027?", "Hike >25bps", 0.015, "2027-03-18T00:00:00Z")]
+    poly = [_poly("0xm", "Fed decisions December 2026 to March 2027? Hike-Hike-Hike",
+                  "Fed decisions December 2026 to March 2027?", 0.18, "2027-03-18T00:00:00Z", group="Hike-Hike-Hike")]
+    assert C.build(board, poly, [])["n_rows"] == 0
+
+
+def test_rate_decision_wording_across_venues():
+    board = [kal("K-H25", "Fed decision in Dec 2026?", "Hike 25bps", 0.935, "2026-12-10T00:00:00Z"),
+             kal("K-H0", "Fed decision in Dec 2026?", "Fed maintains rate", 0.035, "2026-12-10T00:00:00Z"),
+             kal("K-EM", "Number of emergency rate cuts in 2026?", "0 cuts", 0.9, "2026-12-31T00:00:00Z")]
+    poly = [_poly("0x1", "Fed Decision in December? 25 bps increase", "Fed Decision in December?", 0.945,
+                  "2026-12-10T00:00:00Z", group="25 bps increase"),
+            _poly("0x2", "Fed Decision in December? No change", "Fed Decision in December?", 0.04,
+                  "2026-12-10T00:00:00Z", group="No change"),
+            _poly("0x3", "How many Fed rate cuts in 2026? 0 (0 bps)", "How many Fed rate cuts in 2026?", 0.8,
+                  "2026-12-31T00:00:00Z", group="0 (0 bps)")]
+    got = {r["kalshi"]["key"]: r["polymarket"]["key"] for r in C.build(board, poly, [])["rows"] if r.get("polymarket")}
+    assert got == {"K-H25": "0x1", "K-H0": "0x2"}

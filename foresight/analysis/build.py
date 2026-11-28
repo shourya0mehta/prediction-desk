@@ -101,7 +101,10 @@ def calibrated(p: float | None, days_left: int | None, hist: dict | None, cfg: d
     # A partial history pull (most-traded markets first) is not allowed to move
     # fair values: the table takes over from the literature prior only once
     # the pull covers enough markets (experiment T-02 decides the rest).
-    enough = (hist or {}).get("n_markets", 0) >= cfg["blend"].get("history_min_markets", 3000)
+    cov = (hist or {}).get("coverage") or {}
+    share = (cov.get("with_price_history") or 0) / max(cov.get("eligible_by_volume") or 0, 1)
+    enough = ((hist or {}).get("n_markets", 0) >= cfg["blend"].get("history_min_markets", 3000)
+              and share >= cfg["blend"].get("history_min_coverage", 0.9))
     table = calib_table_for(hist, days_left) if enough else None
     if table and sum(1 for r in table if r.get("n", 0) >= 20) >= 4:
         return blend.calibrate(p, table), "history lab"
@@ -157,6 +160,8 @@ def load_members(cli, cid: str, case_dir: Path, cfg: dict) -> tuple[list[Member]
     analog_doc = (cli.read_json(f"congress/analog_rolls_{cid}.json", {}) or {}).get("rolls", {})
     wiki = (cli.read_json("congress/caucus_wikitext.json", {}) or {}).get("pages", {})
     committees = leg.get("committees") or {}
+    pvi_map = (cli.read_json("congress/pvi.json", {}) or {}).get("pvi") or {}
+    diag["sources"]["pvi"] = len(pvi_map)
     deleg = {"DC", "PR", "GU", "VI", "AS", "MP"}
     roster = [p for p in leg.get("members") or [] if p.get("type") == "rep" and p.get("state") not in deleg]
     diag["sources"]["roster"] = "congress-legislators (this run)" if roster else "members.csv (fallback)"
@@ -199,12 +204,60 @@ def load_members(cli, cid: str, case_dir: Path, cfg: dict) -> tuple[list[Member]
             if v is not None:
                 m.analog[label] = VOTE_CODE.get(v.strip().lower(), "0")
         m.lame_note = o.get("lame_duck_note") or ""
+        m.pvi = pvi_map.get(seat_key(p.get("state"), p.get("district")))
         members.append(m)
     score_members(members, cfg)
     diag["counts"] = dict(Counter(conf(m) for m in members))
     diag["with_ideology"] = sum(1 for m in members if m.dim1 is not None)
     diag["with_attendance"] = sum(1 for m in members if m.miss_rate is not None)
+    diag["with_pvi"] = sum(1 for m in members if m.pvi is not None)
     return members, diag
+
+
+def seat_key(state, district) -> str | None:
+    """'CA', 12 -> 'CA-12'; at-large seats (district 0) -> 'AK-00'."""
+    if not state or district is None or district == "":
+        return None
+    try:
+        return f"{state}-{int(district):02d}"
+    except (TypeError, ValueError):
+        return None
+
+
+def pvi_txt(v) -> str:
+    if v is None:
+        return ""
+    return "EVEN" if v == 0 else (f"R+{v}" if v > 0 else f"D+{-v}")
+
+
+PVI_BUCKETS = [("R+10 or more", 10, 99), ("R+1 to R+9", 1, 9), ("EVEN to D+9", -9, 0), ("D+10 or more", -99, -10)]
+
+
+def district_effect(members: list[Member], analog_meta: dict) -> dict:
+    """How each party voted on the related roll calls, by how their seat leans.
+
+    Descriptive, not a model term: the analog votes already sit in each
+    member's odds, so this table shows whether seat lean explains crossovers
+    beyond what the member's own record says (and which members are the
+    crossover candidates)."""
+    with_pvi = [m for m in members if m.pvi is not None]
+    out = {"n_with_pvi": len(with_pvi), "buckets": [b[0] for b in PVI_BUCKETS], "by_roll": {}}
+    if not with_pvi:
+        return out
+    for label in analog_meta or {}:
+        rows = []
+        for party in ("D", "R"):
+            for name, lo, hi in PVI_BUCKETS:
+                ms = [m for m in with_pvi if conf(m) == party and lo <= m.pvi <= hi]
+                y = sum(1 for m in ms if m.analog.get(label) == "Y")
+                n = sum(1 for m in ms if m.analog.get(label) == "N")
+                rows.append({"party": party, "bucket": name, "members": len(ms), "yes": y, "no": n,
+                             "share_yes": round(y / (y + n), 3) if (y + n) else None})
+        out["by_roll"][label] = rows
+    cross = [m for m in with_pvi if (conf(m) == "D" and m.pvi > 0) or (conf(m) == "R" and m.pvi < 0)]
+    out["crossover_seats"] = {"D_in_R_seats": sum(1 for m in cross if conf(m) == "D"),
+                              "R_in_D_seats": sum(1 for m in cross if conf(m) == "R")}
+    return out
 
 
 def member_rows(members: list[Member], pivots_rule: dict, pivots_pass: dict, analog_meta: dict) -> list[dict]:
@@ -224,6 +277,8 @@ def member_rows(members: list[Member], pivots_rule: dict, pivots_pass: dict, ana
             "terms_rule": m.terms_rule, "terms_pass": m.terms_pass,
             "logit_rule": round(blend.logit(m.p_rule), 4), "logit_pass": round(blend.logit(m.p_pass), 4),
             "what_sways": sways(m),
+            "pvi": m.pvi, "pvi_txt": pvi_txt(m.pvi),
+            "crossover": bool(m.pvi is not None and ((conf(m) == "D" and m.pvi > 0) or (conf(m) == "R" and m.pvi < 0))),
         })
     rows.sort(key=lambda r: (-(r["pivot_rule"] + r["pivot_pass"]), -r["swing_pass"]))
     return rows
@@ -250,11 +305,16 @@ def sways(m: Member) -> list[str]:
         if m.lame_duck:
             out.append("Lame duck: no primary to fear; may vote their own view or skip")
         out.append("Jeffries' position (against current text) and any promise of 2027 fixes")
+    if m.pvi is not None and not m.lame_duck:
+        if party == "D" and m.pvi > 0:
+            out.append(f"Holds an {pvi_txt(m.pvi)} seat (Cook PVI), a Republican-leaning district")
+        elif party == "R" and m.pvi < 0:
+            out.append(f"Holds a {pvi_txt(m.pvi)} seat (Cook PVI), a Democratic-leaning district")
     if m.analog.get("speed_act") == "Y":
         out.append("Voted YES on the SPEED Act (Dec 2025)")
     elif m.analog.get("speed_act") == "N":
         out.append("Voted NO on the SPEED Act (Dec 2025)")
-    return out[:5]
+    return out[:6]
 
 
 def _scaled_attendance(members: list[Member], scale: float, cap: float) -> list[Member]:
@@ -630,6 +690,27 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
             }
             out["members"] = mrows
             out["whip"] = whip_groups(mrows)
+            out["district_effect"] = de = district_effect(members, analog_meta)
+            # Put numbers on the seat-lean line: how members of the same party in
+            # the same kind of seat voted on the main related roll call.
+            main = "speed_act" if "speed_act" in de["by_roll"] else next(iter(de["by_roll"]), None)
+            if main:
+                title = re.split(r"\s*[(,:]", (analog_meta.get(main) or {}).get("title") or main.replace("_", " "))[0]
+                cells = {(x["party"], x["bucket"]): x for x in de["by_roll"][main]}
+                for r in mrows:
+                    if r.get("pvi") is None:
+                        continue
+                    party = r["conference"]
+                    b = next((nm for nm, lo, hi in PVI_BUCKETS if lo <= r["pvi"] <= hi), None)
+                    cell = cells.get((party, b)) or {}
+                    if not (cell.get("yes", 0) + cell.get("no", 0)):
+                        continue
+                    who = "Democrats" if party == "D" else "Republicans"
+                    stat = f"{cell['yes']} of {cell['yes'] + cell['no']} {who} in {b} seats voted yes on the {title}"
+                    r["district_note"] = stat
+                    for i, line in enumerate(r["what_sways"]):
+                        if line.startswith("Holds a"):
+                            r["what_sways"][i] = line + f"; {stat}"
         except Exception as e:  # noqa: BLE001
             out["errors"].append(f"member model: {e!r}")
             out["errors_trace"] = traceback.format_exc()[-3000:]

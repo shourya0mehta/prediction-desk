@@ -71,6 +71,7 @@ class Member:
     stance_rule: str = ""        # rule stance if stated separately
     evidence: list = field(default_factory=list)
     analog: dict = field(default_factory=dict)  # roll label -> 'Y'/'N'/'0'
+    pvi: int | None = None       # Cook PVI of the seat: positive = more Republican than the nation
     # outputs
     p_pass: float = 0.5
     p_rule: float = 0.5
