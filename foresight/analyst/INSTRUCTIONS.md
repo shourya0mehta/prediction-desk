@@ -50,7 +50,10 @@ days and tied the raw price at 30. The gate stays in the code
 rebuilt lab with less coverage falls back to the raw price. New settled
 markets only enter when someone re-runs the pull; re-run the out-of-sample
 test after that or if a band moves by 3 points or more:
-`python3 foresight/history/t02_test.py $S/khm /tmp/t02.json`.
+`python3 foresight/history/t02_test.py $S/khm /tmp/t02.json`. Per-type
+tables failed out of sample (T-07, `foresight/history/t07_test.py`, with
+`--time` for the forward split): don't adjust a fair value because the
+History lab's by-type panel shows a big gap for one type at one horizon.
 
 ## 2. Find what changed (compare with the previous read)
 

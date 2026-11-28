@@ -261,6 +261,14 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-07
+    date: 2026-11-28
+    name: Does each market type need its own calibration?
+    window: "14,446 settled Kalshi policy markets (the full pull), 1 to 30 days before the scheduled close"
+    bar: "Fixed before running: adopt a type's own table (the all-markets table plus the type's excess in its price band, shrunk by n/(n+100)) only if it beats the all-markets table out of sample at 4 or more of 5 horizons and on Brier pooled over horizons."
+    result: "Prompted by legislation markets at 40-80c a week out resolving 43% against 58% priced (44 markets), which would have pulled the permitting bill's fair values down. Pooled over 1, 3, 7 and 14 days the gap shrinks to 57.9% against 60.0% (178 market-days, 66 events; 95% interval from resampling events: -11.9 to +8.9 points). Event split: legislation wins 3 of 5 (not adopted); nomination and shutdown win 4 of 5 by tiny pooled margins. Forward split (train on markets due before 2026, test on 2026's 8,531): legislation 3, nomination 1, shutdown 3, geopolitics 4. No type passes both splits, so each pass is noise. Forward check of D-21 itself: the table beats the raw price a day out in both splits (z about -2) and is indistinguishable from it at 3 to 30 days; the literature prior is clearly worse a day or three out (z +2.6 and +3.4) and not clearly better anywhere, though it edges ahead at 7 to 30 days on 2026 markets."
+    verdict: failed
+    files: history/t07_test.py
   - id: T-06
     date: 2026-11-28
     name: App checks on desktop and phone

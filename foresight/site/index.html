@@ -1591,6 +1591,7 @@ async function viewHistory(app) {
     h('h2', {}, 'Upsets: how often long shots win and favorites lose'),
     tableOf([{ label: 'Price band 7 days out', v: r => r[0].replace('_', ' ') }, { label: 'Markets', r: true, v: r => fmtNum(r[1].n) }, { label: 'Upset rate', r: true, v: r => pct(r[1].upset_rate, 1) }], Object.entries(up)),
     h('h2', {}, 'By question type'),
+    h('p', { class: 'small muted' }, 'Base rates differ by type, but a separate price table per type did not predict better out of sample (T-07), so fair values use one table for every type.'),
     tableOf([{ label: 'Type', v: r => r[0] }, { label: 'Markets', r: true, v: r => fmtNum(r[1].n) }, { label: 'Resolved YES', r: true, v: r => pct(r[1].yes_rate) }, { label: 'Settled early', r: true, v: r => pct(r[1].early_settle_rate) }, { label: 'Brier 7d', r: true, v: r => ((H.calibration_by_type_T7 || {})[r[0]] || {}).brier?.toFixed(3) ?? '–' }], Object.entries(H.base_rates || {}).sort((a, b) => b[1].n - a[1].n)),
     h('h2', {}, 'Time of year'),
     h('p', { class: 'small muted' }, 'By the month a market was scheduled to close. "Lean" is how often things happened minus what the price said a week out: positive means the crowd under-priced action that month.'),
@@ -1864,7 +1865,7 @@ function viewProtocol(app) {
 const LINKS = { brain: 'https://claude.ai/artifact/USx5Mswsr7ty9sPYuTEips', review: 'https://claude.ai/artifact/HZFGm4gWaL3EfJR2j8JYaV', repo: 'https://github.com/shourya0mehta/prediction-desk/tree/foresight/foresight' };
 function viewResearch(app) {
   const rules = [
-    ['Kalshi policy prices are close to calibrated', 'On all 14,446 settled Kalshi policy markets with enough trading, a week before the scheduled close 22.1% came true at an average price of 23.7%. The literature\'s push away from 50% (log-odds × 1.2) scored worse than the raw price at every horizon from 1 to 30 days; the history table, tested out of sample, scored best from 1 to 14 days and tied the raw price at 30, so fair values map the price through it, shrunk toward the price.'],
+    ['Kalshi policy prices are close to calibrated', 'On all 14,446 settled Kalshi policy markets with enough trading, a week before the scheduled close 22.1% came true at an average price of 23.7%. The literature\'s push away from 50% (log-odds × 1.2) scored worse than the raw price at every horizon from 1 to 30 days. Out of sample the history table beats the raw price clearly only a day out and is indistinguishable from it at a week or more, so fair values map the price through it, shrunk toward the price, and the adjustment stays small. Separate tables per market type (legislation, nominations, shutdowns) did not hold up out of sample.'],
     ['Status quo wins deadline questions', 'Action-by-a-date questions resolve NO more often than retail flow implies; the base rate and the deadline-decay curve set the prior.'],
     ['Leaders only call votes they expect to win', 'Rules pass about 91% of the time once called because leadership pulls the rest (Cox & McCubbins; Evans on whip counts). The model reproduces this selection with a noisy whip count.'],
     ['Departing members skip votes, they do not flip', 'The lame-duck literature finds attendance falls but ideology holds once you control for the Congress. Attendance is modeled member by member; no ideological shift is applied.'],
