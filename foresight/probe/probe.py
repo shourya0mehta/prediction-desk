@@ -25,6 +25,10 @@ Read-only. Pick the checks to run in CHECKS.
              farm bill outcomes from Congress.gov actions: the 2018 law, the
              2012 and 2024 bills that stalled, and the laws that extended
              the 2008 and 2018 farm bills instead
+  aca_bills  the House-passed three-year ACA credit extension (H.R. 1834) and
+             health bills that opposition Congresses sent a president of the
+             other party (2007 children's health vetoes, 2016 ACA repeal
+             veto, 2019 House bill), plus divided-government health laws
   bluesky    every followed Bluesky account in feeds.yaml plus candidate
              replacements, with each account's permanent DID, follower count,
              Bluesky verification and latest post; then an actor search for
@@ -38,7 +42,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["farm_bills"]
+CHECKS = ["aca_bills"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -252,14 +256,35 @@ FARM_BILLS = [("2026 House farm bill", 119, "hr", 7567), ("2026 Senate farm bill
 
 
 def farm_bills():
-    for label, cg, t, n in FARM_BILLS:
+    bill_actions_for(FARM_BILLS)
+
+
+# Health bills an opposition Congress sent a president of the other party, and
+# the bills that created and extended the enhanced ACA credits.
+ACA_BILLS = [("2026 House three-year extension (Breaking the Gridlock Act)", 119, "hr", 1834),
+             ("2007 children's health expansion, first veto", 110, "hr", 976),
+             ("2007 children's health expansion, second veto", 110, "hr", 3963),
+             ("2009 children's health law (new president)", 111, "hr", 2),
+             ("2016 ACA repeal (reconciliation), veto", 114, "hr", 3762),
+             ("2019 House pre-existing conditions bill", 116, "hr", 986),
+             ("2015 Medicare doctor-pay law (bipartisan, divided government)", 114, "hr", 2),
+             ("2020 year-end omnibus (surprise billing law)", 116, "hr", 133)]
+
+
+def aca_bills():
+    bill_actions_for(ACA_BILLS)
+
+
+def bill_actions_for(bills):
+    for label, cg, t, n in bills:
         section(f"{label}: {t.upper()} {n} ({cg}th)")
         d = fx.get(f"{CONGRESS}bill/{cg}/{t}/{n}/actions", {**KEY, "limit": 250}, tries=2) or {}
         acts = d.get("actions") or []
         print(f"   {len(acts)} actions", flush=True)
         keep = [a for a in acts if any(k in (a.get("text") or "").lower() for k in (
             "passed", "agreed to", "became public law", "signed by president", "presented to president",
-            "conference report", "cloture", "reported", "ordered to be reported", "vetoed", "placed on"))]
+            "conference report", "cloture", "reported", "ordered to be reported", "vetoed", "placed on",
+            "veto", "objections of the president", "failed", "discharge"))]
         for a in reversed(keep[:60]):
             rv = [f"{v.get('chamber')} roll {v.get('rollNumber')}" for v in (a.get("recordedVotes") or [])]
             print(json.dumps({"date": a.get("actionDate"), "text": (a.get("text") or "")[:220], "votes": rv}), flush=True)
@@ -309,7 +334,7 @@ def bluesky():
 
 for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
-     "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "bluesky": bluesky}[name]()
+     "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
