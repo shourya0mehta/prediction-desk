@@ -10,6 +10,10 @@ Read-only. Pick the checks to run in CHECKS.
              on its final vehicle from the last 75 days before it became law
              (conference report filed, House and Senate votes, presented,
              signed, veto): how long final text took to become law
+  watch_pages  candidate pages to watch for the NDAA's final text (Rules
+             Committee home and legislation list, Armed Services press pages):
+             can the runner read them, and do they already mention the NDAA
+             (a watched term must be absent until something happens)
   bluesky    every followed Bluesky account in feeds.yaml plus candidate
              replacements, with each account's permanent DID, follower count,
              Bluesky verification and latest post; then an actor search for
@@ -23,7 +27,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["final_texts"]
+CHECKS = ["watch_pages"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -133,6 +137,34 @@ def final_texts():
                           "actions": rows}), flush=True)
 
 
+WATCH_CANDIDATES = ["https://rules.house.gov/", "https://rules.house.gov/legislation",
+                    "https://rules.house.gov/bill/119/hr-8800",
+                    "https://armedservices.house.gov/news/press-releases",
+                    "https://www.armed-services.senate.gov/press-releases",
+                    "https://democrats-armedservices.house.gov/"]
+WATCH_TERMS = ["National Defense Authorization", "NDAA", "Fiscal Year 2027", "FY27", "H.R. 8800", "S. 4784"]
+
+
+def watch_pages():
+    import re
+    import html as _html
+    for url in WATCH_CANDIDATES:
+        section(url)
+        raw = fx.get(url, kind="text", tries=2)
+        if not raw:
+            print("   no text (refused or failed)", flush=True)
+            continue
+        t = re.sub(r"(?is)<(script|style|noscript).*?</\1>", " ", raw)
+        t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+        print(f"   {len(t)} chars of text", flush=True)
+        for term in WATCH_TERMS:
+            hits = [m.start() for m in re.finditer(re.escape(term), t)]
+            print(f"   {term!r}: {len(hits)}", flush=True)
+            for i in hits[:3]:
+                print("      ...", t[max(0, i - 120):i + 160], flush=True)
+        print("   start:", t[:600], flush=True)
+
+
 def bluesky():
     cfg = yaml.safe_load(open("foresight/config/feeds.yaml"))
     handles = [a["handle"] for a in cfg.get("bluesky_accounts") or []]
@@ -176,7 +208,8 @@ def bluesky():
 
 
 for name in CHECKS:
-    {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "bluesky": bluesky}[name]()
+    {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
+     "bluesky": bluesky}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
