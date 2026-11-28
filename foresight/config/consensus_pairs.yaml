@@ -1,0 +1,10 @@
+# Hand overrides for the cross-venue consensus matcher (foresight/analysis/consensus.py).
+# pin: force a pair the matcher misses. block: forbid a pair it gets wrong.
+# Use the Kalshi ticker, the Polymarket condition id, or the PredictIt contract id.
+#
+# pin:
+#   - {kalshi: KXEXAMPLE-26DEC31, polymarket: "0xabc..."}
+# block:
+#   - {kalshi: KXEXAMPLE-26DEC31, predictit: 12345}
+pin: []
+block: []

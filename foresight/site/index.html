@@ -98,6 +98,9 @@ p { margin: 0 0 10px; }
 .chip.warn { background: var(--warn-bg); color: var(--warn); }
 .chip.bad { background: var(--bad-bg); color: var(--bad); }
 .chip.accent { background: var(--accent-soft); color: var(--accent); }
+.chip.linkish { border: 0; cursor: pointer; font: inherit; font-size: 12.5px; text-decoration: underline dotted; text-underline-offset: 2px; }
+.warnTxt { color: var(--warn); font-weight: 600; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
 .kpi .l { font-size: 12.5px; color: var(--muted); }
@@ -680,6 +683,7 @@ function memberDetail(m, c) {
       h('div', {}, h('div', { class: 'l' }, 'Yes on the rule'), h('div', { class: 'v' }, pct(m.p_rule, 1)), h('div', { class: 'tiny muted' }, m.tier_rule)),
       h('div', {}, h('div', { class: 'l' }, 'Yes on the bill'), h('div', { class: 'v' }, pct(m.p_pass, 1)), h('div', { class: 'tiny muted' }, m.tier_pass)),
       h('div', {}, h('div', { class: 'l' }, 'Shows up'), h('div', { class: 'v' }, pct(m.p_vote, 1)), h('div', { class: 'tiny muted' }, 'since Nov 3: ' + (att.since_nov3 || '–') + ' missed'))),
+    (m.coverage || []).length ? block('Coverage of them on this bill', h('ul', { class: 'list small' }, m.coverage.slice(0, 6).map(x => h('li', {}, ext(x.url, x.title || ''), h('div', { class: 'tiny muted' }, [x.source, x.ts ? ago(x.ts) : null].filter(Boolean).join(' · ')))))) : null,
     block('What could sway them', m.what_sways && m.what_sways.length ? h('ul', { class: 'small', style: 'margin:0;padding-left:18px' }, m.what_sways.map(x => h('li', {}, x))) : h('div', { class: 'muted small' }, '–')),
     block('Why the model has them here: rule (log-odds)', termRows(m.terms_rule)),
     block('Final passage (log-odds)', termRows(m.terms_pass)),
@@ -694,7 +698,7 @@ function memberDetail(m, c) {
 }
 
 /* ====================================================================== nav, theme */
-const NAV = [['board', 'Board'], ['case-baaja', 'Permitting bill'], ['scout', 'Scout'], ['history', 'History lab'], ['whales', 'Whales'], ['pundits', 'Pundits'], ['protocol', 'Protocol'], ['research', 'Research']];
+const NAV = [['board', 'Board'], ['case-baaja', 'Permitting bill'], ['scout', 'Scout'], ['consensus', 'Consensus'], ['history', 'History lab'], ['whales', 'Whales'], ['pundits', 'Pundits'], ['protocol', 'Protocol'], ['research', 'Research']];
 function buildNav() {
   const nav = $('nav.main');
   nav.replaceChildren(...NAV.map(([r, label]) => h('a', { href: '#' + r, 'data-r': r }, label)));
@@ -719,6 +723,7 @@ async function route() {
     else if (hash === 'scout') await viewScout(app);
     else if (hash === 'history') await viewHistory(app);
     else if (hash === 'whales') await viewWhales(app);
+    else if (hash === 'consensus') await viewConsensus(app);
     else if (hash === 'pundits') await viewPundits(app);
     else if (hash === 'protocol') viewProtocol(app);
     else if (hash === 'research') viewResearch(app);
@@ -778,9 +783,24 @@ async function viewBoard(app) {
   parts.push(h('h2', {}, 'Other tracked markets'), h('div', { class: 'grid cards' }, others.map(caseCard)));
   if (STATE.scout === undefined) STATE.scout = await getJSON('data/scout.json');
   parts.push(scoutTeaser(STATE.scout));
+  parts.push(trackCard(I.track, I.consensus));
   const notes = (pc && pc.notes) || [];
   if (notes.length) parts.push(h('h2', {}, 'Analyst notes'), notesList(notes.slice(-4).reverse()));
   setKids(app, ...parts);
+}
+function trackCard(t, cs) {
+  t = t || {}; cs = cs || {};
+  const b = (x) => isNum(x) ? x.toFixed(3) : '–';
+  const pool = cs.pool || {};
+  return h('section', { class: 'grid two', style: 'margin-top:18px' },
+    h('div', { class: 'card' }, h('h3', {}, 'Track record', h('span', { class: 'tiny muted' }, t.since ? 'since ' + fmtDayY(t.since) : '')),
+      h('p', { class: 'small muted', style: 'margin-top:0' }, 'Every run records the market price, the model and our fair value for each tracked market. When a market settles, all three are scored (Brier score: lower is better, 0.25 is a coin flip). This is how the desk finds out whether it actually beats the market.'),
+      t.resolved ? h('div', { class: 'kpis' }, kpi('Market', b(t.market_brier), `${t.resolved} settled markets`), kpi('Our fair value', b(t.fair_brier), ''), kpi('Model alone', b(t.model_brier), ''))
+        : h('div', { class: 'small' }, `${fmtNum(t.snapshots || 0)} daily snapshots so far. Scoring starts when the first tracked market settles.`)),
+    h('div', { class: 'card' }, h('h3', {}, 'Cross-venue consensus'),
+      h('p', { class: 'small muted', style: 'margin-top:0' }, 'The same question on Kalshi, Polymarket and PredictIt, side by side, with one consensus number and the gap between venues.'),
+      h('div', { class: 'small' }, `${fmtNum(cs.n_rows || 0)} questions matched across ${fmtNum((pool.kalshi || 0) + (pool.polymarket || 0) + (pool.predictit || 0))} markets.`),
+      h('div', { style: 'margin-top:8px' }, h('a', { class: 'btn', href: '#consensus' }, 'Open consensus'))));
 }
 function primaryPanel(c, idx) {
   const hd = c.headline || {}, md = c.model || {};
@@ -895,7 +915,14 @@ async function viewCase(app, id) {
     ({ overview: tabOverview, whip: tabWhip, sim: tabSim, market: tabMarket, signals: tabSignals, ledger: tabLedger, sources: tabSources })[t](c, body);
   };
   tabs.forEach(([t, label]) => bar.append(h('button', { type: 'button', role: 'tab', 'data-t': t, onclick: () => show(t) }, label)));
-  setKids(app, head, k, bar, body);
+  const rc = c.rules_changes || [];
+  const warnRules = rc.length ? h('div', { class: 'card', style: 'border-color:var(--warn);margin:12px 0' },
+    h('b', {}, `Kalshi changed the rules text of ${rc.length === 1 ? 'one market' : rc.length + ' markets'} since the last run`),
+    h('p', { class: 'small', style: 'margin:4px 0 0' }, 'Wording decides settlement. Read the new text before relying on any number here.'),
+    rc.map(r => h('details', { style: 'margin-top:6px' }, h('summary', { class: 'small' }, r.subtitle || r.ticker),
+      h('div', { class: 'tiny muted', style: 'margin-top:4px' }, 'Before'), h('div', { class: 'small' }, r.before),
+      h('div', { class: 'tiny muted', style: 'margin-top:4px' }, 'After'), h('div', { class: 'small' }, r.after)))) : null;
+  setKids(app, head, k, warnRules, bar, body);
   show(tab);
 }
 
@@ -1334,16 +1361,39 @@ function tabSignals(c, body) {
       h('div', { class: 'card' }, h('h3', {}, 'Headline tone, last three weeks'), h('p', { class: 'tiny muted' }, 'Counts of headlines with progress words (passes, deal, scheduled) against trouble words (stalls, delay, opposes). A rough gauge; the analyst reads the stories.'), momBox),
       h('div', { class: 'card' }, h('h3', {}, 'News volume (GDELT)'), gdBox)),
     h('div', { class: 'grid two', style: 'margin-top:14px' },
-      h('div', { class: 'card' }, h('h3', {}, 'Latest news', h('span', { class: 'tiny muted' }, (c.news || []).length + ' items')), newsList(c.news || [], 30)),
-      h('div', { class: 'card' }, h('h3', {}, 'Social posts (Bluesky)'), h('div', { class: 'chips', style: 'margin-bottom:8px' }, statusChips), newsList(c.social || [], 25),
+      h('div', { class: 'card' }, h('h3', {}, 'Latest news', h('span', { class: 'tiny muted' }, (c.news || []).length + ' items')), newsList(c.news || [], 30, c, true)),
+      h('div', { class: 'card' }, h('h3', {}, 'Social posts (Bluesky)'), h('div', { class: 'chips', style: 'margin-bottom:8px' }, statusChips), newsList(c.social || [], 25, c, false),
         h('p', { class: 'tiny muted', style: 'margin-top:8px' }, 'X and Reddit refuse automated readers from the runner, so posts from X arrive through news coverage and the timeline sources.'))));
   barChart(momBox, mom.map(d => ({ label: fmtDay(d.date), up: d.pos, down: d.neg, color: 'var(--yes2)', colorDown: 'var(--no2)', title: fmtDayY(d.date), tip: [{ color: 'var(--yes2)', value: String(d.pos), label: 'progress headlines' }, { color: 'var(--no2)', value: String(d.neg), label: 'trouble headlines' }, { value: String(d.n), label: 'headlines that day' }] })), { h: 200, legend: [['Progress words', 'var(--yes2)'], ['Trouble words', 'var(--no2)']], emptyText: 'No headlines in the window' });
   lineChart(gdBox, [{ name: 'Articles mentioning the bill', color: 'var(--s1)', pts: gv, area: true }], { h: 200, xfmt: v => fmtDay(v), yfmt: v => fmtNum(v), emptyText: 'GDELT returned no volume this run' });
 }
-function newsList(items, n) {
+const TAG_TXT = { leak: 'Leak or sourcing', whip: 'Whip count', schedule: 'Floor schedule', leadership: 'Leadership', white_house: 'White House', result: 'Vote result', opinion: 'Opinion' };
+const TAG_CLS = { leak: 'accent', whip: 'warn', schedule: 'good' };
+function newsList(items, n, c, withFilter) {
   if (!items.length) return h('div', { class: 'muted small' }, 'Nothing collected this run');
-  const sorted = items.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, n);
-  return h('ul', { class: 'list small' }, sorted.map(x => h('li', {}, ext(x.url, x.title || '(untitled)'), h('div', { class: 'tiny muted' }, [x.source, x.ts ? ago(x.ts) : null].filter(Boolean).join(' · ')))));
+  const byId = {}; ((c && c.members) || []).forEach(m => { byId[m.bioguide] = m; });
+  const box = h('div'); const list = h('div');
+  let pick = 'all';
+  const counts = {}; items.forEach(x => (x.tags || []).forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+  const named = items.filter(x => (x.members || []).length).length;
+  const draw = () => {
+    const rows = items.filter(x => pick === 'all' || (pick === 'members' ? (x.members || []).length : (x.tags || []).includes(pick)))
+      .slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, n);
+    if (!rows.length) { setKids(list, h('div', { class: 'muted small' }, 'No headlines with this tag')); return; }
+    setKids(list, h('ul', { class: 'list small' }, rows.map(x => h('li', {}, ext(x.url, x.title || '(untitled)'),
+      h('div', { class: 'tiny muted' }, [x.source, x.ts ? ago(x.ts) : null].filter(Boolean).join(' · ')),
+      ((x.tags || []).length || (x.members || []).length) ? h('div', { class: 'chips', style: 'margin-top:4px' },
+        (x.tags || []).filter(t => t !== 'result').map(t => h('span', { class: 'chip ' + (TAG_CLS[t] || '') }, TAG_TXT[t] || t)),
+        (x.members || []).map(b => byId[b] ? h('button', { type: 'button', class: 'chip linkish', onclick: () => openDrawer(memberDetail(byId[b], c)) }, byId[b].name) : null)) : null))));
+  };
+  if (withFilter && (Object.keys(counts).length || named)) {
+    const seg = h('div', { class: 'seg wrap', role: 'group', 'aria-label': 'Headline tag' });
+    const opts = [['all', `All ${items.length}`], ...['leak', 'whip', 'schedule', 'leadership', 'white_house', 'opinion'].filter(t => counts[t]).map(t => [t, `${TAG_TXT[t]} ${counts[t]}`]), ...(named ? [['members', `Names a member ${named}`]] : [])];
+    opts.forEach(([k, label]) => { const b = h('button', { type: 'button', 'aria-pressed': String(k === pick) }, label); b.addEventListener('click', () => { pick = k; seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); }); seg.append(b); });
+    box.append(seg);
+  }
+  box.append(list); draw();
+  return box;
 }
 
 /* ---------------------------------------------------------------- ledger & checks */
@@ -1550,6 +1600,66 @@ async function viewWhales(app) {
     h('p', { class: 'small muted' }, 'Wallets holding policy positions first. Click a trader for their open policy positions.'),
     wl.length ? wBox : empty('No wallets tracked'));
   drawCons(); if (lb.length) drawLb();
+}
+
+/* ====================================================================== consensus */
+async function viewConsensus(app) {
+  if (STATE.consensus === undefined) STATE.consensus = await getJSON('data/consensus.json');
+  const C = STATE.consensus || {};
+  const all = C.rows || [];
+  const CAT = { legislation: 'Legislation', nominations: 'Nominations', executive: 'Executive', courts: 'Courts', fed: 'Fed', economy: 'Economy', geopolitics: 'Geopolitics', elections: 'Elections', politics: 'Other politics', economics: 'Other economics' };
+  let cat = lsGet('cr-cons-cat', 'all'), sortBy = lsGet('cr-cons-sort', 'volume'), gapsOnly = lsGet('cr-cons-gaps', '0') === '1';
+  const box = h('div'), seg = h('div', { class: 'seg wrap', role: 'group', 'aria-label': 'Question type' });
+  const cats = ['all', ...Object.keys(CAT).filter(k => all.some(r => r.category === k))];
+  if (!cats.includes(cat)) cat = 'all';
+  const sortSeg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Sort' });
+  const gapBtn = h('button', { type: 'button', class: 'btn', 'aria-pressed': String(gapsOnly) });
+  const leg = (v, name) => {
+    if (!v) return h('span', { class: 'muted' }, '–');
+    const tip = [`${name}: ${v.text || v.title || ''}`, isNum(v.bid) && isNum(v.ask) ? `bid ${cents(v.bid)} · ask ${cents(v.ask)}` : null, isNum(v.match) ? `match ${Math.round(v.match * 100)}%` : null].filter(Boolean).join('\n');
+    return h('span', { title: tip }, ext(v.url, pct(v.mid)), isNum(v.match) ? h('div', { class: 'tiny muted' }, `match ${Math.round(v.match * 100)}%`) : null);
+  };
+  const detail = r => h('tr', { class: 'detail' }, h('td', { colspan: 6 }, h('div', { class: 'grid three' },
+    [['Kalshi', r.kalshi], ['Polymarket', r.polymarket], ['PredictIt', r.predictit]].filter(([, v]) => v).map(([name, v]) => h('div', { class: 'card flat' },
+      h('div', { class: 'row spread' }, h('b', {}, name), h('span', { class: 'small' }, pct(v.mid))),
+      h('div', { class: 'small', style: 'margin-top:4px' }, v.text || v.title || ''),
+      h('div', { class: 'tiny muted', style: 'margin-top:4px' }, [isNum(v.bid) && isNum(v.ask) ? `bid ${cents(v.bid)} · ask ${cents(v.ask)}` : null, isNum(v.volume) && v.volume ? `volume ${fmtNum(v.volume)}` : null, isNum(v.match) ? `title match ${Math.round(v.match * 100)}%` : null].filter(Boolean).join(' · ')),
+      v.url ? h('div', { class: 'tiny', style: 'margin-top:4px' }, ext(v.url, 'Open on ' + name)) : null))),
+    h('p', { class: 'tiny muted', style: 'margin-top:8px' }, 'Matched by title. Before treating a gap as real, read both rule texts: deadlines, settlement sources and what counts as "passing" often differ.')));
+  const draw = () => {
+    seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === cat)));
+    sortSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === sortBy)));
+    gapBtn.setAttribute('aria-pressed', String(gapsOnly)); gapBtn.textContent = gapsOnly ? 'Showing gaps of 5 points or more' : 'Only gaps of 5 points or more';
+    let rows = all.filter(r => (cat === 'all' || r.category === cat) && (!gapsOnly || (r.gap || 0) >= 0.05));
+    rows = rows.slice().sort((a, b) => sortBy === 'gap' ? (b.gap || 0) - (a.gap || 0) : (b.volume || 0) - (a.volume || 0));
+    if (!rows.length) { setKids(box, empty('No matched questions here', 'Try another type or turn off the gap filter.')); return; }
+    setKids(box, tableOf([
+      { label: 'Question', v: r => h('span', {}, h('span', { style: 'font-weight:600' }, r.question), h('div', { class: 'tiny muted' }, [CAT[r.category] || r.category, r.close ? 'closes ' + fmtDayY(r.close) : null].filter(Boolean).join(' · '))) },
+      { label: 'Kalshi', r: true, v: r => leg(r.kalshi, 'Kalshi') },
+      { label: 'Polymarket', r: true, v: r => leg(r.polymarket, 'Polymarket') },
+      { label: 'PredictIt', r: true, v: r => leg(r.predictit, 'PredictIt') },
+      { label: 'Consensus', r: true, title: 'Weighted by each venue\'s volume and spread', v: r => h('b', {}, pct(r.consensus)) },
+      { label: 'Gap', r: true, title: 'Highest venue minus lowest venue', v: r => isNum(r.gap) ? h('span', { class: r.gap >= 0.05 ? 'warnTxt' : '' }, ptsTxt(r.gap), h('div', { class: 'tiny muted' }, r.high && r.gap >= 0.02 ? `${r.high} higher` : '')) : '–' }
+    ], rows.slice(0, 120), { onClick: (r, tr) => { const nx = tr.nextSibling; if (nx && nx.classList && nx.classList.contains('detail')) { nx.remove(); return; } tr.after(detail(r)); } }));
+  };
+  cats.forEach(k => { const b = h('button', { type: 'button', 'data-c': k }, k === 'all' ? 'All' : CAT[k]); b.addEventListener('click', () => { cat = k; lsSet('cr-cons-cat', k); draw(); }); seg.append(b); });
+  [['volume', 'Most traded'], ['gap', 'Biggest gap']].forEach(([k, label]) => { const b = h('button', { type: 'button', 'data-s': k }, label); b.addEventListener('click', () => { sortBy = k; lsSet('cr-cons-sort', k); draw(); }); sortSeg.append(b); });
+  gapBtn.addEventListener('click', () => { gapsOnly = !gapsOnly; lsSet('cr-cons-gaps', gapsOnly ? '1' : '0'); draw(); });
+  const pool = C.pool || {}, asof = C.as_of || {};
+  const big = all.filter(r => isNum(r.gap)).sort((a, b) => b.gap - a.gap)[0];
+  const threeWay = all.filter(r => r.venues >= 3).length;
+  setKids(app,
+    h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'Cross-venue consensus'), h('p', { class: 'sub' }, 'The same question on Kalshi, Polymarket and PredictIt, matched automatically and shown side by side with one consensus number. Where venues disagree, one of them is wrong, or their rules differ.')),
+      h('div', { class: 'chips' }, h('span', { class: 'chip' }, 'Prices ' + (asof.kalshi ? ago(asof.kalshi.utc || asof.kalshi) : '–')),
+        asof.polymarket_full_list ? null : h('span', { class: 'chip warn', title: 'Until the collector lists every open Polymarket market, only the case markets are matched.' }, 'Polymarket: case markets only'))),
+    h('div', { class: 'kpis' },
+      kpi('Questions matched', String(C.n_rows || 0), `${threeWay} on all three venues`),
+      kpi('Markets compared', fmtNum((pool.kalshi || 0) + (pool.polymarket || 0) + (pool.predictit || 0)), `Kalshi ${fmtNum(pool.kalshi || 0)} · Polymarket ${fmtNum(pool.polymarket || 0)} · PredictIt ${fmtNum(pool.predictit || 0)}`),
+      kpi('Biggest gap', big ? ptsTxt(big.gap) : '–', big ? big.question : '')),
+    h('div', { class: 'row', style: 'gap:10px;flex-wrap:wrap;margin:6px 0 10px' }, seg, sortSeg, gapBtn),
+    box,
+    h('p', { class: 'tiny muted', style: 'margin-top:10px' }, (C.method || '') + ' Pin or block a pair in config/consensus_pairs.yaml.'));
+  draw();
 }
 
 /* ====================================================================== pundits */

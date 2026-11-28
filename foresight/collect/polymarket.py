@@ -59,6 +59,9 @@ CATEGORIES = [
     ("courts", re.compile(r"\b(supreme court|scotus|ruling|rules? (that|in favor|against)|court)\b", re.I)),
     ("fed", re.compile(r"\b(fed|fomc|interest rates?|bps|rate (cut|hike)s?)\b", re.I)),
     ("geopolitics", re.compile(r"\b(ceasefire|treaty|invade[sd]?|invasion|war|nato|peace deal)\b", re.I)),
+    ("economy", re.compile(
+        r"\b(recession|inflation|cpi|gdp|unemployment|jobs report|payrolls|gas prices?|oil prices?|treasury yields?|"
+        r"debt|deficit|stock market|s&p 500)\b", re.I)),
     ("elections", re.compile(
         r"\b(election|primary|midterms?|governor|mayor|senate seat|house seat|nominee for president|"
         r"presidential nomin(ee|ation)|wins? the|electoral)\b", re.I)),
@@ -123,6 +126,29 @@ class Polymarket:
         return list(out.values())
 
     # --------------------------------------------------------------- history
+    def active_events(self, pages: int = 15, per_page: int = 100) -> list[dict]:
+        """Open markets in the most-traded open events, event title attached.
+
+        Feeds the cross-venue consensus page; the event title and each market's
+        outcome label (groupItemTitle) are what the matcher compares.
+        """
+        out: dict[str, dict] = {}
+        for off in range(0, pages * per_page, per_page):
+            rows = self.fx.get(f"{GAMMA}/events", {"closed": "false", "active": "true", "limit": per_page,
+                                                   "offset": off, "order": "volume24hr", "ascending": "false"})
+            if not isinstance(rows, list) or not rows:
+                break
+            for ev in rows:
+                for m in ev.get("markets") or []:
+                    if m.get("closed"):
+                        continue
+                    m["_event_title"] = ev.get("title")
+                    m["_event_slug"] = ev.get("slug")
+                    out[m.get("conditionId") or m.get("id")] = m
+            if len(rows) < per_page:
+                break
+        return list(out.values())
+
     def price_history(self, token_id: str, start_ts: int | None = None, fidelity: int = 1440) -> list[list]:
         """[[ts, price], ...] for the YES token: daily over the market's life,
         falling back to raw ticks and then the last week hourly."""
@@ -141,22 +167,36 @@ class Polymarket:
             d = d.get("data")
         return d if isinstance(d, list) else []
 
-    # The v2 trades endpoint rejects condition_id (400) and takes the v1
-    # spelling, market=<condition id>; remember whichever works.
-    trade_param = "market"
+    # The v2 trades endpoint has rejected both spellings we know (400 on
+    # market= and condition_id= with limit=500). Try smaller pages and the
+    # other spelling, remember the first combination that works, and stop
+    # after a full round fails so one bad endpoint costs a few calls, not
+    # hundreds. The fetcher keeps the 400 body, which names the problem.
+    TRADE_VARIANTS = [("market", 500), ("market", 100), ("condition_id", 100), ("market", 50)]
+    trade_variant: tuple | None = None
+    trade_dead = False
 
     def _trade_page(self, condition_id: str, limit: int, offset: int):
-        for name in (self.trade_param, "condition_id" if self.trade_param == "market" else "market"):
-            d = self.fx.get(f"{DATA}/trades", {name: condition_id, "limit": limit, "offset": offset}, tries=2)
+        if self.trade_dead:
+            return None
+        variants = [self.trade_variant] if self.trade_variant else self.TRADE_VARIANTS
+        for name, lim in variants:
+            d = self.fx.get(f"{DATA}/trades", {name: condition_id, "limit": min(limit, lim), "offset": offset},
+                            tries=2)
             if d is not None:
-                self.trade_param = name
+                self.trade_variant = (name, lim)
                 return d
+        if not self.trade_variant:
+            self.trade_dead = True
         return None
 
     def trades(self, condition_id: str, limit: int = 500, pages: int = 6) -> list[dict]:
         out, seen = [], set()
-        for i in range(pages):
-            rows = self._rows(self._trade_page(condition_id, limit, i * limit))
+        offset = 0
+        for _ in range(pages):
+            rows = self._rows(self._trade_page(condition_id, limit, offset))
+            page = min(limit, (self.trade_variant or (None, limit))[1])
+            offset += page
             new = 0
             for t in rows:
                 key = (t.get("transaction_hash"), t.get("timestamp"), t.get("proxy_wallet"), t.get("size"))
@@ -173,7 +213,7 @@ class Polymarket:
                     "outcome_index": t.get("outcome_index"),
                     "price": price, "size": size, "usd": round(size * price, 2),
                 })
-            if new == 0 or len(rows) < limit:
+            if new == 0 or len(rows) < page:
                 break
         return out
 
@@ -241,6 +281,7 @@ def market_view(m: dict) -> dict:
         "volume": fnum(m.get("volume") or m.get("volumeNum"), 0.0),
         "volume_24h": fnum(m.get("volume24hr"), 0.0),
         "liquidity": fnum(m.get("liquidity") or m.get("liquidityNum"), 0.0),
+        "group_title": m.get("groupItemTitle") or None,
         "end_date": m.get("endDate"), "closed": bool(m.get("closed")),
         "description": (m.get("description") or "")[:1500],
     }

@@ -22,7 +22,7 @@ import yaml
 
 from ..model import blend, simulate as sim, timing
 from ..model.members import Member, conf, read_overrides, score_members, swing_score, tier
-from . import annotate, flow, pundits as pundit_mod, scout
+from . import annotate, consensus, flow, pundits as pundit_mod, scout, tags as tag_mod
 
 VOTE_CODE = {"yea": "Y", "aye": "Y", "nay": "N", "no": "N", "present": "P", "not voting": "0"}
 POS_WORDS = re.compile(r"\b(pass(es|ed)?|advances?|clears?|endorses?|backs?|deal|agree(s|ment)?|momentum|"
@@ -560,6 +560,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
 
     # ---------------------------------------------------------- full-depth model
     model_p = {}
+    members = []
     if c.get("depth") == "full" and (case_dir / "members.csv").exists():
         try:
             members, diag = load_members(cli, cid, case_dir, cfg)
@@ -631,6 +632,39 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
             fair_ledger = []
     else:
         fair_ledger = [e for e in ledger if e.get("scope") == "fair"]
+
+    # ---------------------------------------------------------- headline tags and member coverage
+    pats = tag_mod.member_patterns(members) if members else None
+    tag_mod.apply(out["news"], pats)
+    tag_mod.apply(out["social"], pats)
+    out["tag_counts"] = tag_mod.counts(out["news"])
+    out["tag_labels"] = tag_mod.TAG_LABELS
+    if out.get("members"):
+        cov = (cli.read_json(f"news/statements_{cid}.json", {}) or {}).get("members") or {}
+        named = defaultdict(list)
+        for n in out["news"] + out["social"]:
+            for b in n.get("members") or []:
+                named[b].append({k: n.get(k) for k in ("title", "source", "url", "ts")})
+        for r in out["members"]:
+            got = list((cov.get(r["bioguide"]) or {}).get("items") or [])
+            seen = {x.get("title") for x in got}
+            got += [x for x in named.get(r["bioguide"], []) if x.get("title") not in seen]
+            got.sort(key=lambda x: -(x.get("ts") or 0))
+            r["coverage"] = got[:8]
+        out["coverage_as_of"] = (cli.read_json(f"news/statements_{cid}.json", {}) or {}).get("as_of")
+
+    # ---------------------------------------------------------- Kalshi rule text changes
+    out["rules_changes"] = []
+    if prev_bundle:
+        old_rules = {m["ticker"]: (m.get("rules") or "", m.get("rules_secondary") or "")
+                     for m in prev_bundle.get("markets") or []}
+        for r in rows:
+            o = old_rules.get(r["ticker"])
+            cur = (r.get("rules") or "", r.get("rules_secondary") or "")
+            if o is not None and any(o) and any(cur) and o != cur:
+                out["rules_changes"].append({"ticker": r["ticker"], "subtitle": r.get("subtitle"),
+                                             "before": o[0][:600], "after": cur[0][:600],
+                                             "secondary_changed": o[1] != cur[1]})
 
     # ---------------------------------------------------------- fair value, edges, gates
     fv_rows = []
@@ -770,13 +804,81 @@ def diff_vs_prev(cur: dict, prev: dict | None) -> list[str]:
     a, b = (prev.get("model") or {}).get("p_rule"), (cur.get("model") or {}).get("p_rule")
     if a is not None and b is not None and abs(a - b) >= 0.02:
         ch.append(f"Model rule odds {round(a * 100)}% -> {round(b * 100)}%")
+    for rc in cur.get("rules_changes") or []:
+        ch.insert(0, f"Kalshi changed the rules text of {rc.get('subtitle') or rc['ticker']}: read it before trading")
     old_news = {n.get("title") for n in prev.get("news") or []}
-    fresh = [n["title"] for n in cur.get("news") or [] if n.get("title") not in old_news][:5]
-    ch += [f"New headline: {t}" for t in fresh]
+    fresh = [n for n in cur.get("news") or [] if n.get("title") not in old_news][:5]
+    for n in fresh:
+        tg = [tag_mod.TAG_LABELS.get(t, t) for t in n.get("tags") or [] if t in ("leak", "whip", "schedule")]
+        ch.append(f"New headline{' (' + ', '.join(tg).lower() + ')' if tg else ''}: {n['title']}")
     return ch
 
 
 # ------------------------------------------------------------------- top level
+def track_record(cli, summaries: list[dict]) -> dict:
+    """Append today's market, model and fair value for every case market to
+    ledger/calls.jsonl (one row per market per day, kept on the data branch),
+    then score every market that has settled: Brier of the market price, our
+    fair value and the model against the result. This is how we find out,
+    honestly, whether the engine beats the market it trades against.
+    """
+    path = cli.DATA / "ledger" / "calls.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = []
+    if path.exists():
+        for line in path.read_text().splitlines():
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                continue
+    today = _now().date().isoformat()
+    have = {(r.get("date"), r.get("ticker")) for r in rows}
+    new = []
+    results = {}
+    for s_ in summaries:
+        b = cli.read_json(f"site/cases/{s_['id']}.json", {}) or {}
+        fair = {f["ticker"]: f for f in b.get("fair") or []}
+        for m in b.get("markets") or []:
+            res = (m.get("result") or "").lower()
+            if res in ("yes", "no"):
+                results[m["ticker"]] = 1 if res == "yes" else 0
+            f = fair.get(m["ticker"])
+            if not f or m.get("mid") is None or (today, m["ticker"]) in have:
+                continue
+            new.append({"date": today, "case": s_["id"], "ticker": m["ticker"], "subtitle": m.get("subtitle"),
+                        "close": (m.get("close_time") or "")[:10], "market": m.get("mid"),
+                        "fair": f.get("fair"), "model": f.get("model"), "grade": f.get("grade"),
+                        "days_left": m.get("days_left")})
+    if new:
+        with path.open("a") as fh:
+            for r in new:
+                fh.write(json.dumps(r) + "\n")
+        rows += new
+    by = defaultdict(list)
+    for r in rows:
+        by[r["ticker"]].append(r)
+    scored = []
+    for t, rs in by.items():
+        if t not in results:
+            continue
+        o = results[t]
+        def brier(key):
+            xs = [r[key] for r in rs if isinstance(r.get(key), (int, float))]
+            return round(statistics.mean((x - o) ** 2 for x in xs), 4) if xs else None
+        last = rs[-1]
+        scored.append({"ticker": t, "case": last.get("case"), "subtitle": last.get("subtitle"), "result": o,
+                       "n": len(rs), "first": rs[0].get("date"), "last": last.get("date"),
+                       "market_brier": brier("market"), "fair_brier": brier("fair"), "model_brier": brier("model")})
+    def mean_of(k):
+        xs = [x[k] for x in scored if x.get(k) is not None]
+        return round(statistics.mean(xs), 4) if xs else None
+    return {"as_of": _now().isoformat(timespec="seconds"), "n_snapshots": len(rows), "n_markets": len(by),
+            "n_resolved": len(scored), "resolved": sorted(scored, key=lambda x: x["last"] or "", reverse=True)[:200],
+            "summary": {"resolved": len(scored), "snapshots": len(rows), "market_brier": mean_of("market_brier"),
+                        "fair_brier": mean_of("fair_brier"), "model_brier": mean_of("model_brier"),
+                        "since": min((r.get("date") for r in rows), default=None)}}
+
+
 def load_history(cli) -> dict | None:
     p = cli.ROOT / "history" / "summary.json"
     if p.exists():
@@ -851,6 +953,35 @@ def run(cli) -> list[dict]:
         steps.append({"step": "whales", "ok": True})
     except Exception as e:  # noqa: BLE001
         steps.append({"step": "whales", "ok": False, "error": repr(e)[:500]})
+    # Cross-venue consensus
+    try:
+        board = cli.read_json("kalshi/board.json", {}) or {}
+        act = cli.read_json("polymarket/active.json", {}) or {}
+        pmk = list(act.get("markets") or [])
+        if not pmk:   # until the collector has listed every open market, use the case matches
+            seen = set()
+            for c in all_cases:
+                for m in (cli.read_json(f"polymarket/cases/{c['id']}.json", {}) or {}).get("markets") or []:
+                    if m.get("condition_id") not in seen:
+                        seen.add(m.get("condition_id"))
+                        pmk.append(m)
+        pi = cli.read_json("venues/predictit_all.json", {}) or {}
+        ov = _yaml(cli.ROOT / "config" / "consensus_pairs.yaml", {}) or {}
+        from ..collect.polymarket import category as pm_category
+        cs = consensus.build(board.get("markets") or [], pmk, pi.get("markets") or [], ov, pm_category)
+        cs["as_of"] = {"kalshi": board.get("as_of"), "polymarket": act.get("as_of"), "predictit": pi.get("as_of"),
+                       "polymarket_full_list": bool(act.get("markets"))}
+        cli.write_json("site/consensus.json", cs, compact=True)
+        steps.append({"step": "consensus", "ok": True, "rows": cs["n_rows"], "pool": cs["pool"]})
+    except Exception as e:  # noqa: BLE001
+        steps.append({"step": "consensus", "ok": False, "error": repr(e)[:500], "trace": traceback.format_exc()[-2000:]})
+    # Track record: one snapshot per market per day, scored when markets settle
+    try:
+        tr = track_record(cli, summaries)
+        cli.write_json("site/track.json", tr, compact=True)
+        steps.append({"step": "track", "ok": True, "snapshots": tr.get("n_snapshots"), "resolved": tr.get("n_resolved")})
+    except Exception as e:  # noqa: BLE001
+        steps.append({"step": "track", "ok": False, "error": repr(e)[:500], "trace": traceback.format_exc()[-2000:]})
     # History (static research output, copied into the bundle)
     if hist:
         cli.write_json("site/history.json", hist, compact=True)
@@ -860,6 +991,8 @@ def run(cli) -> list[dict]:
         "as_of": _now().isoformat(timespec="seconds"), "model_version": cfg.get("version"),
         "cases": summaries,
         "scout_counts": (cli.read_json("site/scout.json", {}) or {}).get("counts"),
+        "consensus": {k: (cli.read_json("site/consensus.json", {}) or {}).get(k) for k in ("n_rows", "pool", "matched")},
+        "track": (cli.read_json("site/track.json", {}) or {}).get("summary"),
         "history": {k: hist.get(k) for k in ("headline", "n_markets", "n_events", "span")} if hist else None,
         "runs": {k: {"as_of": v.get("as_of"), "age_hours": _age_hours(v.get("as_of")), "sections": v.get("sections"),
                      "requests": v.get("requests"), "failed": len(v.get("failures") or [])} for k, v in runs.items()},

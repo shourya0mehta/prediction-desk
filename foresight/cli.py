@@ -238,6 +238,18 @@ def collect_web(args) -> int:
         if (DATA / "polymarket/whales.json").exists():
             (DATA / "polymarket/whales_prev.json").write_bytes((DATA / "polymarket/whales.json").read_bytes())
         write_json("polymarket/whales.json", {"as_of": stamp(), "leaderboard": lb, "wallets": wallets}, compact=True)
+        # Every open market in the most-traded open events, for the cross-venue
+        # consensus page (politics, policy and economy questions only).
+        from .collect.polymarket import category as pm_category
+        act = []
+        for m in pm.active_events(pages=15):
+            v = market_view(m)
+            v.pop("description", None)
+            v["cat"] = pm_category(f"{v.get('event_title') or ''} {v.get('question') or ''}")
+            if v["cat"]:
+                act.append(v)
+        write_json("polymarket/active.json", {"as_of": stamp(), "markets": act}, compact=True)
+        run["sections"]["polymarket_active"] = len(act)
         # Other venues: Manifold (play money, community consensus) and PredictIt.
         pi = fx.get("https://www.predictit.org/api/marketdata/all/") or {}
         pi_markets = pi.get("markets") or []
@@ -458,11 +470,49 @@ def collect_web(args) -> int:
                                                   key=lambda x: -(x.get("ts") or 0))[:300], "status": sstat},
                        compact=True)
             print(f"news {c['id']}: {len(news_sorted)} items, social {len(social)}", flush=True)
+            if c.get("depth") == "full":
+                st = member_coverage(nw, c)
+                if st is not None:
+                    write_json(f"news/statements_{c['id']}.json", st, compact=True)
+                    run["sections"][f"statements_{c['id']}"] = {
+                        "members": len(st["members"]),
+                        "with_items": sum(1 for v in st["members"].values() if v["items"])}
 
     run.update(fx.summary())
     write_json("run-web.json", run)
     print(json.dumps({k: v for k, v in run.items() if k != "failures"}, default=str)[:2000])
     return 0
+
+
+def member_coverage(nw, c: dict, k: int = 30) -> dict | None:
+    """Recent coverage of the most pivotal members on this case's topic.
+
+    Picks the k members most likely to decide the vote (from the last build's
+    pivot odds), searches Google News for '"Full Name" <topic>' over 120 days
+    and keeps headlines that carry the member's surname, so what remains is
+    coverage of them on this question, not stray mentions.
+    """
+    prev = read_json(f"site/cases/{c['id']}.json", {}) or {}
+    mem = prev.get("members") or []
+    if not mem:
+        return None
+    def piv(m):
+        return max(m.get("pivot_rule") or 0, m.get("pivot_pass") or 0,
+                   1 - 2 * abs((m.get("p_pass") or 0.5) - 0.5) if m.get("tier_pass") == "swing" else 0)
+    chosen = sorted(mem, key=lambda m: -piv(m))[:k]
+    topic = c.get("statements_topic") or "permitting"
+    out = {}
+    for m in chosen:
+        name = m.get("name") or ""
+        last = name.split()[-1].lower() if name else ""
+        got = []
+        for it in nw.google_news(f'"{name}" {topic}', days=120):
+            t = it.get("title") or ""
+            if last and last in t.lower():
+                got.append({k2: it.get(k2) for k2 in ("title", "source", "url", "ts")})
+        got.sort(key=lambda x: -(x.get("ts") or 0))
+        out[m["bioguide"]] = {"name": name, "label": m.get("label"), "pivot": round(piv(m), 3), "items": got[:6]}
+    return {"as_of": stamp(), "topic": topic, "members": out}
 
 
 def build(args) -> int:

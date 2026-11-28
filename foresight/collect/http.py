@@ -93,6 +93,9 @@ class Fetcher:
             if status == 404:
                 return None
             if status >= 400:
+                # The body of a 400/401/403 usually names the problem (a bad
+                # parameter, a block). Keep the start of it for the run report.
+                self.log[-1]["body"] = (r.text or "")[:200]
                 return None
             if kind == "text":
                 return r.text
