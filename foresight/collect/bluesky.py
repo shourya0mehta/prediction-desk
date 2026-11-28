@@ -155,6 +155,10 @@ class Bluesky:
             st["verified"] = is_domain_handle(h) or bool(expect and st["display"] and
                                                          expect.lower() in st["display"].lower())
             if st["verified"] or not feed:
+                if not feed:
+                    st["note"] = "no recent posts of its own"
+                elif not st["verified"]:
+                    st["note"] = f"display name {st['display']!r} does not contain {expect!r}"
                 return (feed if st["verified"] else []), st
         did = self.resolve(h)
         if not did:

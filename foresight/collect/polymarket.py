@@ -179,12 +179,17 @@ class Polymarket:
 
     @staticmethod
     def _cursor(d):
+        """The next-page cursor, at the top level or inside 'pagination'
+        (v2 answers {"data": [...], "pagination": {...}})."""
         if not isinstance(d, dict):
             return None
-        for k in ("next_cursor", "nextCursor", "cursor", "next"):
-            c = d.get(k)
-            if isinstance(c, str) and c and c not in ("LTE=", "-1", "0"):
-                return c
+        for box in (d, d.get("pagination") if isinstance(d.get("pagination"), dict) else {}):
+            if box.get("has_more") is False or box.get("hasMore") is False:
+                return None
+            for k in ("next_cursor", "nextCursor", "cursor", "next"):
+                c = box.get(k)
+                if isinstance(c, (str, int)) and str(c) and str(c) not in ("LTE=", "-1", "0", "None"):
+                    return str(c)
         return None
 
     @staticmethod
@@ -210,6 +215,8 @@ class Polymarket:
                 self.trade_variant = (name, lim)
                 if self.trade_shape is None:
                     self.trade_shape = sorted(d.keys()) if isinstance(d, dict) else ["<list>"]
+                    if isinstance(d, dict) and isinstance(d.get("pagination"), dict):
+                        self.trade_shape.append("pagination:" + ",".join(sorted(d["pagination"].keys())))
                 return d
         if not self.trade_variant:
             self.trade_dead = True

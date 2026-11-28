@@ -41,6 +41,22 @@ if g:
     for t in tr[:3]:
         print("   ", json.dumps(t)[:200], flush=True)
 
+section("Cook PVI raw rows")
+from foresight.collect.district import _Tables  # noqa: E402
+html = fx.get("https://en.wikipedia.org/api/rest_v1/page/html/Cook_Partisan_Voting_Index", kind="text", tries=2) or ""
+tp = _Tables()
+tp.feed(html)
+print("rows", len(tp.rows), flush=True)
+heads = [r for r in tp.rows if any("PVI" in c for c in r)][:6]
+for r in heads:
+    print("   HEAD", r[:10], flush=True)
+al = [r for r in tp.rows if r and ("Alabama" in r[0] or r[0].startswith("AL"))][:10]
+for r in al:
+    print("   ROW", r[:10], flush=True)
+for want in ("New York 14", "Pennsylvania 1", "Nebraska 2", "Texas 28", "California 12"):
+    hit = [r for r in tp.rows if any(want == c or c.startswith(want + " ") for c in r)][:2]
+    print("  ", want, hit, flush=True)
+
 section("Cook PVI")
 pvi, note = cook_pvi(fx)
 print(note, flush=True)
