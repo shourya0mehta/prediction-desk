@@ -446,6 +446,25 @@ def floor_hits(weeks: dict, terms: list[str], today: date) -> dict:
     return {"terms": list(terms or []), "weeks": live, "hits": hits}
 
 
+def watched_pages(pages: dict, wanted: list) -> list[dict]:
+    """A case's watched pages (case.yaml watch_urls) joined to what the last
+    runner pass saw: when it checked, when the page text last changed, and
+    which look_for terms the page contains now. `view_url` is the page a
+    person should open when the watched URL is an API."""
+    out = []
+    for w in wanted or []:
+        if not isinstance(w, dict) or not w.get("url"):
+            continue
+        seen = pages.get(w["url"]) or {}
+        look = list(w.get("look_for") or [])
+        out.append({"name": w.get("name") or w["url"], "url": w.get("view_url") or w["url"],
+                    "look_for": look, "seen": bool(seen),
+                    "checked_at": seen.get("checked_at"), "changed_at": seen.get("changed_at"),
+                    # only terms still asked for: a term dropped from case.yaml stops showing at once
+                    "hits": [t for t in seen.get("hits") or [] if t in look]})
+    return out
+
+
 def _logit(p: float) -> float:
     p = min(max(p, 1e-4), 1 - 1e-4)
     return math.log(p / (1 - p))
@@ -681,6 +700,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
            "as_of": _now().isoformat(timespec="seconds"), "errors": []}
     out["floor"] = floor_hits((cli.read_json("congress/floor_schedule.json", {}) or {}).get("weeks") or {},
                               c.get("floor_terms") or [], today_)
+    out["watch"] = watched_pages(cli.read_json("watch/pages.json", {}) or {}, spec.get("watch_urls") or [])
     out["data_age_hours"] = min([a for a in (_age_hours(kal.get("as_of")), _age_hours(news.get("as_of"))) if a is not None] or [None]) \
         if (kal.get("as_of") or news.get("as_of")) else None
 

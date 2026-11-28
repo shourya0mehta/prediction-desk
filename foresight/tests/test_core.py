@@ -303,3 +303,21 @@ def test_thin_moves_are_labeled_thin_not_unexplained():
     assert [m["status"] for m in out] == ["thin", "UNEXPLAINED"]
     ev = [{"date": "2026-11-16", "dir": "down", "title": "news"}]
     assert explain(mv[:1], ev, [], {}, hourly=True)[0]["status"] == "explained"
+
+
+def test_watched_pages_join_the_case_file_to_the_runner_and_drop_stale_terms():
+    from foresight.analysis.build import watched_pages
+
+    pages = {"https://rules.example/hr-1": {"case": "baaja", "hits": ["H. Res.", "Senate amendment"],
+                                            "checked_at": "2026-11-28T11:31:06+00:00",
+                                            "changed_at": "2026-11-28T06:35:35+00:00"}}
+    wanted = [{"name": "Rules page", "url": "https://rules.example/hr-1", "look_for": ["H. Res.", "closed rule"]},
+              {"name": "Actions", "url": "https://api.example/hr-1", "view_url": "https://www.example/hr-1",
+               "look_for": ["Became Public Law"]},
+              {"name": "no url"}]
+    out = watched_pages(pages, wanted)
+    assert len(out) == 2
+    assert out[0]["hits"] == ["H. Res."]  # a term dropped from case.yaml stops showing
+    assert out[0]["seen"] and out[0]["changed_at"].startswith("2026-11-28T06")
+    assert out[1] == {"name": "Actions", "url": "https://www.example/hr-1", "look_for": ["Became Public Law"],
+                      "seen": False, "checked_at": None, "changed_at": None, "hits": []}

@@ -42,10 +42,12 @@ cases:
     kind: legislation
     kalshi_series: [KXNDAA]
     polymarket_search: ["NDAA", "defense authorization"]
-    news_queries: ['NDAA conference House Senate December']
+    # Broad on purpose: the one narrow query found 13 stories and none after
+    # Nov 24 (checked Nov 28). Google News caps each query at about 100.
+    news_queries: ['NDAA', '"defense policy bill"', '"National Defense Authorization Act"']
     gdelt_query: '("National Defense Authorization Act" OR NDAA)'
     social_queries: ["NDAA"]
-    match_terms: [ndaa, "defense authorization"]
+    match_terms: [ndaa, "defense authorization", "defense policy bill"]
     floor_terms: ["National Defense Authorization"]
 
   - id: chip-export
@@ -104,7 +106,8 @@ cases:
     kind: legislation
     kalshi_series: [KXACAEXT]
     polymarket_search: ["ACA subsidies", "Obamacare subsidies"]
-    news_queries: ['ACA subsidies extension Congress']
+    # Widened Nov 28: the old four-word query found 10 stories, none after Nov 25.
+    news_queries: ['ACA subsidies', '"premium tax credits" Congress', 'Obamacare subsidies']
     gdelt_query: '("ACA subsidies" OR "premium tax credits")'
     social_queries: ["ACA subsidies"]
     match_terms: ["premium tax credit", "aca", "obamacare"]

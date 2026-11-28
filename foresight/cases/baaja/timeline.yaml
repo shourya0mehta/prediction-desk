@@ -42,6 +42,7 @@ events:
   - {date: "2026-11-24", dir: mixed, title: "House to take up the Senate bill under a rule next week", detail: "Democratic letter urges colleagues to oppose the current text. 'Passes Congress by Dec 5' jumped from 9c to 43c that day on about 2,600 contracts.", link: reported, src: [S8, S6, S10]}
   - {date: "2026-11-25", dir: up, title: "Rules Committee noticed for Nov 30; TD Cowen 75%", detail: "'Passes Congress by Dec 5' rose further, to ~52-56c.", link: reported, src: [S8, S9, S10]}
   - {date: "2026-11-26", dir: neutral, title: "NPR: critics want to stop it in the House", link: reported, src: [H30]}
+  - {date: "2026-11-28", dir: down, title: "Washington Examiner: House Democratic holdouts want changes on four fronts", detail: "Permit certainty, tribal sovereignty, data centers and endangered species. Many House Democrats are expected to vote no unless Republicans agree to substantial changes; the vote is set for next week. The free part of the story names no members and gives no count, so it adds the demands, not new opponents.", link: reported, src: [H40]}
 upcoming:
   - {date: "2026-11-30", what: "House Rules Committee meets, 4 p.m.", src: [S10]}
   - {date: "2026-12-01", what: "Rule vote (reported, not official)", src: [S10]}
@@ -93,3 +94,4 @@ sources:
   H27: {outlet: "SDPB", title: "Thune pushes for passage of major permitting reform bill", date: "2026-11-16", url: "https://www.sdpb.org/politics/2026-11-16/thune-pushes-for-passage-of-major-permitting-reform-bill"}
   H30: {outlet: "NPR", title: "A sweeping permitting reform bill is headed to the House. Critics want to stop it", date: "2026-11-26", url: "https://www.npr.org/2026/11/26/nx-s1-6046134/a-sweeping-permitting-reform-bill-is-headed-to-the-house-critics-want-to-stop-it"}
   H39: {outlet: "Al Jazeera", title: "US Senate advances major bill boosting energy infrastructure", date: "2026-11-10", url: "https://www.aljazeera.com/news/2026/11/10/us-senate-advances-major-bill-boosting-energy-infrastructure"}
+  H40: {outlet: "Washington Examiner", title: "Here's what House Democratic holdouts want to change in the bipartisan permitting reform bill", date: "2026-11-28", url: "https://www.washingtonexaminer.com/policy/energy-and-environment/4815147/what-house-democrats-want-bipartisan-permitting-reform-bill/"}

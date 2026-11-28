@@ -35,6 +35,8 @@ roadmap:
       - "Until the PR is merged, the analyst starts a runner pass itself when web data is over 2 hours old"
       - "Bluesky search reads from the server that still allows it; README for the engine"
       - "Moves on fewer than 20 contracts are labeled thin trading, not unexplained (D-28)"
+      - "Watched pages shown on each case (Rules Committee pages for the permitting bill and the NDAA, OPM status); a page that starts showing a watched term puts a chip on the case header"
+      - "News searches widened for the NDAA and ACA subsidies (13 and 10 stories, none in four days); permitting, shutdown and NDAA timelines brought up to Nov 28"
   - phase: Week of Nov 30
     status: next
     items:

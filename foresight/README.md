@@ -73,7 +73,10 @@ python -m pytest foresight/tests -q
    `depth: full` adds the member model and simulation.
 2. Read the market's rules and write `cases/<id>/case.yaml` (`rules_note`,
    `rules_reviewed: true`, the path, past-case tables in `reference_class`).
-   The Rule clarity gate fails until this exists.
+   The Rule clarity gate fails until this exists. Add `watch_urls` for pages
+   the runner should read on every pass (a Rules Committee page, an agency
+   status page); choose `look_for` terms that are absent until something
+   happens, since a hit shows on the case page and alerts the analyst.
 3. Write `cases/<id>/timeline.yaml`: one entry per event, dated by when the
    news broke in Eastern time, with a source. The build matches each big
    price move to the events of its Eastern day (or the evening before) and

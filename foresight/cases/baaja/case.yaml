@@ -83,5 +83,10 @@ sources:
 
 # Pages the runner re-reads every run; a change is flagged to the analyst.
 watch_urls:
-  - {name: "Rules Committee page for H.R. 2347", url: "https://rules.house.gov/bill/119/hr-2347", look_for: ["H. Res.", "closed rule", "self-execut", "Senate amendment", "reported"]}
-  - {name: "Congress.gov actions for H.R. 2347", url: "https://api.congress.gov/v3/bill/119/hr/2347/actions?api_key=DEMO_KEY&format=json&limit=50", look_for: ["Motion to concur", "Resolving differences", "Presented to President", "Became Public Law", "H. Res."]}
+  # look_for terms should be absent until something happens: "Senate amendment"
+  # was dropped Nov 28 because it is in the page title and always matched.
+  # "concur in the Senate amendment" alone means the House can clear the bill
+  # for the President; "with an amendment" means it goes back to the Senate,
+  # which matters for the "passes Congress by Dec 5" contract.
+  - {name: "Rules Committee page for H.R. 2347", url: "https://rules.house.gov/bill/119/hr-2347", look_for: ["H. Res.", "H. Rept.", "closed rule", "concur in the Senate amendment", "with an amendment", "considered as adopted"]}
+  - {name: "Congress.gov actions for H.R. 2347", url: "https://api.congress.gov/v3/bill/119/hr/2347/actions?api_key=DEMO_KEY&format=json&limit=50", view_url: "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions", look_for: ["Motion to concur", "Resolving differences", "Presented to President", "Became Public Law", "H. Res."]}

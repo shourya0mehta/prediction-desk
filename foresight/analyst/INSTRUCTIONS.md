@@ -72,7 +72,12 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
 - Price on the lead deadline moved 5c or more; fair value or model moved 5 points or more.
 - A gate flipped; the grade or the opportunity score changed band.
 - New unexplained moves (`unexplained`), new surges or big trades (`flow`).
-- Floor schedule (`index.json floor`) or the Rules Committee page (`index.json watch`, `changed_at`) changed.
+- Floor schedule (`index.json floor`) changed, or a watched page shows a new
+  term (`hits` in `index.json watch`, also on each case as `watch`). Act on
+  `hits`, not `changed_at`: the Rules Committee home and legislation pages
+  change whenever any bill is scheduled, and OPM's page changes daily. The
+  NDAA's terms on the Rules pages ("National Defense Authorization") were
+  absent on Nov 28, so a hit there means the final text is headed to the floor.
 - New headlines in the case's signals since the last run.
 - Whale changes (`site/whales.json deltas`) on a tracked market.
 - Headlines tagged `leak` or `whip` (`news[].tags`) and headlines that name a
@@ -119,6 +124,13 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
   (from 16 past years: both chambers took 7-11 days, then 1-26 days to sign;
   text to law 10-33 days without a veto, median 17), and say if a package is
   in play, since a package skips most of that clock.
+- The permitting bill's House vote (`cases/baaja/`): the Rules Committee page
+  for H.R. 2347 is watched. A hit on "concur in the Senate amendment" with no
+  "with an amendment" means the House can clear the bill for the President in
+  one vote; "with an amendment" sends it back to the Senate, which would
+  have to vote again that week for "passes Congress by Dec 5" to pay. Either
+  is material: post it with the rule number (`H. Res.`) and the vote day if
+  known.
 - Timeline dates and move days are Eastern (D-26). A daily move belongs to the
   Eastern day its candle covered (`day`), and an event on that day or the
   evening before can explain it; date new timeline events by when the news

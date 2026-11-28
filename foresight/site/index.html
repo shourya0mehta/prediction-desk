@@ -146,6 +146,7 @@ tr.detail:hover td { background: var(--surface-2); }
 .badge.good { background: var(--good-bg); color: var(--good); }
 .badge.warn { background: var(--warn-bg); color: var(--warn); }
 .badge.bad { background: var(--bad-bg); color: var(--bad); }
+.badge.accent { background: var(--accent-soft); color: var(--accent); white-space: normal; }
 .grade { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; font-weight: 700; font-size: 13px; background: var(--raise); }
 .grade.A { background: var(--good-bg); color: var(--good); }
 .grade.B { background: var(--warn-bg); color: var(--warn); }
@@ -914,6 +915,21 @@ function leadFair(c) {
   const f = c.fair || [];
   return f.find(x => x.ticker === c.primary) || f.find(x => x.subtitle === (c.headline || {}).market) || f[0];
 }
+function watchChip(ws) {
+  const hit = (ws || []).filter(w => (w.hits || []).length);
+  if (!hit.length) return null;
+  const one = hit[0];
+  return h('span', { class: 'chip accent', style: 'white-space:normal', title: hit.map(w => `${w.name}: ${w.hits.join(', ')} (checked ${fmtWhen(w.checked_at)})`).join('\n') },
+    hit.length === 1 ? `${one.name} now shows "${one.hits[0]}"${one.hits.length > 1 ? ` and ${one.hits.length - 1} more` : ''}` : `${hit.length} watched pages show new entries`);
+}
+function watchCard(ws) {
+  if (!(ws || []).length) return null;
+  return h('div', { class: 'card' }, h('h3', {}, 'Watched pages', h('span', { class: 'tiny muted' }, 'read on every runner pass')),
+    h('ul', { class: 'list small' }, ws.map(w => h('li', {},
+      h('div', {}, ext(w.url, w.name)),
+      h('div', { class: 'tiny muted', style: 'margin-top:2px' }, w.seen ? `Checked ${ago(w.checked_at)} · text last changed ${ago(w.changed_at)}` : 'Not read yet: the runner reads it on its next pass'),
+      h('div', { class: 'tiny', style: 'margin-top:4px' }, (w.hits || []).length ? h('span', { class: 'badge accent' }, 'Now shows: ' + w.hits.join(', ')) : h('span', { class: 'muted' }, 'Waiting for: ' + (w.look_for || []).join(', ')))))));
+}
 function floorChip(fl) {
   fl = fl || {};
   const wk = w => fmtDay(String(w).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'));
@@ -939,6 +955,7 @@ async function viewCase(app, id) {
       h('span', { class: 'chip ' + (hd.gates_passed === hd.gates_total ? 'good' : 'warn') }, `Gates ${hd.gates_passed ?? 0} of ${hd.gates_total ?? 5}`),
       hd.grade ? h('span', { class: 'chip' }, 'Confidence ' + hd.grade) : null,
       floorChip(c.floor),
+      watchChip(c.watch),
       (c.errors || []).length ? h('span', { class: 'chip bad', title: c.errors.join('\n') }, c.errors.length + ' data issues') : null));
   const md = c.model || {};
   const k = h('div', { class: 'kpis' },
@@ -1600,7 +1617,8 @@ function tabSources(c, body) {
       h('div', { class: 'row' }, h('span', { class: cls, 'aria-label': word, style: 'font-weight:700' }, ic), h('b', { class: 'small' }, fmtDayY(e.date)), h('span', { style: 'font-weight:600' }, e.title), e.link && e.link !== 'reported' ? h('span', { class: 'badge warn' }, e.link) : null),
       e.detail ? h('div', { class: 'small', style: 'margin-top:2px' }, e.detail) : null,
       (e.src || []).length ? h('div', { class: 'tiny muted', style: 'margin-top:2px' }, e.src.map((s, i) => [i ? ' · ' : '', src[s] ? ext(src[s].url, src[s].outlet) : s])) : null); }))),
-    h('div', { class: 'card' }, h('h3', {}, 'Sources'), h('ul', { class: 'list small' }, Object.entries(src).sort((a, b) => String(b[1].date || '').localeCompare(String(a[1].date || ''))).map(([id, s]) => h('li', {}, h('span', { class: 'badge' }, id), ' ', ext(s.url, s.title || s.outlet), h('div', { class: 'tiny muted' }, [s.outlet, s.date ? fmtDayY(s.date) : null].filter(Boolean).join(' · '))))))));
+    h('div', { style: 'display:grid;gap:14px;align-content:start;min-width:0' }, watchCard(c.watch),
+      h('div', { class: 'card' }, h('h3', {}, 'Sources'), h('ul', { class: 'list small' }, Object.entries(src).sort((a, b) => String(b[1].date || '').localeCompare(String(a[1].date || ''))).map(([id, s]) => h('li', {}, h('span', { class: 'badge' }, id), ' ', ext(s.url, s.title || s.outlet), h('div', { class: 'tiny muted' }, [s.outlet, s.date ? fmtDayY(s.date) : null].filter(Boolean).join(' · ')))))))));
 }
 
 /* ====================================================================== scout */
@@ -1984,7 +2002,8 @@ function caseContext(c) {
     where_it_stands: (spec.vehicle || spec.senate || spec.house || spec.white_house) ? { vehicle: spec.vehicle, senate: spec.senate, house: spec.house, white_house: spec.white_house } : null,
     path: spec.path, alternate_paths: spec.alternate_paths, key_dates: spec.key_dates,
     past_cases: [].concat(spec.reference_class || []).map(rc => ({ title: rc.title, columns: rc.cols || ['When', 'Setup', 'Outcome'], note: rc.note, rows: (rc.rows || []).map(r => [r.when, r.setup, r.outcome]), read: rc.takeaway })),
-    house_floor_schedule: c.floor ? { matching_items: c.floor.hits } : null
+    house_floor_schedule: c.floor ? { matching_items: c.floor.hits } : null,
+    watched_pages: (c.watch || []).map(w => ({ name: w.name, checked_at: w.checked_at, changed_at: w.changed_at, now_shows: w.hits, waiting_for: w.look_for }))
   };
 }
 function openAsk() {
