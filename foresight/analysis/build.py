@@ -661,7 +661,14 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
     out["news"] = compact_news(news_items, 80)
     out["momentum"] = headline_momentum(news_items)
     out["gdelt"] = news.get("gdelt") or {}
-    out["social"] = compact_news(social.get("items") or [], 60)
+    # Followed reporters and outlets are kept apart from public search posts,
+    # so a burst of public posts cannot push them out of the bundle.
+    s_items = social.get("items") or []
+    from ..collect.news import matches as _matches
+    terms = c.get("match_terms") or []
+    out["social"] = (compact_news([x for x in s_items if x.get("via") == "bluesky_account"
+                                   and (not terms or _matches(x, terms))], 30)
+                     + compact_news([x for x in s_items if x.get("via") != "bluesky_account"], 60))
     out["social_status"] = social.get("status") or {}
     out["notes"] = notes[-20:]
     out["ledger"] = ledger_view

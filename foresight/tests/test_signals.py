@@ -149,3 +149,12 @@ def test_rate_decision_wording_across_venues():
                   "2026-12-31T00:00:00Z", group="0 (0 bps)")]
     got = {r["kalshi"]["key"]: r["polymarket"]["key"] for r in C.build(board, poly, [])["rows"] if r.get("polymarket")}
     assert got == {"K-H25": "0x1", "K-H0": "0x2"}
+
+
+def test_case_terms_match_whole_words():
+    from foresight.collect.news import matches
+    terms = ["nepa", "permitting", "data center", "snap", "aca"]
+    assert not matches({"title": "Attack kills a Nepali worker"}, terms)
+    assert not matches({"title": "A snapshot of the academy"}, terms)
+    assert matches({"title": "NEPA overhaul in the permitting bill"}, terms)
+    assert matches({"title": "Ohio rejects new data centers"}, terms) and matches({"title": "SNAP cuts"}, terms)

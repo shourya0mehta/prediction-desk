@@ -189,5 +189,7 @@ class News:
 
 
 def matches(item: dict, terms: list[str]) -> bool:
+    """Whole-word match, plurals allowed: 'nepa' must not match 'Nepali', nor
+    'aca' 'academy', nor 'snap' 'snapshot'; 'data center' matches 'data centers'."""
     t = ((item.get("title") or "") + " " + (item.get("summary") or "")).lower()
-    return any(term.lower() in t for term in terms)
+    return any(re.search(r"\b" + re.escape(term.lower()) + r"(?:s|es)?\b", t) for term in terms)
