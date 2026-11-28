@@ -109,3 +109,5 @@ ideas:
      verdict: Score each ledger line after resolution so judgment earns or loses weight.}
   - {id: I-44, title: Kalshi rulebook watcher, status: live, from: Claude, area: market,
      verdict: Flag when a market's rules or settlement source change.}
+  - {id: I-45, title: Campaign pressure on wavering members, status: candidate, from: Claude, area: signals,
+     verdict: "Public Bluesky posts on the permitting bill are mostly organized call-ins (Indivisible, Food & Water Watch) aimed at House Democrats and Jeffries. Next: tag which members a campaign names, and test whether named members move more than the analog vote predicts."}
