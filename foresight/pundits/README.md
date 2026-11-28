@@ -31,6 +31,8 @@ The table is deliberately coarse and conservative: verbal forecasts are noisy, a
 finer table would reward or punish pundits for the mapper's choices rather than
 theirs. On Nov 28, 2026 the second batch of 42 calls was collected with a finer table
 (will 0.95, likely 0.75, unlikely 0.25) and re-mapped to this one before merging.
+A third batch of 74 calls, every one read from the page itself, followed the same day
+(147 calls from 44 people in all); `NOTES.md` has its judgment calls and open leads.
 
 ## Caveats
 

@@ -52,8 +52,8 @@ ideas:
   - {id: I-17, title: Ask the analyst inside the app, status: live, from: Claude, area: analyst,
      verdict: Answers with the case data and can run the simulator.}
   - {id: I-18, title: Pundit scorecard 2023 to 2026, status: building, from: Shourya, area: pundits,
-     verdict: Seeded with 31 scored calls; growing.,
-     flag: "Thin sample. Two research budgets ran out during the seed pull."}
+     verdict: "147 scored calls from 44 people after three passes (Nov 28); the most-scored individual, Greg Valliere, has 15.",
+     flag: "Still thin per person: nobody is near the 50 calls needed for weight, and most Washington desks have one call or none."}
   - {id: I-19, title: Pundit weight in the fair value, status: parked, from: Claude, area: pundits,
      verdict: Zero weight until a pundit has 50 resolved calls (Tetlock's guidance).}
   - {id: I-20, title: Scout all open policy markets, status: live, from: Shourya, area: scout,

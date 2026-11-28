@@ -73,7 +73,7 @@ asks:
     ask: A scorecard of real pundits over the past two to three years, weighted
     status: partial
     where: Pundits page
-    how: 73 sourced calls from 29 people (2023 to 2026), Brier scores with shrinkage, one house word table for verbal calls (pundits/README.md). Weight in the fair value stays at zero until a pundit has 50 resolved calls, because small samples lie; 16 roster names still have no scoreable call.
+    how: "147 sourced calls from 44 people (2023 to 2026), 30 of the newest on shutdown and funding deadlines; Brier scores with shrinkage and one house word table for verbal calls (pundits/README.md). Weight in the fair value stays at zero until a pundit has 50 resolved calls, because small samples lie; Strategas, ClearView, Rapidan, Beacon, Capital Alpha, Height and Signum still have no scored call."
     next: I-18
   - id: A-15
     ask: Automatically scout other open positions

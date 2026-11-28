@@ -22,11 +22,11 @@ roadmap:
       - "Per-type price tables tested and rejected (T-07); the history table checked forward on 2026 markets"
       - "History table limited to contracts within 45 days of close; months-out contracts keep their price (D-23)"
       - "Dec 11 shutdown market: full case file with rules read, path to a stopgap, dated timeline and two past-case tables (D-24)"
+      - "Pundit scorecard pass 3: 74 more calls read from source, 147 in all from 44 people"
   - phase: Week of Nov 30
     status: next
     items:
       - Watch the permitting bill's Rules Committee meeting and floor vote; the analyst re-runs on every procedural step
-      - Pundit scorecard pass 3 with a fresh search budget (Washington research shops on bills, 2023 to 2026)
       - First post-mortem as soon as the permitting markets resolve
   - phase: December
     status: planned
