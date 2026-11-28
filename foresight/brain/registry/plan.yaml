@@ -28,6 +28,8 @@ roadmap:
       - "Big moves matched to news by Eastern day; permitting timeline re-dated (D-26)"
       - "Case pages show each chamber's position and whether the bill is on the House floor schedule"
       - "Collector no longer stalls when Congress.gov's shared key asks for an hour's wait"
+      - "Board shows one calendar of the next three weeks across every market"
+      - "NDAA final-text clock: 16 years of text-to-law days from Congress.gov and a table of what each text date this year would mean (D-27)"
   - phase: Week of Nov 30
     status: next
     items:

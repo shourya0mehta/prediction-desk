@@ -1018,9 +1018,9 @@ function tabOverview(c, body) {
   const refEl = rcs.length ? h('div', { class: 'grid two', style: 'margin-top:14px' }, rcs.map(rc => h('div', { class: 'card' }, h('h3', {}, rc.title || 'Past cases like this one'),
     rc.note ? h('p', { class: 'small muted', style: 'margin:0 0 8px' }, rc.note) : null,
     tableOf([
-      { label: 'When', v: r => h('b', { style: 'white-space:nowrap' }, r.when) },
-      { label: 'Setup', v: r => r.setup },
-      { label: 'Outcome', v: r => (r.lapse || r.flag) ? h('span', { class: 'badge bad', style: 'white-space:normal' }, r.outcome) : r.outcome }
+      { label: (rc.cols || [])[0] || 'When', v: r => h('b', { style: 'white-space:nowrap' }, r.when) },
+      { label: (rc.cols || [])[1] || 'Setup', v: r => r.setup },
+      { label: (rc.cols || [])[2] || 'Outcome', v: r => (r.lapse || r.flag) ? h('span', { class: 'badge bad', style: 'white-space:normal' }, r.outcome) : r.outcome }
     ], rc.rows),
     rc.takeaway ? h('p', { class: 'small', style: 'margin:8px 0 0' }, h('b', {}, 'Read: '), rc.takeaway) : null))) : null;
   put(body, 

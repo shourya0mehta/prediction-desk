@@ -2,6 +2,14 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-27
+    date: 2026-11-28
+    who: Claude
+    title: The NDAA case gets a final-text clock from 16 years of Congress.gov actions
+    status: in-force
+    decision: "The probe read every action on each enacted NDAA's final bill, FY2011 to FY2026 (conference report filed, House and Senate votes, presentment, signing, veto), and committee press releases gave the text dates for the years without a conference report. Two new tables on the NDAA case: final text to law for each year, and how many past years would beat Dec 15 and Dec 25 for each possible text date this year. Reference tables can now name their own columns (reference_class[].cols). No model change."
+    why: "D-25 left this out for want of verified text dates. They show a steady clock: both chambers finished 7 to 11 days after text in 14 of 16 years, and text to law took 10 to 33 days without a veto (median 17). That makes the text date the main thing to watch for the Dec 25 contract: half the past paces beat Dec 25 from a Dec 7 text, under a fifth from Dec 9. Law before Dec 15 without a package needs text this week and the fastest pace on record."
+    alternatives: "A fitted hazard model (16 points, and the President's signing lag is not a stable process); waiting for text and reading it then (loses the scenario view that tells the analyst what a given text date means)."
   - id: D-26
     date: 2026-11-28
     who: Claude

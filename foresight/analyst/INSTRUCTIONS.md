@@ -107,7 +107,11 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
   the titles. Keep the ladder in order (each later date at or above the one
   before). These books are thin (under 1,000 contracts open per date): a
   7-10c move on a few hundred contracts is often one trader, so weigh volume
-  before calling a move news.
+  before calling a move news. The day final text comes out is material: post
+  it with the case's "If the final text comes out on..." row for that date
+  (from 16 past years: both chambers took 7-11 days, then 1-26 days to sign;
+  text to law 10-33 days without a veto, median 17), and say if a package is
+  in play, since a package skips most of that clock.
 - Timeline dates and move days are Eastern (D-26). A daily move belongs to the
   Eastern day its candle covered (`day`), and an event on that day or the
   evening before can explain it; date new timeline events by when the news
