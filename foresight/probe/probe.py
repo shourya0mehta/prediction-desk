@@ -14,6 +14,9 @@ Read-only. Pick the checks to run in CHECKS.
              Committee home and legislation list, Armed Services press pages):
              can the runner read them, and do they already mention the NDAA
              (a watched term must be absent until something happens)
+  baaja_text  the Senate-passed permitting bill's text, linked from the Rules
+             Committee page: does it carry the Ratepayer Protection Act's
+             data-center cost standard (100 MW, full upgrade costs, PURPA)?
   bluesky    every followed Bluesky account in feeds.yaml plus candidate
              replacements, with each account's permanent DID, follower count,
              Bluesky verification and latest post; then an actor search for
@@ -27,7 +30,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["watch_pages"]
+CHECKS = ["baaja_text"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -165,6 +168,35 @@ def watch_pages():
         print("   start:", t[:600], flush=True)
 
 
+BAAJA_TERMS = ["megawatt", "Public Utility Regulatory Policies Act", "PURPA", "data center", "large load",
+               "Ratepayer Protection", "incremental", "financial assurance", "terminat", "upgrade"]
+
+
+def baaja_text():
+    import re
+    import html as _html
+    page = fx.get("https://rules.house.gov/bill/119/hr-2347", kind="text", tries=2) or ""
+    links = sorted(set(re.findall(r'href="([^"]+\.(?:xml|pdf|htm|html))"', page, re.I)))
+    section("Text links on the Rules page")
+    for u in links:
+        print("   ", u, flush=True)
+    xml = [u for u in links if u.lower().endswith(".xml")] or [u for u in links if "htm" in u.lower()]
+    for u in xml[:2]:
+        url = u if u.startswith("http") else "https://rules.house.gov" + u
+        section(url)
+        raw = fx.get(url, kind="text", tries=2)
+        if not raw:
+            print("   no text", flush=True)
+            continue
+        t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+        print(f"   {len(t)} chars", flush=True)
+        for term in BAAJA_TERMS:
+            hits = [m.start() for m in re.finditer(re.escape(term), t, re.I)]
+            print(f"   {term!r}: {len(hits)}", flush=True)
+            for i in hits[:4]:
+                print("      ...", t[max(0, i - 220):i + 320], flush=True)
+
+
 def bluesky():
     cfg = yaml.safe_load(open("foresight/config/feeds.yaml"))
     handles = [a["handle"] for a in cfg.get("bluesky_accounts") or []]
@@ -209,7 +241,7 @@ def bluesky():
 
 for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
-     "bluesky": bluesky}[name]()
+     "baaja_text": baaja_text, "bluesky": bluesky}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
