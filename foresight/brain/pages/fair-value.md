@@ -10,6 +10,8 @@
   monotone). In use since Nov 28, 2026, when the pull passed 90% coverage and
   the table beat both the raw price and the literature's extremizing prior out
   of sample (T-02, D-21). When the table is too thin, the price is used as is.
+  The table only reaches 45 days before the scheduled close (it is measured
+  1 to 30 days out); further out the price is used as is (D-23).
 - Ledger: the sum of live ledger lines (unexpired), capped at +/-1.0 log-odds.
 
 ## Gap after fees

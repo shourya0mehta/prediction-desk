@@ -88,12 +88,17 @@ def calib_table_for(hist: dict | None, days_left: int | None) -> list[dict] | No
     return best
 
 
-def history_band(hist: dict | None, days_left: int | None, price: float | None) -> dict | None:
+HISTORY_MAX_DAYS = 45   # the tables are measured 1 to 30 days out; past this they say nothing (D-23)
+
+
+def history_band(hist: dict | None, days_left: int | None, price: float | None,
+                 max_days: int = HISTORY_MAX_DAYS) -> dict | None:
     """How markets priced like this one, this far from their scheduled close,
     actually resolved: the history-lab band holding the price, widened to
     neighbouring bands until it covers 100 markets. Shown beside the fair value
-    whether or not the table is in use yet."""
-    if not hist or price is None:
+    whether or not the table is in use yet; not shown for contracts further
+    out than the tables reach."""
+    if not hist or price is None or (days_left is not None and days_left > max_days):
         return None
     cal = hist.get("calibration") or {}
     want = days_left if days_left is not None else 7
@@ -150,6 +155,9 @@ def calibrated(p: float | None, days_left: int | None, hist: dict | None, cfg: d
     share = (cov.get("with_price_history") or 0) / max(cov.get("eligible_by_volume") or 0, 1)
     enough = ((hist or {}).get("n_markets", 0) >= cfg["blend"].get("history_min_markets", 3000)
               and share >= cfg["blend"].get("history_min_coverage", 0.9))
+    max_days = cfg["blend"].get("history_max_days", HISTORY_MAX_DAYS)
+    if days_left is not None and days_left > max_days:
+        return p, "market price (further out than the history table reaches)"
     table = calib_table_for(hist, days_left) if enough else None
     if table and sum(1 for r in table if r.get("n", 0) >= 20) >= 4:
         return blend.calibrate(p, table), "history lab"
@@ -820,7 +828,8 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
         fv["market_mid"] = mid
         fv["market_calibrated"] = cal_for_blend
         fv["calibration_source"] = r.get("calibration_source")
-        fv["history_band"] = history_band(hist, r.get("days_left"), mid)
+        fv["history_band"] = history_band(hist, r.get("days_left"), mid,
+                                          cfg["blend"].get("history_max_days", HISTORY_MAX_DAYS))
         ed = blend.edges(fv["fair"], r.get("bid"), r.get("ask"), cfg["fees"]["kalshi_taker"])
         row = {"ticker": r["ticker"], "subtitle": r.get("subtitle"), "title": r.get("title"),
                "bid": r.get("bid"), "ask": r.get("ask"), "days_left": r.get("days_left"), **fv, **ed,

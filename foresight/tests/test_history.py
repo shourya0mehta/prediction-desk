@@ -90,3 +90,19 @@ def test_scout_flags_need_more_than_chance():
     assert calibration_flags([m | near], {3: noisy}) == []
     flags = calibration_flags([m | near], {3: strong}, provisional=True)
     assert len(flags) == 1 and flags[0]["provisional"] and "about 3 days" in flags[0]["detail"]
+
+
+def test_history_table_stops_where_its_horizons_stop():
+    # The tables are measured 1 to 30 days out; a contract months away gets
+    # the market price as it is and no history band (D-23).
+    from foresight.analysis.build import calibrated, history_band
+    rows = [{"lo": lo, "hi": lo + 0.1, "n": 200, "freq": lo + 0.02, "mean_price": lo + 0.05}
+            for lo in [i / 10 for i in range(10)]]
+    hist = {"n_markets": 14446, "calibration": {"T-30d": {"table": rows}, "T-7d": {"table": rows}},
+            "coverage": {"with_price_history": 14446, "eligible_by_volume": 14447}}
+    cfg = {"blend": {"history_min_markets": 3000, "history_min_coverage": 0.9, "history_max_days": 45}}
+    near, how = calibrated(0.81, 30, hist, cfg)
+    assert how == "history lab" and near != 0.81
+    far, how2 = calibrated(0.81, 93, hist, cfg)
+    assert far == 0.81 and "further out" in how2
+    assert history_band(hist, 30, 0.81) is not None and history_band(hist, 93, 0.81) is None

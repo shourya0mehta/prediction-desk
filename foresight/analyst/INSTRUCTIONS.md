@@ -54,6 +54,9 @@ test after that or if a band moves by 3 points or more:
 tables failed out of sample (T-07, `foresight/history/t07_test.py`, with
 `--time` for the forward split): don't adjust a fair value because the
 History lab's by-type panel shows a big gap for one type at one horizon.
+The table applies only within 45 days of a contract's scheduled close
+(`blend.history_max_days`, D-23); further out the calibrated price is the
+market price, so a long-dated contract's fair value is price plus model.
 
 ## 2. Find what changed (compare with the previous read)
 

@@ -41,5 +41,9 @@ actual close puts every surprise YES a week before the surprise and makes YES
 look cheap: 32.2% came true at 28.9% that way, against 24.0% at 24.0% counted
 properly (5,367 markets, Nov 28).
 
+Tables are measured 1, 3, 7, 14 and 30 days before the scheduled close, so
+fair values use them only within 45 days of it (D-23); contracts months out
+keep their market price.
+
 Kalshi trades carry no account identity, so "consistent winners" are tracked
 on Polymarket (whales page), not here.

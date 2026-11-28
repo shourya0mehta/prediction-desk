@@ -216,7 +216,7 @@ def movers(board: list[dict], min_move: float = 0.10, min_vol24: float = 100) ->
     return out[:60]
 
 
-def calibration_flags(board: list[dict], table, days_max: int = 60, provisional: bool = False) -> list[dict]:
+def calibration_flags(board: list[dict], table, days_max: int = 45, provisional: bool = False) -> list[dict]:
     """Where the history lab's realized frequency differs from price by more
     than costs AND by more than chance (the price sits outside the band's 95%
     interval), using the table nearest each market's days left. `table` is
