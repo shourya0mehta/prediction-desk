@@ -208,6 +208,8 @@ textarea { width: 100%; resize: vertical; min-height: 70px; }
 .move .n.u { background: var(--warn-bg); color: var(--warn); }
 .ask-fab { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: 18px; z-index: 40; display: none; border-radius: 999px; padding: 11px 16px; background: var(--ink); color: var(--surface); border: 0; font-weight: 650; box-shadow: 0 8px 24px rgba(0,0,0,.25); cursor: pointer; }
 body.has-sample.on-case .ask-fab { display: block; }
+.needs-sample { display: none !important; }
+body.has-sample .needs-sample { display: block !important; }
 .answer { white-space: pre-wrap; font-size: 14px; line-height: 1.55; }
 .foot { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 14px; font-size: 12.5px; color: var(--muted); }
 details summary { cursor: pointer; font-weight: 600; }
@@ -1396,7 +1398,7 @@ const TAG_CLS = { leak: 'accent', whip: 'warn', schedule: 'good' };
 function socialSplit(c) {
   const all = c.social || [];
   const tracked = all.filter(x => x.via === 'bluesky_account'), pub = all.filter(x => x.via !== 'bluesky_account');
-  if (!tracked.length || !pub.length) return newsList(all, 25, c, false);
+  if (!tracked.length || !pub.length) return h('div', {}, newsList(all, 25, c, false), pub.length >= 10 ? moodReader(c, pub, tracked) : null);
   let mode = 'tracked';
   const seg = h('div', { class: 'seg wrap', role: 'group', 'aria-label': 'Which posts' }), box = h('div');
   const draw = () => {
@@ -1408,7 +1410,38 @@ function socialSplit(c) {
     const b = h('button', { type: 'button', 'data-m': m }, label); b.addEventListener('click', () => { mode = m; draw(); }); seg.append(b);
   });
   draw();
-  return h('div', {}, seg, box);
+  return h('div', {}, seg, box, moodReader(c, pub, tracked));
+}
+// On demand, Claude reads the public posts and sorts them by stance. Keyword
+// counts would miss sarcasm and campaign copy; a read with quotes does not.
+function moodReader(c, pub, tracked) {
+  const out = h('div', { 'aria-live': 'polite' }), status = h('div', { class: 'tiny muted' });
+  const btn = h('button', { class: 'btn', type: 'button' }, 'Read the mood');
+  btn.addEventListener('click', async () => {
+    if (!SAMPLE) { status.textContent = 'Claude is not available in this view.'; return; }
+    btn.disabled = true; status.textContent = 'Reading ' + pub.length + ' posts…'; out.replaceChildren();
+    const posts = pub.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 90).map(x => ({ who: x.source, when: x.ts ? new Date(x.ts * 1000).toISOString().slice(0, 10) : null, likes: x.likes || 0, text: String(x.title || '').slice(0, 280) }));
+    const prompt = 'You read public Bluesky posts about a bill for a political prediction-market desk. Bill: ' + c.title + '. Question traded: ' + (c.question || '') + '\n\nSort the posts by stance on the bill passing: support, oppose, or neutral (news, links without a view, unrelated). Spot organized campaigns (same wording or call-to-action across accounts) and say who runs them if the posts show it. Say what, if anything, this mood means for whether wavering House members feel pressure; most posts reach few people, so weigh likes. Return JSON only: {"support": int, "oppose": int, "neutral": int, "mood": "one plain sentence", "themes": [{"side": "support|oppose|neutral", "theme": "short phrase", "posts": int}], "campaigns": ["short description"], "notable": [{"who": "handle", "text": "short quote under 20 words", "why": "short reason"}], "pressure": "one or two sentences", "caveat": "one sentence"}. Never advise buying or selling.\n\nPOSTS (JSON):\n' + JSON.stringify(posts);
+    try {
+      const r = await SAMPLE.json(prompt, { cache: true });
+      const v = r && typeof r === 'object' ? r : {};
+      const n = k => isNum(v[k]) ? v[k] : 0, tot = n('support') + n('oppose') + n('neutral');
+      const side = { support: 'good', oppose: 'warn', neutral: '' };
+      out.replaceChildren(
+        h('div', { class: 'chips', style: 'margin:8px 0 6px' }, h('span', { class: 'chip good' }, `Support ${n('support')}`), h('span', { class: 'chip warn' }, `Oppose ${n('oppose')}`), h('span', { class: 'chip' }, `Neutral or news ${n('neutral')}`)),
+        v.mood ? h('p', { class: 'small', style: 'margin:4px 0' }, String(v.mood)) : null,
+        Array.isArray(v.themes) && v.themes.length ? h('ul', { class: 'list small' }, v.themes.slice(0, 6).map(t => h('li', {}, h('span', { class: 'chip ' + (side[t.side] || '') }, String(t.side || '')), ' ', String(t.theme || ''), isNum(t.posts) ? h('span', { class: 'tiny muted' }, ` · ${t.posts} posts`) : null))) : null,
+        Array.isArray(v.campaigns) && v.campaigns.length ? h('p', { class: 'small', style: 'margin:6px 0' }, h('b', {}, 'Organized pushes: '), v.campaigns.slice(0, 4).map(String).join('; ')) : null,
+        Array.isArray(v.notable) && v.notable.length ? h('ul', { class: 'list small' }, v.notable.slice(0, 4).map(x => h('li', {}, `“${String(x.text || '')}”`, h('div', { class: 'tiny muted' }, [x.who, x.why].filter(Boolean).map(String).join(' · '))))) : null,
+        v.pressure ? h('p', { class: 'small', style: 'margin:6px 0' }, h('b', {}, 'Pressure on members: '), String(v.pressure)) : null,
+        h('p', { class: 'tiny muted', style: 'margin-top:6px' }, (v.caveat ? String(v.caveat) + ' ' : '') + `Claude's read of ${tot || pub.length} public posts; a mood, not a poll.`));
+      status.textContent = '';
+    } catch (err) {
+      status.textContent = err && err.code === 'rate_limited' ? 'Too many requests. Try again in a minute.' : err && err.code === 'not_granted' ? 'Claude is not available in this view.' : 'The read failed: ' + ((err && (err.message || err.code)) || 'unknown error');
+    } finally { btn.disabled = false; }
+  });
+  return h('div', { class: 'needs-sample', style: 'margin-top:10px;border-top:1px solid var(--line);padding-top:10px' },
+    h('div', { class: 'row', style: 'gap:10px;align-items:center' }, btn, h('span', { class: 'tiny muted' }, 'Claude sorts the public posts by stance and flags organized campaigns.')), status, out);
 }
 function newsList(items, n, c, withFilter) {
   if (!items.length) return h('div', { class: 'muted small' }, 'Nothing collected this run');
