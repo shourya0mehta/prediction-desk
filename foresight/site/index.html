@@ -1547,7 +1547,7 @@ async function viewScout(app) {
     sec('Passes Congress vs becomes law', 'Becoming law requires passing Congress first, so "becomes law by X" should never trade above "passes by X".', S.law_vs_pass || [], base),
     sec('Mutually exclusive outcomes', 'Outcomes that cannot happen together whose YES asks sum below $1 (or bids above $1).', S.exclusive || [], base),
     sec('Numeric ladders', '"At least N" contracts must fall as N rises.', S.numeric_ladders || [], base),
-    sec('Calibration flags', 'Prices where the history lab says the crowd is reliably off (long shots overpriced, near-certain outcomes underpriced).', S.calibration || [], base),
+    sec('Calibration flags', 'Prices in a band the history lab says resolves differently from its price, by more than fees, spread and chance (2.8 standard errors, since 70 bands are tested), measured from each market\'s scheduled close. None found means no band has a reliable record of being off.', S.calibration || [], base),
     sec('Biggest 24-hour moves', 'Check whether the news timing explains the move and whether it went too far.', S.movers || [], [
       { label: 'Market', v: r => h('span', {}, ext(kalshiUrl(r.event || r.earlier), r.title || r.event), h('div', { class: 'tiny muted mono' }, r.earlier || '')) },
       { label: 'Move', v: r => r.detail }, { label: 'Size', r: true, v: r => h('span', { class: r.move > 0 ? 'dirup' : 'dirdown', style: 'font-weight:650' }, ptsTxt(r.move)) }]));

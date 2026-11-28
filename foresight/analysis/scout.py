@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import math
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, datetime
 
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
@@ -216,13 +216,19 @@ def movers(board: list[dict], min_move: float = 0.10, min_vol24: float = 100) ->
     return out[:60]
 
 
-def calibration_flags(board: list[dict], table: list[dict] | None, days_max: int = 60) -> list[dict]:
+def calibration_flags(board: list[dict], table, days_max: int = 60, provisional: bool = False) -> list[dict]:
     """Where the history lab's realized frequency differs from price by more
-    than costs, in buckets with enough history. Leads, not conclusions."""
+    than costs AND by more than chance (the price sits outside the band's 95%
+    interval), using the table nearest each market's days left. `table` is
+    one table or {days: table}. Leads, not conclusions."""
     if not table:
         return []
-    usable = [r for r in table if r.get("n", 0) >= 40]
-    out = []
+    tables = table if isinstance(table, dict) else {14: table}
+    tables = {d: [r for r in t if r.get("n", 0) >= 40] for d, t in tables.items() if t}
+    if not tables:
+        return []
+    out, per_band = [], Counter()
+    board = sorted(board, key=lambda m: -(m.get("volume") or 0))     # busiest markets first in each band
     today = date.today()
     for m in board:
         p = mid(m)
@@ -235,30 +241,40 @@ def calibration_flags(board: list[dict], table: list[dict] | None, days_max: int
             dleft = None
         if dleft is None or dleft > days_max or dleft < 0:
             continue
-        for r in usable:
+        hz = min(tables, key=lambda d: abs(d - dleft))
+        for r in tables[hz]:
             if r["lo"] <= p < r["hi"]:
                 gap = r["freq"] - r["mean_price"]
                 side_cost = fee(m.get("ask") or p) if gap > 0 else fee(1 - (m.get("bid") or p))
                 spread = ((m.get("ask") or p) - (m.get("bid") or p)) / 2
-                if abs(gap) > side_cost + spread + 0.02:
+                ci = r.get("ci") or [0, 1]
+                # 14 bands x 5 horizons is 70 tests, so 95% would flag a few
+                # bands by chance alone: ask for about 2.8 standard errors.
+                se = math.sqrt(max(r["freq"] * (1 - r["freq"]), 0.01) / r["n"])
+                beyond_chance = abs(gap) >= 2.8 * se
+                band = (hz, r["lo"])
+                if abs(gap) > side_cost + spread + 0.02 and beyond_chance and per_band[band] < 6:
+                    per_band[band] += 1
                     out.append({"check": "history says mispriced bucket", "event": m["event"], "title": m.get("title"),
                                 "earlier": m["ticker"], "detail": f"{m.get('subtitle')}: price {p:.2f}; markets priced "
-                                f"{r['lo']:.2f}-{r['hi']:.2f} resolved YES {r['freq']*100:.0f}% of the time (n={r['n']})",
-                                "gap": round(gap, 3), "days_left": dleft, "locked_edge": None,
+                                f"{r['lo']:.2f}-{r['hi']:.2f} about {hz} days before their scheduled close resolved YES "
+                                f"{r['freq']*100:.0f}% of the time (n={r['n']}, 95% range {ci[0]*100:.0f}-{ci[1]*100:.0f}%)"
+                                + (" [provisional: partial history pull]" if provisional else ""),
+                                "gap": round(gap, 3), "days_left": dleft, "locked_edge": None, "provisional": provisional,
                                 "action_logic": "Base rate only. Read the question before trusting it."})
                 break
     out.sort(key=lambda x: -abs(x["gap"]))
     return out[:80]
 
 
-def run(board: list[dict], calib_table: list[dict] | None = None) -> dict:
+def run(board: list[dict], calib_table=None, provisional: bool = False) -> dict:
     res = {
         "date_ladders": date_ladders(board),
         "law_vs_pass": law_vs_pass(board),
         "exclusive": exclusive_books(board),
         "numeric_ladders": numeric_ladders(board),
         "movers": movers(board),
-        "calibration": calibration_flags(board, calib_table),
+        "calibration": calibration_flags(board, calib_table, provisional=provisional),
     }
     res["counts"] = {k: len(v) for k, v in res.items()}
     for k in list(res):

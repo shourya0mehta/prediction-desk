@@ -1024,7 +1024,15 @@ def run(cli) -> list[dict]:
     try:
         board = cli.read_json("kalshi/board.json", {}) or {}
         bm = board.get("markets") or []
-        sc = scout.run(bm, calib_table_for(hist, 14))
+        tables = {}
+        for key, block in ((hist or {}).get("calibration") or {}).items():
+            try:
+                tables[int(re.sub(r"\D", "", key))] = block.get("table") or []
+            except ValueError:
+                continue
+        cov = (hist or {}).get("coverage") or {}
+        share = (cov.get("with_price_history") or 0) / max(cov.get("eligible_by_volume") or 0, 1)
+        sc = scout.run(bm, tables or None, provisional=share < cfg["blend"].get("history_min_coverage", 0.9))
         sc["as_of"] = board.get("as_of")
         sc["n_markets"] = len(bm)
         sc["n_events"] = len({m.get("event") for m in bm})

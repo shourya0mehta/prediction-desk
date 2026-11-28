@@ -78,3 +78,15 @@ def test_history_band_widens_to_100_markets():
     assert b["horizon"] == "T-7d" and (b["lo"], b["hi"], b["n"]) == (0.5, 0.7, 130)   # nearer neighbour added
     assert b["ci"][0] < b["freq"] < b["ci"][1] and b["coverage"] == 0.5
     assert history_band(hist, 6, None) is None and history_band(None, 6, 0.5) is None
+
+
+def test_scout_flags_need_more_than_chance():
+    from foresight.analysis.scout import calibration_flags
+    m = {"event": "E", "ticker": "T", "title": "t", "subtitle": "s", "bid": 0.83, "ask": 0.85, "volume": 9000,
+         "close_time": "2099-01-01T00:00:00Z"}
+    near = {"close_time": iso(int(datetime.now(timezone.utc).timestamp()) + 3 * D)}
+    noisy = [{"lo": 0.8, "hi": 0.88, "n": 91, "freq": 0.75, "mean_price": 0.84}]          # 2.0 standard errors
+    strong = [{"lo": 0.8, "hi": 0.88, "n": 400, "freq": 0.70, "mean_price": 0.84}]        # 6 standard errors
+    assert calibration_flags([m | near], {3: noisy}) == []
+    flags = calibration_flags([m | near], {3: strong}, provisional=True)
+    assert len(flags) == 1 and flags[0]["provisional"] and "about 3 days" in flags[0]["detail"]
