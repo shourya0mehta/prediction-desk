@@ -147,6 +147,11 @@ tr.detail:hover td { background: var(--surface-2); }
 .badge.warn { background: var(--warn-bg); color: var(--warn); }
 .badge.bad { background: var(--bad-bg); color: var(--bad); }
 .badge.accent { background: var(--accent-soft); color: var(--accent); white-space: normal; }
+.badge.c1 { background: color-mix(in srgb, var(--s1) 18%, transparent); color: var(--ink); }
+.badge.c2 { background: color-mix(in srgb, var(--s2) 18%, transparent); color: var(--ink); }
+.flagTxt { color: var(--warn); }
+.narrow-only { display: none; }
+@media (max-width: 640px) { .tbl .wide-only, .wide-inline { display: none; } .narrow-only { display: block; } }
 .bars { display: grid; grid-template-columns: max-content minmax(48px, 1fr) max-content; gap: 6px 10px; align-items: center; }
 .barrow { display: contents; }
 .bartrack { height: 10px; background: var(--line-2); border-radius: 4px; overflow: hidden; }
@@ -329,12 +334,13 @@ async function getJSON(path) {
 async function loadCase(id) { if (!(id in STATE.cases)) STATE.cases[id] = await getJSON('data/cases/' + encodeURIComponent(id) + '.json'); return STATE.cases[id]; }
 function empty(title, body) { return h('div', { class: 'empty' }, h('div', { style: 'font-weight:600;color:var(--ink);margin-bottom:4px' }, title), body ? h('div', { class: 'small' }, body) : null); }
 function tableOf(cols, rows, opts = {}) {
-  const thead = h('thead', {}, h('tr', {}, cols.map(c => h('th', { class: c.r ? 'r' : null, title: c.title || null }, c.label))));
+  const cl = c => [c.r ? 'r' : '', c.cls || ''].join(' ').trim() || null;
+  const thead = h('thead', {}, h('tr', {}, cols.map(c => h('th', { class: cl(c), title: c.title || null }, c.label))));
   const tbody = h('tbody');
   for (const r of rows) {
     const tr = h('tr', { class: opts.onClick ? 'click' + (opts.isSel && opts.isSel(r) ? ' sel' : '') : null });
     if (opts.onClick) { tr.addEventListener('click', () => opts.onClick(r, tr)); tr.tabIndex = 0; tr.addEventListener('keydown', e => { if (e.key === 'Enter') opts.onClick(r, tr); }); }
-    for (const c of cols) { const v = c.v(r); tr.append(h('td', { class: c.r ? 'r' : null }, v == null ? '–' : v)); }
+    for (const c of cols) { const v = c.v(r); tr.append(h('td', { class: cl(c) }, v == null ? '–' : v)); }
     tbody.append(tr);
   }
   const t = h('table', { class: 'tbl' }, thead, tbody);
@@ -960,7 +966,7 @@ async function viewCase(app, id) {
   if (!tabs.some(t => t[0] === tab)) tab = 'overview';
   const hd = c.headline || {};
   const head = h('section', { class: 'page-head' },
-    h('div', {}, h('div', { class: 'tiny muted' }, c.kind === 'legislation' ? 'Legislation' : (c.kind || 'Policy market')),
+    h('div', {}, h('div', { class: 'tiny muted' }, ({ legislation: 'Legislation', deadline: 'Deadline', leadership: 'Leadership race' })[c.kind] || c.kind || 'Policy market'),
       h('h1', {}, c.title), h('p', { class: 'sub' }, c.question || '')),
     h('div', { class: 'chips' },
       h('span', { class: 'chip ' + ((c.data_age_hours ?? 99) <= 6 ? 'good' : 'warn'), title: fmtWhen(c.as_of) }, 'Data ' + ago(c.as_of)),
@@ -1000,7 +1006,7 @@ async function viewCase(app, id) {
 
 /* ---------------------------------------------------------------- overview */
 function tabOverview(c, body) {
-  const L = ladderFor(c);
+  const L = c.whip ? { passes: [], law: [] } : ladderFor(c);
   const charts = h('div', { class: 'grid ' + (L.law.length ? 'two' : '') });
   if (L.passes.length) { const b = h('div', { class: 'svgbox' }); charts.append(h('div', { class: 'card' }, h('h3', {}, L.generic ? 'Ladder' : 'Passes Congress before…'), b)); termChart(b, L.passes, 'Passes Congress'); }
   if (L.law.length) { const b = h('div', { class: 'svgbox' }); charts.append(h('div', { class: 'card' }, h('h3', {}, 'Becomes law before…'), b)); termChart(b, L.law, 'Becomes law'); }
@@ -1078,8 +1084,35 @@ function tabOverview(c, body) {
       { label: (rc.cols || [])[2] || 'Outcome', v: r => (r.lapse || r.flag) ? h('span', { class: 'badge bad', style: 'white-space:normal' }, r.outcome) : r.outcome }
     ], rc.rows),
     rc.takeaway ? h('p', { class: 'small', style: 'margin:8px 0 0' }, h('b', {}, 'Read: '), rc.takeaway) : null))) : null;
+  const whipEl = c.whip ? (() => {
+    const W = c.whip, C = W.candidates || [], tot = W.totals || {};
+    const rank = st => st === C[0] ? 0 : st === C[1] ? 1 : st.startsWith("Won't back ") ? 2 : st === 'Uncommitted' ? 3 : 4;
+    const pos = new Map((W.rows || []).map((r, i) => [r, i]));
+    const rows = [...(W.rows || [])].sort((a, b) => rank(a.stance) - rank(b.stance) || pos.get(a) - pos.get(b));
+    const badge = st => h('span', { class: 'badge' + (st === C[0] ? ' c1' : st === C[1] ? ' c2' : '') }, st);
+    const said = r => [r.said ? '\u201c' + r.said + '\u201d' : '', r.date ? h('span', { class: 'muted' }, ' ' + fmtDay(r.date)) : null,
+      r.url ? [' \u00b7 ', ext(r.url, r.source || 'source')] : (r.source ? h('span', { class: 'muted' }, ' \u00b7 ' + r.source) : null),
+      (r.flags || []).map(f => h('div', { class: 'tiny flagTxt' }, '\u2691 ' + f))];
+    const priceCell = (r, x) => { const p = (r.prices || {})[x]; return p && isNum(p.mid) ? h('span', { title: `bid ${cents(p.bid)} / ask ${cents(p.ask)}` }, cents(p.mid)) : h('span', { class: 'muted tiny' }, 'not listed'); };
+    const quiet = (tot['Uncommitted'] || 0) + (tot['No public position found'] || 0);
+    const notFirst = Object.entries(tot).filter(([k]) => k.startsWith("Won't back ")).reduce((a, [, v]) => a + v, 0);
+    const flagged = rows.filter(r => (r.flags || []).length).length;
+    return h('div', { class: 'card', style: 'margin-top:14px' },
+      h('h3', {}, W.title || 'Where each member stands', h('span', { class: 'tiny muted' }, 'public record beside the "backs" contracts')),
+      h('p', { class: 'small', style: 'margin:0 0 6px' }, C.map(x => `${tot[x] || 0} on record for ${x}`).join(', ') + (notFirst ? `, ${notFirst} more who say they won't back ${C[0]}` : '') + `, ${quiet} uncommitted or silent.` + (W.needed ? ` ${W.needed} votes win${W.caucus_size ? ' out of ' + W.caucus_size : ''}.` : '')),
+      h('p', { class: 'small muted', style: 'margin:0 0 10px' }, 'Read as chances, the prices expect about ' + C.map(x => { const un = (W.unlisted || {})[x] || 0; return `${Math.round((W.implied[x] + un) * 10) / 10} senators to back ${x} in public (${W.implied[x]} of the ${W.listed[x]} with contracts${un ? `, plus ${un} on record with none` : ''})`; }).join(' and ') + '. Votes can differ from public backing: the ballot is secret.' + (flagged ? ` ${flagged} row${flagged > 1 ? 's are' : ' is'} flagged where a price sits far from the record.` : '')),
+      tableOf([
+        { label: 'Senator', v: r => h('span', {}, h('b', {}, r.name), r.role ? h('div', { class: 'tiny muted' }, r.role) : null,
+          h('div', { class: 'narrow-only tiny', style: 'margin-top:4px' }, badge(r.stance), ' ', said(r))) },
+        { label: 'On record', cls: 'wide-only', v: r => badge(r.stance) },
+        ...C.map(x => ({ label: [h('span', { class: 'wide-inline' }, 'Backs '), x], r: true, title: `Kalshi's "publicly backs ${x}" contract (mid)`, v: r => priceCell(r, x) })),
+        { label: 'What they said', cls: 'wide-only', v: r => h('span', { class: 'small' }, said(r)) },
+      ], rows, { maxH: 560 }),
+      W.note ? h('p', { class: 'small muted', style: 'margin:8px 0 0' }, W.note) : null);
+  })() : null;
   put(body, 
     charts,
+    whipEl,
     h('h2', {}, 'Every contract on the ladder'), tblBox,
     h('div', { class: 'grid side', style: 'margin-top:14px' }, h('div', { class: 'card' }, h('h3', {}, 'How the fair value was built', h('span', { class: 'tiny muted' }, 'click a row above')), wfBox), gates),
     why ? h('div', { style: 'margin-top:14px' }, why) : null,
@@ -2040,6 +2073,7 @@ function caseContext(c) {
     rule_risks: risks, notes: (c.notes || []).slice(-3),
     where_it_stands: (spec.vehicle || spec.stands || spec.senate || spec.house || spec.white_house) ? { vehicle: spec.vehicle, stands: spec.stands, senate: spec.senate, house: spec.house, white_house: spec.white_house } : null,
     count_ladder: (c.count_ladder || []).map(L => ({ event: L.event, kind: L.kind || 'count', settled: L.settled, chances: L.rows })),
+    whip: c.whip ? { candidates: c.whip.candidates, totals: c.whip.totals, implied: c.whip.implied, unlisted: c.whip.unlisted, flagged: (c.whip.rows || []).filter(r => (r.flags || []).length).map(r => ({ name: r.name, stance: r.stance, flags: r.flags })) } : null,
     path: spec.path, alternate_paths: spec.alternate_paths, key_dates: spec.key_dates,
     past_cases: [].concat(spec.reference_class || []).map(rc => ({ title: rc.title, columns: rc.cols || ['When', 'Setup', 'Outcome'], note: rc.note, rows: (rc.rows || []).map(r => [r.when, r.setup, r.outcome]), read: rc.takeaway })),
     house_floor_schedule: c.floor ? { matching_items: c.floor.hits } : null,

@@ -1,0 +1,214 @@
+# Case file: the Senate Democratic leader race (Schumer vs. Van Hollen).
+# Kalshi lists one "publicly backs" contract per senator for each candidate,
+# so the case is read member by member: the `whip` section below is every
+# voting senator's public record, which the build sets beside each contract's
+# price (D-34). Researched Nov 28, 2026. Positions start from Drop Site News's
+# whip count (statements through Nov 25) and are checked against AP, The Hill,
+# The New Republic and later reports; secondhand or disputed entries say so.
+# Kalshi's rules were read through its public API.
+id: dem-leader
+title: Senate Democratic leader race
+vehicle: "Chris Van Hollen against Chuck Schumer, decided by the 55 senators and senators-elect who can vote in next year's Democratic caucus, behind closed doors and by secret ballot, reported for Dec 1"
+question: >
+  Which senators will publicly back Chuck Schumer or Chris Van Hollen for
+  Senate Democratic leader? Kalshi lists a contract for each senator on each
+  side (KXSCHUMERBACKERS, KXVANHOLLENBACKERS) and a separate one on whether
+  Scott Colom endorses Schumer before the vote (KXCOLOMSCHUMER).
+rules_reviewed: true
+rules_note: >
+  Each "backs" contract is YES if (1) backing the candidate is the senator's
+  public position when the caucus votes, or (2) by the end of the day after
+  the vote the senator says they voted for him (an "aye" on a voice vote
+  counts). Backing means publicly saying they support him or plan to vote for
+  him; support conditioned only on his staying in the race counts, any other
+  condition does not. So:
+  (1) the ballot is secret, so a senator who never says how they voted
+  resolves NO even if they voted for him;
+  (2) a senator's own account of their vote overrides earlier statements:
+  saying they voted against him, abstained or did not vote for him is NO, and
+  a senator who had not backed him before the vote resolves NO if afterwards
+  they only say they support him going forward or decline to say;
+  (3) if he is elected by acclamation without a vote, only a backing made
+  public before the vote counts;
+  (4) once the day after the vote ends, every contract that has met neither
+  route resolves NO, without waiting for the Jan 2 close;
+  (5) all of a candidate's contracts resolve NO if he withdraws or no leader
+  is elected before Jan 3, and anyone who cannot vote in the caucus election,
+  including a senator-elect whose race is uncalled, resolves NO;
+  (6) the separate Colom market needs a public endorsement before the caucus
+  elects its leader; a statement afterwards does not count. So it should trade
+  at or below Colom's "backs Schumer" contract, which also pays on a post-vote
+  statement. On Nov 28 both were quoted 14-19c, so the market gave the extra
+  route no value.
+primary_market: KXSCHUMERBACKERS-27JAN03-AAND
+# These books trade in lots of about 200 contracts, so one order moves a
+# contract 6-12c; a move on fewer than 250 contracts with no event that day is
+# labeled thin here, not unexplained (D-28 with a case threshold).
+thin_contracts: 250
+
+# Decided inside one caucus, so the positions card lists the two camps and the
+# undecided instead of the Senate, House and White House.
+stands:
+  - label: "Schumer: 17 on record, himself included"
+    status: "\"I have the votes to continue serving as Democratic Leader\" (Nov 12)"
+    notes: >
+      Drop Site counted 16 through Nov 25, the same as The New Republic and
+      Newsweek; Mark Warner's backing on Nov 25 makes 17 (reported by the
+      Washington Post's Nov 25 tally story and two aggregators on Nov 26; we
+      could not read his statement at the source). Schumer's team has
+      released no whip list; his allies project 40 votes (Newsweek,
+      secondhand). Ten of the 17 have no Kalshi contract, so the contracts
+      undercount his public support by design.
+  - label: "Van Hollen: 7 on record, plus 2 who won't back Schumer"
+    status: "Claims support from \"north of 15\" senators (Nov 22)"
+    notes: >
+      Sanders, Merkley and Slotkin (secondhand, through Politico) plus three
+      senators-elect, El-Sayed, Flanagan and Troy Jackson, and Van Hollen
+      himself. Senators-elect Adam Hamilton and Juliana Stratton say they
+      won't back Schumer but have not endorsed Van Hollen. Van Hollen says
+      Schumer's team has "put out a lot of misinformation" (ABC, Nov 15). A
+      gap between public backers and claimed support is normal before a
+      secret ballot (see the past races below).
+  - label: "28 uncommitted, 1 with no stated position"
+    status: "28 votes win out of 55"
+    notes: >
+      Drop Site counts 56 seats but 55 eligible voters, because Amy
+      Klobuchar's seat cannot vote; some outlets count 56 and say 29. The vote
+      is reported for Dec 1, closed-door and by secret ballot (AP, Newsweek,
+      The New Republic), though no page cites an official caucus notice. In
+      mid-November senators discussed holding it before Thanksgiving; Van
+      Hollen called that "a sign of weakness" and it did not happen (Politico,
+      Nov 15).
+
+path_title: "How these contracts resolve"
+path:
+  - {stage: "Kalshi lists the backers contracts", status: done, date: "2026-11-11", note: "The first 14 Schumer contracts on Nov 11; 31 Van Hollen contracts from Nov 13; more added through Nov 25"}
+  - {stage: "Van Hollen challenges Schumer", status: done, date: "2026-11-12", note: "Schumer said the same day that he has the votes"}
+  - {stage: "The caucus votes by secret ballot", status: next, date: "2026-12-01", note: "A backing that is public when the caucus votes pays YES"}
+  - {stage: "Next-day statements", status: pending, date: "2026-12-02", note: "A senator who says by the end of Dec 2 that they voted for him pays YES; saying otherwise, or declining to say, is NO"}
+  - {stage: "Every unmet contract resolves NO", status: pending, date: "2026-12-03", note: "Kalshi does not wait for the Jan 2 close"}
+alternate_paths:
+  - "A candidate withdraws before the vote: every one of his contracts resolves NO. If Schumer were then chosen by acclamation, only backings made public before the vote would pay."
+  - "The vote slips: the contracts run to the Jan 2 close (11:59 PM ET), and if no leader is elected by then, every contract resolves NO."
+  - "An earlier vote: senators discussed holding it before Thanksgiving (Politico, Nov 15). The rules key on the vote, not a date, so an earlier vote would only shorten the window for public backings."
+
+key_dates:
+  - {date: "2026-12-01", what: "The caucus votes on its leader, behind closed doors and by secret ballot (reported date)"}
+  - {date: "2026-12-02", what: "Last day for a senator to say how they voted; unmet contracts resolve NO after it"}
+  - {date: "2027-01-03", what: "The 120th Congress convenes"}
+
+reference_class:
+  - title: "Party leader and whip races decided by ballot"
+    cols: ["Year", "The race", "What happened"]
+    note: "Tallies from the Congressional Research Service's leadership tables (RL30704), Roll Call, NBC News, NPR and the Harvard Crimson; read Nov 28. Red: a sitting leader or whip lost."
+    rows:
+      - {when: "1971", setup: "Senate Democratic whip: Robert Byrd challenged the sitting whip, Ted Kennedy", outcome: "Byrd won 31-24 by secret ballot. Kennedy went in thinking he had 28 face-to-face commitments and got 24 (Harvard Crimson)", flag: true}
+      - {when: "1988", setup: "Senate Democratic leader, open seat: George Mitchell, Daniel Inouye and Bennett Johnston", outcome: "First ballot 27, 14 and 14, one vote short; the others then made it unanimous for Mitchell (CRS)"}
+      - {when: "1988", setup: "Senate Democratic whip: Wendell Ford challenged the sitting whip, Alan Cranston", outcome: "Cranston kept the post 30-12 (CRS)"}
+      - {when: "1994", setup: "Senate Democratic leader, open seat: Tom Daschle against Chris Dodd", outcome: "Daschle won 24-23 (Roll Call, CRS)"}
+      - {when: "1994", setup: "Senate Republican whip: Trent Lott challenged the sitting whip, Alan Simpson, whom Bob Dole and many senior Republicans backed", outcome: "Lott won 27-26 (Roll Call, CRS)", flag: true}
+      - {when: "2016", setup: "House Democratic leader: Tim Ryan challenged Nancy Pelosi", outcome: "Pelosi won 134-63 by secret ballot, 68%; she had claimed two-thirds going in (NPR)"}
+      - {when: "2022", setup: "Senate Republican leader: Rick Scott challenged Mitch McConnell", outcome: "McConnell won 37-10 with one present, by secret ballot; the tally came from Sen. Mike Braun, not an official count (NBC News)"}
+      - {when: "2024", setup: "Senate Republican leader, open seat: John Thune, John Cornyn and Rick Scott", outcome: "Scott was eliminated on the first ballot; Thune won the second 29-24 by secret ballot (Roll Call)"}
+      - {when: "2026", setup: "House Democrats' speaker nomination, Nov 18", outcome: "Hakeem Jeffries won 251-11 by secret ballot (Drop Site)"}
+    takeaway: "No sitting party leader in this list lost a challenge: Pelosi won 134-63 and McConnell 37-10. The two incumbents who lost were whips who looked safe going in: Kennedy expected 28 votes and got 24, and Simpson lost 27-26 with Dole behind him. For these contracts the lesson is about disclosure, not the winner: the secret ballot lets senators keep their votes private, and the tallies that do leak usually come from one senator talking to reporters. A contract on a silent senator pays only if they choose to say how they voted by the end of the next day."
+
+sources:
+  - {name: "Kalshi: Which senators will back Schumer for Senate Democratic leader? (rules read Nov 28, 2026)", url: "https://kalshi.com/markets/kxschumerbackers"}
+  - {name: "Kalshi: Which senators will back Van Hollen for Senate Democratic leader? (rules read Nov 28, 2026)", url: "https://kalshi.com/markets/kxvanhollenbackers"}
+  - {name: "Kalshi: Will Scott Colom back Schumer for Senate Democratic leader?", url: "https://kalshi.com/markets/kxcolomschumer"}
+  - {name: "Drop Site News: Schumer vs Van Hollen whip count (statements through Nov 25, 2026)", url: "https://whipcount.dropsitenews.com/"}
+  - {name: "The New Republic: Full list of senators who back Chris Van Hollen over Chuck Schumer (Nov 13, updated Nov 25, 2026)", url: "https://newrepublic.com/post/217991/full-list-senators-back-chris-van-hollen-leader"}
+  - {name: "The New Republic: Warren and 29 others still uncommitted (Nov 25, 2026)", url: "https://newrepublic.com/post/218358/schumer-van-hollen-warren-uncommitted"}
+  - {name: "AP via the Philadelphia Inquirer: Van Hollen challenges Schumer (Nov 13, 2026)", url: "https://www.inquirer.com/politics/nation/chris-van-hollen-senate-schumer-challenge-20261113.html"}
+  - {name: "AP via the Boston Globe: Van Hollen's bid puts pressure on Democrats to take sides (Nov 17, 2026)", url: "https://www.bostonglobe.com/2026/11/17/nation/van-hollen-schumer-democrats-senate-leader/"}
+  - {name: "Politico via Yahoo: Van Hollen disputes Schumer's claim that he has the votes (Nov 15, 2026)", url: "https://www.yahoo.com/news/politics/articles/van-hollen-disputes-schumer-claim-170044910.html"}
+  - {name: "The Hill: Sen.-elect Troy Jackson backs Van Hollen (Nov 25, 2026)", url: "https://thehill.com/homenews/senate/6243237-troy-jackson-chris-van-hollen-support-senate-leadership-race/amp"}
+  - {name: "Blue Virginia: Warner says Schumer \"has earned my vote\" (headline; the page blocks automated reading)", url: "https://bluevirginia.us/2026/11/sen-mark-warner-nobody-worked-harder-than-chuck-schumer-to-secure-this-historic-majority-and-he-has-earned-my-vote-to-serve-another-two-years-as-leader/"}
+  - {name: "tl;dr daily news: Schumer and Van Hollen rally support ahead of the December vote (Nov 26, 2026; aggregator citing the Washington Post)", url: "https://tldrdailynews.com/news/nation/politics/schumer-and-van-hollen-rally-support-ahead-of-december-senate-leadership-vote-k28mqlihsv"}
+  - {name: "Newsweek: Chuck Schumer's approval rating amid the Van Hollen challenge (Nov 22-24, 2026)", url: "https://www.newsweek.com/chuck-schumers-approval-rating-compared-to-trump-amid-van-hollen-challenge-12774897"}
+  - {name: "WSET: Mark Warner shares thoughts on Democratic Senate leadership (Nov 10, 2026)", url: "https://wset.com/news/local/mark-warner-shares-thoughts-on-future-of-democratic-senate-leadership-novembr-2026"}
+  - {name: "Congressional Research Service: Party leaders in the United States Congress (RL30704), leadership ballot tables", url: "https://www.everycrsreport.com/files/20030425_RL30704_858e43c75d8d802c61fcb75c575e5ef29c74fd71.html"}
+  - {name: "Harvard Crimson: Byrd flails Kennedy in whip race (Jan 22, 1971)", url: "https://thecrimson.com/article/1971/1/22/byrd-flails-kennedy-in-whip-race"}
+  - {name: "Roll Call: Clashes of the titans (Jun 9, 2005)", url: "https://rollcall.com/2005/06/09/clashes-of-the-titans/"}
+  - {name: "NBC News: McConnell re-elected Senate GOP leader, defeating Rick Scott (Nov 16, 2022)", url: "https://www.nbcnews.com/politics/congress/mcconnell-re-elected-senate-gop-leader-defeating-challenge-rick-scott-rcna57487"}
+  - {name: "Roll Call: Thune elected to replace McConnell (Nov 13, 2024)", url: "https://rollcall.com/2024/11/13/thune-elected-to-replace-mcconnell-as-next-senate-gop-leader/"}
+  - {name: "NPR: Pelosi overcomes challenge to win re-election as House Democratic leader (Nov 30, 2016)", url: "https://www.npr.org/2016/11/30/503864977/pelosi-overcomes-challenge-to-win-re-election-as-house-democratic-leader"}
+
+whip:
+  title: "Where each of the 55 voting senators stands"
+  caucus_size: 55
+  needed: 28
+  candidates:
+    - {name: Schumer, event: KXSCHUMERBACKERS-27JAN03}
+    - {name: Van Hollen, event: KXVANHOLLENBACKERS-27JAN03}
+  note: >
+    Positions start from Drop Site News's whip count (statements through
+    Nov 25) and are checked against AP, The Hill, The New Republic and later
+    reports; secondhand or disputed entries say so. Kalshi pays only on a
+    backing that is public when the caucus votes, or on the senator's own word
+    by the end of the next day that they voted for him, so a senator who keeps
+    a secret ballot secret resolves NO. Lisa Blunt Rochester has no contract on
+    either side; nine Schumer backers and Jeff Merkley have none for their
+    candidate.
+  members:
+    # On record for Schumer
+    - {name: Chuck Schumer, stance: Schumer, role: "Candidate · New York", said: "I have the votes to continue serving as Democratic Leader.", date: "2026-11-12", source: "AP via the Philadelphia Inquirer", url: "https://www.inquirer.com/politics/nation/chris-van-hollen-senate-schumer-challenge-20261113.html"}
+    - {name: Angela Alsobrooks, stance: Schumer, role: "Maryland", date: "2026-11-12", source: "NPR, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Tammy Baldwin, stance: Schumer, role: "Wisconsin", date: "2026-11-12", source: "Statement, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Richard Blumenthal, stance: Schumer, role: "Connecticut", date: "2026-11-11", source: "CT Public, per Drop Site (first said Nov 9)", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Sherrod Brown, stance: Schumer, role: "Ohio · senator-elect", date: "2026-11-09", source: "Punchbowl, per Drop Site; AP", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Catherine Cortez Masto, stance: Schumer, role: "Nevada", said: "I will be supporting him as our Democratic leader.", date: "2026-11-12", source: "AP via the Philadelphia Inquirer", url: "https://www.inquirer.com/politics/nation/chris-van-hollen-senate-schumer-challenge-20261113.html"}
+    - {name: John Fetterman, stance: Schumer, role: "Pennsylvania", said: "Yes, I mean, there's no one making a move.", source: "CBS on Sept 26, before Van Hollen entered, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Ruben Gallego, stance: Schumer, role: "Arizona", said: "you give him another contract", date: "2026-11-11", source: "KJZZ, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Kirsten Gillibrand, stance: Schumer, role: "New York", date: "2026-11-10", source: "Roll Call, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Mazie Hirono, stance: Schumer, role: "Hawaii", said: "we have to make sure that all these voices are heard", date: "2026-11-16", source: "Secondhand: AP calls her a Schumer backer; Drop Site could not verify it", url: "https://www.bostonglobe.com/2026/11/17/nation/van-hollen-schumer-democrats-senate-leader/"}
+    - {name: Mark Kelly, stance: Schumer, role: "Arizona", date: "2026-11-13", source: "Politico, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Angus King, stance: Schumer, role: "Maine · independent", said: "I see no reason to change the leadership", date: "2026-11-12", source: "AP via the Philadelphia Inquirer", url: "https://www.inquirer.com/politics/nation/chris-van-hollen-senate-schumer-challenge-20261113.html"}
+    - {name: Jack Reed, stance: Schumer, role: "Rhode Island", date: "2026-11-12", source: "Statement, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Jacky Rosen, stance: Schumer, role: "Nevada", date: "2026-11-12", source: "Post reported by Axios, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Brian Schatz, stance: Schumer, role: "Hawaii", date: "2026-11-09", source: "Punchbowl, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Mark Warner, stance: Schumer, role: "Virginia", said: "he has earned my vote to serve another two years as leader", date: "2026-11-25", source: "Reported, not read at the source: his statement as quoted in Blue Virginia's headline, and the Nov 26 aggregators citing the Washington Post. He had deflected on Nov 10 (WSET)", url: "https://bluevirginia.us/2026/11/sen-mark-warner-nobody-worked-harder-than-chuck-schumer-to-secure-this-historic-majority-and-he-has-earned-my-vote-to-serve-another-two-years-as-leader/"}
+    - {name: Sheldon Whitehouse, stance: Schumer, role: "Rhode Island", said: "certainly justifies another term as leader", date: "2026-11-06", source: "Per Drop Site (Newsweek dates it Nov 3)", url: "https://whipcount.dropsitenews.com/"}
+    # On record for Van Hollen
+    - {name: Chris Van Hollen, stance: Van Hollen, role: "Candidate · Maryland", said: "to do that we need new leadership", date: "2026-11-12", source: "AP via the Philadelphia Inquirer", url: "https://www.inquirer.com/politics/nation/chris-van-hollen-senate-schumer-challenge-20261113.html"}
+    - {name: Abdul El-Sayed, stance: Van Hollen, role: "Michigan · senator-elect", said: "I'm proud to stand with him in his bid to lead", date: "2026-11-12", source: "X post, via AP", url: "https://www.inquirer.com/politics/nation/chris-van-hollen-senate-schumer-challenge-20261113.html"}
+    - {name: Peggy Flanagan, stance: Van Hollen, role: "Minnesota · senator-elect", date: "2026-11-13", source: "X post, per Drop Site and Politico", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Troy Jackson, stance: Van Hollen, role: "Maine · senator-elect", said: "I'll be voting for Sen. Van Hollen.", date: "2026-11-25", source: "The Hill", url: "https://thehill.com/homenews/senate/6243237-troy-jackson-chris-van-hollen-support-senate-leadership-race/amp"}
+    - {name: Jeff Merkley, stance: Van Hollen, role: "Oregon", date: "2026-11-13", source: "X post, per Drop Site and Politico", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Bernie Sanders, stance: Van Hollen, role: "Vermont · independent", said: "I am supporting Senator Chris Van Hollen to lead Senate Democrats.", date: "2026-11-12", source: "X post, via AP", url: "https://www.inquirer.com/politics/nation/chris-van-hollen-senate-schumer-challenge-20261113.html"}
+    - {name: Elissa Slotkin, stance: Van Hollen, role: "Michigan", date: "2026-11-19", source: "Secondhand: Politico's Burgess Everett, per Drop Site and The New Republic. She said Nov 10 she would not back Schumer", url: "https://newrepublic.com/post/217991/full-list-senators-back-chris-van-hollen-leader"}
+    # Won't back Schumer, no endorsement yet
+    - {name: Adam Hamilton, stance: "Won't back Schumer", role: "Kansas · senator-elect", said: "I mean no disrespect for Chuck Schumer, but we need new leadership.", date: "2026-11-04", source: "Daily Wire, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Juliana Stratton, stance: "Won't back Schumer", role: "Illinois · senator-elect", said: "My position hasn't changed", date: "2026-11-04", source: "Per Drop Site; the quote is from Fox, Mar 18, 2026", url: "https://whipcount.dropsitenews.com/"}
+    # Uncommitted
+    - {name: Annie Andrews, stance: Uncommitted, role: "South Carolina · senator-elect", date: "2026-11-19", source: "Queen City News, per Drop Site. Disputed: the Daily Signal and The New Republic list her as not backing Schumer", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Michael Bennet, stance: Uncommitted, role: "Colorado", date: "2026-11-17", source: "Axios, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Lisa Blunt Rochester, stance: Uncommitted, role: "Delaware", date: "2026-11-17", source: "Puck, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Cory Booker, stance: Uncommitted, role: "New Jersey", date: "2026-11-22", source: "Declined to endorse either, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Maria Cantwell, stance: Uncommitted, role: "Washington", said: "I'll certainly listen to the debate.", date: "2026-11-04", source: "Per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Scott Colom, stance: Uncommitted, role: "Mississippi · senator-elect", said: "I gotta know my options, and I'm not trying to be cute.", date: "2026-11-13", source: "MS NOW, per The New Republic", url: "https://newrepublic.com/post/217991/full-list-senators-back-chris-van-hollen-leader"}
+    - {name: Chris Coons, stance: Uncommitted, role: "Delaware", date: "2026-11-16", source: "Washington Sun, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Roy Cooper, stance: Uncommitted, role: "North Carolina · senator-elect", date: "2026-11-19", source: "Queen City News, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Tammy Duckworth, stance: Uncommitted, role: "Illinois", date: "2026-11-18", source: "The Hill, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Maggie Hassan, stance: Uncommitted, role: "New Hampshire", date: "2026-11-16", source: "NHPR, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Martin Heinrich, stance: Uncommitted, role: "New Mexico", date: "2026-11-17", source: "Roll Call, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: John Hickenlooper, stance: Uncommitted, role: "Colorado", said: "Leave it to the Democrats", date: "2026-11-16", source: "AP via the Boston Globe, flipping an imaginary coin; still undecided Nov 20 (AP, per Drop Site)", url: "https://www.bostonglobe.com/2026/11/17/nation/van-hollen-schumer-democrats-senate-leader/"}
+    - {name: Tim Kaine, stance: Uncommitted, role: "Virginia", said: "Chuck delivered an amazing win", date: "2026-11-20", source: "AP; on Nov 20 he wanted a caucus discussion first (Capital News Service, per Drop Site). Disputed: The New Republic counts him for Schumer from a June interview", url: "https://www.bostonglobe.com/2026/11/17/nation/van-hollen-schumer-democrats-senate-leader/"}
+    - {name: Andy Kim, stance: Uncommitted, role: "New Jersey", said: "I have been supportive of our leadership right now.", date: "2026-11-09", source: "Punchbowl, per Drop Site; the quote is from Mar 29, 2026", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Ben Ray Luján, stance: Uncommitted, role: "New Mexico", date: "2026-10-12", source: "No pledge, WCAX, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Ed Markey, stance: Uncommitted, role: "Massachusetts", date: "2026-11-25", source: "The New Republic; GBH on Nov 18, per Drop Site", url: "https://newrepublic.com/post/218358/schumer-van-hollen-warren-uncommitted"}
+    - {name: Chris Murphy, stance: Uncommitted, role: "Connecticut", said: "we are united as a caucus right now", source: "Per Drop Site; the quote is from Mar 22, 2026, nothing since", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Patty Murray, stance: Uncommitted, role: "Washington", date: "2026-11-12", source: "KIRO 7, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Jon Ossoff, stance: Uncommitted, role: "Georgia", said: "I want to hear from any candidate what their vision is", date: "2026-11-21", source: "AP via the Boston Globe; committed to no one on Nov 21 (AP, per Drop Site)", url: "https://www.bostonglobe.com/2026/11/17/nation/van-hollen-schumer-democrats-senate-leader/"}
+    - {name: Alex Padilla, stance: Uncommitted, role: "California", date: "2026-11-10", source: "The New Republic, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Chris Pappas, stance: Uncommitted, role: "New Hampshire · senator-elect", date: "2026-11-16", source: "NHPR, per Drop Site. Disputed: The New Republic and Newsweek say he won't back Schumer", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Mary Peltola, stance: Uncommitted, role: "Alaska · senator-elect", date: "2026-11-23", source: "Had not decided, Alaska's News Source, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: James Talarico, stance: Uncommitted, role: "Texas · senator-elect", date: "2026-11-21", source: "Stopped short of rejecting Schumer, AP, per Drop Site. Disputed: The New Republic lists him as not backing Schumer", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Josh Turek, stance: Uncommitted, role: "Iowa · senator-elect", said: "who is going to put forth the most robust anti-corruption agenda", date: "2026-11-17", source: "KCRG, per Drop Site; the quote via AP", url: "https://www.bostonglobe.com/2026/11/17/nation/van-hollen-schumer-democrats-senate-leader/"}
+    - {name: Raphael Warnock, stance: Uncommitted, role: "Georgia", said: "We're going through that process.", date: "2026-11-10", source: "CNN, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Elizabeth Warren, stance: Uncommitted, role: "Massachusetts", date: "2026-11-25", source: "The New Republic; declined to say on Nov 16 (AP)", url: "https://newrepublic.com/post/218358/schumer-van-hollen-warren-uncommitted"}
+    - {name: Peter Welch, stance: Uncommitted, role: "Vermont", date: "2026-11-24", source: "NBC5, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Ron Wyden, stance: Uncommitted, role: "Oregon", date: "2026-11-25", source: "The New Republic; KOIN on Nov 17, per Drop Site", url: "https://newrepublic.com/post/218358/schumer-van-hollen-warren-uncommitted"}
+    # No stated position found
+    - {name: Adam Schiff, role: "California", source: "Drop Site found no stated position", url: "https://whipcount.dropsitenews.com/"}

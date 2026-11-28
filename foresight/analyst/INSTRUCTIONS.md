@@ -159,6 +159,21 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
   SNAP cost-sharing and Prop 12, farm text in the Dec 11 funding package, or
   a Senate floor vote. Another extension of the 2018 law does not count for
   this market.
+- The ACA credit ladder (`cases/aca-subsidies/`, curated Nov 28): the crux
+  is Trump's signature, so the material news is a sign he would sign a
+  scaled-back extension (income caps, minimum premiums), the credits written
+  into the Dec 11 funding bill, or a reconciliation plan in the new Congress.
+  Kalshi counts any extension in any form. Read the Jan 1, 2028 contract for
+  the 2027 path; the Jan 1, 2027 one sits near 2c.
+- The Senate Democratic leader race (`cases/dem-leader/`, curated Nov 28):
+  `whip` in the case JSON sets each senator's public record beside their
+  "backs" contracts. Each run, look for new backings and add them to
+  `whip.members` in `case.yaml` with the date and source; Drop Site's whip
+  count lags (Warner backed Schumer on Nov 25, after its cutoff). Material: a
+  public backing by an uncommitted senator, a candidate withdrawing, the vote
+  moving off Dec 1, or a flagged row. After the vote, a senator's own word by
+  the end of the next day that they voted for someone decides their
+  contracts; record each one.
 
 ## 3. Explain
 

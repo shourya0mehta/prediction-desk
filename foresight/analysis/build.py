@@ -561,6 +561,67 @@ def date_ladder(markets: list[dict]) -> list[dict]:
     return out
 
 
+def whip_flags(stance: str, prices: dict, names: list[str]) -> list[str]:
+    """Where a "backs X" price sits far from the member's public record:
+    on record for X but under 75c; on record for the other candidate (or said
+    they won't back X) but over 15c; no public stance at all but 85c or more,
+    which bets on a backing nobody has heard yet."""
+    flags = []
+    for c in names:
+        mid = (prices.get(c) or {}).get("mid")
+        if mid is None:
+            continue
+        pc = f"'backs {c}' trades {round(mid * 100)}c"
+        if stance == c:
+            if mid < 0.75:
+                flags.append(f"On record for {c}, yet {pc}")
+        elif stance in names or stance == f"Won't back {c}":
+            if mid > 0.15:
+                flags.append(f"{'On record for ' + stance if stance in names else 'Said they won' + chr(39) + 't back ' + c}, yet {pc}")
+        elif not stance.startswith("Won't back ") and mid >= 0.85:
+            flags.append(f"No public backing of {c} found, yet {pc}")
+    return flags
+
+
+def whip_table(spec: dict, markets: list[dict]) -> dict | None:
+    """A leadership race read member by member (D-34): each member's public
+    record from the case file beside the price of every "backs X" contract,
+    the number of public backers the prices imply, and a flag wherever a price
+    sits far from the record. Stances: a candidate's name, "Won't back <name>",
+    "Uncommitted", or "No public position found" (members with a contract but
+    no record entry)."""
+    w = (spec or {}).get("whip")
+    if not w:
+        return None
+    cands = [c for c in w.get("candidates") or [] if c.get("name") and c.get("event")]
+    names = [c["name"] for c in cands]
+    book = {c["name"]: {(m.get("subtitle") or "").strip().lower(): m for m in markets or []
+                        if m.get("event") == c["event"] and m.get("result") not in ("yes", "no")} for c in cands}
+    rec = {mem["name"]: mem for mem in w.get("members") or [] if mem.get("name")}
+    order = list(rec)
+    for c in cands:
+        for m in book[c["name"]].values():
+            nm = (m.get("subtitle") or "").strip()
+            if nm and nm not in order:
+                order.append(nm)
+    rows = []
+    for nm in order:
+        mem = rec.get(nm, {})
+        stance = mem.get("stance") or "No public position found"
+        prices = {}
+        for c in cands:
+            m = book[c["name"]].get(nm.lower())
+            prices[c["name"]] = {k: m.get(k) for k in ("ticker", "bid", "ask", "mid", "volume")} if m else None
+        rows.append({"name": nm, "stance": stance, "role": mem.get("role"), "said": mem.get("said"), "date": mem.get("date"),
+                     "source": mem.get("source"), "url": mem.get("url"), "prices": prices,
+                     "flags": whip_flags(stance, prices, names)})
+    implied = {c: round(sum(((r["prices"].get(c) or {}).get("mid") or 0) for r in rows), 1) for c in names}
+    unlisted = {c: sum(1 for r in rows if r["stance"] == c and not r["prices"].get(c)) for c in names}
+    return {"title": w.get("title"), "candidates": names, "rows": rows, "totals": dict(Counter(r["stance"] for r in rows)),
+            "implied": implied, "unlisted": unlisted, "listed": {c: len(book[c]) for c in names},
+            "caucus_size": w.get("caucus_size"), "needed": w.get("needed"), "note": w.get("note")}
+
+
 def link_math(mine: dict | None, theirs: dict | None) -> dict | None:
     """`mine` can pay only if `theirs` pays (chip language rides on the NDAA).
     The price ratio is the market's implied chance of the extra step given
@@ -831,7 +892,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
            "rules_note": spec.get("rules_note"), "spec": {k: spec.get(k) for k in ("vehicle", "senate", "house", "white_house", "path", "path_title",
                                                                                       "alternate_paths", "key_dates",
                                                                                       "sources", "analog_rolls",
-                                                                                      "reference_class", "links", "stands")},
+                                                                                      "reference_class", "links", "stands", "whip")},
            "as_of": _now().isoformat(timespec="seconds"), "errors": []}
     out["floor"] = floor_hits((cli.read_json("congress/floor_schedule.json", {}) or {}).get("weeks") or {},
                               c.get("floor_terms") or [], today_)
@@ -852,6 +913,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
                        "calibration_source": how, "book": m.get("book")})
     out["markets"] = rows
     out["count_ladder"] = count_ladder(rows) + date_ladder(rows)
+    out["whip"] = whip_table(spec, rows)
 
     # ---------------------------------------------------------- annotations and flow
     ann, fl = {}, {}
@@ -859,7 +921,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
         if not (m.get("daily") or m.get("hourly")):
             continue
         try:
-            a = annotate.annotate_market(m, tl.get("events") or [], news_items, sources)
+            a = annotate.annotate_market(m, tl.get("events") or [], news_items, sources, thin=spec.get("thin_contracts"))
             ann[m["ticker"]] = a
         except Exception as e:  # noqa: BLE001
             out["errors"].append(f"annotate {m['ticker']}: {e!r}")

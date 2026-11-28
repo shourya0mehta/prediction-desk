@@ -96,7 +96,8 @@ def moves(pts: list[dict], min_move: float = 0.08, z: float = 2.5) -> list[dict]
     return out
 
 
-def explain(mv: list[dict], timeline: list[dict], news: list[dict], sources: dict, hourly: bool = False) -> list[dict]:
+def explain(mv: list[dict], timeline: list[dict], news: list[dict], sources: dict, hourly: bool = False,
+            thin: int = THIN_CONTRACTS) -> list[dict]:
     ev_by_day: dict[str, list] = {}
     for e in timeline or []:
         ev_by_day.setdefault(str(e["date"]), []).append(e)
@@ -119,7 +120,7 @@ def explain(mv: list[dict], timeline: list[dict], news: list[dict], sources: dic
         elif m.get("opening"):
             rec["status"] = "opening"
             rec["why"] = []
-        elif (m.get("volume") or 0) < THIN_CONTRACTS:
+        elif (m.get("volume") or 0) < thin:
             rec["status"] = "thin"
             rec["why"] = []
         else:
@@ -138,10 +139,15 @@ def explain(mv: list[dict], timeline: list[dict], news: list[dict], sources: dic
     return out
 
 
-def annotate_market(mkt: dict, timeline: list[dict], news: list[dict], sources: dict) -> dict:
+def annotate_market(mkt: dict, timeline: list[dict], news: list[dict], sources: dict,
+                    thin: int | None = None) -> dict:
+    """`thin` overrides THIN_CONTRACTS for a case whose books trade in big
+    lots (case.yaml `thin_contracts`), where one order moves a price as far as
+    20 contracts do elsewhere."""
+    thin = thin or THIN_CONTRACTS
     daily = series(mkt.get("daily") or mkt.get("candles_daily") or [])
     hourly = series(mkt.get("hourly") or mkt.get("candles_hourly") or [])
-    dm = explain(moves(daily, 0.08), timeline, news, sources)
-    hm = explain(moves(hourly, 0.06, z=3.0), timeline, news, sources, hourly=True)
+    dm = explain(moves(daily, 0.08), timeline, news, sources, thin=thin)
+    hm = explain(moves(hourly, 0.06, z=3.0), timeline, news, sources, hourly=True, thin=thin)
     return {"daily": daily, "hourly": hourly, "daily_moves": dm, "hourly_moves": hm,
             "unexplained": [m for m in dm + hm if m["status"] == "UNEXPLAINED"]}

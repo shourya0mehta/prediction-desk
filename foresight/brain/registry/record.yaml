@@ -2,6 +2,14 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-34
+    date: 2026-11-28
+    who: Claude
+    title: Leadership races are read member by member against the "backs" contracts
+    status: in-force
+    decision: "A case file may carry a `whip` section: the candidates, each with its Kalshi event, and every voting member's public stance with a quote, date and source. The build joins each member to each candidate's 'backs' contract by name, adds the prices up into the number of public backers the market expects, counts members on record who have no contract, and flags a price far from the record (on record for him but under 75c; on record against him but over 15c; silent but 85c or more). The case page shows the table in place of the ladder chart."
+    why: "Kalshi lists 83 contracts on which senators will publicly back Schumer or Van Hollen. Each is a bet on disclosure, not on the vote: the ballot is secret, and a senator who never says how they voted resolves NO. Only a member-by-member read against the record shows which prices carry news and which records are stale. On Nov 28 it caught our own stale entry: Warner's 95c 'backs Schumer' looked like an outlier against Drop Site's list until his Nov 25 statement turned up."
+    alternatives: "One chart of all 83 prices (hides who is who); a model of each senator's vote (the contracts pay on public statements, not votes)."
   - id: D-33
     date: 2026-11-28
     who: Claude

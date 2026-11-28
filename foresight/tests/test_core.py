@@ -418,3 +418,39 @@ def test_date_ladder_reads_when_from_before_rungs():
     assert rows["Jan 1 to Apr 1, 2027"]["low"] == 0.16 and rows["Jan 1 to Apr 1, 2027"]["high"] == 0.25
     assert rows["Not before Jul 1, 2027"]["p"] == 0.62 and rows["Not before Jul 1, 2027"]["low"] == 0.58
     assert abs(sum(r["p"] for r in out[0]["rows"]) - 1) < 1e-9
+
+
+def test_whip_table_joins_record_and_flags_gaps():
+    from foresight.analysis.build import whip_table
+
+    spec = {"whip": {"candidates": [{"name": "Schumer", "event": "S"}, {"name": "Van Hollen", "event": "V"}],
+                     "members": [{"name": "Mark Warner", "stance": "Uncommitted"},
+                                 {"name": "Elissa Slotkin", "stance": "Van Hollen"},
+                                 {"name": "Tammy Baldwin", "stance": "Schumer"},
+                                 {"name": "Juliana Stratton", "stance": "Won't back Schumer"},
+                                 {"name": "Mark Kelly", "stance": "Schumer"}],
+                     "caucus_size": 55, "needed": 28}}
+
+    def mk(ev, nm, mid):
+        return {"event": ev, "subtitle": nm, "ticker": f"{ev}-{nm[:3]}", "bid": mid - 0.02, "ask": mid + 0.02, "mid": mid}
+    ms = [mk("S", "Mark Warner", 0.95), mk("V", "Mark Warner", 0.03), mk("S", "Elissa Slotkin", 0.30),
+          mk("V", "Elissa Slotkin", 0.93), mk("S", "Juliana Stratton", 0.04), mk("V", "Juliana Stratton", 0.81),
+          mk("S", "Mark Kelly", 0.60), mk("S", "tim kaine", 0.43)]
+    w = whip_table(spec, ms)
+    by = {r["name"]: r for r in w["rows"]}
+    assert by["Mark Warner"]["flags"] == ["No public backing of Schumer found, yet 'backs Schumer' trades 95c"]
+    assert by["Elissa Slotkin"]["flags"] == ["On record for Van Hollen, yet 'backs Schumer' trades 30c"]
+    assert by["Mark Kelly"]["flags"] == ["On record for Schumer, yet 'backs Schumer' trades 60c"]
+    assert by["Juliana Stratton"]["flags"] == []          # won't back Schumer, 81c to back Van Hollen: consistent
+    assert by["tim kaine"]["stance"] == "No public position found" and by["tim kaine"]["flags"] == []
+    assert by["Tammy Baldwin"]["prices"] == {"Schumer": None, "Van Hollen": None}
+    assert w["implied"] == {"Schumer": 2.3, "Van Hollen": 1.8}
+    assert w["unlisted"] == {"Schumer": 1, "Van Hollen": 0} and w["listed"] == {"Schumer": 5, "Van Hollen": 3}
+    assert w["totals"]["Schumer"] == 2 and w["needed"] == 28
+    assert whip_table({}, ms) is None
+
+
+def test_case_thin_threshold_overrides_default():
+    mv = [{"ts": 1764300000, "delta": 0.12, "volume": 200, "from": 0.40, "to": 0.52}]
+    assert annotate.explain(mv, [], [], {})[0]["status"] == "UNEXPLAINED"
+    assert annotate.explain(mv, [], [], {}, thin=250)[0]["status"] == "thin"

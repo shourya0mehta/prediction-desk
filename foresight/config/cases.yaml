@@ -120,3 +120,17 @@ cases:
     gdelt_query: '("ACA subsidies" OR "premium tax credits")'
     social_queries: ["ACA subsidies"]
     match_terms: ["premium tax credit", "aca", "obamacare"]
+
+  - id: dem-leader
+    depth: watch
+    title: Senate Democratic leader race
+    short: Dem leader race
+    kind: leadership
+    # One contract per senator for each candidate ("publicly backs"), plus a
+    # separate Colom endorsement market with stricter rules (before the vote).
+    kalshi_series: [KXSCHUMERBACKERS, KXVANHOLLENBACKERS, KXCOLOMSCHUMER]
+    polymarket_search: ["Senate Democratic leader", "Schumer Van Hollen"]
+    news_queries: ['Van Hollen Schumer leader', 'Senate Democratic leader vote', 'backs Van Hollen for leader', 'Schumer leadership endorsement']
+    gdelt_query: '"Van Hollen" Schumer leader'
+    social_queries: ["Van Hollen Schumer", "Senate Democratic leader"]
+    match_terms: ["van hollen", "democratic leader", "leadership race", "leadership election", "leader race", "leadership vote"]

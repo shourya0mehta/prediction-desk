@@ -1,0 +1,45 @@
+# Annotated timeline for Kalshi's Senate Democratic leader markets
+# (KXSCHUMERBACKERS, KXVANHOLLENBACKERS: does each senator publicly back the
+# candidate when the caucus votes, or say by the end of the next day that they
+# voted for him). Each entry explains price moves or is a structural event.
+# `dir` is the direction the event should push YES prices of the contracts it
+# names; most days moved contracts both ways, so they are "mixed". `link`:
+# "reported" (a source ties them, or a structural fact), "inferred" (our
+# reading of timing), "unverified" (secondhand). Dates are Eastern days
+# (D-26). Prices are from Kalshi's candles read on Nov 28. Researched Nov 28,
+# 2026.
+events:
+  - {date: "2026-11-04", dir: down, title: "Senators-elect Adam Hamilton and Juliana Stratton say they won't back Schumer", detail: "Before any contract opened.", link: reported, src: [DS]}
+  - {date: "2026-11-09", dir: up, title: "Brian Schatz, Sherrod Brown and Richard Blumenthal back Schumer", detail: "Before any contract opened; Blumenthal clarified his backing on Nov 11.", link: reported, src: [DS]}
+  - {date: "2026-11-10", dir: mixed, title: "Bernie Sanders and Elissa Slotkin say they won't support Schumer; Mark Warner deflects", detail: "Warner, asked whether he backs Schumer: 'Nobody else is running at this point that I'm aware of.'", link: reported, src: [INQ, WSET]}
+  - {date: "2026-11-11", dir: up, title: "Kalshi opens its first 14 'backs Schumer' contracts; Ruben Gallego backs Schumer", detail: "Gallego on KJZZ: 'you give him another contract.' Blumenthal's contract jumped from 27c to 93c on 11 contracts as his backing was confirmed.", link: inferred, src: [K1, DS]}
+  - {date: "2026-11-12", dir: mixed, title: "Van Hollen challenges Schumer, who says he has the votes", detail: "The same day Catherine Cortez Masto, Angus King, Tammy Baldwin, Jack Reed and Jacky Rosen backed Schumer, and Abdul El-Sayed and Bernie Sanders backed Van Hollen. El-Sayed's 'backs Schumer' contract fell from 35c to 5c on about 2,000 contracts; Gallego's rose from 60c to 85c and Fetterman's from 70c to 89c.", link: reported, src: [INQ, DS]}
+  - {date: "2026-11-13", dir: mixed, title: "Kalshi opens 19 more Schumer contracts and 31 Van Hollen contracts; Flanagan and Merkley back Van Hollen, Kelly backs Schumer", detail: "New contracts swing widely in their first days while traders find a price: most of the 8c-plus moves on Nov 13-15 came in contracts listed on Nov 11 or 13. The Daily Signal also listed Annie Andrews, Adam Hamilton and Troy Jackson as not backing Schumer; Andrews's 'backs Van Hollen' contract rose to 84c, then fell back to 21c on Nov 14 (AP had her uncommitted).", link: inferred, src: [K2, DS, DSIG, GLB]}
+  - {date: "2026-11-14", dir: mixed, title: "Prices in the 50 contracts listed on Nov 11 and 13 are still settling", detail: "No news found that day; the biggest swings (Peltola's 'backs Schumer' up from 38c to 88c, Andrews's 'backs Van Hollen' down from 62c to 21c, Murphy's 'backs Schumer' down 25c) came in contracts two days old.", link: inferred, src: [K1, K2]}
+  - {date: "2026-11-15", dir: mixed, title: "Van Hollen disputes Schumer's claim to have the votes; Politico reports talk of an earlier vote", detail: "On ABC he said Schumer's team had 'put out a lot of misinformation.' Senators had discussed voting before Thanksgiving, which Van Hollen called a sign of weakness; it did not happen.", link: reported, src: [POL]}
+  - {date: "2026-11-16", dir: mixed, title: "AP: Hirono backs Schumer; Hickenlooper flips an imaginary coin; Warren and Slotkin decline to say", link: reported, src: [GLB]}
+  - {date: "2026-11-17", dir: neutral, title: "AP count: about 15 of the 55 back Schumer in public and four back Van Hollen; everyone else is quiet", link: reported, src: [GLB]}
+  - {date: "2026-11-18", dir: neutral, title: "House Democrats nominate Hakeem Jeffries for speaker 251-11 by secret ballot", link: reported, src: [DS]}
+  - {date: "2026-11-19", dir: up, title: "Politico: Slotkin will support Van Hollen", detail: "Her 'backs Van Hollen' contract rose from 62c to 96c on about 2,500 contracts. Secondhand: reported by Politico's Burgess Everett, per Drop Site and The New Republic.", link: reported, src: [NR1, DS]}
+  - {date: "2026-11-20", dir: neutral, title: "Kalshi adds 5 Schumer and 8 Van Hollen contracts", link: reported, src: [K1, K2]}
+  - {date: "2026-11-22", dir: mixed, title: "Van Hollen claims support from 'north of 15' senators; Cory Booker declines to endorse either", detail: "Warren's 'backs Van Hollen' contract jumped from 49c to 84c within an hour on about 460 contracts.", link: inferred, src: [NW, DS]}
+  - {date: "2026-11-25", dir: mixed, title: "Troy Jackson backs Van Hollen and Mark Warner backs Schumer; The New Republic counts 30 still uncommitted", detail: "Jackson: 'I'll be voting for Sen. Van Hollen.' Warner, as quoted in a Blue Virginia headline, said Schumer 'has earned my vote' (secondhand; the Washington Post's tally story ran the same day). Warner's 'backs Schumer' contract rose from 78c to 99c on about 1,400 contracts and Jackson's 'backs Van Hollen' from 76c to 97c. On Thanksgiving Day, contracts on uncommitted senators slid: Hassan's 'backs Schumer' from 73c to 46c, Kim's from 55c to 32c, Luján's from 63c to 47c and Bennet's from 59c to 44c.", link: inferred, src: [HILL, BV, WP, NR2]}
+upcoming:
+  - {date: "2026-12-01", what: "The caucus votes, behind closed doors and by secret ballot (reported date)", src: [GLB]}
+  - {date: "2026-12-02", what: "Last day for a senator to say how they voted; unmet contracts resolve NO after it"}
+  - {date: "2027-01-03", what: "The 120th Congress convenes"}
+sources:
+  K1: {outlet: "Kalshi", title: "Which senators will back Schumer for Senate Democratic leader?", date: "2026-11-11", url: "https://kalshi.com/markets/kxschumerbackers"}
+  K2: {outlet: "Kalshi", title: "Which senators will back Van Hollen for Senate Democratic leader?", date: "2026-11-13", url: "https://kalshi.com/markets/kxvanhollenbackers"}
+  DS: {outlet: "Drop Site News", title: "Schumer vs Van Hollen whip count (statements through Nov 25)", date: "2026-11-25", url: "https://whipcount.dropsitenews.com/"}
+  INQ: {outlet: "AP via the Philadelphia Inquirer", title: "Van Hollen challenges Schumer for Senate Democratic leader", date: "2026-11-13", url: "https://www.inquirer.com/politics/nation/chris-van-hollen-senate-schumer-challenge-20261113.html"}
+  WSET: {outlet: "WSET", title: "Mark Warner shares thoughts on future of Democratic Senate leadership", date: "2026-11-10", url: "https://wset.com/news/local/mark-warner-shares-thoughts-on-future-of-democratic-senate-leadership-novembr-2026"}
+  DSIG: {outlet: "Daily Signal", title: "Schumer challenged for Senate majority leader", date: "2026-11-13", url: "https://www.dailysignal.com/?p=262230"}
+  POL: {outlet: "Politico via Yahoo", title: "Van Hollen disputes Schumer's claim that he has the votes to stay leader", date: "2026-11-15", url: "https://www.yahoo.com/news/politics/articles/van-hollen-disputes-schumer-claim-170044910.html"}
+  GLB: {outlet: "AP via the Boston Globe", title: "Van Hollen's bid to replace Schumer is putting pressure on Democrats to take sides", date: "2026-11-17", url: "https://www.bostonglobe.com/2026/11/17/nation/van-hollen-schumer-democrats-senate-leader/"}
+  NR1: {outlet: "The New Republic", title: "Full list of senators who back Chris Van Hollen over Chuck Schumer", date: "2026-11-13", url: "https://newrepublic.com/post/217991/full-list-senators-back-chris-van-hollen-leader"}
+  NR2: {outlet: "The New Republic", title: "Warren and the senators still uncommitted", date: "2026-11-25", url: "https://newrepublic.com/post/218358/schumer-van-hollen-warren-uncommitted"}
+  NW: {outlet: "Newsweek", title: "Chuck Schumer's approval rating compared to Trump amid Van Hollen challenge", url: "https://www.newsweek.com/chuck-schumers-approval-rating-compared-to-trump-amid-van-hollen-challenge-12774897"}
+  HILL: {outlet: "The Hill", title: "Sen.-elect Troy Jackson backs Chris Van Hollen over Chuck Schumer for Senate leader", date: "2026-11-25", url: "https://thehill.com/homenews/senate/6243237-troy-jackson-chris-van-hollen-support-senate-leadership-race/amp"}
+  BV: {outlet: "Blue Virginia (headline only; the page blocks automated reading)", title: "Sen. Mark Warner: Schumer \"has earned my vote\"", url: "https://bluevirginia.us/2026/11/sen-mark-warner-nobody-worked-harder-than-chuck-schumer-to-secure-this-historic-majority-and-he-has-earned-my-vote-to-serve-another-two-years-as-leader/"}
+  WP: {outlet: "Washington Post (headline only; the page did not load)", title: "Schumer, Van Hollen add to tallies of supporters for majority leader", date: "2026-11-25", url: "https://www.washingtonpost.com/politics/2026/11/25/maine-sen-elect-troy-jackson-endorses-chris-van-hollen-senate-leader/"}
