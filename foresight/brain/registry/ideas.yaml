@@ -1,0 +1,111 @@
+# Idea ledger: every idea for the engine and what became of it. Check here
+# before proposing anything. status: live | building | candidate | waiting |
+# parked | rejected | blocked. from: who raised it.
+order: [live, building, candidate, waiting, blocked, parked, rejected]
+words:
+  live: Live
+  building: Building
+  candidate: Next up
+  waiting: Waiting on a person
+  blocked: Blocked
+  parked: Parked
+  rejected: Decided no
+ideas:
+  - {id: I-01, title: Cross-venue odds side by side, status: live, from: Shourya, area: market,
+     verdict: Kalshi, Polymarket, Manifold and PredictIt per case.,
+     evidence: "Manifold's BAAJA market (72%, 45 traders) is the only other venue on the permitting bill."}
+  - {id: I-02, title: Explain every big price move, status: live, from: Shourya, area: market,
+     verdict: Timeline, then headlines, else flagged unexplained.,
+     next: "Add the hourly tape so a move can be timed to the minute against a headline."}
+  - {id: I-03, title: Member-level whip board, status: live, from: Shourya, area: model,
+     verdict: Five tiers from solid yes to solid no for every seated member.}
+  - {id: I-04, title: What could sway each member, status: building, from: Shourya, area: model,
+     verdict: Terms and evidence shown; statements tracker still to build.,
+     next: I-31}
+  - {id: I-05, title: Correlated vote simulator, status: live, from: Shourya, area: model,
+     verdict: "20,000 runs with bloc, news and absence shocks; leadership whip count decides when a vote is called."}
+  - {id: I-06, title: Simulator knobs in the app, status: live, from: Claude, area: app,
+     verdict: Every assumption can be changed and the whole chain re-runs in the browser.}
+  - {id: I-07, title: X sentiment, status: blocked, from: Shourya, area: signals,
+     verdict: X has no free API; scraping is against its terms.,
+     next: "Options: a paid X API key held as a GitHub secret, or a curated account list read through another service. Decision is Shourya's (Q-04)."}
+  - {id: I-08, title: Leak and whip-count tagging of headlines, status: candidate, from: Claude, area: signals,
+     verdict: "Tag stories with 'sources say', 'whip count', 'privately', 'Rules Committee' and named pivotal members, and alert when one lands without a price move.",
+     evidence: "The literature finds prices move first on insider knowledge and late on public procedure; procedure stories are the edge."}
+  - {id: I-09, title: Base rates for similar bills, status: building, from: Shourya, area: history,
+     verdict: The history lab measures how comparable Kalshi markets resolved.}
+  - {id: I-10, title: Time-of-year effects, status: candidate, from: Shourya, area: history,
+     verdict: "Measure December crunch, August recess and election-year effects on passage timing and attendance from Kalshi history and roll calls."}
+  - {id: I-11, title: Re-election incentives, status: live, from: Shourya, area: model,
+     verdict: "Members who lost, retired or ran for other office get higher absence priors and a drift toward the middle on passage.",
+     next: "Add primary-threat exposure for 2028 once filing deadlines approach."}
+  - {id: I-12, title: The seated House and its margin, status: live, from: Shourya, area: model,
+     verdict: "Only seated members count; vacancies change the majority needed."}
+  - {id: I-13, title: Follow winning Polymarket wallets, status: live, from: Shourya, area: whales,
+     verdict: Leaderboard plus 38 tracked wallets and where they agree.}
+  - {id: I-14, title: Money surge detection, status: live, from: Shourya, area: whales,
+     verdict: Big trades and surges against the market's normal pace on Kalshi and Polymarket.}
+  - {id: I-15, title: Did the money move before or after the news, status: live, from: Claude, area: whales,
+     verdict: Money before news suggests someone knew; money after news is the crowd catching up.}
+  - {id: I-16, title: Scheduled AI analyst, status: building, from: Shourya, area: analyst,
+     verdict: "A Claude session on a schedule re-reads the data, writes what changed, updates the ledger and republishes the app."}
+  - {id: I-17, title: Ask the analyst inside the app, status: live, from: Claude, area: analyst,
+     verdict: Answers with the case data and can run the simulator.}
+  - {id: I-18, title: Pundit scorecard 2023 to 2026, status: building, from: Shourya, area: pundits,
+     verdict: Seeded with 31 scored calls; growing.,
+     flag: "Thin sample. Two research budgets ran out during the seed pull."}
+  - {id: I-19, title: Pundit weight in the fair value, status: parked, from: Claude, area: pundits,
+     verdict: Zero weight until a pundit has 50 resolved calls (Tetlock's guidance).}
+  - {id: I-20, title: Scout all open policy markets, status: live, from: Shourya, area: scout,
+     verdict: Every open Kalshi policy market scanned each pass.}
+  - {id: I-21, title: Deadline-ladder contradictions, status: live, from: Claude, area: scout,
+     verdict: "An earlier deadline priced above a later one is a locked edge before fees; the scout prices it after fees."}
+  - {id: I-22, title: Full Kalshi policy history, status: building, from: Shourya, area: history,
+     verdict: "3,182 settled events being pulled with price paths."}
+  - {id: I-23, title: When the crowd is right or wrong, status: building, from: Shourya, area: history,
+     verdict: Calibration by price band and days to close; favorite-longshot bias measured on policy markets.}
+  - {id: I-24, title: Catalog of recurring shocks, status: building, from: Shourya, area: history,
+     verdict: "Rule failures, surprise schedule changes, shutdown cliffs, court rulings: size and speed of the jump."}
+  - {id: I-25, title: Consistent Kalshi whales, status: rejected, from: Shourya, area: whales,
+     verdict: Kalshi's trade tape carries no account identity.,
+     evidence: "Kalshi API trades have ticker, side, count and time only.",
+     next: "Proxy: cluster unusually large Kalshi trades by size and timing; follow named winners on Polymarket instead."}
+  - {id: I-26, title: Literature review, status: building, from: Shourya, area: research,
+     verdict: Prediction-market accuracy and biases, legislative modeling, whip counts, polling and political-risk practice.}
+  - {id: I-27, title: Oddpool-style consensus view, status: building, from: Shourya, area: market,
+     verdict: Cross-venue view built in; Oddpool's data is not public.}
+  - {id: I-28, title: Post-mortem scoring of every call, status: candidate, from: Claude, area: process,
+     verdict: "Brier score of fair value and market at T-7 and T-1 after each resolution; ledger lines marked helped or hurt.",
+     next: "First post-mortem after the permitting bill resolves."}
+  - {id: I-29, title: Automatic re-run triggers, status: candidate, from: Claude, area: analyst,
+     verdict: "Rules Committee posts, schedule changes, an 8c move or a surge without news wake the analyst."}
+  - {id: I-30, title: Phone alerts, status: waiting, from: Claude, area: analyst,
+     verdict: Needs a channel Shourya wants (Q-03).}
+  - {id: I-31, title: Statements tracker for pivotal members, status: candidate, from: Claude, area: signals,
+     verdict: "Press releases and posts of the 40 members nearest 50%, tagged for or against."}
+  - {id: I-32, title: Senate model, status: candidate, from: Claude, area: model,
+     verdict: "Cloture math, holds and time agreements for bills still in the Senate."}
+  - {id: I-33, title: Riding a must-pass vehicle, status: building, from: Claude, area: model,
+     verdict: The timing model treats a funding or defense bill as a competing path; vehicle odds are a judgment for now.}
+  - {id: I-34, title: Maker-first execution notes, status: live, from: literature, area: process,
+     verdict: "Takers lose far more than makers on Kalshi (about -31% vs -10%); prefer resting orders."}
+  - {id: I-35, title: Position sizing, status: rejected, from: Claude, area: process,
+     verdict: Personalized sizing is advice; Shourya sizes their own positions.}
+  - {id: I-36, title: Automatic trading, status: rejected, from: Claude, area: process,
+     verdict: The engine holds no trading credentials by design; every trade is placed by hand.}
+  - {id: I-37, title: Calibrated market price, status: building, from: literature, area: history,
+     verdict: Correct the raw price for the bias measured in the history lab before blending.}
+  - {id: I-38, title: District pressure, status: candidate, from: Claude, area: model,
+     verdict: "Utility rate hikes, data-center growth and transmission projects by district as a swing term for energy bills."}
+  - {id: I-39, title: Lobbying and donor signal, status: candidate, from: Claude, area: signals,
+     verdict: "Lobbying registrations and spending on the bill (LDA filings) as a sign of who is still fighting."}
+  - {id: I-40, title: Public polling on the issue, status: candidate, from: Shourya, area: signals,
+     verdict: Issue polls matter little for procedural votes but can move swing-district members.}
+  - {id: I-41, title: Catalyst calendar, status: live, from: Claude, area: process,
+     verdict: Each case's timeline carries scheduled decisions; the board shows the next one.}
+  - {id: I-42, title: Member model for other cases, status: candidate, from: Claude, area: model,
+     verdict: "The Dec 11 funding deadline and the NDAA are next; both are House votes with the same machinery."}
+  - {id: I-43, title: Which judgments helped, status: candidate, from: Claude, area: process,
+     verdict: Score each ledger line after resolution so judgment earns or loses weight.}
+  - {id: I-44, title: Kalshi rulebook watcher, status: candidate, from: Claude, area: market,
+     verdict: Flag when a market's rules or settlement source change.}

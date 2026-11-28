@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cloakroom</title>
+<title>Cloakroom foresight desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Merriweather:wght@700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1603,7 +1603,7 @@ function viewProtocol(app) {
     h('h2', {}, 'Execution notes (method, not advice)'),
     h('ul', { class: 'prose small' }, h('li', {}, 'Kalshi takers lose far more than makers in the literature (about −31% vs −10% average returns): resting limit orders beat paying the spread.'), h('li', {}, 'Long shots are systematically overpriced; never pay taker fees on them.'), h('li', {}, 'Do not fade unexplained moves in contracts where a few people know the answer first.'), h('li', {}, 'Deadline standoffs are hazards: model the odds week by week, not the market\'s first guess of how long they last.')));
 }
-const LINKS = { brain: '', review: '', repo: 'https://github.com/shourya0mehta/prediction-desk/tree/foresight/foresight' };
+const LINKS = { brain: 'https://claude.ai/artifact/USx5Mswsr7ty9sPYuTEips', review: '', repo: 'https://github.com/shourya0mehta/prediction-desk/tree/foresight/foresight' };
 function viewResearch(app) {
   const rules = [
     ['Political markets are under-confident', 'Push prices away from 50%: log-odds × 1.2 inside 30 days, 1.3 to 100 days, 1.4 beyond (Page & Clemen 2013; recent Kalshi and Polymarket studies). Replaced by the history lab table as it fills.'],
@@ -1699,6 +1699,9 @@ async function initSample() {
   const prim = STATE.index && (STATE.index.cases.find(c => c.depth === 'full') || STATE.index.cases[0]);
   if (prim) { const a = document.querySelector('nav.main a[data-r="case-baaja"]'); if (a) { a.dataset.r = 'case-' + prim.id; a.href = '#case-' + prim.id; a.textContent = prim.short || 'Lead case'; } }
   if (STATE.index && STATE.index.links) Object.assign(LINKS, Object.fromEntries(Object.entries(STATE.index.links).filter(([, v]) => safeUrl(v))));
+  const foot = document.getElementById('foot');
+  const fl = [['Brain map', LINKS.brain], ['Literature review', LINKS.review], ['Code on GitHub', LINKS.repo]].filter(([, u]) => safeUrl(u));
+  if (foot && fl.length) { const row = h('div', { style: 'margin-top:6px' }); fl.forEach(([t, u], i) => { if (i) row.append(' · '); row.append(ext(u, t)); }); foot.append(row); }
   await route();
   setTimeout(initSample, 0);
 })();

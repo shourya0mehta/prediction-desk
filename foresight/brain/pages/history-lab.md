@@ -1,0 +1,25 @@
+# History lab
+
+Questions it answers, from every settled Kalshi policy market since 2021:
+
+1. Calibration: when a policy market traded at 60c with a week left, how often
+   did it resolve yes? By price band and days to close.
+2. Favorite-longshot bias on policy markets specifically.
+3. Deadline decay: how "by date" markets fade as the date approaches without
+   action.
+4. Jumps: the largest daily moves, how fast they happened, and what kind of
+   event caused them (rule failure, schedule change, court ruling, leak).
+5. When the crowd was wrong: markets at 80c or more that resolved no, and the
+   reverse.
+6. Timing: how long policy markets in each category stayed open, and when
+   their volume arrived.
+
+## Status
+
+The first pull covers 3,182 settled events in policy categories. Kalshi serves
+markets that closed before the API's historical cutoff (Sep 28, 2026) from its
+historical endpoints, so the pull uses both. Results feed the calibrated market
+price in the fair value only after test T-02 (record) passes.
+
+Kalshi trades carry no account identity, so "consistent winners" are tracked
+on Polymarket (whales page), not here.

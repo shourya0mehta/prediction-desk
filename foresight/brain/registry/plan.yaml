@@ -1,0 +1,61 @@
+# Dates ahead, the roadmap and the edge thesis.
+ahead:
+  - {date: 2026-11-30, what: "Rules Committee meets at 4 PM ET on the Senate amendment to H.R. 2347 (the permitting bill).", needs: "Check whether a rule is reported and which amendments it allows."}
+  - {date: 2026-12-01, what: "Week of Nov 30: the permitting bill is on the House floor schedule. Rule vote, then passage, likely midweek."}
+  - {date: 2026-12-04, what: "Last House day before Kalshi's 'Before Dec 5' deadline for the permitting bill."}
+  - {date: 2026-12-11, what: "Government funding runs out at midnight (Kalshi shutdown market). Must-pass week: attendance high, floor time scarce."}
+  - {date: 2026-12-12, what: "Kalshi deadline: permitting bill passes Congress before Dec 12."}
+  - {date: 2026-12-20, what: "Kalshi deadline: permitting bill passes Congress before Dec 20."}
+  - {date: 2027-01-01, what: "Kalshi deadline: permitting bill becomes law before Jan 1."}
+  - {date: 2027-01-03, what: "The 119th Congress ends. Anything not passed dies and must start over in the 120th."}
+  - {date: 2027-03-01, what: "Kalshi deadline: permitting bill becomes law before Mar 1."}
+
+roadmap:
+  - phase: Tonight (Nov 28)
+    status: done
+    items:
+      - Protocol, collectors, member model, simulator, timing, back-test
+      - Cloakroom app with board, case file, scout, history lab, whales, pundits
+      - Brain map, literature review, scheduled analyst
+  - phase: Week of Nov 30
+    status: next
+    items:
+      - Watch the permitting bill's Rules Committee meeting and floor vote; the analyst re-runs on every procedural step
+      - Fold the Kalshi history pull into the history lab and switch on the calibrated market price if the test passes
+      - Leak and whip-count tagging of headlines; statements tracker for pivotal members
+      - First post-mortem as soon as the permitting markets resolve
+  - phase: December
+    status: planned
+    items:
+      - Member-level model for the Dec 11 funding deadline and the NDAA
+      - Senate model for bills still in the Senate
+      - Alerts to the channel Shourya picks
+      - Pundit scorecard past 150 calls
+  - phase: January 2027 onward
+    status: planned
+    items:
+      - New roster and rules for the 120th Congress; re-run every back-test
+      - Any bill on Kalshi gets a case file in an hour (template, stances, analogs)
+      - Model weight earned from the post-mortem record, never assumed
+
+edge:
+  - title: Read procedure faster than the market
+    body: "Rules Committee notices, the floor schedule XML and whip reports are public but read late. The engine parses them every pass and turns each into a number."
+  - title: Count votes like a whip, not like a pundit
+    body: "Policy markets price the headline. Lame-duck votes are decided by who shows up and who defects, member by member. The whip board is built for that."
+  - title: Price time, not just the outcome
+    body: "Deadline ladders decay week by week. A bill that will pass in January is a NO for December. Timing is modeled as a hazard per week."
+  - title: Start from the market and explain every gap
+    body: "The market is the prior. A gap only counts when the five gates pass and the ledger says why the market is wrong."
+  - title: Trade like a maker
+    body: "Takers lose far more than makers on Kalshi, and long shots are overpriced. The protocol's execution notes say how to avoid paying for both."
+  - title: Read the money, not the noise
+    body: "Money that moves before the news may know something; money after the news is the crowd catching up. Several winning wallets agreeing beats one big one."
+  - title: Keep score on everything
+    body: "Every fair value, every ledger line and every pundit is scored after resolution. Weight is earned from the record, never assumed."
+  - title: Write judgment down with an expiry
+    body: "Feel enters as a ledger line with evidence and a date it lapses, so it can be scored and cannot hide in a fudge factor."
+  - title: Specialize where you know more
+    body: "Shourya's edge is political knowledge. The engine handles the arithmetic so that knowledge goes where it matters: pivotal members, leadership intent, leaks."
+  - title: Respect liquidity
+    body: "A thin book makes most edges illusory. Depth and spread are gates, not afterthoughts."
