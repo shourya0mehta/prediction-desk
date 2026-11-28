@@ -291,3 +291,15 @@ def test_coming_up_adds_kalshi_closes_by_eastern_date_without_duplicates():
         ("2026-12-04", "Kalshi contract closes: Before Dec 5, 2026 (11:59 PM ET)"),
         ("2026-12-12", "Kalshi checks for a shutdown at 10:00 AM ET"),
     ]
+
+
+def test_thin_moves_are_labeled_thin_not_unexplained():
+    from foresight.analysis.annotate import explain
+
+    ts = 1794866400  # an hourly candle ending Nov 16, 2026, 1 PM ET
+    mv = [{"ts": ts, "date": "2026-11-16", "day": "2026-11-16", "from": 0.5, "to": 0.23, "delta": -0.27, "volume": 5},
+          {"ts": ts + 3600, "date": "2026-11-16", "day": "2026-11-16", "from": 0.23, "to": 0.5, "delta": 0.27, "volume": 400}]
+    out = explain(mv, [], [], {}, hourly=True)
+    assert [m["status"] for m in out] == ["thin", "UNEXPLAINED"]
+    ev = [{"date": "2026-11-16", "dir": "down", "title": "news"}]
+    assert explain(mv[:1], ev, [], {}, hourly=True)[0]["status"] == "explained"

@@ -8,9 +8,9 @@
 # flags any big move with no entry as UNEXPLAINED for the analyst.
 # Researched Nov 28, 2026. Moves still flagged on purpose: the Dec 1 contract's
 # +10c on Sep 23 (85 contracts) and -9c on Sep 29 (the day before the Senate
-# left), the Dec 15 contract's Oct 21-22 swing (15 contracts in all), and a
-# 3 AM Sunday sweep up the whole ladder on Nov 22 (about 280 contracts on
-# Dec 15) with no news found.
+# left), and a 3 AM Sunday sweep up the whole ladder on Nov 22 (about 280
+# contracts on Dec 15) with no news found. The Dec 15 contract's Oct 21-22
+# swing (15 contracts in all) now shows as thin trading (D-28).
 events:
   - {date: "2026-06-04", dir: neutral, title: "House Armed Services approves H.R. 8800, 44-12", link: reported, src: [CG1]}
   - {date: "2026-06-15", dir: neutral, title: "Senate Armed Services reports S. 4784", detail: "S. Rept. 119-127; the House committee report (H. Rept. 119-698) was filed the same day.", link: reported, src: [CG2, CG1]}

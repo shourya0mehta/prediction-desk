@@ -123,6 +123,10 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
   Eastern day its candle covered (`day`), and an event on that day or the
   evening before can explain it; date new timeline events by when the news
   broke in Eastern time, never by a candle's UTC stamp.
+- A big move on fewer than 20 contracts with no event that day is labeled
+  `thin` (D-28), not unexplained: one order in an empty book. Don't research
+  or alert on thin moves; do look at them if several in a row point the same
+  way.
 
 ## 3. Explain
 

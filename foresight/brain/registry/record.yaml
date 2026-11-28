@@ -2,6 +2,14 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-28
+    date: 2026-11-28
+    who: Claude
+    title: Big moves on fewer than 20 contracts are labeled thin, not unexplained
+    status: in-force
+    decision: "When a daily or hourly move clears the size threshold but fewer than 20 contracts traded in that candle and no timeline event matches, the annotator labels it 'thin' instead of looking for a headline or flagging it UNEXPLAINED. The app shows it with a neutral 'Thin trading' badge and a hollow dashed marker; it stays out of the analyst's unexplained list. A thin move that matches an event is still 'explained'."
+    why: "The 11:38 UTC rebuild on Nov 28 added two 'unexplained' hourly moves on the ratepayer contract: 50c to 23c on 17.5 contracts, then back to 54c on none. That is a quote moving in an empty book, and treating it as a possible leak sends the analyst chasing nothing. The same rule takes the NDAA Dec 15 contract's Oct 21-22 swing (15 contracts in all) off the unexplained list."
+    alternatives: "Raise the move threshold for thin markets (would also hide real moves on real volume); weight moves by volume in the threshold (harder to explain on the page)."
   - id: D-27
     date: 2026-11-28
     who: Claude

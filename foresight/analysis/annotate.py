@@ -5,8 +5,10 @@ sources) and the collected news. For each daily (and recent hourly) move
 larger than the threshold we look for, in order:
 
   1. a timeline event on the move's day or the day before -> "explained"
-  2. a matching news headline within 24 h before the move   -> "possible"
-  3. nothing                                                 -> "UNEXPLAINED"
+  2. fewer than THIN_CONTRACTS contracts traded in the candle -> "thin"
+     (a quote moving in an empty book, not information)
+  3. a matching news headline within 24 h before the move   -> "possible"
+  4. nothing                                                 -> "UNEXPLAINED"
 
 Days are Eastern, like the timeline's dates. Kalshi's daily candles end at
 midnight ET, so a candle stamped 05:00 UTC on Nov 8 covers Nov 7 (ET); each
@@ -64,6 +66,12 @@ def series(candles: list[list], max_spread: float = 0.20) -> list[dict]:
     return pts
 
 
+# A move on fewer contracts than this, with no event that day, is labeled
+# "thin" rather than unexplained (D-28): in an empty book one order or a
+# pulled quote moves the mid 20-30c with nothing to explain.
+THIN_CONTRACTS = 20
+
+
 def moves(pts: list[dict], min_move: float = 0.08, z: float = 2.5) -> list[dict]:
     if len(pts) < 3:
         return []
@@ -100,6 +108,9 @@ def explain(mv: list[dict], timeline: list[dict], news: list[dict], sources: dic
             rec["status"] = "explained" if same_dir else "explained (direction unclear)"
             rec["why"] = [{"title": e["title"], "detail": e.get("detail"), "link": e.get("link"),
                            "sources": [{"id": s, **(sources.get(s) or {})} for s in e.get("src", [])]} for e in pick]
+        elif (m.get("volume") or 0) < THIN_CONTRACTS:
+            rec["status"] = "thin"
+            rec["why"] = []
         else:
             lo, hi = m["ts"] - (86400 if not hourly else 3 * 3600) - 86400, m["ts"]
             heads = [n for n in news or [] if n.get("ts") and lo <= n["ts"] <= hi]
