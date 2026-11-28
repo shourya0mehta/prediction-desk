@@ -525,9 +525,16 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
         fv["market_calibrated"] = cal_for_blend
         fv["calibration_source"] = r.get("calibration_source")
         ed = blend.edges(fv["fair"], r.get("bid"), r.get("ask"), cfg["fees"]["kalshi_taker"])
-        fv_rows.append({"ticker": r["ticker"], "subtitle": r.get("subtitle"), "title": r.get("title"),
-                        "bid": r.get("bid"), "ask": r.get("ask"), **fv, **ed,
-                        "waterfall": waterfall(mid, cal_for_blend, mp, fv, cfg)})
+        row = {"ticker": r["ticker"], "subtitle": r.get("subtitle"), "title": r.get("title"),
+               "bid": r.get("bid"), "ask": r.get("ask"), "days_left": r.get("days_left"), **fv, **ed,
+               "waterfall": waterfall(mid, cal_for_blend, mp, fv, cfg)}
+        g_ = grade(fv, bool(model_p) and (out.get("model") or {}).get("diag", {}).get("with_ideology", 0) > 400,
+                   bool(fair_ledger))
+        catalyst = any(str(k.get("date", "")) <= str(r.get("close_time") or "9999")[:10] for k in (out.get("upcoming") or [])
+                       if str(k.get("date", "")) >= _now().date().isoformat())
+        row["grade"] = g_
+        row["opportunity"] = opportunity(row, g_, r.get("book"), r.get("days_left"), catalyst)
+        fv_rows.append(row)
     out["fair"] = fv_rows
     prim = spec.get("primary_market")
     pm_row = next((x for x in rows if x["ticker"] == prim), rows[0] if rows else None)
@@ -540,6 +547,35 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
     out["headline"] = headline(out, pm_row, pm_fair)
     out["changes"] = diff_vs_prev(out, prev_bundle)
     return out
+
+
+def grade(fv: dict, model_complete: bool, explained: bool) -> str:
+    m, c = fv.get("model"), fv.get("market_calibrated")
+    if m is None or c is None:
+        return "C"
+    gap = abs(m - c)
+    if model_complete and gap <= 0.12:
+        return "A"
+    if gap <= 0.25 and (explained or model_complete):
+        return "B"
+    return "C"
+
+
+def opportunity(row: dict, grade_: str, book: dict | None, days_left: int | None, catalyst: bool) -> dict:
+    """Protocol opportunity score (0-100). A ranking aid, never a call."""
+    gap = max(row.get("yes_edge") or -1, row.get("no_edge") or -1)
+    pts_gap = 40 * max(0.0, min(1.0, gap / 0.10)) if gap > 0 else 0.0
+    pts_conf = {"A": 20, "B": 12, "C": 5}[grade_]
+    book = book or {}
+    depth = min(book.get("depth_yes_bid") or 0, book.get("depth_no_bid") or 0)
+    spread = (row.get("ask") or 0) - (row.get("bid") or 0) if row.get("ask") and row.get("bid") else 1
+    pts_liq = 15 * min(1.0, depth / 500) * (1.0 if spread <= 0.03 else max(0.0, 1 - (spread - 0.03) / 0.07))
+    pts_time = 10 if days_left is not None and days_left <= 14 else 6 if days_left is not None and days_left <= 45 else 2
+    pts_cat = 15 if catalyst else 5
+    total = round(pts_gap + pts_conf + pts_liq + pts_time + pts_cat, 1)
+    return {"score": total, "blocks": {"gap": round(pts_gap, 1), "confidence": pts_conf, "liquidity": round(pts_liq, 1),
+                                       "time": pts_time, "catalyst": pts_cat},
+            "side": "YES" if (row.get("yes_edge") or -1) >= (row.get("no_edge") or -1) else "NO", "best_gap": round(gap, 4)}
 
 
 def waterfall(mid, cal, model_p, fv, cfg) -> list[dict]:
