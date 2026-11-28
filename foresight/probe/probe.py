@@ -99,6 +99,9 @@ FINAL_VEHICLES = [(2026, 119, "s", 1071), (2025, 118, "hr", 5009), (2024, 118, "
                   (2017, 114, "s", 2943), (2016, 114, "s", 1356), (2016, 114, "hr", 1735),
                   (2015, 113, "hr", 3979), (2014, 113, "hr", 3304), (2013, 112, "hr", 4310),
                   (2012, 112, "hr", 1540), (2011, 111, "hr", 6523)]
+# The Nov 28 run read FY2017-FY2026, then the shared DEMO_KEY ran out; this
+# run reads the rest.
+FINAL_YEARS = range(2011, 2017)
 
 
 def final_texts():
@@ -106,6 +109,8 @@ def final_texts():
     from datetime import date, timedelta
     section("NDAA final vehicles: actions in the last 75 days (Congress.gov)")
     for fy, cong, t, n in FINAL_VEHICLES:
+        if fy not in FINAL_YEARS:
+            continue
         d = fx.get(f"{CONGRESS}bill/{cong}/{t}/{n}/actions", {**KEY, "limit": 250}, tries=2) or {}
         acts = d.get("actions") or []
         if not acts:
