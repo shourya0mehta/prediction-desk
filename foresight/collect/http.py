@@ -35,6 +35,12 @@ HOST_GAP = {
     "voteview.com": 0.5,
     "api.congress.gov": 2.0,
     "www.govtrack.us": 1.0,
+    "en.wikipedia.org": 1.0,
+    "api.manifold.markets": 0.5,
+    "www.predictit.org": 2.0,
+    "docs.house.gov": 1.0,
+    "rules.house.gov": 1.5,
+    "www.majorityleader.gov": 1.5,
 }
 
 

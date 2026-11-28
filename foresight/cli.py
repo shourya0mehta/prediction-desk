@@ -12,11 +12,12 @@ failed. Nothing here can trade: there are no exchange credentials anywhere.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -53,6 +54,51 @@ def read_json(rel: str, default=None):
         return json.loads(p.read_text())
     except json.JSONDecodeError:
         return default
+
+
+MENTION_RX = __import__("re").compile(r"\b(say|says|said|mention|tweet|post)\b|\bPrime Minister of Nepal\b", __import__("re").I)
+
+
+def term_hit(text: str, terms: list[str]) -> bool:
+    import re as _re
+    return any(_re.search(r"\b" + _re.escape(t) + r"\b", text or "", _re.I) for t in terms)
+
+
+CAUCUS_PAGES = {
+    "New Democrat Coalition": "New_Democrat_Coalition",
+    "Blue Dog Coalition": "Blue_Dog_Coalition",
+    "Problem Solvers Caucus": "Problem_Solvers_Caucus",
+    "Progressive Caucus": "Congressional_Progressive_Caucus",
+    "Freedom Caucus": "Freedom_Caucus",
+    "Main Street Caucus": "Main_Street_Caucus",
+    "Republican Governance Group": "Republican_Governance_Group",
+    "Conservative Climate Caucus": "Conservative_Climate_Caucus",
+    "Western Caucus": "Congressional_Western_Caucus",
+}
+
+
+def strip_html(x: str) -> str:
+    import re as _re
+    x = _re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", x)
+    x = _re.sub(r"(?s)<[^>]+>", " ", x)
+    x = _re.sub(r"&nbsp;|&#160;", " ", x)
+    return _re.sub(r"\s+", " ", x).strip()
+
+
+def parse_floor_xml(x: str) -> list[dict]:
+    import xml.etree.ElementTree as ET
+    out = []
+    try:
+        root = ET.fromstring(x.encode("utf-8"))
+    except ET.ParseError:
+        return out
+    for item in root.iter():
+        if item.tag.lower().endswith("floor-item"):
+            num = " ".join((e.text or "").strip() for e in item.iter() if e.tag.lower().endswith("legis-num"))
+            title = " ".join((e.text or "").strip() for e in item.iter() if e.tag.lower().endswith("floor-text"))
+            out.append({"legis_num": num.strip(), "text": title.strip()[:400],
+                        "category": item.get("add-date") or item.get("category") or ""})
+    return out
 
 
 def stamp() -> dict:
@@ -152,7 +198,7 @@ def collect_web(args) -> int:
                 for m in pm.search(q):
                     v = market_view(m)
                     title = (v["question"] or "") + " " + (v["event_title"] or "")
-                    if not any(t.lower() in title.lower() for t in c.get("match_terms", [])):
+                    if MENTION_RX.search(title) or not term_hit(title, c.get("match_terms", [])):
                         continue
                     found[v["condition_id"]] = v
             for v in found.values():
@@ -188,7 +234,44 @@ def collect_web(args) -> int:
                                       "end": p.get("endDate"), "slug": p.get("eventSlug") or p.get("slug")}
                                      for p in pol][:80],
             })
+        if (DATA / "polymarket/whales.json").exists():
+            (DATA / "polymarket/whales_prev.json").write_bytes((DATA / "polymarket/whales.json").read_bytes())
         write_json("polymarket/whales.json", {"as_of": stamp(), "leaderboard": lb, "wallets": wallets}, compact=True)
+        # Other venues: Manifold (play money, community consensus) and PredictIt.
+        pi = fx.get("https://www.predictit.org/api/marketdata/all/") or {}
+        pi_markets = pi.get("markets") or []
+        write_json("venues/predictit_all.json", {"as_of": stamp(), "markets": pi_markets}, compact=True)
+        for c in cases():
+            items = []
+            for slug in c.get("manifold_slugs") or []:
+                j = fx.get(f"https://api.manifold.markets/v0/slug/{slug}")
+                if j:
+                    items.append({"venue": "Manifold", "question": j.get("question"), "p": j.get("probability"),
+                                  "volume": j.get("volume"), "traders": j.get("uniqueBettorCount"),
+                                  "url": j.get("url"), "close": j.get("closeTime"), "updated": j.get("lastUpdatedTime")})
+            for q in c.get("manifold_search") or []:
+                for j in (fx.get("https://api.manifold.markets/v0/search-markets",
+                                 params={"term": q, "filter": "open", "limit": 8}) or [])[:8]:
+                    if j.get("outcomeType") == "BINARY":
+                        items.append({"venue": "Manifold", "question": j.get("question"), "p": j.get("probability"),
+                                      "volume": j.get("volume"), "traders": j.get("uniqueBettorCount"),
+                                      "url": j.get("url"), "close": j.get("closeTime"), "search": q})
+            terms = [t.lower() for t in c.get("match_terms") or []]
+            for pm_ in pi_markets:
+                name = (pm_.get("name") or "").lower()
+                if terms and any(t in name for t in terms[:3]):
+                    for ct in pm_.get("contracts") or []:
+                        items.append({"venue": "PredictIt", "question": f"{pm_.get('name')}: {ct.get('name')}",
+                                      "p": ct.get("lastTradePrice"), "bid": ct.get("bestSellNoCost") and 1 - ct["bestSellNoCost"],
+                                      "ask": ct.get("bestBuyYesCost"), "url": pm_.get("url")})
+            seen, uniq = set(), []
+            for it in items:
+                k = (it["venue"], it.get("question"))
+                if k not in seen:
+                    seen.add(k)
+                    uniq.append(it)
+            write_json(f"venues/{c['id']}.json", {"as_of": stamp(), "items": uniq})
+        run["sections"]["venues"] = {"predictit_markets": len(pi_markets)}
         run["sections"]["polymarket"] = {"leaderboard": len(lb), "wallets": len(wallets)}
 
     # --- Congress
@@ -268,6 +351,58 @@ def collect_web(args) -> int:
             write_json("congress/senate_permitting_votes.json", {"as_of": stamp(), "menu_hits": picks,
                                                                  "votes": details})
             run["sections"]["senate_menu"] = {"votes": len(menu), "permitting_hits": len(picks)}
+        # Analog roll calls named in each case file (clerk XML; name-id = bioguide id).
+        for cid in [c["id"] for c in cases()]:
+            cy = ROOT / "cases" / cid / "case.yaml"
+            if not cy.exists():
+                continue
+            spec = load_yaml(cy) or {}
+            got = {}
+            for a in spec.get("analog_rolls") or []:
+                r = cg.house_roll_xml(int(a["year"]), int(a["roll"]))
+                if r:
+                    got[a["label"]] = {**{k: r[k] for k in ("year", "roll", "date", "question", "desc", "legis_num", "result")},
+                                       "title": a.get("title"),
+                                       "votes": {bid: v["vote"] for bid, v in r["votes"].items()}}
+            if got:
+                write_json(f"congress/analog_rolls_{cid}.json", {"as_of": stamp(), "rolls": got}, compact=True)
+            run["sections"][f"analog_rolls_{cid}"] = len(got)
+        # Caucus rosters from Wikipedia (raw wikitext; the build matches member names).
+        wiki = {}
+        for cname, page in CAUCUS_PAGES.items():
+            j = fx.get("https://en.wikipedia.org/w/api.php",
+                       params={"action": "parse", "page": page, "prop": "wikitext", "format": "json", "formatversion": 2})
+            wiki[cname] = ((j or {}).get("parse") or {}).get("wikitext") or ""
+        write_json("congress/caucus_wikitext.json", {"as_of": stamp(), "pages": wiki}, compact=True)
+        run["sections"]["caucus_pages"] = {k: len(v) for k, v in wiki.items()}
+        # House floor schedule ("bills this week") for the next two Mondays, plus watched pages.
+        floor = {}
+        today = datetime.now(timezone.utc).date()
+        mondays = sorted({today - timedelta(days=today.weekday()) + timedelta(weeks=w) for w in (0, 1)})
+        for mon in mondays:
+            tag = mon.strftime("%Y%m%d")
+            x = fx.get(f"https://docs.house.gov/billsthisweek/{tag}/{tag}.xml", kind="text", tries=2)
+            if x and "<floorschedule" in x.lower():
+                floor[tag] = parse_floor_xml(x)
+        write_json("congress/floor_schedule.json", {"as_of": stamp(), "weeks": floor})
+        run["sections"]["floor_weeks"] = list(floor)
+        watched = read_json("watch/pages.json", {}) or {}
+        for cid in [c["id"] for c in cases()]:
+            cy = ROOT / "cases" / cid / "case.yaml"
+            spec = (load_yaml(cy) or {}) if cy.exists() else {}
+            for w in spec.get("watch_urls") or []:
+                txt = fx.get(w["url"], kind="text", tries=2)
+                if not txt:
+                    continue
+                body = strip_html(txt)
+                h = hashlib.sha256(body.encode()).hexdigest()[:16]
+                prev = watched.get(w["url"]) or {}
+                watched[w["url"]] = {"case": cid, "name": w.get("name"), "hash": h, "chars": len(body),
+                                     "changed_at": stamp()["utc"] if prev.get("hash") != h else prev.get("changed_at"),
+                                     "checked_at": stamp()["utc"], "excerpt": body[:1500],
+                                     "hits": [t for t in (w.get("look_for") or []) if t.lower() in body.lower()]}
+        write_json("watch/pages.json", watched)
+        run["sections"]["watched_pages"] = len(watched)
         bills = cg.find_bills(["Affordability and Jobs", "permitting"])
         detail = {}
         for b in bills[:4]:

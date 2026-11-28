@@ -15,6 +15,7 @@ on:
     branches: [foresight]
     paths:
       - "foresight/**"
+      - "!foresight/probe/**"
       - ".github/workflows/foresight.yml"
   workflow_dispatch:
     inputs:

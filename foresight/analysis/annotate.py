@@ -1,0 +1,101 @@
+"""Explain every big price move.
+
+Inputs: a market's candles, the case timeline (hand-curated events with
+sources) and the collected news. For each daily (and recent hourly) move
+larger than the threshold we look for, in order:
+
+  1. a timeline event on the move's day or the day before -> "explained"
+  2. a matching news headline within 24 h before the move   -> "possible"
+  3. nothing                                                 -> "UNEXPLAINED"
+
+Unexplained moves are the interesting ones: either the move was noise, or
+somebody knew something first. The analyst gets a list of them every run.
+"""
+
+from __future__ import annotations
+
+import statistics
+from datetime import date, datetime, timedelta, timezone
+
+
+def _day(ts: int) -> date:
+    return datetime.fromtimestamp(ts, timezone.utc).date()
+
+
+def series(candles: list[list], max_spread: float = 0.20) -> list[dict]:
+    """[end_ts, close, yes_bid, yes_ask, volume, oi, high, low] -> points."""
+    pts = []
+    for row in candles or []:
+        if not row or row[0] is None:
+            continue
+        ts, close, bid, ask, vol = row[0], row[1], row[2], row[3], row[4]
+        oi = row[5] if len(row) > 5 else None
+        price = None
+        if bid is not None and ask is not None and 0 < ask and ask - bid <= max_spread:
+            price = (bid + ask) / 2
+        elif close is not None:
+            price = close
+        if price is None:
+            continue
+        pts.append({"ts": int(ts), "date": _day(int(ts)).isoformat(), "p": round(float(price), 4),
+                    "bid": bid, "ask": ask, "close": close, "vol": vol or 0, "oi": oi})
+    pts.sort(key=lambda x: x["ts"])
+    return pts
+
+
+def moves(pts: list[dict], min_move: float = 0.08, z: float = 2.5) -> list[dict]:
+    if len(pts) < 3:
+        return []
+    deltas = [pts[i]["p"] - pts[i - 1]["p"] for i in range(1, len(pts))]
+    sd = statistics.pstdev(deltas) or 0.0
+    thr = max(min_move, z * sd) if sd else min_move
+    out = []
+    for i in range(1, len(pts)):
+        d = pts[i]["p"] - pts[i - 1]["p"]
+        if abs(d) >= thr:
+            out.append({"ts": pts[i]["ts"], "date": pts[i]["date"], "from": pts[i - 1]["p"], "to": pts[i]["p"],
+                        "delta": round(d, 4), "volume": pts[i]["vol"], "threshold": round(thr, 4)})
+    return out
+
+
+def explain(mv: list[dict], timeline: list[dict], news: list[dict], sources: dict, hourly: bool = False) -> list[dict]:
+    ev_by_day: dict[str, list] = {}
+    for e in timeline or []:
+        ev_by_day.setdefault(str(e["date"]), []).append(e)
+    out = []
+    for m in mv:
+        d = date.fromisoformat(m["date"])
+        cands = []
+        # Daily candles end at the close of `d`; an event on d or d-1 can explain it.
+        for back in (0, 1) if not hourly else (0,):
+            cands += ev_by_day.get((d - timedelta(days=back)).isoformat(), [])
+        rec = dict(m)
+        if cands:
+            same_dir = [e for e in cands if e.get("dir") in (("up", "mixed") if m["delta"] > 0 else ("down", "mixed"))]
+            pick = same_dir or cands
+            rec["status"] = "explained" if same_dir else "explained (direction unclear)"
+            rec["why"] = [{"title": e["title"], "detail": e.get("detail"), "link": e.get("link"),
+                           "sources": [{"id": s, **(sources.get(s) or {})} for s in e.get("src", [])]} for e in pick]
+        else:
+            lo, hi = m["ts"] - (86400 if not hourly else 3 * 3600) - 86400, m["ts"]
+            heads = [n for n in news or [] if n.get("ts") and lo <= n["ts"] <= hi]
+            heads.sort(key=lambda n: -(n.get("ts") or 0))
+            if heads:
+                rec["status"] = "possible"
+                rec["why"] = [{"title": n.get("title"), "source": n.get("source"), "url": n.get("url") or n.get("link"),
+                               "when": datetime.fromtimestamp(n["ts"], timezone.utc).strftime("%b %d %H:%MZ")}
+                              for n in heads[:4]]
+            else:
+                rec["status"] = "UNEXPLAINED"
+                rec["why"] = []
+        out.append(rec)
+    return out
+
+
+def annotate_market(mkt: dict, timeline: list[dict], news: list[dict], sources: dict) -> dict:
+    daily = series(mkt.get("daily") or mkt.get("candles_daily") or [])
+    hourly = series(mkt.get("hourly") or mkt.get("candles_hourly") or [])
+    dm = explain(moves(daily, 0.08), timeline, news, sources)
+    hm = explain(moves(hourly, 0.06, z=3.0), timeline, news, sources, hourly=True)
+    return {"daily": daily, "hourly": hourly, "daily_moves": dm, "hourly_moves": hm,
+            "unexplained": [m for m in dm + hm if m["status"] == "UNEXPLAINED"]}

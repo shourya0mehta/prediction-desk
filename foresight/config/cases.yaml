@@ -18,6 +18,8 @@ cases:
     gdelt_query: '("permitting reform" OR "permitting bill" OR "Affordability and Jobs Act")'
     social_queries: ["permitting bill", "permitting reform"]
     match_terms: [permitting, "affordability and jobs", nepa, "judicial review", transmission, interconnection]
+    manifold_slugs: [will-baaja-become-law]
+    manifold_search: ["permitting reform", "BAAJA"]
 
   - id: shutdown-dec12
     depth: watch

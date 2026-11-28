@@ -137,18 +137,31 @@ class News:
                 "likes": p.get("likeCount", 0), "reposts": p.get("repostCount", 0)}
 
     def reddit_search(self, q: str, limit: int = 50) -> tuple[list[dict], str]:
+        """Reddit search. The JSON API refuses cloud IPs, so try JSON then RSS."""
         d = self.fx.get("https://www.reddit.com/search.json", {"q": q, "sort": "new", "t": "month", "limit": limit},
-                        tries=2)
-        if not d:
-            return [], "refused"
+                        tries=1)
         out = []
-        for c in (d.get("data") or {}).get("children", []) or []:
-            x = c.get("data") or {}
-            out.append({"id": _id(x.get("permalink")), "ts": int(x.get("created_utc") or 0),
-                        "title": x.get("title"), "source": "r/" + (x.get("subreddit") or ""),
-                        "url": "https://www.reddit.com" + (x.get("permalink") or ""), "via": "reddit",
-                        "score": x.get("score", 0), "comments": x.get("num_comments", 0)})
-        return out, "ok"
+        if d:
+            for c in (d.get("data") or {}).get("children", []) or []:
+                x = c.get("data") or {}
+                out.append({"id": _id(x.get("permalink")), "ts": int(x.get("created_utc") or 0),
+                            "title": x.get("title"), "source": "r/" + (x.get("subreddit") or ""),
+                            "url": "https://www.reddit.com" + (x.get("permalink") or ""), "via": "reddit",
+                            "score": x.get("score", 0), "comments": x.get("num_comments", 0)})
+            return out, "ok"
+        x = self.fx.get("https://www.reddit.com/search.rss", {"q": q, "sort": "new", "t": "month"}, kind="text", tries=1)
+        if not x:
+            return [], "refused"
+        try:
+            import feedparser
+            f = feedparser.parse(x)
+        except Exception:  # noqa: BLE001
+            return [], "unparsed"
+        for e in f.entries[:limit]:
+            out.append({"id": _id(e.get("link"), e.get("title")), "ts": _ts(e), "title": e.get("title"),
+                        "source": (e.get("tags") or [{}])[0].get("term", "reddit") if e.get("tags") else "reddit",
+                        "url": e.get("link"), "via": "reddit-rss"})
+        return out, "ok (rss)"
 
 
 def matches(item: dict, terms: list[str]) -> bool:

@@ -1,0 +1,87 @@
+# Case file: the permitting bill. Hand-curated facts live here; collected data
+# lives on the foresight-data branch; the build joins them.
+id: baaja
+title: Permitting bill (Bipartisan American Affordability and Jobs Act of 2026)
+vehicle: "H.R. 2347 (Senate amendment)"
+question: >
+  Will Congress pass the Bipartisan American Affordability and Jobs Act (or other
+  legislation containing its core permitting reforms) before each deadline, and
+  will it become law before Jan 1 and Mar 1, 2027?
+rules_reviewed: true
+rules_note: >
+  Kalshi resolves YES if BAAJA "or other legislation containing its core
+  permitting reforms" passes Congress (or becomes law) after issuance and before
+  the date, Eastern time. So the reforms riding on a must-pass bill (the Dec 11
+  funding bill, the NDAA) would also count. "Passes Congress" means both
+  chambers clear identical text: the House must concur in the Senate amendment
+  to H.R. 2347 without changes, or the Senate must vote again.
+primary_market: KXPERMITBILL-26NOV-26DEC05
+ladder:
+  passes_congress:
+    - {ticker: KXPERMITBILL-26NOV-26DEC05, deadline: "2026-12-05"}
+    - {ticker: KXPERMITBILL-26NOV-26DEC12, deadline: "2026-12-12"}
+    - {ticker: KXPERMITBILL-26NOV-26DEC20, deadline: "2026-12-20"}
+    - {ticker: KXPERMITBILL-26NOV-27JAN03, deadline: "2027-01-03"}
+  becomes_law:
+    - {ticker: KXPERMITBILL-26SEP, deadline: "2027-01-01"}
+    - {ticker: KXPERMITBILL-26SEP-27MAR01, deadline: "2027-03-01"}
+
+senate:
+  passed: "2026-11-19"
+  tally: "62-33"
+  notes: >
+    Manager's amendment S.Amdt. 6883 adopted 69-27 on Nov 18; cloture 70-27 with
+    most Republicans and a coalition of 21 Democrats (Holland & Knight, Nov 24).
+    Roll Call (Nov 25): four GOP supporters were absent on passage.
+
+house:
+  seats: {R: 218, D: 214, I: 1, vacant: 2, seated: 433}
+  independent_note: "Kevin Kiley (CA) left the GOP in 2026 but sits in the Republican Conference; lost Nov 3; voted no on the failed Feb 10 rule."
+  vacancies: ["FL-20 (D, resigned Apr 21, 2026)", "TX-23 (R, resigned Apr 14, 2026)"]
+  procedure: >
+    Roll Call (Nov 25): the House "will take up the Senate-passed bill under a
+    rule" the week of Nov 30; suspension "remains an option" but needs ~290 votes
+    (~71 Democrats). Holland & Knight (Nov 24) said suspension first, then a rule.
+    Final passage after a rule is expected to be easy; the rule and attendance
+    are the risk ("many departing members have not shown up to vote since the
+    midterms"). Johnson wrote members on Nov 20 asking them to return.
+  lame_ducks: {R: 76, D: 33, I: 1}
+
+path:
+  - {stage: "Senate passes", status: done, date: "2026-11-19", note: "62-33"}
+  - {stage: "House Rules Committee reports a rule", status: next, note: "Rule for the Senate amendment to H.R. 2347"}
+  - {stage: "House adopts the rule", status: pending, note: "Party-line; the decider"}
+  - {stage: "House concurs in the Senate amendment", status: pending, note: "Bipartisan; easy if reached"}
+  - {stage: "Enrolled and presented", status: pending, note: "Days to weeks"}
+  - {stage: "President signs", status: pending, note: "10 days, Sundays excepted"}
+alternate_paths:
+  - "Suspension of the rules: 2/3 of those voting, no rule needed (~71+ Democrats)."
+  - "Ride on a must-pass bill (Dec 11 funding bill or the NDAA): counts for Kalshi."
+  - "House amends -> Senate must vote again (60 votes for cloture, floor time)."
+
+analog_rolls:
+  - {label: speed_act, year: 2025, roll: 356, title: "SPEED Act (H.R. 4776) passage, Dec 18 2025: 221-196 (11 D yes, Fitzpatrick no)"}
+  - {label: ratepayer, year: 2026, roll: 312, title: "Ratepayer Protection Act (H.R. 9340), Sep 16 2026: 417-3 under suspension"}
+  - {label: fra_2023, year: 2023, roll: 243, title: "Fiscal Responsibility Act, May 31 2023: 314-117 (carried NEPA changes)"}
+  - {label: leca_2023, year: 2023, roll: 182, title: "Lower Energy Costs Act (H.R. 1), Mar 30 2023: 225-204"}
+  - {label: obbba_2025, year: 2025, roll: 190, title: "One Big Beautiful Bill final, Jul 3 2025: 218-214"}
+
+key_dates:
+  - {date: "2026-11-30", what: "House returns; Rules Committee could meet"}
+  - {date: "2026-12-05", what: "First Kalshi deadline (passes Congress before Dec 5)"}
+  - {date: "2026-12-11", what: "Government funding runs out 11:59 PM ET"}
+  - {date: "2026-12-12", what: "Kalshi deadline"}
+  - {date: "2026-12-20", what: "Kalshi deadline"}
+  - {date: "2027-01-01", what: "Kalshi law deadline"}
+  - {date: "2027-01-03", what: "120th Congress convenes (Democrats control both chambers); unpassed bills die"}
+
+sources:
+  - {name: "Roll Call, Johnson banks on GOP unity as permitting bill vote nears (Nov 25)", url: "https://rollcall.com/2026/11/25/johnson-banks-on-gop-unity-as-permitting-bill-vote-nears"}
+  - {name: "Holland & Knight, Senate passes bipartisan permitting reform package (Nov 24)", url: "https://www.hklaw.com/en/insights/publications/2026/11/senate-passes-bipartisan-permitting-reform-package"}
+  - {name: "Common Dreams, Key House committee Democrats urge no vote (Nov 25)", url: "https://commondreams.org/news/house-democrats-permitting-reform"}
+  - {name: "CongressCountdown party breakdown (Nov 23)", url: "https://www.congresscountdown.com/info/party-breakdown"}
+
+# Pages the runner re-reads every run; a change is flagged to the analyst.
+watch_urls:
+  - {name: "Rules Committee page for H.R. 2347", url: "https://rules.house.gov/bill/119/hr-2347", look_for: ["H. Res.", "closed rule", "self-execut", "Senate amendment", "reported"]}
+  - {name: "Congress.gov actions for H.R. 2347", url: "https://api.congress.gov/v3/bill/119/hr/2347/actions?api_key=DEMO_KEY&format=json&limit=50", look_for: ["Motion to concur", "Resolving differences", "Presented to President", "Became Public Law", "H. Res."]}

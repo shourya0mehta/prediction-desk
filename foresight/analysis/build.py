@@ -1,0 +1,685 @@
+"""Build: join collected data with the hand-curated case files, run the models,
+and write the site bundle (DATA/site/*.json) that the UI and the analyst read.
+
+Every section is wrapped so one missing input never blanks the whole site:
+the bundle says what is missing instead.
+"""
+
+from __future__ import annotations
+
+import copy
+import csv
+import json
+import math
+import re
+import statistics
+import traceback
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import yaml
+
+from ..model import blend, simulate as sim, timing
+from ..model.members import Member, conf, read_overrides, score_members, swing_score, tier
+from . import annotate, flow, pundits as pundit_mod, scout
+
+VOTE_CODE = {"yea": "Y", "aye": "Y", "nay": "N", "no": "N", "present": "P", "not voting": "0"}
+POS_WORDS = re.compile(r"\b(pass(es|ed)?|advances?|clears?|endorses?|backs?|deal|agree(s|ment)?|momentum|"
+                       r"approv(e|es|ed)|wins?|support(s|ed)?|unveil(s|ed)?|schedul(e|ed))\b", re.I)
+NEG_WORDS = re.compile(r"\b(fail(s|ed)?|block(s|ed)?|oppos(e|es|ed|ition)|stall(s|ed)?|collapse|threat(en|ens)?|"
+                       r"delay(s|ed)?|sink|derail|revolt|doubt|uncertain|pull(s|ed)?|kill(s|ed)?|reject(s|ed)?)\b", re.I)
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _age_hours(stamp: dict | None) -> float | None:
+    if not stamp or not stamp.get("ts"):
+        return None
+    return round((_now().timestamp() - stamp["ts"]) / 3600, 2)
+
+
+def _yaml(p: Path, default=None):
+    if not p.exists():
+        return default
+    try:
+        return yaml.safe_load(p.read_text()) or default
+    except yaml.YAMLError:
+        return default
+
+
+def _mid(m: dict) -> float | None:
+    b, a = m.get("bid"), m.get("ask")
+    if b is not None and a is not None and a > 0 and a - b <= 0.25:
+        return round((b + a) / 2, 4)
+    return m.get("last") if m.get("last") else (round((b + a) / 2, 4) if b is not None and a else None)
+
+
+def _days_left(m: dict) -> int | None:
+    ct = m.get("close_time") or m.get("expected_expiration")
+    if not ct:
+        return None
+    try:
+        return (datetime.fromisoformat(ct.replace("Z", "+00:00")).date() - _now().date()).days
+    except ValueError:
+        return None
+
+
+# ----------------------------------------------------------------- calibration
+def calib_table_for(hist: dict | None, days_left: int | None) -> list[dict] | None:
+    """Pick the history-lab calibration table nearest the market's horizon."""
+    if not hist:
+        return None
+    cal = hist.get("calibration") or {}
+    if not cal:
+        return None
+    want = days_left if days_left is not None else 7
+    best, best_gap = None, 1e9
+    for key, block in cal.items():
+        try:
+            h = int(re.sub(r"\D", "", key))
+        except ValueError:
+            continue
+        gap = abs(h - want)
+        if gap < best_gap and (block.get("table") or []):
+            best, best_gap = block.get("table"), gap
+    return best
+
+
+def prior_extremize(p: float | None, days_left: int | None, cfg: dict) -> float | None:
+    if p is None:
+        return None
+    rules = cfg["blend"].get("extremize_prior") or []
+    d = days_left if days_left is not None else 30
+    beta = next((r["beta"] for r in rules if d <= r["max_days"]), 1.0)
+    return blend.sigm(beta * blend.logit(p))
+
+
+def calibrated(p: float | None, days_left: int | None, hist: dict | None, cfg: dict) -> tuple[float | None, str]:
+    table = calib_table_for(hist, days_left)
+    if table and sum(1 for r in table if r.get("n", 0) >= 20) >= 4:
+        return blend.calibrate(p, table), "history lab"
+    return prior_extremize(p, days_left, cfg), "literature prior (extremize)"
+
+
+# --------------------------------------------------------------------- members
+def _caucus_from_wiki(pages: dict, name_variants: list[str]) -> list[str]:
+    out = []
+    for cname, text in (pages or {}).items():
+        if not text:
+            continue
+        cut = re.split(r"\n==+\s*(Former members|Former|See also|References|Notes|External links)\s*==+", text)[0]
+        for v in name_variants:
+            if v and len(v) > 5 and (f"[[{v}]]" in cut or f"[[{v}|" in cut or f"|{v}]]" in cut):
+                out.append(cname)
+                break
+    return out
+
+
+def merge_voteview(rows: list[dict]) -> dict:
+    """One record per bioguide. Party switchers (Kiley) appear twice in Voteview."""
+    by = defaultdict(list)
+    for r in rows:
+        if r.get("bioguide"):
+            by[r["bioguide"]].append(r)
+    out = {}
+    for bid, rs in by.items():
+        if len(rs) == 1:
+            out[bid] = rs[0]
+            continue
+        rs.sort(key=lambda r: -(r.get("eligible") or 0))
+        m = dict(rs[0])
+        el = sum(r.get("eligible") or 0 for r in rs) or 1
+        m["miss_rate"] = round(sum((r.get("miss_rate") or 0) * (r.get("eligible") or 0) for r in rs) / el, 4)
+        m["rule_votes"] = sum(r.get("rule_votes") or 0 for r in rs)
+        m["rule_no"] = sum(r.get("rule_no") or 0 for r in rs)
+        for lab in ("nov3", "oct1", "sep1"):
+            n = sum(r.get(f"n_since_{lab}") or 0 for r in rs)
+            k = sum((r.get(f"miss_since_{lab}") or 0) * (r.get(f"n_since_{lab}") or 0) for r in rs)
+            m[f"n_since_{lab}"] = n
+            m[f"miss_since_{lab}"] = round(k / n, 4) if n else None
+        m["merged_rows"] = len(rs)
+        out[bid] = m
+    return out
+
+
+def load_members(cli, cid: str, case_dir: Path, cfg: dict) -> tuple[list[Member], dict]:
+    diag = {"sources": {}}
+    over = read_overrides(case_dir / "members.csv")
+    leg = cli.read_json("congress/legislators.json", {}) or {}
+    vv = merge_voteview((cli.read_json("congress/house_members.json", {}) or {}).get("members", []))
+    analog_doc = (cli.read_json(f"congress/analog_rolls_{cid}.json", {}) or {}).get("rolls", {})
+    wiki = (cli.read_json("congress/caucus_wikitext.json", {}) or {}).get("pages", {})
+    committees = leg.get("committees") or {}
+    deleg = {"DC", "PR", "GU", "VI", "AS", "MP"}
+    roster = [p for p in leg.get("members") or [] if p.get("type") == "rep" and p.get("state") not in deleg]
+    diag["sources"]["roster"] = "congress-legislators (this run)" if roster else "members.csv (fallback)"
+    if not roster:
+        roster = [{"bioguide": k, "name": r.get("name"), "party": r.get("party"), "state": r.get("state"),
+                   "district": r.get("district")} for k, r in over.items()]
+    diag["sources"]["voteview"] = len(vv)
+    diag["sources"]["analog_rolls"] = sorted(analog_doc)
+    diag["sources"]["caucus_pages"] = sorted(k for k, v in wiki.items() if v)
+    members = []
+    for p in roster:
+        bid = p.get("bioguide")
+        party = {"Republican": "R", "Democrat": "D", "Independent": "I"}.get(p.get("party"), (p.get("party") or "?")[:1])
+        o = over.get(bid, {})
+        f = vv.get(bid, {})
+        m = Member(bioguide=bid, name=p.get("name") or o.get("name") or bid, party=party, state=p.get("state"),
+                   district=p.get("district"))
+        m.dim1, m.dim2 = f.get("dim1"), f.get("dim2")
+        m.rule_votes, m.rule_no = int(f.get("rule_votes") or 0), int(f.get("rule_no") or 0)
+        m.miss_rate = f.get("miss_rate")
+        m.miss_recent = f.get("miss_since_nov3")
+        m.n_recent = int(f.get("n_since_nov3") or 0)
+        m.party_unity = f.get("party_unity")
+        m.conference = (o.get("conference") or "").strip()
+        m.attendance_note = (o.get("attendance_note") or "").strip()
+        m.lame_duck = (o.get("lame_duck") or "").strip()
+        m.stance = (o.get("stance") or "").strip()
+        m.stance_rule = (o.get("stance_rule") or "").strip()
+        cs = [c.strip() for c in (o.get("caucuses") or "").split(";") if c.strip()]
+        variants = [m.name, f"{p.get('name', '').split(' ')[0]} {p.get('last', '')}".strip(), p.get("last") and None]
+        for c in _caucus_from_wiki(wiki, [v for v in variants if v]):
+            if c not in cs:
+                cs.append(c)
+        m.caucuses = cs
+        m.committees = [c["committee"] for c in committees.get(bid, []) if c.get("committee") and " / " not in c["committee"]]
+        if o.get("evidence"):
+            m.evidence = [{"text": e.strip(), "sources": (o.get("sources") or "")} for e in o["evidence"].split(" | ") if e.strip()]
+        for label, roll in analog_doc.items():
+            v = (roll.get("votes") or {}).get(bid)
+            if v is not None:
+                m.analog[label] = VOTE_CODE.get(v.strip().lower(), "0")
+        m.lame_note = o.get("lame_duck_note") or ""
+        members.append(m)
+    score_members(members, cfg)
+    diag["counts"] = dict(Counter(conf(m) for m in members))
+    diag["with_ideology"] = sum(1 for m in members if m.dim1 is not None)
+    diag["with_attendance"] = sum(1 for m in members if m.miss_rate is not None)
+    return members, diag
+
+
+def member_rows(members: list[Member], pivots_rule: dict, pivots_pass: dict, analog_meta: dict) -> list[dict]:
+    rows = []
+    for m in members:
+        rows.append({
+            "bioguide": m.bioguide, "name": m.name, "party": m.party, "conference": conf(m), "state": m.state,
+            "district": m.district, "label": m.label(), "bloc": m.bloc,
+            "p_rule": round(m.p_rule, 4), "p_pass": round(m.p_pass, 4), "p_vote": round(m.p_vote, 4),
+            "tier_rule": tier(m.p_rule), "tier_pass": tier(m.p_pass),
+            "swing_pass": swing_score(m, "pass"), "swing_rule": swing_score(m, "rule"),
+            "pivot_rule": pivots_rule.get(m.bioguide, 0.0), "pivot_pass": pivots_pass.get(m.bioguide, 0.0),
+            "stance": m.stance, "stance_rule": m.stance_rule, "lame_duck": m.lame_duck, "lame_note": getattr(m, "lame_note", ""),
+            "caucuses": m.caucuses, "committees": m.committees[:6], "dim1": m.dim1, "dim2": m.dim2,
+            "rule_votes": m.rule_votes, "rule_no": m.rule_no, "miss_rate": m.miss_rate, "miss_recent": m.miss_recent,
+            "party_unity": m.party_unity, "analog": m.analog, "evidence": m.evidence, "attendance": m.attendance,
+            "terms_rule": m.terms_rule, "terms_pass": m.terms_pass,
+            "logit_rule": round(blend.logit(m.p_rule), 4), "logit_pass": round(blend.logit(m.p_pass), 4),
+            "what_sways": sways(m),
+        })
+    rows.sort(key=lambda r: (-(r["pivot_rule"] + r["pivot_pass"]), -r["swing_pass"]))
+    return rows
+
+
+def sways(m: Member) -> list[str]:
+    """Plain-language levers for a member, from their own features."""
+    out = []
+    c = {x.lower() for x in m.caucuses}
+    party = conf(m)
+    if party == "R":
+        if "freedom caucus" in c:
+            out.append("Freedom Caucus leverage: rule votes have been used to extract last-minute changes")
+        if m.rule_votes and m.rule_no:
+            out.append(f"Has voted against {m.rule_no} of {m.rule_votes} party rules this Congress")
+        if m.lame_duck:
+            out.append("Lame duck: free of re-election pressure; attendance is the bigger risk than a no vote")
+        out.append("Trump endorsement and SAP; Speaker's attendance push")
+    else:
+        if c & {"new democrat coalition", "blue dog coalition", "problem solvers caucus"}:
+            out.append("Moderate coalition: energy-cost and jobs case; New Dem leaders want House action this year")
+        if "progressive caucus" in c:
+            out.append("Progressive Caucus officially opposes; tribal and environmental concerns")
+        if m.lame_duck:
+            out.append("Lame duck: no primary to fear; may vote their own view or skip")
+        out.append("Jeffries' position (against current text) and any promise of 2027 fixes")
+    if m.analog.get("speed_act") == "Y":
+        out.append("Voted YES on the SPEED Act (Dec 2025)")
+    elif m.analog.get("speed_act") == "N":
+        out.append("Voted NO on the SPEED Act (Dec 2025)")
+    return out[:5]
+
+
+# ------------------------------------------------------------------ scenarios
+def scenarios(members: list[Member], cfg: dict, n: int = 8000) -> list[dict]:
+    def run(name, desc, rule_shift=None, pass_shift=None, absent=None):
+        ms = members
+        if absent:
+            ms = copy.deepcopy(members)
+            for m in ms:
+                for key, dv in absent.items():
+                    if (key == "lame" and m.lame_duck) or (key == "lost" and m.lame_duck == "lost") or key == conf(m):
+                        m.p_vote = max(0.0, min(1.0, m.p_vote + dv))
+        ch = sim.chain(ms, cfg, n=n, shift_rule=rule_shift, shift_pass=pass_shift)
+        return {"name": name, "desc": desc, "p_rule": round(ch["p_rule"], 4),
+                "p_rule_any_day": round(ch["p_rule_any_day"], 4), "p_bring": round(ch["p_bring"], 4),
+                "p_house": round(ch["p_house_passes_if_brought_up"], 4),
+                "rule_margin_p50": ch["rule"]["margin_p10_p50_p90"][1]}
+    return [
+        run("Base case", "Model as configured"),
+        run("Freedom Caucus revolt", "Hardliners turn on the rule (bloc -1.5 log-odds)", rule_shift={"R-hardliner": -1.5}),
+        run("Lame ducks stay home", "Every lame duck 15 points less likely to show up", absent={"lame": -0.15}),
+        run("Defeated members gone", "Members who lost Nov 3 30 points less likely to show up", absent={"lost": -0.30}),
+        run("Trump whips hard", "Republicans +0.8 log-odds on the rule", rule_shift={"R": 0.8}),
+        run("Moderate Dems help the rule", "D-moderates +2.0 log-odds on the rule", rule_shift={"D-moderate": 2.0}),
+        run("Jeffries whips no hard", "Democrats -0.8 log-odds on passage", pass_shift={"D": -0.8}),
+        run("Full attendance", "Everyone shows up", absent={"R": 1.0, "D": 1.0}),
+    ]
+
+
+def rule_record(cli) -> dict:
+    """How special rules have actually fared on the floor this Congress."""
+    rolls = (cli.read_json("congress/house_rolls.json", {}) or {}).get("rolls") or []
+    vdoc = cli.read_json("congress/house_votes.json", {}) or {}
+    votes = vdoc.get("votes") or {}
+    mem = (cli.read_json("congress/house_members.json", {}) or {}).get("members") or []
+    party = {str(m.get("icpsr")): m.get("party") for m in mem}
+    rx = re.compile(r"providing for consideration|provid\w* for consideration", re.I)
+    idx = [i for i, x in enumerate(rolls) if rx.search(f"{x.get('desc', '')} {x.get('dtl', '')}")
+           and "agreeing to the resolution" in (x.get("question") or "").lower()]
+    rows, discharged = [], []
+    for i in idx:
+        t = Counter()
+        for k, sv in votes.items():
+            if i >= len(sv):
+                continue
+            c, p = sv[i], party.get(str(k), "?")
+            if c in "YN":
+                t[(p, c)] += 1
+            elif c == "0":
+                t[(p, "abs")] += 1
+        y, n = t[("R", "Y")] + t[("D", "Y")] + t[("I", "Y")], t[("R", "N")] + t[("D", "N")] + t[("I", "N")]
+        if t[("R", "N")] > t[("R", "Y")]:
+            discharged.append({"date": rolls[i].get("date"), "desc": (rolls[i].get("desc") or "")[:140],
+                               "yes": y, "no": n, "passed": y > n})
+            continue  # a discharge-petition rule, not a leadership rule
+        rows.append({"date": rolls[i].get("date"), "roll": rolls[i].get("roll"), "clerk_roll": rolls[i].get("clerk_roll"),
+                     "desc": (rolls[i].get("desc") or "")[:140], "yes": y, "no": n, "passed": y > n,
+                     "r_no": t[("R", "N")], "d_yes": t[("D", "Y")], "r_abs": t[("R", "abs")], "d_abs": t[("D", "abs")]})
+    if not rows:
+        return {}
+    return {"n": len(rows), "failed": [r for r in rows if not r["passed"]],
+            "fail_rate": round(sum(1 for r in rows if not r["passed"]) / len(rows), 3),
+            "mean_r_no": round(statistics.mean(r["r_no"] for r in rows), 2),
+            "mean_d_yes": round(statistics.mean(r["d_yes"] for r in rows), 2),
+            "mean_r_abs": round(statistics.mean(r["r_abs"] for r in rows), 2),
+            "mean_d_abs": round(statistics.mean(r["d_abs"] for r in rows), 2),
+            "recent": rows[-12:], "discharge_rules": discharged,
+            "note": "Leadership (majority) rules only; rules forced by discharge petitions are listed separately."}
+
+
+def vote_math(members: list[Member]) -> dict:
+    r = sum(1 for m in members if conf(m) == "R")
+    d = sum(1 for m in members if conf(m) == "D")
+    seated = r + d
+    return {"seated": seated, "R": r, "D": d, "majority_full": seated // 2 + 1,
+            "two_thirds_full": math.ceil(seated * 2 / 3),
+            "r_absences_that_sink_party_line_rule": max(0, r - d) if r > d else 0,
+            "note": f"With all {d} Democrats present and voting no, a party-line rule fails once Republican yes votes "
+                    f"fall to {d} or fewer: {max(0, r - d)} Republican absences (or {max(0, (r - d + 1) // 2)} "
+                    f"Republican no votes) are enough."}
+
+
+# -------------------------------------------------------------------- signals
+def headline_momentum(items: list[dict], days: int = 21) -> list[dict]:
+    by = defaultdict(lambda: {"pos": 0, "neg": 0, "n": 0})
+    cutoff = _now().timestamp() - days * 86400
+    for it in items or []:
+        ts = it.get("ts") or 0
+        if ts < cutoff:
+            continue
+        day = datetime.fromtimestamp(ts, timezone.utc).date().isoformat()
+        t = it.get("title") or ""
+        p, n = len(POS_WORDS.findall(t)), len(NEG_WORDS.findall(t))
+        by[day]["pos"] += p
+        by[day]["neg"] += n
+        by[day]["n"] += 1
+    return [{"date": d, **v, "net": v["pos"] - v["neg"]} for d, v in sorted(by.items())]
+
+
+def compact_news(items: list[dict], k: int = 60) -> list[dict]:
+    out = []
+    for it in sorted(items or [], key=lambda x: -(x.get("ts") or 0))[:k]:
+        t = it.get("title") or ""
+        out.append({"title": t[:300], "source": it.get("source"), "url": it.get("url") or it.get("link"),
+                    "ts": it.get("ts"), "tone": len(POS_WORDS.findall(t)) - len(NEG_WORDS.findall(t)),
+                    "kind": it.get("kind") or it.get("platform")})
+    return out
+
+
+# ------------------------------------------------------------------- per case
+def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | None) -> dict:
+    cid = c["id"]
+    case_dir = cli.ROOT / "cases" / cid
+    spec = _yaml(case_dir / "case.yaml", {}) or {}
+    tl = _yaml(case_dir / "timeline.yaml", {}) or {}
+    ledger = (_yaml(case_dir / "ledger.yaml", {}) or {}).get("entries", [])
+    notes = (_yaml(case_dir / "notes.yaml", {}) or {}).get("notes", [])
+    kal = cli.read_json(f"kalshi/cases/{cid}.json", {}) or {}
+    poly = cli.read_json(f"polymarket/cases/{cid}.json", {}) or {}
+    news = cli.read_json(f"news/{cid}.json", {}) or {}
+    social = cli.read_json(f"social/{cid}.json", {}) or {}
+    venues = cli.read_json(f"venues/{cid}.json", {}) or {}
+    markets = kal.get("markets") or []
+    sources = tl.get("sources") or {}
+    news_items = news.get("items") or []
+    out = {"id": cid, "title": c.get("title"), "short": c.get("short"), "kind": c.get("kind"), "depth": c.get("depth"),
+           "question": spec.get("question"), "rules_reviewed": spec.get("rules_reviewed", False),
+           "rules_note": spec.get("rules_note"), "spec": {k: spec.get(k) for k in ("vehicle", "senate", "house", "path",
+                                                                                      "alternate_paths", "key_dates",
+                                                                                      "sources", "analog_rolls")},
+           "as_of": _now().isoformat(timespec="seconds"), "errors": []}
+    out["data_age_hours"] = min([a for a in (_age_hours(kal.get("as_of")), _age_hours(news.get("as_of"))) if a is not None] or [None]) \
+        if (kal.get("as_of") or news.get("as_of")) else None
+
+    # ---------------------------------------------------------- markets
+    rows = []
+    for m in markets:
+        dl = _days_left(m)
+        mid = _mid(m)
+        cal, how = calibrated(mid, dl, hist, cfg)
+        rows.append({k: m.get(k) for k in ("ticker", "event", "title", "subtitle", "status", "bid", "ask", "last", "prev",
+                                          "volume", "volume_24h", "open_interest", "liquidity", "close_time", "result",
+                                          "url", "series", "rules", "rules_secondary")}
+                    | {"mid": mid, "days_left": dl, "calibrated": round(cal, 4) if cal is not None else None,
+                       "calibration_source": how, "book": m.get("book")})
+    out["markets"] = rows
+
+    # ---------------------------------------------------------- annotations and flow
+    ann, fl = {}, {}
+    for m in markets:
+        if not (m.get("daily") or m.get("hourly")):
+            continue
+        try:
+            a = annotate.annotate_market(m, tl.get("events") or [], news_items, sources)
+            ann[m["ticker"]] = a
+        except Exception as e:  # noqa: BLE001
+            out["errors"].append(f"annotate {m['ticker']}: {e!r}")
+        tr = m.get("trades") or []
+        if tr:
+            try:
+                fl[m["ticker"]] = {"big_trades": flow.big_trades(tr)[:40],
+                                   "surges": flow.surges(tr, news_items),
+                                   "hourly": flow.hourly(tr)[-24 * 14:],
+                                   "n_trades": len(tr),
+                                   "usd_total": round(sum(flow.notional(t) for t in tr), 2),
+                                   "yes_share": round(sum(t.get("count") or 0 for t in tr if t.get("taker_side") == "yes")
+                                                      / max(1e-9, sum(t.get("count") or 0 for t in tr)), 3)}
+            except Exception as e:  # noqa: BLE001
+                out["errors"].append(f"flow {m['ticker']}: {e!r}")
+    out["annotations"] = ann
+    out["flow"] = fl
+    out["timeline"] = tl.get("events") or []
+    out["upcoming"] = tl.get("upcoming") or spec.get("key_dates") or []
+    out["sources"] = sources
+
+    # ---------------------------------------------------------- other venues
+    pm = poly.get("markets") or []
+    out["polymarket"] = [{k: x.get(k) for k in ("question", "slug", "url", "outcomes", "prices", "volume", "liquidity",
+                                                "end_date", "condition_id", "history")} for x in pm][:12]
+    out["venues"] = venues.get("items") or []
+    try:
+        whales = cli.read_json("polymarket/whales.json", {}) or {}
+        out["smart_money"] = flow.polymarket_smart_money(pm, whales.get("wallets") or [])[:80]
+    except Exception as e:  # noqa: BLE001
+        out["errors"].append(f"smart money: {e!r}")
+        out["smart_money"] = []
+
+    # ---------------------------------------------------------- news and social
+    out["news"] = compact_news(news_items, 80)
+    out["momentum"] = headline_momentum(news_items)
+    out["gdelt"] = news.get("gdelt") or {}
+    out["social"] = compact_news(social.get("items") or [], 60)
+    out["social_status"] = social.get("status") or {}
+    out["notes"] = notes[-20:]
+
+    # ---------------------------------------------------------- full-depth model
+    model_p = {}
+    if c.get("depth") == "full" and (case_dir / "members.csv").exists():
+        try:
+            members, diag = load_members(cli, cid, case_dir, cfg)
+            rshift, pshift, fair_ledger = {}, {}, []
+            for e in ledger:
+                if e.get("expires") and date.fromisoformat(str(e["expires"])) < _now().date():
+                    continue
+                tgt = e.get("target", "all")
+                key = tgt.split(":", 1)[1] if ":" in tgt else tgt
+                if e.get("scope") in ("rule", "both"):
+                    rshift[key] = rshift.get(key, 0.0) + float(e.get("logodds", 0))
+                if e.get("scope") in ("pass", "both"):
+                    pshift[key] = pshift.get(key, 0.0) + float(e.get("logodds", 0))
+                if e.get("scope") == "fair":
+                    fair_ledger.append(e)
+            n = int(cfg["simulation"].get("draws", 20000))
+            ch = sim.chain(members, cfg, n=n, shift_rule=rshift or None, shift_pass=pshift or None)
+            ladder = spec.get("ladder") or {}
+            pdl = [x["deadline"] for x in ladder.get("passes_congress", [])]
+            ldl = [x["deadline"] for x in ladder.get("becomes_law", [])]
+            tm = timing.run(ch["p_house_passes_if_brought_up"], cfg, pdl, ldl, p_bring=ch["p_bring"])
+            for x in ladder.get("passes_congress", []):
+                model_p[x["ticker"]] = tm["passes_congress_before"].get(x["deadline"])
+            for x in ladder.get("becomes_law", []):
+                model_p[x["ticker"]] = tm["law_before"].get(x["deadline"])
+            analog_meta = {k: {kk: v.get(kk) for kk in ("year", "roll", "date", "question", "title", "result")}
+                           for k, v in ((cli.read_json(f"congress/analog_rolls_{cid}.json", {}) or {}).get("rolls", {}) or {}).items()}
+            mrows = member_rows(members, ch["rule"]["pivot"], ch["passage"]["pivot"], analog_meta)
+            out["model"] = {
+                "version": cfg.get("version"), "diag": diag,
+                "p_rule": round(ch["p_rule"], 4), "p_rule_any_day": round(ch["p_rule_any_day"], 4),
+                "p_bring": round(ch["p_bring"], 4),
+                "p_passage_given_floor": round(ch["p_passage_given_floor"], 4),
+                "p_suspension": round(ch["p_suspension"], 4),
+                "p_house_passes_if_brought_up": round(ch["p_house_passes_if_brought_up"], 4),
+                "rule": {k: ch["rule"][k] for k in ("yes_mean", "no_mean", "yes_p10_p50_p90", "no_p10_p50_p90",
+                                                    "margin_p10_p50_p90", "margin_hist", "by_party")},
+                "passage": {k: ch["passage"][k] for k in ("yes_mean", "no_mean", "yes_p10_p50_p90", "no_p10_p50_p90",
+                                                          "margin_p10_p50_p90", "margin_hist", "by_party")},
+                "suspension": {k: ch["suspension"][k] for k in ("yes_mean", "no_mean", "margin_p10_p50_p90")},
+                "timing": tm, "ledger_shifts": {"rule": rshift, "pass": pshift},
+                "vote_math": vote_math(members), "scenarios": scenarios(members, cfg),
+                "rule_record": rule_record(cli),
+                "analog_meta": analog_meta,
+                "sim_params": {"bloc_sd": cfg["simulation"]["bloc_sd"], "news_sd": cfg["simulation"]["news_sd"],
+                               "idio_sd": cfg["simulation"]["idio_sd"],
+                               "lame_absence_sd": cfg["simulation"]["lame_absence_sd"],
+                               "p_try_suspension_if_rule_fails": cfg["path"]["p_try_suspension_if_rule_fails"],
+                               "timing": cfg["timing"], "fallback": cfg["path"].get("fallback")},
+            }
+            out["members"] = mrows
+            out["whip"] = whip_groups(mrows)
+        except Exception as e:  # noqa: BLE001
+            out["errors"].append(f"member model: {e!r}")
+            out["errors_trace"] = traceback.format_exc()[-3000:]
+            fair_ledger = []
+    else:
+        fair_ledger = [e for e in ledger if e.get("scope") == "fair"]
+
+    # ---------------------------------------------------------- fair value, edges, gates
+    fv_rows = []
+    for r in rows:
+        if r.get("status") not in ("active", "open", None) and r.get("result"):
+            continue
+        mp = model_p.get(r["ticker"])
+        led = [e for e in fair_ledger if e.get("market") in (None, "all", r["ticker"])]
+        table = calib_table_for(hist, r.get("days_left"))
+        mid = r.get("mid")
+        cal_for_blend = r.get("calibrated")
+        fv = blend.fair_value(cal_for_blend, mp, led, {**cfg, "blend": {**cfg["blend"], "calibrate_market": False}},
+                              None)
+        if not fv:
+            continue
+        fv["market_mid"] = mid
+        fv["market_calibrated"] = cal_for_blend
+        fv["calibration_source"] = r.get("calibration_source")
+        ed = blend.edges(fv["fair"], r.get("bid"), r.get("ask"), cfg["fees"]["kalshi_taker"])
+        fv_rows.append({"ticker": r["ticker"], "subtitle": r.get("subtitle"), "title": r.get("title"),
+                        "bid": r.get("bid"), "ask": r.get("ask"), **fv, **ed,
+                        "waterfall": waterfall(mid, cal_for_blend, mp, fv, cfg)})
+    out["fair"] = fv_rows
+    prim = spec.get("primary_market")
+    pm_row = next((x for x in rows if x["ticker"] == prim), rows[0] if rows else None)
+    pm_fair = next((x for x in fv_rows if pm_row and x["ticker"] == pm_row["ticker"]), {})
+    gate_in = {"primary_market": pm_row or {}, "rules_reviewed": spec.get("rules_reviewed", False),
+               "rules_note": spec.get("rules_note"), "data_age_hours": out.get("data_age_hours"),
+               "fair": pm_fair, "divergence_explained": bool(fair_ledger), "days_left": (pm_row or {}).get("days_left")}
+    out["gates"] = blend.gates(gate_in)
+    out["primary"] = pm_row["ticker"] if pm_row else None
+    out["headline"] = headline(out, pm_row, pm_fair)
+    out["changes"] = diff_vs_prev(out, prev_bundle)
+    return out
+
+
+def waterfall(mid, cal, model_p, fv, cfg) -> list[dict]:
+    steps = [{"step": "Market mid", "p": mid}]
+    if cal is not None and mid is not None:
+        steps.append({"step": "Calibrated price", "p": round(cal, 4)})
+    if model_p is not None:
+        steps.append({"step": f"Blend with model ({int(cfg['blend']['w_model'] * 100)}% weight; model {round(model_p * 100)}%)",
+                      "p": fv.get("base_blend")})
+    if fv.get("ledger_shift"):
+        steps.append({"step": f"Analyst ledger ({fv['ledger_shift']:+.2f} log-odds)", "p": fv.get("fair")})
+    steps.append({"step": "Fair value", "p": fv.get("fair")})
+    return steps
+
+
+def whip_groups(rows: list[dict]) -> dict:
+    g = {"passage": {"solid yes": [], "likely yes": [], "swing": [], "likely no": [], "solid no": []},
+         "rule": {"solid yes": [], "likely yes": [], "swing": [], "likely no": [], "solid no": []}}
+    for r in rows:
+        g["passage"][r["tier_pass"]].append(r["bioguide"])
+        g["rule"][r["tier_rule"]].append(r["bioguide"])
+    counts = {k: {t: len(v) for t, v in d.items()} for k, d in g.items()}
+    rule_risks = [r["bioguide"] for r in rows if r["conference"] == "R" and (r["p_rule"] < 0.9 or r["p_vote"] < 0.85)]
+    return {"groups": g, "counts": counts, "rule_risks": rule_risks[:80]}
+
+
+def headline(out: dict, pm_row: dict | None, pm_fair: dict) -> dict:
+    h = {}
+    if pm_row:
+        h["market"] = pm_row.get("subtitle") or pm_row.get("title")
+        h["price"] = pm_row.get("mid")
+        h["bid"], h["ask"] = pm_row.get("bid"), pm_row.get("ask")
+    if pm_fair:
+        h["fair"] = pm_fair.get("fair")
+        h["model"] = pm_fair.get("model")
+        h["yes_edge"], h["no_edge"] = pm_fair.get("yes_edge"), pm_fair.get("no_edge")
+    md = out.get("model") or {}
+    if md:
+        h["p_rule"], h["p_house"] = md.get("p_rule"), md.get("p_house_passes_if_brought_up")
+    h["gates_passed"] = sum(1 for g in out.get("gates") or [] if g["pass"])
+    h["gates_total"] = len(out.get("gates") or [])
+    unexplained = sum(len(a.get("unexplained") or []) for a in (out.get("annotations") or {}).values())
+    h["unexplained_moves"] = unexplained
+    return h
+
+
+def diff_vs_prev(cur: dict, prev: dict | None) -> list[str]:
+    if not prev:
+        return []
+    ch = []
+    pm = {m["ticker"]: m for m in prev.get("markets") or []}
+    for m in cur.get("markets") or []:
+        o = pm.get(m["ticker"])
+        if o and o.get("mid") is not None and m.get("mid") is not None and abs(m["mid"] - o["mid"]) >= 0.03:
+            ch.append(f"{m.get('subtitle') or m['ticker']}: {round(o['mid'] * 100)} -> {round(m['mid'] * 100)}c")
+    a, b = (prev.get("model") or {}).get("p_rule"), (cur.get("model") or {}).get("p_rule")
+    if a is not None and b is not None and abs(a - b) >= 0.02:
+        ch.append(f"Model rule odds {round(a * 100)}% -> {round(b * 100)}%")
+    old_news = {n.get("title") for n in prev.get("news") or []}
+    fresh = [n["title"] for n in cur.get("news") or [] if n.get("title") not in old_news][:5]
+    ch += [f"New headline: {t}" for t in fresh]
+    return ch
+
+
+# ------------------------------------------------------------------- top level
+def load_history(cli) -> dict | None:
+    p = cli.ROOT / "history" / "summary.json"
+    if p.exists():
+        try:
+            return json.loads(p.read_text())
+        except json.JSONDecodeError:
+            return None
+    return None
+
+
+def run(cli) -> list[dict]:
+    cfg = yaml.safe_load((cli.ROOT / "config" / "model.yaml").read_text())
+    hist = load_history(cli)
+    steps: list[dict] = []
+    summaries = []
+    all_cases = cli.cases()
+    for c in all_cases:
+        prev = cli.read_json(f"site/cases/{c['id']}.json")
+        try:
+            b = build_case(c, cli, cfg, hist, prev)
+            cli.write_json(f"site/cases/{c['id']}.json", b, compact=True)
+            summaries.append({"id": c["id"], "title": c.get("title"), "short": c.get("short"), "depth": c.get("depth"),
+                              "kind": c.get("kind"), "headline": b.get("headline"), "changes": b.get("changes"),
+                              "markets": [{k: m.get(k) for k in ("ticker", "subtitle", "bid", "ask", "mid", "volume",
+                                                                "volume_24h", "days_left", "prev")} for m in b.get("markets") or []],
+                              "errors": b.get("errors")})
+            steps.append({"step": f"case:{c['id']}", "ok": not b.get("errors"), "errors": b.get("errors")})
+        except Exception as e:  # noqa: BLE001
+            steps.append({"step": f"case:{c['id']}", "ok": False, "error": repr(e)[:500],
+                          "trace": traceback.format_exc()[-2000:]})
+    # Scout
+    try:
+        board = cli.read_json("kalshi/board.json", {}) or {}
+        bm = board.get("markets") or []
+        sc = scout.run(bm, calib_table_for(hist, 14))
+        sc["as_of"] = board.get("as_of")
+        sc["n_markets"] = len(bm)
+        sc["n_events"] = len({m.get("event") for m in bm})
+        cli.write_json("site/scout.json", sc, compact=True)
+        steps.append({"step": "scout", "ok": True, "counts": sc.get("counts")})
+    except Exception as e:  # noqa: BLE001
+        steps.append({"step": "scout", "ok": False, "error": repr(e)[:500], "trace": traceback.format_exc()[-2000:]})
+    # Pundits
+    try:
+        rows = pundit_mod.load(cli.ROOT / "pundits" / "predictions.csv")
+        card = pundit_mod.scorecard(rows)
+        cli.write_json("site/pundits.json", card, compact=True)
+        steps.append({"step": "pundits", "ok": True, "n": len(rows)})
+    except Exception as e:  # noqa: BLE001
+        steps.append({"step": "pundits", "ok": False, "error": repr(e)[:500]})
+    # Whales
+    try:
+        wh = cli.read_json("polymarket/whales.json", {}) or {}
+        prev = cli.read_json("polymarket/whales_prev.json", {}) or {}
+        cli.write_json("site/whales.json", {"as_of": wh.get("as_of"), "leaderboard": (wh.get("leaderboard") or [])[:50],
+                                            "wallets": wh.get("wallets") or [],
+                                            "deltas": flow.whale_deltas(prev, wh)}, compact=True)
+        steps.append({"step": "whales", "ok": True})
+    except Exception as e:  # noqa: BLE001
+        steps.append({"step": "whales", "ok": False, "error": repr(e)[:500]})
+    # History (static research output, copied into the bundle)
+    if hist:
+        cli.write_json("site/history.json", hist, compact=True)
+    # Index
+    runs = {k: cli.read_json(f"run-{k}.json", {}) or {} for k in ("kalshi", "web")}
+    idx = {
+        "as_of": _now().isoformat(timespec="seconds"), "model_version": cfg.get("version"),
+        "cases": summaries,
+        "scout_counts": (cli.read_json("site/scout.json", {}) or {}).get("counts"),
+        "history": {k: hist.get(k) for k in ("headline", "n_markets", "n_events", "span")} if hist else None,
+        "runs": {k: {"as_of": v.get("as_of"), "age_hours": _age_hours(v.get("as_of")), "sections": v.get("sections"),
+                     "requests": v.get("requests"), "failed": len(v.get("failures") or [])} for k, v in runs.items()},
+        "watch": cli.read_json("watch/pages.json", {}) or {},
+        "floor": cli.read_json("congress/floor_schedule.json", {}) or {},
+        "steps": steps,
+    }
+    cli.write_json("site/index.json", idx, compact=True)
+    return steps

@@ -1,0 +1,45 @@
+# Analyst ledger: qualitative judgments, written down so they can be scored.
+# Each entry shifts the model by a stated number of log-odds (0.4 log-odds is
+# roughly +/-10 points near 50%). The total shift on any fair value is capped
+# (config/model.yaml blend.ledger_cap). Every entry needs evidence, a date
+# added, and an expiry; the post-mortem asks whether each one helped.
+#   scope: rule | pass | both  -> shifts the House simulation for `target`
+#          fair                -> shifts the fair value of `market` (ticker or all)
+#   target: all | R | D | bloc name (R-hardliner ...) | bioguide id
+entries:
+  - id: trump-sap-rule-cohesion
+    added: "2026-11-28"
+    expires: "2026-12-20"
+    scope: rule
+    target: R
+    logodds: 0.3
+    why: >
+      Trump endorsed the bill (Nov 8 post, "behind it 100 percent" Nov 9) and the
+      SAP "strongly supports passage". Republicans rarely sink a rule on a bill
+      the President is pushing; the Speaker's Nov 20 letter adds attendance pressure.
+    evidence: [S5, S13, S14, S8]
+  - id: offshore-wind-hardliners
+    added: "2026-11-28"
+    expires: "2026-12-20"
+    scope: rule
+    target: R-hardliner
+    logodds: -0.3
+    why: >
+      Harris and Van Drew fought the SPEED Act's project-certainty language over
+      offshore wind in Dec 2025; BAAJA has a narrowed version (Sec. 1401). The
+      Freedom Caucus has "used rule votes to extract last-minute changes" and
+      Harris and Roy were silent as of Nov 25. Offsets most of the Trump effect
+      for this bloc only.
+    evidence: [S20, S8, S1]
+  - id: lame-duck-literature
+    added: "2026-11-28"
+    expires: "2026-12-31"
+    scope: pass
+    target: all
+    logodds: 0.0
+    why: >
+      Placeholder that documents a decision NOT to shift: the literature finds
+      departing members shirk attendance, not ideology (Rothenberg & Sanders
+      2000 effect disappears with Congress fixed effects). Attendance is handled
+      in the member model, so no ideological shift is applied here.
+    evidence: [lit-legislative-modeling.md]

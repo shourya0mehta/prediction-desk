@@ -1,0 +1,19 @@
+name: foresight-probe
+# Quick endpoint check for collector fixes (read-only GETs, prints to the log).
+on:
+  push:
+    branches: [foresight]
+    paths: ["foresight/probe/**", ".github/workflows/foresight-probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: foresight}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q httpx==0.27.2 PyYAML==6.0.2
+      - run: python foresight/probe/probe.py
