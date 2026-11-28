@@ -69,6 +69,16 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
   worth one line on why (rules, fees, staleness or a real disagreement).
 - A market resolved: run the post-mortem (protocol step 12) and record it; the
   track record (`site/track.json`) scores market, model and fair value.
+- The history band on each contract (`fair[].history_band`): how settled
+  Kalshi policy markets at the same price and distance from their scheduled
+  close resolved, with a 95% range. Say when the price sits outside that range
+  and whether the case's specifics explain it. Days are counted from the
+  scheduled close (D-20); never quote a table measured from the actual close.
+- Public Bluesky posts (`social[]` with `via: bluesky_search`) against the
+  followed reporters and outlets (`via: bluesky_account`): an organized
+  campaign that names a pivotal member, or a sudden swing in tone, is worth a
+  line. Public posts reach few people; weigh them by likes and by whether a
+  member's office answers.
 
 ## 3. Explain
 

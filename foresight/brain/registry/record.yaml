@@ -153,6 +153,13 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-11
+    date: 2026-11-28
+    title: The history table looked ahead, and the scout believed it
+    cost: "The History lab showed YES beating its price in 13 of 14 bands, and the scout turned that into 80 'mispriced' flags. Fair values were safe: the 90% coverage gate (D-18) kept the table out of them."
+    cause: "Horizons were counted back from each market's actual close. Kalshi closes a market early once the answer is known, so a surprise YES was sampled a week before the surprise. Separately, the scout used one 14-day table for every market and a costs-only threshold, so one band two standard errors off flagged dozens of markets."
+    done: "Horizons count from the scheduled close and only open markets count (D-20). Scout flags use the nearest horizon, need about 2.8 standard errors and cap six markets per band. Regression tests for both."
+    checked: "Corrected table at 7,221 markets: 22.7% came true at an average price of 23.4% a week out; the scout finds no band off by more than chance."
   - id: X-10
     date: 2026-11-28
     title: The Kalshi price-history pull was crawling
