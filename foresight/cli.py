@@ -250,10 +250,14 @@ def collect_web(args) -> int:
                     items.append({"venue": "Manifold", "question": j.get("question"), "p": j.get("probability"),
                                   "volume": j.get("volume"), "traders": j.get("uniqueBettorCount"),
                                   "url": j.get("url"), "close": j.get("closeTime"), "updated": j.get("lastUpdatedTime")})
+            mterms = [t.lower() for t in c.get("match_terms") or []]
             for q in c.get("manifold_search") or []:
                 for j in (fx.get("https://api.manifold.markets/v0/search-markets",
                                  params={"term": q, "filter": "open", "limit": 8}) or [])[:8]:
-                    if j.get("outcomeType") == "BINARY":
+                    qtext = (j.get("question") or "").lower()
+                    # Manifold's search is fuzzy ("permitting reform" returns a
+                    # Thailand election market): keep only on-topic questions.
+                    if j.get("outcomeType") == "BINARY" and (not mterms or any(t in qtext for t in mterms)):
                         items.append({"venue": "Manifold", "question": j.get("question"), "p": j.get("probability"),
                                       "volume": j.get("volume"), "traders": j.get("uniqueBettorCount"),
                                       "url": j.get("url"), "close": j.get("closeTime"), "search": q})

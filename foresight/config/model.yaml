@@ -1,7 +1,7 @@
 # Foresight model parameters, version 1.0 (Nov 28, 2026).
 # Every number here is a judgment call written down so it can be tested.
 # Change a value -> bump `version` and log why in foresight/brain/registry/decisions.yaml.
-version: "1.1"
+version: "1.2"
 
 passage:
   # Party base log-odds of a YES on final passage for a member with no other
@@ -14,11 +14,19 @@ passage:
     # bill; Democrats left of -0.25 (progressives) drift toward no.
     pole: {R: 0.45, D: -0.25}
     slope: {R: 3.0, D: 5.5}
-  # Closest past votes. Polarity: what a YES on that vote implies here.
+  # Closest past votes: the log-odds a YES or NO on that vote adds here, per
+  # party where the signal differs. A vote the whole party cast carries little
+  # information (every Republican backed the SPEED Act); a vote against the
+  # party line carries a lot (the 11 Democrats who backed it).
   analogs:
-    speed_act: {yes: 1.4, no: -1.4}       # SPEED Act (NEPA permitting), House passage
-    ratepayer: {yes: 0.5, no: -0.5}       # Ratepayer Protection Act, 2026
-    fra_2023: {yes: 0.4, no: -0.4}        # Fiscal Responsibility Act (carried NEPA reforms)
+    speed_act:                            # SPEED Act (NEPA permitting), House passage Dec 18 2025, 221-196
+      "yes": {R: 0.3, D: 1.4}
+      "no": {R: -0.8, D: -0.3}
+    ratepayer: {"yes": 0.0, "no": -0.5}   # Ratepayer Protection Act, Sep 2026, 417-3: only a no says anything
+    fra_2023: {"yes": 0.2, "no": -0.4}    # Fiscal Responsibility Act 2023 (carried NEPA reforms), 314-117
+    leca_2023:                            # Lower Energy Costs Act (H.R. 1) 2023, 225-204, mostly party line
+      "yes": {R: 0.0, D: 0.8}
+      "no": {R: -0.5, D: 0.0}
   caucus:
     New Democrat Coalition: 0.9
     Blue Dog Coalition: 0.8

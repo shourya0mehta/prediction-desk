@@ -129,6 +129,19 @@ def assign_bloc(m: Member) -> str:
     return "other"
 
 
+def analog_term(spec: dict, vote: str, party: str) -> float:
+    """Log-odds shift for a member's vote on an analog bill.
+
+    spec maps "yes"/"no" to a number or to a per-party {R: x, D: y} dict. PyYAML
+    reads bare yes/no keys as booleans, so both spellings are accepted.
+    """
+    key = "yes" if vote == "Y" else "no"
+    val = spec.get(key, spec.get(key == "yes"))
+    if isinstance(val, dict):
+        val = val.get(party, 0.0)
+    return float(val or 0.0)
+
+
 def score_members(members: list[Member], cfg: dict) -> list[Member]:
     """Fill p_pass, p_rule, p_vote and the term breakdowns in place."""
     P = cfg["passage"]
@@ -156,10 +169,10 @@ def score_members(members: list[Member], cfg: dict) -> list[Member]:
             t["ideology"] = -P["ideology"]["slope"][party] * max(0.0, gap)
         for label, spec in P.get("analogs", {}).items():
             v = m.analog.get(label)
-            if v == "Y":
-                t[f"analog:{label}"] = spec["yes"]
-            elif v == "N":
-                t[f"analog:{label}"] = spec["no"]
+            if v in ("Y", "N"):
+                term = analog_term(spec, v, party)
+                if term:
+                    t[f"analog:{label}"] = term
         for cname, shift in P.get("caucus", {}).items():
             if cname.lower() in caucus_set:
                 t[f"caucus:{cname}"] = shift

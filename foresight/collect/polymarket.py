@@ -38,10 +38,42 @@ V1_ROSTER = {
     "cigarettes": "0xd218e474776403a330142299f7796e8ba32eb5c9",
 }
 
-POLICY_WORDS = re.compile(
-    r"\b(bill|act|law|congress|senate|house|shutdown|ndaa|tariff|executive order|"
-    r"confirm|nominee|impeach|veto|supreme court|ruling|fed |rate cut|debt ceiling|"
-    r"reconciliation|appropriation|sanction|ceasefire|treaty|permitting|subsid)", re.I)
+# Market categories by title. Word boundaries on both sides ("act" must not
+# match "Best Actor", "house" must not match "White House" alone). The first
+# matching category wins; EXCLUDE catches entertainment, sports and prices.
+EXCLUDE = re.compile(
+    r"\b(academy awards?|oscars?|grammys?|emmys?|golden globes?|best (actor|actress|picture|director)|super bowl|"
+    r"nba|nfl|mlb|nhl|ufc|champions league|world cup|masters tournament|grand slam|bitcoin|ethereum|solana|"
+    r"box office|album|spotify|billboard|tweets?|say .{1,40} during|mention|time person of the year)\b", re.I)
+CATEGORIES = [
+    ("legislation", re.compile(
+        r"\b(bill|act|law|congress|shutdown|ndaa|appropriations?|continuing resolution|reconciliation|debt (ceiling|limit)|"
+        r"filibuster|veto(es|ed)?|discharge petition|speaker of the house|pass(es)? the (house|senate)|"
+        r"permitting|subsid(y|ies)|farm bill)\b", re.I)),
+    ("nominations", re.compile(
+        r"\b(confirmed as|be confirmed by|confirmation (vote|hearing)|senate confirms?|nominee|nominat(e|es|ed)|cabinet|secretary|fed chair|attorney general|"
+        r"out as|resign(s|ed)?|impeach(ed|ment)?)\b", re.I)),
+    ("executive", re.compile(
+        r"\b(executive order|tariffs?|pardon(s|ed)?|sanctions?|deport(ation|ed)?s?|national guard|insurrection act|"
+        r"export controls?|ban)\b", re.I)),
+    ("courts", re.compile(r"\b(supreme court|scotus|ruling|rules? (that|in favor|against)|court)\b", re.I)),
+    ("fed", re.compile(r"\b(fed|fomc|interest rates?|bps|rate (cut|hike)s?)\b", re.I)),
+    ("geopolitics", re.compile(r"\b(ceasefire|treaty|invade[sd]?|invasion|war|nato|peace deal)\b", re.I)),
+    ("elections", re.compile(
+        r"\b(election|primary|midterms?|governor|mayor|senate seat|house seat|nominee for president|"
+        r"presidential nomin(ee|ation)|wins? the|electoral)\b", re.I)),
+]
+POLICY_CATS = {"legislation", "nominations", "executive", "courts", "fed", "geopolitics"}
+
+
+def category(title: str) -> str | None:
+    t = title or ""
+    if EXCLUDE.search(t):
+        return None
+    for name, rx in CATEGORIES:
+        if rx.search(t):
+            return name
+    return None
 
 
 def fnum(x, default=None):
@@ -109,11 +141,22 @@ class Polymarket:
             d = d.get("data")
         return d if isinstance(d, list) else []
 
+    # The v2 trades endpoint rejects condition_id (400) and takes the v1
+    # spelling, market=<condition id>; remember whichever works.
+    trade_param = "market"
+
+    def _trade_page(self, condition_id: str, limit: int, offset: int):
+        for name in (self.trade_param, "condition_id" if self.trade_param == "market" else "market"):
+            d = self.fx.get(f"{DATA}/trades", {name: condition_id, "limit": limit, "offset": offset}, tries=2)
+            if d is not None:
+                self.trade_param = name
+                return d
+        return None
+
     def trades(self, condition_id: str, limit: int = 500, pages: int = 6) -> list[dict]:
         out, seen = [], set()
         for i in range(pages):
-            rows = self._rows(self.fx.get(f"{DATA}/trades", {"condition_id": condition_id, "limit": limit,
-                                                             "offset": i * limit}))
+            rows = self._rows(self._trade_page(condition_id, limit, i * limit))
             new = 0
             for t in rows:
                 key = (t.get("transaction_hash"), t.get("timestamp"), t.get("proxy_wallet"), t.get("size"))
@@ -204,4 +247,4 @@ def market_view(m: dict) -> dict:
 
 
 def is_policy(title: str) -> bool:
-    return bool(POLICY_WORDS.search(title or ""))
+    return category(title) in POLICY_CATS

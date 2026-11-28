@@ -123,6 +123,9 @@ def whale_deltas(prev: dict | None, cur: dict | None) -> list[dict]:
     """Changes in tracked wallets' policy positions between two runs."""
     if not prev or not cur:
         return []
+    # The first run with position data is a baseline, not a wave of new bets.
+    if not any(w.get("policy_positions") for w in prev.get("wallets", [])):
+        return []
     old = {}
     for w in prev.get("wallets", []):
         for p in w.get("policy_positions", []):
@@ -142,3 +145,43 @@ def whale_deltas(prev: dict | None, cur: dict | None) -> list[dict]:
         out.append({"alias": alias, "title": p.get("title"), "outcome": outcome, "from": float(p.get("size") or 0),
                     "to": 0.0, "price": p.get("cur_price"), "change": "exited"})
     return out
+
+
+def whale_consensus(wallets: list[dict], top: int = 40) -> list[dict]:
+    """Where tracked wallets' policy money sits, market by market.
+
+    One row per market: each side's wallet count, current value and average
+    entry price. Agreement among wallets with long winning records is a signal
+    worth a look; a single wallet's large position is not consensus."""
+    from ..collect.polymarket import POLICY_CATS, category
+    mk: dict[str, dict] = {}
+    for w in wallets or []:
+        for p in w.get("policy_positions") or []:
+            cat = category(p.get("title") or "")
+            if cat not in POLICY_CATS or float(p.get("value") or 0) < 1:
+                continue
+            key = p.get("condition_id") or p.get("title")
+            m = mk.setdefault(key, {"title": p.get("title"), "cat": cat, "condition_id": p.get("condition_id"),
+                                    "end": p.get("end"), "sides": {}, "slug": p.get("slug")})
+            sd = m["sides"].setdefault(p.get("outcome") or "?", {"outcome": p.get("outcome"), "wallets": [],
+                                                                 "value": 0.0, "shares": 0.0, "cost": 0.0,
+                                                                 "cur_price": p.get("cur_price")})
+            sd["wallets"].append(w.get("alias") or (w.get("wallet") or "")[:10])
+            sd["value"] += float(p.get("value") or 0)
+            sd["shares"] += float(p.get("size") or 0)
+            sd["cost"] += float(p.get("cost") or (float(p.get("size") or 0) * float(p.get("avg_price") or 0)))
+    out = []
+    for m in mk.values():
+        sides = sorted(m["sides"].values(), key=lambda x: -x["value"])
+        for sd in sides:
+            sd["avg_price"] = round(sd["cost"] / sd["shares"], 4) if sd["shares"] else None
+            sd["value"], sd["shares"], sd["cost"] = round(sd["value"], 2), round(sd["shares"], 1), round(sd["cost"], 2)
+        total = sum(x["value"] for x in sides)
+        n = len({a for x in sides for a in x["wallets"]})
+        lead = sides[0] if sides else None
+        out.append({"title": m["title"], "cat": m["cat"], "condition_id": m["condition_id"], "end": m["end"],
+                    "slug": m.get("slug"), "sides": sides, "total_value": round(total, 2), "n_wallets": n,
+                    "lead_outcome": lead and lead["outcome"],
+                    "lead_share": round(lead["value"] / total, 3) if lead and total else None})
+    out.sort(key=lambda r: (-r["n_wallets"], -r["total_value"]))
+    return out[:top]

@@ -123,6 +123,9 @@ table.tbl tr:last-child td { border-bottom: 0; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
 .seg button { border: 0; background: none; padding: 6px 11px; cursor: pointer; font-size: 13px; color: var(--ink-2); }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); font-weight: 600; }
+.seg.wrap { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; margin-bottom: 10px; }
+tr.detail td { background: var(--surface-2); }
+tr.detail:hover td { background: var(--surface-2); }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .spread { justify-content: space-between; }
 .gate { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line-2); }
@@ -1465,18 +1468,88 @@ async function viewHistory(app) {
 async function viewWhales(app) {
   if (STATE.whales === undefined) STATE.whales = await getJSON('data/whales.json');
   const W = STATE.whales || {};
-  const lb = W.leaderboard || [], wl = W.wallets || [], dl = W.deltas || [];
-  setKids(app, 
-    h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'Whales'), h('p', { class: 'sub' }, 'Polymarket wallets are public, so the desk follows the most profitable politics traders and flags when they open or add to a policy position. Kalshi trades are anonymous; its big trades and surges appear on each case\'s Market tab.')),
+  const lb = W.leaderboard || [], wl = W.wallets || [], dl = W.deltas || [], cons = W.consensus || [];
+  const CAT = { legislation: 'Legislation', nominations: 'Nominations', executive: 'Executive', courts: 'Courts', fed: 'Fed', geopolitics: 'Geopolitics' };
+  const pmUrl = slug => slug && /^[a-z0-9-]+$/i.test(slug) ? 'https://polymarket.com/event/' + slug : null;
+  const who = w => w.alias || w.name || (String(w.wallet || '').slice(0, 6) + '…' + String(w.wallet || '').slice(-4));
+  const holding = wl.filter(w => (w.policy_positions || []).length);
+  const money = holding.reduce((t, w) => t + w.policy_positions.reduce((u, p) => u + (Number(p.value) || 0), 0), 0);
+
+  // Where the tracked wallets agree, market by market.
+  let cat = lsGet('cr-whale-cat', 'all'); if (cat !== 'all' && !CAT[cat]) cat = 'all';
+  let openMk = null;
+  const consBox = h('div'), seg = h('div', { class: 'seg wrap', role: 'group', 'aria-label': 'Market type' });
+  const cats = ['all', ...Object.keys(CAT).filter(k => cons.some(r => r.cat === k))];
+  const drawCons = () => {
+    seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === cat)));
+    const rows = cons.filter(r => cat === 'all' || r.cat === cat);
+    if (!rows.length) { setKids(consBox, empty('No tracked wallet holds a policy position here', 'Positions refresh every runner pass.')); return; }
+    const sideTxt = r => r.sides.map(sd => `${sd.outcome} ${sd.wallets.length}`).join(' · ');
+    const detail = r => h('tr', { class: 'detail' }, h('td', { colspan: 5 }, h('div', { class: 'grid two' }, r.sides.map(sd => h('div', { class: 'card flat' },
+      h('div', { class: 'row spread' }, h('b', {}, sd.outcome), h('span', { class: 'small muted' }, `${fmtUsd(sd.value)} now · avg entry ${cents(sd.avg_price)} · price ${cents(sd.cur_price)}`)),
+      h('div', { class: 'small', style: 'margin-top:4px' }, sd.wallets.join(', ')))))));
+    const tbl = tableOf([
+      { label: 'Market', v: r => h('span', {}, ext(pmUrl(r.slug), r.title), h('div', { class: 'tiny muted' }, `${CAT[r.cat] || r.cat}${r.end ? ' · ends ' + fmtDayY(r.end) : ''}`)) },
+      { label: 'Wallets', r: true, v: r => String(r.n_wallets) },
+      { label: 'Split by wallets', v: r => sideTxt(r) },
+      { label: 'Money on the lead side', r: true, v: r => r.lead_share != null ? `${r.lead_outcome} ${pct(r.lead_share)}` : '–' },
+      { label: 'Held now', r: true, v: r => fmtUsd(r.total_value) }
+    ], rows.slice(0, 25), { onClick: (r, tr) => { const nx = tr.nextSibling; if (nx && nx.classList && nx.classList.contains('detail')) { nx.remove(); openMk = null; return; } openMk = r.condition_id; tr.after(detail(r)); }, isSel: r => r.condition_id === openMk });
+    setKids(consBox, tbl);
+  };
+  cats.forEach(c => { const b = h('button', { type: 'button', 'data-c': c, 'aria-pressed': String(c === cat) }, c === 'all' ? 'All' : CAT[c]); b.addEventListener('click', () => { cat = c; lsSet('cr-whale-cat', c); drawCons(); }); seg.append(b); });
+
+  // Leaderboard, top 15 with a toggle.
+  let lbAll = false;
+  const lbBox = h('div');
+  const drawLb = () => {
+    const rows = lbAll ? lb : lb.slice(0, 15);
+    const more = lb.length > 15 ? h('button', { type: 'button', class: 'btn', style: 'margin-top:8px' }, lbAll ? 'Show top 15' : `Show all ${lb.length}`) : null;
+    if (more) more.addEventListener('click', () => { lbAll = !lbAll; drawLb(); });
+    setKids(lbBox, tableOf([
+      { label: 'Rank', r: true, v: r => r.rank },
+      { label: 'Trader', v: r => h('b', {}, r.name || who(r)) },
+      { label: 'Politics profit', r: true, v: r => fmtUsd(r.pnl) },
+      { label: 'Volume', r: true, v: r => fmtUsd(r.volume) },
+      { label: 'Profit ÷ volume', r: true, title: 'Profit per dollar traded: separates skill from sheer volume', v: r => isNum(r.pnl) && r.volume ? (r.pnl / r.volume * 100).toFixed(0) + '¢' : '–' }
+    ], rows), more);
+  };
+
+  // Tracked wallets, largest politics profit first; click for their policy book.
+  const wBox = h('div');
+  const book = w => h('tr', { class: 'detail' }, h('td', { colspan: 5 }, (w.policy_positions || []).length
+    ? h('ul', { class: 'list small' }, w.policy_positions.slice(0, 10).map(p => h('li', {}, ext(pmUrl(p.slug), p.title), ` · ${p.outcome} · ${fmtUsd(p.value)} now, entry ${cents(p.avg_price)}, price ${cents(p.cur_price)}`)))
+    : h('div', { class: 'small muted' }, 'No open policy positions.')));
+  setKids(wBox, tableOf([
+    { label: 'Trader', v: r => h('span', {}, h('b', {}, who(r)), h('div', { class: 'tiny muted mono' }, String(r.wallet || '').slice(0, 10) + '…')) },
+    { label: 'Politics profit', r: true, v: r => fmtUsd(r.politics_pnl_all ?? r.profit_all) },
+    { label: 'Last 30 days', r: true, v: r => fmtUsd(r.politics_pnl_30d ?? r.profit_30d) },
+    { label: 'Policy positions', r: true, v: r => String(r.n_policy || 0) },
+    { label: 'Largest policy position', v: r => { const p = (r.policy_positions || [])[0]; return p ? h('span', { class: 'small' }, `${p.title} · ${p.outcome} · ${fmtUsd(p.value)}`) : h('span', { class: 'small muted' }, 'none open'); } }
+  ], [...wl].sort((a, b) => ((b.n_policy || 0) > 0) - ((a.n_policy || 0) > 0) || (Number(b.politics_pnl_all) || 0) - (Number(a.politics_pnl_all) || 0)), { onClick: (r, tr) => { const nx = tr.nextSibling; if (nx && nx.classList && nx.classList.contains('detail')) { nx.remove(); return; } tr.after(book(r)); } }));
+
+  setKids(app,
+    h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'Whales'), h('p', { class: 'sub' }, 'Polymarket wallets are public, so the desk follows the most profitable politics traders and reads where their policy money sits. Several winning wallets on the same side is a signal worth checking; one big wallet is not consensus. Kalshi trades are anonymous, so its big trades and surges appear on each case\'s Market tab instead.')),
       h('div', { class: 'chips' }, h('span', { class: 'chip' }, 'Updated ' + (W.as_of ? ago(W.as_of.utc) : '–')))),
-    dl.length ? h('section', {}, h('h2', {}, 'New since the last run'), tableOf([{ label: 'Wallet', v: r => r.alias || String(r.wallet || '').slice(0, 10) }, { label: 'Change', v: r => r.what || r.change || '' }, { label: 'Market', v: r => r.title || '' }, { label: 'Size', r: true, v: r => fmtNum(r.size) }], dl)) : null,
+    h('div', { class: 'kpis' },
+      kpi('Wallets tracked', String(wl.length), `${holding.length} hold policy positions`),
+      kpi('Policy money held', fmtUsd(money), 'current value, tracked wallets'),
+      kpi('Most agreement', cons[0] ? `${cons[0].n_wallets} wallets` : '–', cons[0] ? cons[0].title : 'no shared positions yet'),
+      kpi('Changes since last run', String(dl.length), dl.length ? 'new, added, cut or exited' : 'first full pass is the baseline')),
+    h('h2', {}, 'Where tracked wallets agree'),
+    h('p', { class: 'small muted' }, 'Each policy market at least one tracked wallet holds, ranked by how many wallets are in it. Click a row for who holds which side.'),
+    seg, consBox,
+    h('h2', {}, 'Changes since the last run'),
+    dl.length ? tableOf([{ label: 'Trader', v: r => r.alias || '–' }, { label: 'Change', v: r => h('span', { class: 'badge ' + (r.change === 'new' || r.change === 'added' ? 'good' : r.change === 'exited' || r.change === 'cut' ? 'bad' : '') }, r.change) },
+      { label: 'Market', v: r => `${r.title} · ${r.outcome}` }, { label: 'Shares', r: true, v: r => `${fmtNum(r.from)} → ${fmtNum(r.to)}` }, { label: 'Price', r: true, v: r => cents(r.price) }], dl.slice(0, 40))
+      : empty('No changes yet', 'This pass recorded every tracked wallet\'s policy book as the baseline. From the next pass on, new bets, adds, cuts and exits show here.'),
     h('h2', {}, 'Politics leaderboard'),
-    lb.length ? tableOf([{ label: 'Rank', r: true, v: r => r.rank }, { label: 'Trader', v: r => r.user_name || String(r.proxy_wallet || r.wallet || '').slice(0, 12) }, { label: 'Profit', r: true, v: r => fmtUsd(r.pnl) }, { label: 'Volume', r: true, v: r => fmtUsd(r.volume) }, { label: 'Period', v: r => r.period || '' }], lb.slice(0, 50)) : empty('Leaderboard not collected yet', 'Polymarket moved its leaderboard to a new API this year; the next runner pass reads it.'),
+    h('p', { class: 'small muted' }, 'All-time politics profit on Polymarket. Profit per dollar traded separates skill from sheer volume.'),
+    lb.length ? lbBox : empty('Leaderboard not collected yet', 'The next runner pass reads it.'),
     h('h2', {}, 'Tracked wallets'),
-    wl.length ? h('div', { class: 'grid cards' }, wl.map(w => h('div', { class: 'card' }, h('div', { class: 'row spread' }, h('b', {}, w.alias || 'wallet'), h('span', { class: 'mono tiny muted' }, String(w.wallet || '').slice(0, 10) + '…')),
-      h('div', { class: 'small', style: 'margin-top:4px' }, `Politics profit ${fmtUsd(w.profit_all ?? w.politics_pnl_all)} all-time · ${fmtUsd(w.profit_30d ?? w.politics_pnl_30d)} last 30 days`),
-      h('div', { class: 'small muted' }, `${w.n_positions || 0} open positions, ${w.n_policy || 0} on policy`),
-      (w.policy_positions || []).length ? h('ul', { class: 'small', style: 'margin:6px 0 0;padding-left:18px' }, w.policy_positions.slice(0, 5).map(p => h('li', {}, `${p.title} · ${p.outcome} ${fmtNum(p.size)} @ ${cents(p.avg_price)}`))) : null))) : empty('No wallets tracked'));
+    h('p', { class: 'small muted' }, 'Wallets holding policy positions first. Click a trader for their open policy positions.'),
+    wl.length ? wBox : empty('No wallets tracked'));
+  drawCons(); if (lb.length) drawLb();
 }
 
 /* ====================================================================== pundits */

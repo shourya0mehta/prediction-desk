@@ -82,9 +82,20 @@ class News:
                         "summary": clean(e.get("summary", ""))[:600]})
         return out
 
+    # GDELT throttles shared cloud IPs hard. After a few refusals in one run,
+    # stop asking: each refusal costs a minute of back-off and GDELT is a
+    # secondary source (the RSS feeds carry the news).
+    gdelt_strikes = 0
+
+    def _gdelt(self, params: dict):
+        if self.gdelt_strikes >= 3:
+            return None
+        d = self.fx.get("https://api.gdeltproject.org/api/v2/doc/doc", params, tries=2)
+        self.gdelt_strikes = 0 if d else self.gdelt_strikes + 1
+        return d
+
     def gdelt_timeline(self, query: str, mode: str = "timelinevolraw", span: str = "3m") -> list[dict]:
-        d = self.fx.get("https://api.gdeltproject.org/api/v2/doc/doc",
-                        {"query": query, "mode": mode, "timespan": span, "format": "json"}, tries=3)
+        d = self._gdelt({"query": query, "mode": mode, "timespan": span, "format": "json"})
         out = []
         for series in (d or {}).get("timeline", []) or []:
             for p in series.get("data", []) or []:
@@ -93,9 +104,8 @@ class News:
         return out
 
     def gdelt_articles(self, query: str, n: int = 75) -> list[dict]:
-        d = self.fx.get("https://api.gdeltproject.org/api/v2/doc/doc",
-                        {"query": query + " sourcelang:english", "mode": "artlist", "maxrecords": n,
-                         "sort": "datedesc", "timespan": "14d", "format": "json"}, tries=3)
+        d = self._gdelt({"query": query + " sourcelang:english", "mode": "artlist", "maxrecords": n,
+                         "sort": "datedesc", "timespan": "14d", "format": "json"})
         out = []
         for a in (d or {}).get("articles", []) or []:
             ts = None
@@ -108,11 +118,18 @@ class News:
         return out
 
     # ---------------------------------------------------------------- social
+    bsky_search_refused = False
+
     def bluesky_search(self, q: str, limit: int = 60) -> tuple[list[dict], str]:
+        # Bluesky's public search began refusing logged-out callers (403) in
+        # 2026; author feeds still work, so pundit accounts are read directly.
+        if self.bsky_search_refused:
+            return [], "refused (search needs login)"
         for host in ("https://public.api.bsky.app", "https://api.bsky.app"):
-            d = self.fx.get(f"{host}/xrpc/app.bsky.feed.searchPosts", {"q": q, "limit": limit, "sort": "latest"}, tries=2)
+            d = self.fx.get(f"{host}/xrpc/app.bsky.feed.searchPosts", {"q": q, "limit": limit, "sort": "latest"}, tries=1)
             if d and "posts" in d:
                 return [self._bsky_post(p) for p in d["posts"]], "ok"
+        self.bsky_search_refused = True
         return [], "refused (search needs login)"
 
     def bluesky_author(self, handle: str, limit: int = 40) -> list[dict]:

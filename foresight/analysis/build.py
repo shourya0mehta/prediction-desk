@@ -270,9 +270,11 @@ def bill_on_floor_schedule(cli, vehicle: str, week_ends: str) -> bool:
     fs = (cli.read_json("congress/floor_schedule.json", {}) or {}).get("weeks") or {}
     monday = (date.fromisoformat(week_ends) - timedelta(days=4)).strftime("%Y%m%d")
     for it in fs.get(monday) or []:
-        got = re.sub(r"[^A-Z0-9]", "", (it.get("legis_num") or "").upper())
-        if got == want:
-            return True
+        # Entries read "H.R. 2332" or "Senate amendment to H.R. 2347": match the
+        # bill number wherever it appears.
+        for g in re.finditer(r"(H\.?\s*R\.?|S\.)\s*(\d+)", (it.get("legis_num") or "").upper()):
+            if ("HR" if g.group(1).startswith("H") else "S") + g.group(2) == want:
+                return True
     return False
 
 
@@ -829,8 +831,22 @@ def run(cli) -> list[dict]:
     try:
         wh = cli.read_json("polymarket/whales.json", {}) or {}
         prev = cli.read_json("polymarket/whales_prev.json", {}) or {}
+        from ..collect.polymarket import POLICY_CATS, category
+        wallets = []
+        for w in wh.get("wallets") or []:
+            w = dict(w)
+            pos = []
+            for p in w.get("policy_positions") or []:
+                cat = category(p.get("title") or "")
+                # Resolved-but-unredeemed positions carry no value: skip them.
+                if cat in POLICY_CATS and float(p.get("value") or 0) >= 1:
+                    pos.append({**p, "cat": cat})
+            pos.sort(key=lambda p: -float(p.get("value") or 0))
+            w["policy_positions"], w["n_policy"] = pos, len(pos)
+            wallets.append(w)
+        wallets.sort(key=lambda w: -float(w.get("politics_pnl_all") or 0))
         cli.write_json("site/whales.json", {"as_of": wh.get("as_of"), "leaderboard": (wh.get("leaderboard") or [])[:50],
-                                            "wallets": wh.get("wallets") or [],
+                                            "wallets": wallets, "consensus": flow.whale_consensus(wallets),
                                             "deltas": flow.whale_deltas(prev, wh)}, compact=True)
         steps.append({"step": "whales", "ok": True})
     except Exception as e:  # noqa: BLE001
