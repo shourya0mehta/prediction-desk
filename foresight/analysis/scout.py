@@ -193,9 +193,17 @@ def numeric_ladders(board: list[dict]) -> list[dict]:
     return hits
 
 
+# Kalshi's politics category also lists novelty markets (what Trump says or
+# wears, photo counts). They are not policy outcomes; the movers list skips them.
+NOVELTY = re.compile(r"\b(say|says|said|mention|photographed|tweet|truth social post|wear|outfit|attend|"
+                     r"how many times|word|phrase|nickname|emoji|meme|live ?stream|golf|meet|talk to|call with|gas prices?|tsa|check-ins)\b", re.I)
+
+
 def movers(board: list[dict], min_move: float = 0.10, min_vol24: float = 100) -> list[dict]:
     out = []
     for m in board:
+        if NOVELTY.search(f"{m.get('title') or ''} {m.get('subtitle') or ''}"):
+            continue
         p, prev = mid(m), m.get("prev")
         if p is None or prev is None or not prev:
             continue

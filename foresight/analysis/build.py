@@ -480,6 +480,9 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
     venues = cli.read_json(f"venues/{cid}.json", {}) or {}
     markets = kal.get("markets") or []
     sources = tl.get("sources") or {}
+    today_ = _now().date()
+    ledger_view = [{**e, "active": not (e.get("expires") and date.fromisoformat(str(e["expires"])) < today_)}
+                   for e in ledger]
     news_items = news.get("items") or []
     out = {"id": cid, "title": c.get("title"), "short": c.get("short"), "kind": c.get("kind"), "depth": c.get("depth"),
            "question": spec.get("question"), "rules_reviewed": spec.get("rules_reviewed", False),
@@ -550,6 +553,8 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
     out["social"] = compact_news(social.get("items") or [], 60)
     out["social_status"] = social.get("status") or {}
     out["notes"] = notes[-20:]
+    out["ledger"] = ledger_view
+    out["ladder"] = spec.get("ladder") or {}
 
     # ---------------------------------------------------------- full-depth model
     model_p = {}
@@ -608,6 +613,12 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
                                "idio_sd": cfg["simulation"]["idio_sd"],
                                "lame_absence_sd": cfg["simulation"]["lame_absence_sd"],
                                "p_try_suspension_if_rule_fails": cfg["path"]["p_try_suspension_if_rule_fails"],
+                               "whip_count_sd": cfg["simulation"].get("whip_count_sd", 0.0),
+                               "bring_threshold": cfg["simulation"].get("bring_threshold", 1),
+                               "bring_generic_real": cfg["simulation"].get("bring_generic_real"),
+                               "attendance_cap": cfg["attendance"]["cap"],
+                               "w_market": cfg["blend"]["w_market"], "w_model": cfg["blend"]["w_model"],
+                               "kalshi_fee": cfg["fees"]["kalshi_taker"],
                                "timing": cfg["timing"], "fallback": cfg["path"].get("fallback")},
             }
             out["members"] = mrows
@@ -649,7 +660,15 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
         fv_rows.append(row)
     out["fair"] = fv_rows
     prim = spec.get("primary_market")
-    pm_row = next((x for x in rows if x["ticker"] == prim), rows[0] if rows else None)
+    live = {x["ticker"] for x in fv_rows}
+    pm_row = next((x for x in rows if x["ticker"] == prim and x["ticker"] in live), None)
+    if pm_row is None:
+        # No configured primary (or it has settled): the nearest open contract
+        # that is still in doubt, else the most traded open one.
+        open_rows = [x for x in rows if x["ticker"] in live]
+        doubt = [x for x in open_rows if x.get("mid") is not None and 0.08 <= x["mid"] <= 0.92]
+        pm_row = (min(doubt, key=lambda x: str(x.get("close_time") or "9999")) if doubt else
+                  max(open_rows, key=lambda x: x.get("volume") or 0) if open_rows else (rows[0] if rows else None))
     pm_fair = next((x for x in fv_rows if pm_row and x["ticker"] == pm_row["ticker"]), {})
     gate_in = {"primary_market": pm_row or {}, "rules_reviewed": spec.get("rules_reviewed", False),
                "rules_note": spec.get("rules_note"), "data_age_hours": out.get("data_age_hours"),
@@ -724,6 +743,9 @@ def headline(out: dict, pm_row: dict | None, pm_fair: dict) -> dict:
         h["fair"] = pm_fair.get("fair")
         h["model"] = pm_fair.get("model")
         h["yes_edge"], h["no_edge"] = pm_fair.get("yes_edge"), pm_fair.get("no_edge")
+        h["grade"] = pm_fair.get("grade")
+        h["opportunity"] = (pm_fair.get("opportunity") or {}).get("score")
+        h["side"] = (pm_fair.get("opportunity") or {}).get("side")
     md = out.get("model") or {}
     if md:
         h["p_rule"], h["p_house"] = md.get("p_rule"), md.get("p_house_passes_if_brought_up")

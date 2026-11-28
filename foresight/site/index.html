@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloakroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Merriweather:wght@700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f6f9; --surface: #ffffff; --surface-2: #f8fafc; --raise: #eef2f7;
+  --ink: #0f1b2d; --ink-2: #33445b; --muted: #5b6b80; --line: #dce3ec; --line-2: #e9eef4;
+  --accent: #7a5c17; --accent-soft: #f6efdf; --link: #1e5bb8;
+  --grid: #e7ecf2; --axis: #c2cad6;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s1-wash: rgba(37,125,224,.16);
+  --yes2: #00897b; --yes1: #45c2b1; --swing: #b8c0cc; --no1: #f79a66; --no2: #cc420d;
+  --on-yes2: #ffffff; --on-yes1: #0b0b0b; --on-swing: #0b0b0b; --on-no1: #0b0b0b; --on-no2: #ffffff;
+  --good: #0a6e30; --good-bg: #e6f4ea; --warn: #8a5a00; --warn-bg: #fdf1d8; --bad: #b42318; --bad-bg: #fde7e5;
+  --shadow: 0 1px 2px rgba(15,27,45,.06), 0 2px 8px rgba(15,27,45,.04);
+  --radius: 10px;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --serif: "Merriweather", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b1220; --surface: #111a2c; --surface-2: #0f1727; --raise: #1a2740;
+    --ink: #e6ecf5; --ink-2: #c3cedd; --muted: #93a3ba; --line: #22314a; --line-2: #1a2740;
+    --accent: #d4ae5c; --accent-soft: rgba(212,174,92,.12); --link: #7fb0ff;
+    --grid: #1e2b42; --axis: #3a4a66;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s1-wash: rgba(51,140,237,.20);
+    --yes2: #19b5a3; --yes1: #007f64; --swing: #4a5568; --no1: #b0481d; --no2: #e9763f;
+    --on-yes2: #0b0b0b; --on-yes1: #ffffff; --on-swing: #ffffff; --on-no1: #ffffff; --on-no2: #0b0b0b;
+    --good: #5fd39a; --good-bg: rgba(95,211,154,.12); --warn: #f0b44c; --warn-bg: rgba(240,180,76,.12); --bad: #f2837c; --bad-bg: rgba(242,131,124,.12);
+    --shadow: 0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220; --surface: #111a2c; --surface-2: #0f1727; --raise: #1a2740;
+  --ink: #e6ecf5; --ink-2: #c3cedd; --muted: #93a3ba; --line: #22314a; --line-2: #1a2740;
+  --accent: #d4ae5c; --accent-soft: rgba(212,174,92,.12); --link: #7fb0ff;
+  --grid: #1e2b42; --axis: #3a4a66;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s1-wash: rgba(51,140,237,.20);
+  --yes2: #19b5a3; --yes1: #007f64; --swing: #4a5568; --no1: #b0481d; --no2: #e9763f;
+  --on-yes2: #0b0b0b; --on-yes1: #ffffff; --on-swing: #ffffff; --on-no1: #ffffff; --on-no2: #0b0b0b;
+  --good: #5fd39a; --good-bg: rgba(95,211,154,.12); --warn: #f0b44c; --warn-bg: rgba(240,180,76,.12); --bad: #f2837c; --bad-bg: rgba(242,131,124,.12);
+  --shadow: 0 1px 2px rgba(0,0,0,.4);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left)); }
+header.top { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 18px; min-height: 56px; }
+.brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.brand b { font: 700 19px/1 var(--serif); letter-spacing: .2px; }
+.brand span { font-size: 12px; color: var(--muted); }
+.brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; transform: translateY(-2px); }
+nav.main { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+nav.main::-webkit-scrollbar { display: none; }
+nav.main a { padding: 8px 10px; border-radius: 8px; color: var(--ink-2); font-weight: 500; font-size: 14px; white-space: nowrap; }
+nav.main a:hover { background: var(--raise); text-decoration: none; }
+nav.main a[aria-current="page"] { color: var(--ink); background: var(--raise); box-shadow: inset 0 -2px 0 var(--accent); }
+.theme-btn { border: 1px solid var(--line); background: var(--surface-2); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 13px; white-space: nowrap; }
+main { padding: 22px 0 80px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; font-weight: 700; letter-spacing: -.2px; }
+h2 { font-size: 18px; margin: 28px 0 10px; font-weight: 650; }
+h3 { font-size: 15px; margin: 0 0 8px; font-weight: 650; }
+p { margin: 0 0 10px; }
+.sub { color: var(--muted); max-width: 820px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.tiny { font-size: 12px; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.num { font-variant-numeric: tabular-nums; }
+.page-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+.card.flat { box-shadow: none; }
+.card h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.grid { display: grid; gap: 14px; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.side { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .two, .three, .side { grid-template-columns: minmax(0, 1fr); } }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--raise); color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
+.chip.good { background: var(--good-bg); color: var(--good); }
+.chip.warn { background: var(--warn-bg); color: var(--warn); }
+.chip.bad { background: var(--bad-bg); color: var(--bad); }
+.chip.accent { background: var(--accent-soft); color: var(--accent); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
+.kpi .l { font-size: 12.5px; color: var(--muted); }
+.kpi .v { font-size: 26px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .d { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: 2px 0 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+table.tbl { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+table.tbl th, table.tbl td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+table.tbl th { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface-2); position: sticky; top: 0; white-space: nowrap; }
+table.tbl td.r, table.tbl th.r { text-align: right; }
+table.tbl tr.click { cursor: pointer; }
+table.tbl tr.click:hover td { background: var(--surface-2); }
+table.tbl tr.sel td { background: var(--accent-soft); }
+table.tbl tr:last-child td { border-bottom: 0; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 18px 0 16px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { background: none; border: 0; padding: 9px 12px; cursor: pointer; color: var(--ink-2); font-weight: 550; border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+.seg button { border: 0; background: none; padding: 6px 11px; cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); font-weight: 600; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spread { justify-content: space-between; }
+.gate { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line-2); }
+.gate:last-child { border-bottom: 0; }
+.gate .ic { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.gate .ic.ok { background: var(--good-bg); color: var(--good); }
+.gate .ic.no { background: var(--bad-bg); color: var(--bad); }
+.gate .t { font-weight: 600; font-size: 14px; }
+.gate .d { font-size: 12.5px; color: var(--muted); white-space: pre-line; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 650; padding: 2px 7px; border-radius: 5px; background: var(--raise); color: var(--ink-2); white-space: nowrap; }
+.badge.good { background: var(--good-bg); color: var(--good); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.grade { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; font-weight: 700; font-size: 13px; background: var(--raise); }
+.grade.A { background: var(--good-bg); color: var(--good); }
+.grade.B { background: var(--warn-bg); color: var(--warn); }
+.grade.C { background: var(--bad-bg); color: var(--bad); }
+.score { font-weight: 700; }
+.score.dim { opacity: .55; }
+.casecard { display: flex; flex-direction: column; gap: 10px; color: var(--ink); }
+.casecard:hover { text-decoration: none; border-color: var(--axis); }
+.casecard .t { font-weight: 650; font-size: 15px; }
+.casecard .q { font-size: 12.5px; color: var(--muted); }
+.big { font-size: 30px; font-weight: 650; line-height: 1; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.trio > div { min-width: 0; }
+.trio .l { font-size: 12px; color: var(--muted); }
+.trio .v { font-size: 18px; font-weight: 650; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+.hero .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.top-align { align-items: start; }
+@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+.callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 14px; }
+.callout p:last-child { margin-bottom: 0; }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { padding: 9px 0; border-bottom: 1px solid var(--line-2); }
+.list li:last-child { border-bottom: 0; }
+.why { font-size: 13px; color: var(--ink-2); }
+.dirup { color: var(--good); } .dirdown { color: var(--bad); } .dirmixed { color: var(--warn); } .dirneutral { color: var(--muted); }
+.path { display: grid; gap: 0; }
+.path .st { display: grid; grid-template-columns: 26px 1fr; gap: 10px; position: relative; padding-bottom: 12px; }
+.path .st:not(:last-child)::before { content: ""; position: absolute; left: 12px; top: 24px; bottom: 0; width: 2px; background: var(--line); }
+.path .dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--raise); color: var(--muted); border: 2px solid var(--line); }
+.path .done .dot { background: var(--good-bg); color: var(--good); border-color: transparent; }
+.path .next .dot { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.svgbox { width: 100%; position: relative; }
+.svgbox svg { display: block; width: 100%; height: auto; overflow: visible; }
+.axis text, svg text { font-family: var(--sans); font-size: 11px; fill: var(--muted); }
+svg .lbl { fill: var(--ink); font-size: 11.5px; font-weight: 600; }
+#tip { position: fixed; z-index: 60; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); font-size: 12.5px; max-width: 320px; }
+#tip .tip-t { font-weight: 650; margin-bottom: 4px; }
+#tip .tip-r { display: flex; gap: 8px; align-items: center; }
+#tip .tip-r b { font-variant-numeric: tabular-nums; }
+#tip .tip-r .muted { font-size: 12px; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100vw); background: var(--surface); border-left: 1px solid var(--line); z-index: 50; box-shadow: -10px 0 40px rgba(0,0,0,.18); overflow-y: auto; transform: translateX(105%); transition: transform .22s ease; padding: 18px 18px 40px; }
+.drawer.open { transform: none; }
+.drawer .close { position: sticky; top: 0; float: right; border: 1px solid var(--line); background: var(--surface-2); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.scrim { position: fixed; inset: 0; background: rgba(5,10,20,.35); z-index: 45; }
+.terms { display: grid; grid-template-columns: minmax(0, 1fr) 120px 48px; gap: 4px 8px; align-items: center; font-size: 12.5px; }
+.terms .bar { height: 8px; position: relative; background: var(--line-2); border-radius: 4px; }
+.terms .bar i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.ctl { display: grid; gap: 4px; }
+.ctl label { font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+.ctl label output { font-weight: 650; font-variant-numeric: tabular-nums; color: var(--accent); }
+.ctl .hint { font-size: 12px; color: var(--muted); }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+input[type=search], input[type=text], select, textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+textarea { width: 100%; resize: vertical; min-height: 70px; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 600; font-size: 13.5px; }
+.btn.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn:disabled { opacity: .5; cursor: default; }
+.loading { padding: 40px 0; color: var(--muted); }
+.empty { padding: 26px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
+.move { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+.move:last-child { border-bottom: 0; }
+.move .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px; background: var(--raise); }
+.move .n.u { background: var(--warn-bg); color: var(--warn); }
+.ask-fab { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: 18px; z-index: 40; display: none; border-radius: 999px; padding: 11px 16px; background: var(--ink); color: var(--surface); border: 0; font-weight: 650; box-shadow: 0 8px 24px rgba(0,0,0,.25); cursor: pointer; }
+body.has-sample.on-case .ask-fab { display: block; }
+.answer { white-space: pre-wrap; font-size: 14px; line-height: 1.55; }
+.foot { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 14px; font-size: 12.5px; color: var(--muted); }
+details summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: 8px; }
+.prose { max-width: 820px; }
+.prose li { margin-bottom: 6px; }
+.step-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 12px; margin-right: 8px; flex: none; }
+.steps { display: grid; gap: 10px; }
+.steps .card { display: flex; gap: 6px; align-items: flex-start; }
+.seats-note { font-size: 12.5px; color: var(--muted); }
+@media (max-width: 720px) {
+  header.top .wrap { flex-wrap: wrap; gap: 4px 12px; padding-top: 8px; }
+  nav.main { order: 3; flex-basis: 100%; padding-bottom: 6px; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+  .theme-btn { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  h1 { font-size: 22px; }
+  .brand span { display: none; }
+  .kpi .v { font-size: 22px; }
+  .big { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#board"><i aria-hidden="true"></i><b>Cloakroom</b><span>political foresight desk</span></a>
+    <nav class="main" aria-label="Sections"></nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch color theme">Theme</button>
+  </div>
+</header>
+<main class="wrap" id="app"><div class="loading">Loading the desk…</div></main>
+<div class="wrap"><div class="foot" id="foot">Odds, estimates and reasoning only. Nothing here is a recommendation to buy, sell or size a position.</div></div>
+<div id="tip" hidden></div>
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" aria-hidden="true"></aside>
+<button class="ask-fab" id="askFab" type="button">Ask the analyst</button>
+<script>
+'use strict';
+/* ====================================================================== utils */
+const STATE = { index: null, cases: {}, scout: undefined, pundits: undefined, whales: undefined, history: undefined,
+  caseTab: {}, wb: { mode: 'rule', q: '', party: 'all', only: 'all', sort: 'p' }, market: {}, renders: [], current: null };
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return e;
+}
+const SVGNS = 'http://www.w3.org/2000/svg';
+function sv(tag, attrs, ...kids) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, String(v));
+  }
+  for (const kid of kids.flat(Infinity)) if (kid) e.append(kid);
+  return e;
+}
+function put(el, ...kids) { el.append(...kids.flat().filter(k => k != null && k !== false)); return el; }
+function setKids(el, ...kids) { el.replaceChildren(...kids.flat().filter(k => k != null && k !== false)); return el; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const logit = p => { p = clamp(p, 1e-4, 1 - 1e-4); return Math.log(p / (1 - p)); };
+const sigm = x => 1 / (1 + Math.exp(-x));
+const isNum = x => typeof x === 'number' && isFinite(x);
+const pct = (p, d = 0) => isNum(p) ? (p * 100).toFixed(d) + '%' : '–';
+const cents = p => isNum(p) ? Math.round(p * 100) + '¢' : '–';
+const ptsTxt = d => isNum(d) ? (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d * 100).toFixed(1) + '¢' : '–';
+const signed = (x, dp = 2) => isNum(x) ? (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(dp) : '–';
+function fmtNum(x) { if (!isNum(x)) return '–'; const a = Math.abs(x); return a >= 1e6 ? (x / 1e6).toFixed(1) + 'M' : a >= 1e4 ? Math.round(x / 1e3) + 'K' : Math.round(x).toLocaleString('en-US'); }
+function fmtUsd(x) { return isNum(x) ? '$' + fmtNum(x) : '–'; }
+function toDate(v) { if (v == null) return null; if (typeof v === 'number') return new Date(v * 1000); const d = new Date(v); return isNaN(d) ? null : d; }
+function fmtDay(v) { const d = typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + 'T12:00:00') : toDate(v); return d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '–'; }
+function fmtDayY(v) { const d = typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + 'T12:00:00') : toDate(v); return d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '–'; }
+function fmtWhen(v) { const d = toDate(v); return d ? d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : '–'; }
+function ago(v) {
+  const d = toDate(v); if (!d) return '–';
+  const m = Math.round((Date.now() - d.getTime()) / 60000);
+  if (m < 1) return 'just now'; if (m < 60) return m + ' min ago';
+  const hr = m / 60; if (hr < 36) return (hr < 10 ? hr.toFixed(1) : Math.round(hr)) + ' h ago';
+  return Math.round(hr / 24) + ' days ago';
+}
+function hoursOld(v) { const d = toDate(v); return d ? (Date.now() - d.getTime()) / 3.6e6 : null; }
+const safeUrl = u => (typeof u === 'string' && /^https:\/\//i.test(u)) ? u : null;
+function ext(url, text, cls) { const u = safeUrl(url); return u ? h('a', { href: u, target: '_blank', rel: 'noopener noreferrer', class: cls }, text) : h('span', { class: cls }, text); }
+function kalshiUrl(ticker) { if (!ticker) return null; const series = String(ticker).split('-')[0].toLowerCase(); return /^[a-z0-9]+$/.test(series) ? 'https://kalshi.com/markets/' + series : null; }
+function tierVar(t) { return { 'solid yes': 'var(--yes2)', 'likely yes': 'var(--yes1)', 'swing': 'var(--swing)', 'likely no': 'var(--no1)', 'solid no': 'var(--no2)' }[t] || 'var(--swing)'; }
+function tierOn(t) { return { 'solid yes': 'var(--on-yes2)', 'likely yes': 'var(--on-yes1)', 'swing': 'var(--on-swing)', 'likely no': 'var(--on-no1)', 'solid no': 'var(--on-no2)' }[t] || 'var(--ink)'; }
+function tierOf(p) { return p >= 0.9 ? 'solid yes' : p >= 0.65 ? 'likely yes' : p > 0.35 ? 'swing' : p > 0.1 ? 'likely no' : 'solid no'; }
+const TIERS = ['solid yes', 'likely yes', 'swing', 'likely no', 'solid no'];
+function lsGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } }
+async function getJSON(path) {
+  try { const r = await fetch(path, { cache: 'no-store' }); if (!r.ok) return null; return await r.json(); } catch { return null; }
+}
+async function loadCase(id) { if (!(id in STATE.cases)) STATE.cases[id] = await getJSON('data/cases/' + encodeURIComponent(id) + '.json'); return STATE.cases[id]; }
+function empty(title, body) { return h('div', { class: 'empty' }, h('div', { style: 'font-weight:600;color:var(--ink);margin-bottom:4px' }, title), body ? h('div', { class: 'small' }, body) : null); }
+function tableOf(cols, rows, opts = {}) {
+  const thead = h('thead', {}, h('tr', {}, cols.map(c => h('th', { class: c.r ? 'r' : null, title: c.title || null }, c.label))));
+  const tbody = h('tbody');
+  for (const r of rows) {
+    const tr = h('tr', { class: opts.onClick ? 'click' + (opts.isSel && opts.isSel(r) ? ' sel' : '') : null });
+    if (opts.onClick) { tr.addEventListener('click', () => opts.onClick(r, tr)); tr.tabIndex = 0; tr.addEventListener('keydown', e => { if (e.key === 'Enter') opts.onClick(r, tr); }); }
+    for (const c of cols) { const v = c.v(r); tr.append(h('td', { class: c.r ? 'r' : null }, v == null ? '–' : v)); }
+    tbody.append(tr);
+  }
+  const t = h('table', { class: 'tbl' }, thead, tbody);
+  return h('div', { class: 'tbl-wrap', style: opts.maxH ? `max-height:${opts.maxH}px;overflow:auto` : null }, t);
+}
+function gradeEl(g) { return g ? h('span', { class: 'grade ' + g, title: 'Confidence grade (protocol step 10)' }, g) : '–'; }
+/* ====================================================================== tooltip */
+const tip = $('#tip');
+function showTip(e, title, rows) {
+  tip.replaceChildren();
+  if (title) tip.append(h('div', { class: 'tip-t' }, title));
+  for (const r of rows || []) {
+    const row = h('div', { class: 'tip-r' });
+    if (r.color) row.append(h('span', { class: 'key', style: 'background:' + r.color }));
+    row.append(h('b', {}, r.value));
+    if (r.label) row.append(h('span', { class: 'muted' }, r.label));
+    tip.append(row);
+  }
+  tip.hidden = false; moveTip(e);
+}
+function moveTip(e) {
+  const pad = 14, w = tip.offsetWidth, ht = tip.offsetHeight;
+  let x = e.clientX + pad, y = e.clientY + pad;
+  if (x + w > innerWidth - 8) x = e.clientX - w - pad;
+  if (y + ht > innerHeight - 8) y = e.clientY - ht - pad;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+function hideTip() { tip.hidden = true; }
+/* ====================================================================== charts */
+function boxW(box, fallback = 720) { return Math.max(280, Math.floor(box.clientWidth || fallback)); }
+function onRender(fn) { STATE.renders.push(fn); requestAnimationFrame(() => { try { fn(); } catch (e) { console.error(e); } }); }
+let resizeT = null;
+addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => STATE.renders.forEach(f => { try { f(); } catch (e) { console.error(e); } }), 160); });
+function yTicks(g, x0, x1, y, vals, fmt) {
+  for (const v of vals) {
+    const yy = y(v);
+    g.append(sv('line', { x1: x0, x2: x1, y1: yy, y2: yy, stroke: 'var(--grid)', 'stroke-width': 1 }));
+    g.append(sv('text', { x: x0 - 6, y: yy + 3.5, 'text-anchor': 'end', text: fmt(v) }));
+  }
+}
+function svgPoint(svg, e) { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 }; }
+
+/* Term structure: market bid-ask range + mid, model, fair value by deadline. */
+function termChart(box, rows, title) {
+  onRender(() => {
+    const W = boxW(box), H = 250, m = { l: 42, r: 92, t: 14, b: 34 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const n = rows.length;
+    const x = i => m.l + (n === 1 ? iw / 2 : iw * (i + 0.5) / n);
+    const y = v => m.t + ih * (1 - v);
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': title + ': market, model and fair value by deadline' });
+    const g = sv('g', { class: 'axis' });
+    yTicks(g, m.l, W - m.r, y, [0, .25, .5, .75, 1], v => Math.round(v * 100) + '%');
+    rows.forEach((r, i) => g.append(sv('text', { x: x(i), y: H - 12, 'text-anchor': 'middle', text: r.label })));
+    svg.append(g);
+    rows.forEach((r, i) => {
+      if (isNum(r.bid) && isNum(r.ask)) svg.append(sv('rect', { x: x(i) - 7, y: y(r.ask), width: 14, height: Math.max(3, y(r.bid) - y(r.ask)), rx: 4, fill: 'var(--s1)', opacity: 0.22 }));
+    });
+    const line = (key, color) => {
+      const pts = rows.map((r, i) => isNum(r[key]) ? [x(i), y(r[key])] : null).filter(Boolean);
+      if (pts.length > 1) svg.append(sv('polyline', { points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+      pts.forEach(p => svg.append(sv('circle', { cx: p[0], cy: p[1], r: 4.5, fill: color, stroke: 'var(--surface)', 'stroke-width': 2 })));
+    };
+    line('mid', 'var(--s1)'); line('model', 'var(--s2)'); line('fair', 'var(--s3)');
+    // direct labels at the last column, nudged apart only if far enough; else rely on the legend
+    const last = rows[n - 1]; const labs = [['mid', 'Market', 'var(--s1)'], ['model', 'Model', 'var(--s2)'], ['fair', 'Fair', 'var(--s3)']]
+      .filter(l => isNum(last[l[0]])).map(l => ({ y: y(last[l[0]]), t: l[1] + ' ' + pct(last[l[0]]) })).sort((a, b) => a.y - b.y);
+    let ok = true; for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 13) ok = false;
+    if (ok) labs.forEach(l => svg.append(sv('text', { class: 'lbl', x: x(n - 1) + 12, y: l.y + 4, text: l.t })));
+    rows.forEach((r, i) => {
+      const hit = sv('rect', { x: x(i) - iw / n / 2, y: m.t, width: iw / n, height: ih, fill: 'transparent' });
+      hit.addEventListener('pointermove', e => showTip(e, r.full || r.label, [
+        { color: 'var(--s1)', value: pct(r.mid), label: 'market mid' + (isNum(r.bid) ? ` (bid ${cents(r.bid)} / ask ${cents(r.ask)})` : '') },
+        { color: 'var(--s2)', value: pct(r.model), label: 'model' },
+        { color: 'var(--s3)', value: pct(r.fair), label: 'fair value' }]));
+      hit.addEventListener('pointerleave', hideTip);
+      svg.append(hit);
+    });
+    box.replaceChildren(h('div', { class: 'legend' },
+      h('span', {}, h('span', { class: 'sw', style: 'background:var(--s1)' }), 'Market (band = bid to ask)'),
+      h('span', {}, h('span', { class: 'key', style: 'background:var(--s2)' }), 'Model'),
+      h('span', {}, h('span', { class: 'key', style: 'background:var(--s3)' }), 'Fair value')), svg);
+  });
+}
+
+/* Price history with annotated moves and timeline ticks. */
+function priceChart(box, pts, moves, events, opts = {}) {
+  onRender(() => {
+    if (!pts || pts.length < 2) { box.replaceChildren(empty('Not enough price history yet')); return; }
+    const W = boxW(box), H = opts.h || 300, m = { l: 42, r: 18, t: 14, b: 30 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const t0 = pts[0].ts, t1 = pts[pts.length - 1].ts, span = Math.max(1, t1 - t0);
+    const x = t => m.l + iw * (t - t0) / span;
+    const y = v => m.t + ih * (1 - v);
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Price history with annotated moves' });
+    const g = sv('g', { class: 'axis' });
+    yTicks(g, m.l, W - m.r, y, [0, .25, .5, .75, 1], v => Math.round(v * 100) + '¢');
+    const ticks = Math.min(6, Math.max(2, Math.floor(iw / 110)));
+    for (let i = 0; i <= ticks; i++) { const t = t0 + span * i / ticks; g.append(sv('text', { x: x(t), y: H - 10, 'text-anchor': i === 0 ? 'start' : i === ticks ? 'end' : 'middle', text: opts.hourly ? new Date(t * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric' }) : fmtDay(t) })); }
+    g.append(sv('line', { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: 'var(--axis)' }));
+    svg.append(g);
+    const band = pts.filter(p => isNum(p.bid) && isNum(p.ask) && p.ask > 0 && p.ask - p.bid <= 0.3);
+    if (band.length > 1) {
+      const top = band.map(p => `${x(p.ts)},${y(p.ask)}`).join(' ');
+      const bot = band.slice().reverse().map(p => `${x(p.ts)},${y(p.bid)}`).join(' ');
+      svg.append(sv('polygon', { points: top + ' ' + bot, fill: 'var(--s1-wash)', stroke: 'none' }));
+    }
+    svg.append(sv('polyline', { points: pts.map(p => `${x(p.ts)},${y(p.p)}`).join(' '), fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    for (const ev of events || []) {
+      const ts = new Date(ev.date + 'T17:00:00Z').getTime() / 1000;
+      if (ts < t0 || ts > t1) continue;
+      const d = sv('path', { d: `M${x(ts)},${y(0) - 5} l4,5 l-4,5 l-4,-5 z`, fill: ev.dir === 'up' ? 'var(--yes2)' : ev.dir === 'down' ? 'var(--no2)' : 'var(--muted)', stroke: 'var(--surface)', 'stroke-width': 1 });
+      d.addEventListener('pointermove', e => showTip(e, fmtDayY(ev.date), [{ value: ev.title, label: ev.dir || '' }]));
+      d.addEventListener('pointerleave', hideTip);
+      svg.append(d);
+    }
+    (moves || []).forEach((mv, i) => {
+      const cx = x(mv.ts), cy = y(mv.to);
+      const u = mv.status === 'UNEXPLAINED';
+      const mk = u ? sv('path', { d: `M${cx},${cy - 7} l6.5,11 l-13,0 z`, fill: 'var(--warn)', stroke: 'var(--surface)', 'stroke-width': 2 })
+        : sv('circle', { cx, cy, r: 5.5, fill: mv.status === 'possible' ? 'var(--surface)' : 'var(--ink)', stroke: mv.status === 'possible' ? 'var(--ink)' : 'var(--surface)', 'stroke-width': 2 });
+      svg.append(mk);
+      svg.append(sv('text', { class: 'lbl', x: cx + 8, y: cy - 6, text: String(i + 1) }));
+    });
+    const cross = sv('line', { y1: m.t, y2: m.t + ih, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
+    const dot = sv('circle', { r: 4.5, fill: 'var(--s1)', stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' });
+    svg.append(cross, dot);
+    const hit = sv('rect', { x: m.l, y: m.t, width: iw, height: ih, fill: 'transparent' });
+    hit.addEventListener('pointermove', e => {
+      const p = svgPoint(svg, e); const t = t0 + (p.x - m.l) / iw * span;
+      let lo = 0, hi = pts.length - 1; while (hi - lo > 1) { const md = (lo + hi) >> 1; if (pts[md].ts < t) lo = md; else hi = md; }
+      const q = Math.abs(pts[lo].ts - t) < Math.abs(pts[hi].ts - t) ? pts[lo] : pts[hi];
+      cross.setAttribute('x1', x(q.ts)); cross.setAttribute('x2', x(q.ts)); cross.setAttribute('visibility', 'visible');
+      dot.setAttribute('cx', x(q.ts)); dot.setAttribute('cy', y(q.p)); dot.setAttribute('visibility', 'visible');
+      const when = opts.hourly ? new Date(q.ts * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : fmtDayY(q.ts);
+      showTip(e, when, [{ color: 'var(--s1)', value: cents(q.p), label: 'price' },
+        { value: (isNum(q.bid) ? cents(q.bid) : '–') + ' / ' + (isNum(q.ask) ? cents(q.ask) : '–'), label: 'bid / ask' },
+        { value: fmtNum(q.vol || 0), label: 'contracts traded' }]);
+    });
+    hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); hideTip(); });
+    svg.insertBefore(hit, cross);
+    box.replaceChildren(h('div', { class: 'legend' },
+      h('span', {}, h('span', { class: 'key', style: 'background:var(--s1)' }), 'Price (mid when the spread is tight)'),
+      h('span', {}, h('span', { class: 'sw', style: 'background:var(--s1-wash)' }), 'Bid to ask'),
+      h('span', {}, '● explained move'), h('span', {}, '○ possible cause'), h('span', {}, '▲ unexplained'),
+      h('span', {}, '◆ timeline event')), svg);
+  });
+}
+
+/* Generic line chart (1-2 series). */
+function lineChart(box, series, opts = {}) {
+  onRender(() => {
+    const all = series.flatMap(s => s.pts);
+    if (all.length < 2) { box.replaceChildren(empty(opts.emptyText || 'No data yet')); return; }
+    const W = boxW(box), H = opts.h || 220, m = { l: 46, r: 16, t: 12, b: 28 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const xs = all.map(p => p.x), ys = all.map(p => p.y);
+    const x0 = opts.xmin ?? Math.min(...xs), x1 = opts.xmax ?? Math.max(...xs);
+    const y0 = opts.ymin ?? 0, y1 = opts.ymax ?? (Math.max(...ys) * 1.1 || 1);
+    const x = v => m.l + iw * (opts.reverseX ? (x1 - v) : (v - x0)) / Math.max(1e-9, x1 - x0);
+    const y = v => m.t + ih * (1 - (v - y0) / Math.max(1e-9, y1 - y0));
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opts.label || 'Line chart' });
+    const g = sv('g', { class: 'axis' });
+    const yv = opts.yticks || [y0, y0 + (y1 - y0) / 2, y1];
+    yTicks(g, m.l, W - m.r, y, yv, opts.yfmt || (v => fmtNum(v)));
+    const xv = opts.xticks || [x0, (x0 + x1) / 2, x1];
+    xv.forEach((v, i) => g.append(sv('text', { x: x(v), y: H - 9, 'text-anchor': i === 0 ? (opts.reverseX ? 'start' : 'start') : i === xv.length - 1 ? 'end' : 'middle', text: (opts.xfmt || String)(v) })));
+    svg.append(g);
+    if (opts.diag) svg.append(sv('line', { x1: x(0), y1: y(0), x2: x(1), y2: y(1), stroke: 'var(--axis)', 'stroke-width': 1 }));
+    series.forEach(s => {
+      const pts = s.pts.slice().sort((a, b) => a.x - b.x);
+      if (s.area) svg.append(sv('polygon', { points: `${x(pts[0].x)},${y(y0)} ` + pts.map(p => `${x(p.x)},${y(p.y)}`).join(' ') + ` ${x(pts[pts.length - 1].x)},${y(y0)}`, fill: s.color, opacity: 0.1 }));
+      if (!s.dotsOnly) svg.append(sv('polyline', { points: pts.map(p => `${x(p.x)},${y(p.y)}`).join(' '), fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      if (s.dots || s.dotsOnly) pts.forEach(p => {
+        if (p.lo != null) svg.append(sv('line', { x1: x(p.x), x2: x(p.x), y1: y(p.lo), y2: y(p.hi), stroke: s.color, 'stroke-width': 1.5, opacity: .6 }));
+        const c = sv('circle', { cx: x(p.x), cy: y(p.y), r: p.r || 4.5, fill: s.color, stroke: 'var(--surface)', 'stroke-width': 2 });
+        if (p.tip) { c.addEventListener('pointermove', e => showTip(e, p.tip[0], p.tip.slice(1))); c.addEventListener('pointerleave', hideTip); }
+        svg.append(c);
+      });
+    });
+    if (!opts.noCross) {
+      const cross = sv('line', { y1: m.t, y2: m.t + ih, stroke: 'var(--axis)', visibility: 'hidden' });
+      svg.append(cross);
+      const hit = sv('rect', { x: m.l, y: m.t, width: iw, height: ih, fill: 'transparent' });
+      hit.addEventListener('pointermove', e => {
+        const p = svgPoint(svg, e);
+        const xv0 = opts.reverseX ? x1 - (p.x - m.l) / iw * (x1 - x0) : x0 + (p.x - m.l) / iw * (x1 - x0);
+        const rows = [];
+        let snap = null;
+        series.forEach(s => { let best = null; s.pts.forEach(q => { if (!best || Math.abs(q.x - xv0) < Math.abs(best.x - xv0)) best = q; }); if (best) { snap = snap ?? best.x; rows.push({ color: s.color, value: (opts.yfmt || fmtNum)(best.y), label: s.name }); } });
+        if (snap == null) return;
+        cross.setAttribute('x1', x(snap)); cross.setAttribute('x2', x(snap)); cross.setAttribute('visibility', 'visible');
+        showTip(e, (opts.xfmt || String)(snap), rows);
+      });
+      hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+      svg.append(hit);
+    }
+    const kids = [];
+    if (series.length > 1 || opts.legend) kids.push(h('div', { class: 'legend' }, series.map(s => h('span', {}, h('span', { class: 'key', style: 'background:' + s.color }), s.name))));
+    kids.push(svg);
+    box.replaceChildren(...kids);
+  });
+}
+
+/* Vertical bars (optionally diverging around zero, optionally stacked in two parts). */
+function barChart(box, bars, opts = {}) {
+  onRender(() => {
+    if (!bars.length) { box.replaceChildren(empty(opts.emptyText || 'No data yet')); return; }
+    const W = boxW(box), H = opts.h || 200, m = { l: 40, r: 10, t: 12, b: 28 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const maxUp = Math.max(1e-9, ...bars.map(b => (b.up || 0) + (b.up2 || 0)));
+    const maxDn = Math.max(0, ...bars.map(b => b.down || 0));
+    const total = maxUp + maxDn;
+    const y = v => m.t + ih * (maxUp - v) / total;
+    const n = bars.length, slot = iw / n, bw = Math.min(24, Math.max(2, slot - 2));
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opts.label || 'Bar chart' });
+    const g = sv('g', { class: 'axis' });
+    const tv = maxDn > 0 ? [-maxDn, 0, maxUp] : [0, maxUp / 2, maxUp];
+    yTicks(g, m.l, W - m.r, y, tv, v => (opts.yfmt || (q => fmtNum(Math.abs(q))))(v));
+    const every = Math.max(1, Math.ceil(n / Math.floor(iw / 60)));
+    bars.forEach((b, i) => { if (i % every === 0 || i === n - 1) g.append(sv('text', { x: m.l + slot * (i + .5), y: H - 9, 'text-anchor': 'middle', text: b.label })); });
+    g.append(sv('line', { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: 'var(--axis)' }));
+    svg.append(g);
+    const rr = (x0, top, bot, color, roundTop) => {
+      const hgt = Math.max(0, bot - top); if (hgt <= 0) return null;
+      const r = Math.min(4, hgt, bw / 2);
+      const d = roundTop
+        ? `M${x0},${bot} L${x0},${top + r} Q${x0},${top} ${x0 + r},${top} L${x0 + bw - r},${top} Q${x0 + bw},${top} ${x0 + bw},${top + r} L${x0 + bw},${bot} Z`
+        : `M${x0},${top} L${x0},${bot - r} Q${x0},${bot} ${x0 + r},${bot} L${x0 + bw - r},${bot} Q${x0 + bw},${bot} ${x0 + bw},${bot - r} L${x0 + bw},${top} Z`;
+      return sv('path', { d, fill: color });
+    };
+    bars.forEach((b, i) => {
+      const x0 = m.l + slot * i + (slot - bw) / 2;
+      const grp = sv('g', {});
+      const up1 = b.up || 0, up2 = b.up2 || 0;
+      if (up1 > 0) { const top = y(up1), bot = y(0); const p = rr(x0, top, bot, b.color || opts.color || 'var(--s1)', !(up2 > 0)); if (p) grp.append(p); }
+      if (up2 > 0) { const top = y(up1 + up2), bot = y(up1) - (up1 > 0 ? 2 : 0); const p = rr(x0, top, bot, b.color2 || opts.color2 || 'var(--s2)', true); if (p) grp.append(p); }
+      if (b.down > 0) { const p = rr(x0, y(0) + 1, y(-b.down), b.colorDown || opts.colorDown || 'var(--no2)', false); if (p) grp.append(p); }
+      const hit = sv('rect', { x: m.l + slot * i, y: m.t, width: slot, height: ih, fill: 'transparent' });
+      hit.addEventListener('pointermove', e => showTip(e, b.title || b.label, b.tip || []));
+      hit.addEventListener('pointerleave', hideTip);
+      grp.append(hit);
+      svg.append(grp);
+    });
+    const kids = []; if (opts.legend) kids.push(h('div', { class: 'legend' }, opts.legend.map(l => h('span', {}, h('span', { class: 'sw', style: 'background:' + l[1] }), l[0]))));
+    kids.push(svg); box.replaceChildren(...kids);
+  });
+}
+
+/* Tall segmented bar: one whole split into parts (whip counts). */
+function segBar(parts, total) {
+  const wrap = h('div', { style: 'display:flex;gap:2px;height:28px;border-radius:6px;overflow:hidden', role: 'img', 'aria-label': parts.map(p => `${p.label} ${p.n}`).join(', ') });
+  for (const p of parts) {
+    if (!p.n) continue;
+    const w = 100 * p.n / total;
+    const seg = h('div', { style: `flex:${p.n} 0 0;background:${p.color};color:${p.on};display:flex;align-items:center;padding:0 6px;font-size:12px;font-weight:650;min-width:0;border-radius:4px` }, w > 6 ? String(p.n) : '');
+    seg.addEventListener('pointermove', e => showTip(e, p.label, [{ value: String(p.n), label: 'members' }]));
+    seg.addEventListener('pointerleave', hideTip);
+    wrap.append(seg);
+  }
+  return wrap;
+}
+
+/* ====================================================================== hemicycle */
+function hemicycleLayout(n) {
+  const rows = n > 300 ? 12 : n > 150 ? 9 : 6, r0 = 0.34;
+  const radii = Array.from({ length: rows }, (_, i) => r0 + (1 - r0) * (i + 0.5) / rows);
+  const tot = radii.reduce((a, r) => a + r, 0);
+  const counts = radii.map(r => Math.floor(n * r / tot));
+  let rem = n - counts.reduce((a, b) => a + b, 0);
+  for (let i = rows - 1; rem > 0; i = (i - 1 + rows) % rows) { counts[i]++; rem--; }
+  const seats = [];
+  radii.forEach((r, i) => { const c = counts[i]; for (let j = 0; j < c; j++) { const a = Math.PI * (1 - (c === 1 ? .5 : j / (c - 1))); seats.push({ x: r * Math.cos(a), y: -r * Math.sin(a), a, r }); } });
+  seats.sort((p, q) => q.a - p.a || p.r - q.r);
+  return { seats, dot: 0.42 * (1 - r0) / rows };
+}
+function hemicycle(box, members, mode, onPick) {
+  onRender(() => {
+    const key = mode === 'rule' ? 'p_rule' : 'p_pass';
+    const tkey = mode === 'rule' ? 'tier_rule' : 'tier_pass';
+    const conf = m => m.conference || m.party;
+    const D = members.filter(m => conf(m) !== 'R').sort((a, b) => a[key] - b[key]);
+    const R = members.filter(m => conf(m) === 'R').sort((a, b) => a[key] - b[key]);
+    const order = D.concat(R);
+    const { seats, dot } = hemicycleLayout(order.length);
+    const svg = sv('svg', { viewBox: '-1.04 -1.06 2.08 1.16', role: 'img', 'aria-label': `House whip board, ${mode === 'rule' ? 'rule vote' : 'final passage'}: ${order.length} seated members` });
+    const pos = [];
+    order.forEach((m, i) => {
+      const s = seats[i]; const col = tierVar(m[tkey]);
+      const risky = m.p_vote < 0.85;
+      svg.append(risky ? sv('circle', { cx: s.x, cy: s.y, r: dot * 0.78, fill: 'var(--surface)', stroke: col, 'stroke-width': dot * 0.45 })
+        : sv('circle', { cx: s.x, cy: s.y, r: dot, fill: col }));
+      pos.push([s.x, s.y, m]);
+    });
+    // party boundary
+    const bi = D.length; if (bi > 0 && bi < order.length) {
+      const a = (seats[bi - 1].a + seats[bi].a) / 2;
+      svg.append(sv('line', { x1: 0.3 * Math.cos(a), y1: -0.3 * Math.sin(a), x2: 1.03 * Math.cos(a), y2: -1.03 * Math.sin(a), stroke: 'var(--axis)', 'stroke-width': 0.006 }));
+    }
+    svg.append(sv('text', { x: -0.62, y: 0.07, 'text-anchor': 'middle', style: 'font-size:.042px;fill:var(--muted)', text: `Democratic caucus ${D.length}` }));
+    svg.append(sv('text', { x: 0.62, y: 0.07, 'text-anchor': 'middle', style: 'font-size:.042px;fill:var(--muted)', text: `Republican conference ${R.length}` }));
+    const ring = sv('circle', { r: dot * 1.5, fill: 'none', stroke: 'var(--ink)', 'stroke-width': dot * 0.3, visibility: 'hidden' });
+    svg.append(ring);
+    const nearest = e => { const p = svgPoint(svg, e); let best = null, bd = 1e9; for (const q of pos) { const d = (q[0] - p.x) ** 2 + (q[1] - p.y) ** 2; if (d < bd) { bd = d; best = q; } } return bd < (dot * 3) ** 2 ? best : null; };
+    svg.addEventListener('pointermove', e => {
+      const q = nearest(e); if (!q) { ring.setAttribute('visibility', 'hidden'); hideTip(); svg.style.cursor = 'default'; return; }
+      svg.style.cursor = 'pointer';
+      ring.setAttribute('cx', q[0]); ring.setAttribute('cy', q[1]); ring.setAttribute('visibility', 'visible');
+      const m = q[2];
+      showTip(e, m.label, [{ color: tierVar(m[tkey]), value: pct(m[key]), label: `yes on the ${mode === 'rule' ? 'rule' : 'bill'} (${m[tkey]})` },
+        { value: pct(m.p_vote), label: 'shows up' }, m.lame_duck ? { value: m.lame_duck.replace('_', ' '), label: 'lame duck' } : null].filter(Boolean));
+    });
+    svg.addEventListener('pointerleave', () => { ring.setAttribute('visibility', 'hidden'); hideTip(); });
+    svg.addEventListener('click', e => { const q = nearest(e); if (q) onPick(q[2]); });
+    box.replaceChildren(svg);
+  });
+}
+
+/* ====================================================================== drawer */
+const drawer = $('#drawer'), scrim = $('#scrim');
+function openDrawer(content) {
+  drawer.replaceChildren(h('button', { class: 'close', type: 'button', onclick: closeDrawer }, 'Close'), content);
+  drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); scrim.hidden = false;
+  drawer.scrollTop = 0; drawer.querySelector('.close').focus();
+}
+function closeDrawer() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); scrim.hidden = true; }
+scrim.addEventListener('click', closeDrawer);
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); closeAsk(); } });
+function termRows(terms) {
+  const entries = Object.entries(terms || {});
+  if (!entries.length) return h('div', { class: 'muted small' }, 'No terms');
+  const maxAbs = Math.max(1, ...entries.map(([, v]) => Math.abs(v)));
+  const grid = h('div', { class: 'terms' });
+  for (const [k, v] of entries) {
+    const w = 50 * Math.abs(v) / maxAbs;
+    const bar = h('div', { class: 'bar' }, h('i', { style: `left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:${v >= 0 ? 'var(--yes2)' : 'var(--no2)'}` }));
+    grid.append(h('div', {}, k.replace(/_/g, ' ')), bar, h('div', { class: 'num', style: 'text-align:right' }, signed(v)));
+  }
+  return grid;
+}
+function memberDetail(m, c) {
+  const md = c.model || {};
+  const meta = md.analog_meta || {};
+  const block = (title, ...kids) => h('div', { style: 'margin-top:16px' }, h('h3', {}, title), ...kids);
+  const att = m.attendance || {};
+  const analogs = Object.entries(m.analog || {});
+  return h('div', {},
+    h('div', { style: 'margin-top:4px' }, h('div', { style: 'font-size:20px;font-weight:700;line-height:1.2' }, m.name),
+      h('div', { class: 'muted small' }, `${m.party === 'I' ? 'Independent (sits with Republicans)' : m.party === 'R' ? 'Republican' : 'Democrat'} · ${m.state}${m.district != null && m.district !== '' ? '-' + m.district : ''} · ${m.bloc}`)),
+    h('div', { class: 'chips', style: 'margin-top:8px' },
+      m.lame_duck ? h('span', { class: 'chip warn' }, 'Lame duck: ' + m.lame_duck.replace('_', ' ')) : null,
+      m.stance ? h('span', { class: 'chip accent' }, 'Stated on the bill: ' + m.stance) : null,
+      m.stance_rule ? h('span', { class: 'chip accent' }, 'Stated on the rule: ' + m.stance_rule) : null,
+      (m.caucuses || []).map(x => h('span', { class: 'chip' }, x))),
+    m.lame_note ? h('p', { class: 'small', style: 'margin-top:8px' }, m.lame_note) : null,
+    h('div', { class: 'trio', style: 'margin-top:14px' },
+      h('div', {}, h('div', { class: 'l' }, 'Yes on the rule'), h('div', { class: 'v' }, pct(m.p_rule, 1)), h('div', { class: 'tiny muted' }, m.tier_rule)),
+      h('div', {}, h('div', { class: 'l' }, 'Yes on the bill'), h('div', { class: 'v' }, pct(m.p_pass, 1)), h('div', { class: 'tiny muted' }, m.tier_pass)),
+      h('div', {}, h('div', { class: 'l' }, 'Shows up'), h('div', { class: 'v' }, pct(m.p_vote, 1)), h('div', { class: 'tiny muted' }, 'since Nov 3: ' + (att.since_nov3 || '–') + ' missed'))),
+    block('What could sway them', m.what_sways && m.what_sways.length ? h('ul', { class: 'small', style: 'margin:0;padding-left:18px' }, m.what_sways.map(x => h('li', {}, x))) : h('div', { class: 'muted small' }, '–')),
+    block('Why the model has them here: rule (log-odds)', termRows(m.terms_rule)),
+    block('Final passage (log-odds)', termRows(m.terms_pass)),
+    block('Attendance', h('div', { class: 'small' },
+      `Status prior ${pct(att.prior, 1)} miss → after recent votes ${pct(att.posterior, 1)} → on a whipped vote ${pct(att.key_vote_miss, 1)} chance of missing.`),
+      m.attendance_note ? h('div', { class: 'small muted' }, m.attendance_note) : null),
+    block('Record', h('div', { class: 'small' },
+      `Voted against ${m.rule_no ?? '–'} of ${m.rule_votes ?? '–'} rule votes this Congress · misses ${pct(m.miss_rate, 1)} of votes · votes with party ${pct(m.party_unity, 0)} · ideology ${isNum(m.dim1) ? m.dim1.toFixed(2) : '–'} (DW-NOMINATE, −1 left to +1 right)`)),
+    analogs.length ? block('Related votes', h('ul', { class: 'small', style: 'margin:0;padding-left:18px' }, analogs.map(([k, v]) => h('li', {}, `${(meta[k] && meta[k].title) || k}: `, h('b', {}, v === 'Y' ? 'Yes' : v === 'N' ? 'No' : v === 'A' ? 'Did not vote' : String(v)))))) : null,
+    m.evidence && m.evidence.length ? block('Evidence on record', h('ul', { class: 'small', style: 'margin:0;padding-left:18px' }, m.evidence.map(x => h('li', {}, typeof x === 'string' && safeUrl(x) ? ext(x, x.replace(/^https:\/\//, '').slice(0, 60)) : String(typeof x === 'string' ? x : JSON.stringify(x)))))) : null,
+    m.committees && m.committees.length ? block('Committees', h('div', { class: 'small muted' }, m.committees.join(' · '))) : null);
+}
+
+/* ====================================================================== nav, theme */
+const NAV = [['board', 'Board'], ['case-baaja', 'Permitting bill'], ['scout', 'Scout'], ['history', 'History lab'], ['whales', 'Whales'], ['pundits', 'Pundits'], ['protocol', 'Protocol'], ['research', 'Research']];
+function buildNav() {
+  const nav = $('nav.main');
+  nav.replaceChildren(...NAV.map(([r, label]) => h('a', { href: '#' + r, 'data-r': r }, label)));
+}
+function applyTheme(t) {
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme');
+  $('#themeBtn').textContent = t === 'dark' ? 'Dark' : t === 'light' ? 'Light' : 'Auto';
+}
+$('#themeBtn').addEventListener('click', () => { const cur = lsGet('cr-theme', 'auto'); const nxt = cur === 'auto' ? 'dark' : cur === 'dark' ? 'light' : 'auto'; lsSet('cr-theme', nxt); applyTheme(nxt); STATE.renders.forEach(f => f()); });
+applyTheme(lsGet('cr-theme', 'auto'));
+
+/* ====================================================================== router */
+async function route() {
+  const hash = decodeURIComponent(location.hash.replace(/^#/, '')) || 'board';
+  document.querySelectorAll('nav.main a').forEach(a => a.setAttribute('aria-current', a.dataset.r === hash ? 'page' : 'false'));
+  document.body.classList.toggle('on-case', hash.startsWith('case-'));
+  STATE.renders = []; hideTip(); closeDrawer();
+  const app = $('#app');
+  setKids(app, h('div', { class: 'loading' }, 'Loading…'));
+  try {
+    if (hash.startsWith('case-')) await viewCase(app, hash.slice(5));
+    else if (hash === 'scout') await viewScout(app);
+    else if (hash === 'history') await viewHistory(app);
+    else if (hash === 'whales') await viewWhales(app);
+    else if (hash === 'pundits') await viewPundits(app);
+    else if (hash === 'protocol') viewProtocol(app);
+    else if (hash === 'research') viewResearch(app);
+    else await viewBoard(app);
+  } catch (err) {
+    console.error(err);
+    setKids(app, empty('Something broke while drawing this page', String(err && err.message || err)));
+  }
+}
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+
+/* ====================================================================== board */
+function freshness(I) {
+  const k = I.runs && I.runs.kalshi, w = I.runs && I.runs.web;
+  const kh = k && k.as_of ? hoursOld(k.as_of.utc) : null, wh = w && w.as_of ? hoursOld(w.as_of.utc) : null;
+  const chip = (label, hrs, iso) => h('span', { class: 'chip ' + (hrs == null ? '' : hrs <= 2 ? 'good' : hrs <= 6 ? 'warn' : 'bad'), title: iso ? fmtWhen(iso) : '' }, `${label}: ${iso ? ago(iso) : 'unknown'}`);
+  return h('div', { class: 'chips' },
+    chip('Prices', kh, k && k.as_of && k.as_of.utc),
+    chip('News and votes', wh, w && w.as_of && w.as_of.utc),
+    h('span', { class: 'chip', title: fmtWhen(I.as_of) }, 'Built ' + ago(I.as_of)),
+    h('span', { class: 'chip' }, 'Model v' + (I.model_version || '?')));
+}
+function gapLine(hd) {
+  const best = Math.max(hd.yes_edge ?? -1, hd.no_edge ?? -1);
+  if (!isNum(best)) return '–';
+  const side = (hd.yes_edge ?? -1) >= (hd.no_edge ?? -1) ? 'YES' : 'NO';
+  return best > 0 ? `${side} side ${ptsTxt(best)} per contract after fees` : `No gap after fees (best side ${side} ${ptsTxt(best)})`;
+}
+function caseCard(c) {
+  const hd = c.headline || {};
+  const gatesOk = hd.gates_passed === hd.gates_total;
+  return h('a', { class: 'card casecard', href: '#case-' + c.id },
+    h('div', { class: 'row spread' }, h('div', { class: 't' }, c.short || c.title), gradeEl(hd.grade)),
+    h('div', { class: 'q' }, hd.market || ''),
+    h('div', { class: 'trio' },
+      h('div', {}, h('div', { class: 'l' }, 'Market'), h('div', { class: 'v' }, pct(hd.price))),
+      h('div', {}, h('div', { class: 'l' }, 'Fair value'), h('div', { class: 'v' }, pct(hd.fair))),
+      h('div', {}, h('div', { class: 'l' }, 'Model'), h('div', { class: 'v' }, isNum(hd.model) ? pct(hd.model) : '–'))),
+    h('div', { class: 'small' }, gapLine(hd)),
+    h('div', { class: 'chips' },
+      h('span', { class: 'chip ' + (gatesOk ? 'good' : 'warn') }, `Gates ${hd.gates_passed ?? 0} of ${hd.gates_total ?? 5}`),
+      isNum(hd.opportunity) ? h('span', { class: 'chip ' + (gatesOk ? 'accent' : '') }, `Score ${hd.opportunity}`) : null,
+      hd.unexplained_moves ? h('span', { class: 'chip warn' }, `${hd.unexplained_moves} unexplained moves`) : null),
+    (c.changes || []).length ? h('div', { class: 'tiny muted' }, 'Since last run: ' + c.changes.slice(0, 2).join('; ')) : null);
+}
+async function viewBoard(app) {
+  const I = STATE.index;
+  if (!I) { setKids(app, empty('No data published yet', 'The collector has not produced a bundle.')); return; }
+  const prim = I.cases.find(c => c.depth === 'full') || I.cases[0];
+  const pc = prim ? await loadCase(prim.id) : null;
+  const head = h('section', { class: 'page-head' },
+    h('div', {}, h('h1', {}, 'The board'), h('p', { class: 'sub' }, 'Every tracked policy market with its price, the structural model, the blended fair value and whether the protocol\'s five gates pass. A gap only counts when the gates pass.')),
+    freshness(I));
+  const parts = [head];
+  if (pc) parts.push(primaryPanel(pc, prim));
+  const others = I.cases.filter(c => c !== prim);
+  parts.push(h('h2', {}, 'Other tracked markets'), h('div', { class: 'grid cards' }, others.map(caseCard)));
+  if (STATE.scout === undefined) STATE.scout = await getJSON('data/scout.json');
+  parts.push(scoutTeaser(STATE.scout));
+  const notes = (pc && pc.notes) || [];
+  if (notes.length) parts.push(h('h2', {}, 'Analyst notes'), notesList(notes.slice(-4).reverse()));
+  setKids(app, ...parts);
+}
+function primaryPanel(c, idx) {
+  const hd = c.headline || {}, md = c.model || {};
+  const box1 = h('div', { class: 'svgbox' });
+  const ladderRows = ladderFor(c);
+  const left = h('div', { class: 'card' },
+    h('div', { class: 'row spread' }, h('div', {}, h('div', { class: 'tiny muted' }, 'Lead case'), h('h3', { style: 'font-size:18px;margin:2px 0 0' }, c.title)), gradeEl(hd.grade)),
+    h('p', { class: 'small muted', style: 'margin-top:6px' }, c.question),
+    ladderRows.passes.length ? box1 : null,
+    h('div', { class: 'row', style: 'margin-top:8px' }, h('a', { class: 'btn primary', href: '#case-' + c.id }, 'Open the case'),
+      h('a', { class: 'btn', href: '#case-' + c.id, onclick: () => { STATE.caseTab[c.id] = 'whip'; } }, 'Whip board'),
+      h('a', { class: 'btn', href: '#case-' + c.id, onclick: () => { STATE.caseTab[c.id] = 'sim'; } }, 'Simulator')));
+  if (ladderRows.passes.length) termChart(box1, ladderRows.passes, 'Passes Congress before');
+  const right = h('div', { class: 'grid', style: 'align-content:start' },
+    h('div', { class: 'kpis' },
+      kpi(hd.market || 'Lead market', pct(hd.price), `bid ${cents(hd.bid)} · ask ${cents(hd.ask)}`),
+      kpi('Fair value', pct(hd.fair), 'calibrated market 60% + model 40%'),
+      kpi('Model alone', pct(hd.model), md.p_house_passes_if_brought_up ? `House passes ${pct(md.p_house_passes_if_brought_up)} once called` : ''),
+      kpi('Opportunity score', isNum(hd.opportunity) ? String(hd.opportunity) : '–', `Gates ${hd.gates_passed} of ${hd.gates_total}` + (hd.gates_passed < hd.gates_total ? ' · greyed until all pass' : ''))),
+    h('div', { class: 'card flat' }, h('h3', {}, 'The read'), readBullets(c)),
+    (c.changes || []).length ? h('div', { class: 'card flat' }, h('h3', {}, 'Since the last run'), h('ul', { class: 'small', style: 'margin:0;padding-left:18px' }, c.changes.map(x => h('li', {}, x)))) : null);
+  return h('section', { class: 'hero' }, left, right);
+}
+function kpi(label, value, detail) { return h('div', { class: 'kpi' }, h('div', { class: 'l' }, label), h('div', { class: 'v' }, value), detail ? h('div', { class: 'd' }, detail) : null); }
+function readBullets(c) {
+  const md = c.model || {}, hd = c.headline || {};
+  const li = [];
+  if (md.timing) {
+    const wk = (md.timing.weeks_meta || [])[0];
+    const rb = md.rule && md.rule.by_party || {};
+    if (rb.R) li.push(`On a random day the rule passes ${pct(md.p_rule_any_day)}. Republicans are expected to miss ${rb.R.absent_mean.toFixed(1)} members against ${rb.D ? rb.D.absent_mean.toFixed(1) : '?'} Democrats, and a party-line rule fails once Republican absences and no votes outrun Democratic absences by ${md.vote_math ? md.vote_math.r_absences_that_sink_party_line_rule : 5}.`);
+    const att0 = ((((md.sim_params || {}).timing || {}).weeks || [])[0] || {}).p_attempt;
+    if (wk) li.push(`Chance of a floor vote this week: ${isNum(att0) ? pct(att0 * wk.p_bring) : pct(wk.p_bring)} (leadership tries ${pct(att0)}, and its count looks safe ${pct(wk.p_bring)}; the vote is ${wk.signal === 'official' ? 'on the official floor schedule' : wk.signal === 'reported' ? 'reported, not yet on the official schedule' : 'not yet scheduled'}). Once called, the rule passes ${pct(md.p_rule)} and the bill ${pct(md.p_passage_given_floor)}.`);
+  }
+  if (isNum(hd.fair) && isNum(hd.price)) {
+    const d = hd.fair - hd.price;
+    li.push(Math.abs(d) < 0.03 ? 'Fair value is within 3 points of the market: no gap worth the fees.' : `Fair value is ${Math.abs(d * 100).toFixed(0)} points ${d < 0 ? 'below' : 'above'} the market on the lead deadline. ${hd.gates_passed < hd.gates_total ? 'Not all gates pass, so the protocol does not treat that as a real gap yet.' : 'All gates pass.'}`);
+  }
+  if (hd.unexplained_moves) li.push(`${hd.unexplained_moves} price moves have no matching news: either noise or somebody knew first.`);
+  return h('ul', { class: 'small', style: 'margin:0;padding-left:18px' }, li.map(x => h('li', {}, x)));
+}
+function scoutTeaser(S) {
+  if (!S) return h('div');
+  const items = [...(S.date_ladders || []), ...(S.law_vs_pass || []), ...(S.exclusive || []), ...(S.numeric_ladders || [])].slice(0, 5);
+  const movers = (S.movers || []).slice(0, 6);
+  return h('section', {}, h('h2', {}, 'Scout'),
+    h('div', { class: 'grid two top-align' },
+      h('div', { class: 'card' }, h('h3', {}, 'Price inconsistencies', h('a', { class: 'small', href: '#scout' }, 'All')),
+        items.length ? h('ul', { class: 'list small' }, items.map(x => h('li', {}, h('div', { style: 'font-weight:600' }, x.title || x.event), h('div', { class: 'muted' }, x.detail), x.locked_edge ? h('div', {}, 'Locked edge ' + ptsTxt(x.locked_edge) + ' per pair after fees') : null)))
+          : h('div', { class: 'muted small' }, `No strict inconsistencies across ${fmtNum(S.n_markets)} open policy markets this run.`)),
+      h('div', { class: 'card' }, h('h3', {}, 'Biggest 24-hour moves', h('a', { class: 'small', href: '#scout' }, 'All')),
+        h('ul', { class: 'list small' }, movers.map(x => h('li', {}, h('div', { style: 'font-weight:600' }, x.title), h('div', { class: 'muted' }, x.detail)))))));
+}
+function notesList(notes) {
+  return h('div', { class: 'card' }, h('ul', { class: 'list' }, notes.map(n => h('li', {},
+    h('div', { class: 'tiny muted' }, (n.when || n.date) ? fmtWhen(n.when || n.date) : '', n.author ? ' · ' + n.author : ''),
+    n.title ? h('div', { style: 'font-weight:600' }, n.title) : null,
+    h('div', { class: 'small', style: 'white-space:pre-line' }, n.text || n.note || '')))));
+}
+
+/* ====================================================================== case */
+function ladderFor(c) {
+  const fairBy = Object.fromEntries((c.fair || []).map(f => [f.ticker, f]));
+  const mk = Object.fromEntries((c.markets || []).map(m => [m.ticker, m]));
+  const row = (t, d) => { const f = fairBy[t] || {}, m = mk[t] || {}; return { ticker: t, label: fmtDay(d), full: (f.subtitle || m.subtitle || t), bid: m.bid, ask: m.ask, mid: m.mid ?? f.market_mid, model: f.model, fair: f.fair }; };
+  const L = c.ladder || {};
+  const passes = (L.passes_congress || []).map(x => row(x.ticker, x.deadline));
+  const law = (L.becomes_law || []).map(x => row(x.ticker, x.deadline));
+  if (!passes.length && !law.length) {
+    const byEv = {};
+    for (const m of c.markets || []) { if (m.result) continue; (byEv[m.event] = byEv[m.event] || []).push(m); }
+    const evs = Object.values(byEv).filter(g => g.length >= 2).sort((a, b) => b.length - a.length);
+    const g = evs[0] || [];
+    g.sort((a, b) => String(a.close_time).localeCompare(String(b.close_time)));
+    return { passes: g.slice(0, 8).map(m => ({ ...row(m.ticker, m.close_time), label: (m.subtitle || '').replace(/^Before /, '').replace(/, 20\d\d$/, '').slice(0, 14) })), law: [], generic: true };
+  }
+  return { passes, law };
+}
+async function viewCase(app, id) {
+  const c = await loadCase(id);
+  if (!c) { setKids(app, empty('Case not found', 'No bundle for "' + id + '".')); return; }
+  STATE.current = c;
+  const tabs = c.model
+    ? [['overview', 'Overview'], ['whip', 'Whip board'], ['sim', 'Simulator'], ['market', 'Market & moves'], ['signals', 'News & sentiment'], ['ledger', 'Judgment & checks'], ['sources', 'Timeline & sources']]
+    : [['overview', 'Overview'], ['market', 'Market & moves'], ['signals', 'News & sentiment'], ['ledger', 'Judgment & checks'], ['sources', 'Timeline & sources']];
+  let tab = STATE.caseTab[id] || lsGet('cr-tab-' + id, 'overview');
+  if (!tabs.some(t => t[0] === tab)) tab = 'overview';
+  const hd = c.headline || {};
+  const head = h('section', { class: 'page-head' },
+    h('div', {}, h('div', { class: 'tiny muted' }, c.kind === 'legislation' ? 'Legislation' : (c.kind || 'Policy market')),
+      h('h1', {}, c.title), h('p', { class: 'sub' }, c.question || '')),
+    h('div', { class: 'chips' },
+      h('span', { class: 'chip ' + ((c.data_age_hours ?? 99) <= 6 ? 'good' : 'warn'), title: fmtWhen(c.as_of) }, 'Data ' + ago(c.as_of)),
+      h('span', { class: 'chip ' + (hd.gates_passed === hd.gates_total ? 'good' : 'warn') }, `Gates ${hd.gates_passed ?? 0} of ${hd.gates_total ?? 5}`),
+      hd.grade ? h('span', { class: 'chip' }, 'Confidence ' + hd.grade) : null,
+      (c.errors || []).length ? h('span', { class: 'chip bad', title: c.errors.join('\n') }, c.errors.length + ' data issues') : null));
+  const md = c.model || {};
+  const k = h('div', { class: 'kpis' },
+    kpi(hd.market || 'Lead market', pct(hd.price), `bid ${cents(hd.bid)} · ask ${cents(hd.ask)}`),
+    kpi('Fair value', pct(hd.fair), gapLine(hd)),
+    c.model ? kpi('Model', pct(hd.model), 'member-by-member simulation') : kpi('Calibrated price', pct((c.fair || [])[0] && c.fair[0].market_calibrated), 'history-lab adjustment'),
+    c.model ? kpi('Rule passes once called', pct(md.p_rule), `random day ${pct(md.p_rule_any_day)}`) : null,
+    c.model ? kpi('House passes once called', pct(md.p_house_passes_if_brought_up), `bill on the floor ${pct(md.p_passage_given_floor)}`) : null,
+    kpi('Opportunity score', isNum(hd.opportunity) ? String(hd.opportunity) : '–', hd.side ? `better side: ${hd.side}` : ''));
+  const bar = h('div', { class: 'tabs', role: 'tablist' });
+  const body = h('div', { role: 'tabpanel' });
+  const show = t => {
+    tab = t; STATE.caseTab[id] = t; lsSet('cr-tab-' + id, t);
+    bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'));
+    STATE.renders = []; hideTip();
+    body.replaceChildren();
+    ({ overview: tabOverview, whip: tabWhip, sim: tabSim, market: tabMarket, signals: tabSignals, ledger: tabLedger, sources: tabSources })[t](c, body);
+  };
+  tabs.forEach(([t, label]) => bar.append(h('button', { type: 'button', role: 'tab', 'data-t': t, onclick: () => show(t) }, label)));
+  setKids(app, head, k, bar, body);
+  show(tab);
+}
+
+/* ---------------------------------------------------------------- overview */
+function tabOverview(c, body) {
+  const L = ladderFor(c);
+  const charts = h('div', { class: 'grid ' + (L.law.length ? 'two' : '') });
+  if (L.passes.length) { const b = h('div', { class: 'svgbox' }); charts.append(h('div', { class: 'card' }, h('h3', {}, L.generic ? 'Ladder' : 'Passes Congress before…'), b)); termChart(b, L.passes, 'Passes Congress'); }
+  if (L.law.length) { const b = h('div', { class: 'svgbox' }); charts.append(h('div', { class: 'card' }, h('h3', {}, 'Becomes law before…'), b)); termChart(b, L.law, 'Becomes law'); }
+  let sel = c.primary || (c.fair[0] && c.fair[0].ticker);
+  const wfBox = h('div');
+  const drawWf = () => { const f = (c.fair || []).find(x => x.ticker === sel); wfBox.replaceChildren(f ? waterfallEl(f) : empty('No fair value for this market')); };
+  const tblBox = h('div');
+  const drawTbl = () => tblBox.replaceChildren(tableOf([
+    { label: 'Market', v: r => h('span', {}, r.subtitle || r.ticker, h('div', { class: 'tiny muted mono' }, r.ticker)) },
+    { label: 'Days', r: true, v: r => r.days_left },
+    { label: 'Bid / ask', r: true, v: r => `${cents(r.bid)} / ${cents(r.ask)}` },
+    { label: 'Calibrated', r: true, v: r => pct(r.market_calibrated), title: 'Price mapped through the history lab (how often this price actually came true)' },
+    { label: 'Model', r: true, v: r => pct(r.model) },
+    { label: 'Fair', r: true, v: r => h('b', {}, pct(r.fair)) },
+    { label: 'YES gap', r: true, v: r => ptsTxt(r.yes_edge), title: 'Fair value minus the ask minus the taker fee, per contract' },
+    { label: 'NO gap', r: true, v: r => ptsTxt(r.no_edge), title: 'For NO: (1 − fair) minus the NO price minus the fee' },
+    { label: 'Grade', v: r => gradeEl(r.grade) },
+    { label: 'Score', r: true, v: r => r.opportunity ? h('span', { class: 'score' + ((c.headline || {}).gates_passed < (c.headline || {}).gates_total ? ' dim' : ''), title: Object.entries(r.opportunity.blocks || {}).map(([k, v]) => `${k} ${v}`).join(' · ') }, r.opportunity.score) : '–' }
+  ], c.fair || [], { onClick: r => { sel = r.ticker; drawWf(); drawTbl(); }, isSel: r => r.ticker === sel }));
+  drawTbl(); drawWf();
+  const gates = h('div', { class: 'card' }, h('h3', {}, 'Gates', h('span', { class: 'tiny muted' }, 'all five must pass')), (c.gates || []).map(g => h('div', { class: 'gate' },
+    h('div', { class: 'ic ' + (g.pass ? 'ok' : 'no'), 'aria-label': g.pass ? 'pass' : 'fail' }, g.pass ? '✓' : '✕'),
+    h('div', {}, h('div', { class: 't' }, g.gate), h('div', { class: 'd' }, g.gate === 'Rule clarity' ? (g.pass ? 'Rules read and written down (see below).' : g.detail) : g.detail)))));
+  const spec = c.spec || {};
+  const pathEl = (spec.path || []).length ? h('div', { class: 'card' }, h('h3', {}, 'Path to law'), h('div', { class: 'path' }, spec.path.map((s, i) => h('div', { class: 'st ' + (s.status || '') },
+    h('div', { class: 'dot' }, s.status === 'done' ? '✓' : String(i + 1)),
+    h('div', {}, h('div', { style: 'font-weight:600;font-size:14px' }, s.stage, s.date ? h('span', { class: 'muted small' }, ' · ' + fmtDayY(s.date)) : null), s.note ? h('div', { class: 'small muted' }, s.note) : null)))),
+    (spec.alternate_paths || []).length ? h('div', { style: 'margin-top:6px' }, h('div', { class: 'small', style: 'font-weight:600' }, 'Other routes'), h('ul', { class: 'small', style: 'margin:4px 0 0;padding-left:18px' }, spec.alternate_paths.map(x => h('li', {}, x)))) : null) : null;
+  const up = (c.upcoming || []).length ? h('div', { class: 'card' }, h('h3', {}, 'Coming up'), h('ul', { class: 'list small' }, c.upcoming.map(u => h('li', {}, h('b', {}, fmtDay(u.date)), ' · ', u.what, (u.src || []).length ? h('span', { class: 'muted' }, ' (' + u.src.map(s => (c.sources[s] && c.sources[s].outlet) || s).join(', ') + ')') : null)))) : null;
+  const why = c.model ? h('div', { class: 'card' }, h('h3', {}, 'Why the model and the market differ'), whyEl(c)) : null;
+  put(body, 
+    charts,
+    h('h2', {}, 'Every contract on the ladder'), tblBox,
+    h('div', { class: 'grid side', style: 'margin-top:14px' }, h('div', { class: 'card' }, h('h3', {}, 'How the fair value was built', h('span', { class: 'tiny muted' }, 'click a row above')), wfBox), gates),
+    why ? h('div', { style: 'margin-top:14px' }, why) : null,
+    h('div', { class: 'grid two', style: 'margin-top:14px' }, pathEl, up),
+    h('details', { class: 'card', style: 'margin-top:14px' }, h('summary', {}, 'How this market resolves (rules as read)'), h('p', { class: 'small', style: 'white-space:pre-line' }, c.rules_note || 'Not yet reviewed.'),
+      (c.markets || [])[0] && c.markets[0].rules ? h('p', { class: 'small muted' }, 'Kalshi: ', c.markets[0].rules) : null));
+}
+function waterfallEl(f) {
+  const box = h('div', { class: 'svgbox' });
+  onRender(() => box.replaceChildren(waterfallSvg(f, boxW(box, 520))));
+  return h('div', {}, h('div', { class: 'small muted', style: 'margin-bottom:6px' }, f.subtitle || f.ticker, ' · ', f.calibration_source || ''), box,
+    (f.ledger_active || []).length ? h('div', { class: 'small', style: 'margin-top:6px' }, 'Ledger: ' + f.ledger_active.map(e => e.id || e).join(', ')) : null);
+}
+function waterfallSvg(f, svgW) {
+  const steps = f.waterfall || [];
+  const rowH = 34, H = steps.length * rowH + 26, m = { l: Math.min(230, Math.round(svgW * 0.42)), r: 54 };
+  const maxChars = Math.max(14, Math.floor((m.l - 12) / 6.6));
+  const x = v => m.l + (svgW - m.l - m.r) * v;
+  const svg = sv('svg', { viewBox: `0 0 ${svgW} ${H}`, role: 'img', 'aria-label': 'Fair value build-up' });
+  [0, .25, .5, .75, 1].forEach(v => { svg.append(sv('line', { x1: x(v), x2: x(v), y1: 4, y2: H - 20, stroke: 'var(--grid)' })); svg.append(sv('text', { x: x(v), y: H - 6, 'text-anchor': 'middle', text: Math.round(v * 100) + '%' })); });
+  steps.forEach((s, i) => {
+    const yy = 4 + i * rowH + rowH / 2;
+    const lab = sv('text', { x: 0, y: yy + 4, class: 'lbl', style: 'font-weight:500', text: s.step.length > maxChars ? s.step.slice(0, maxChars - 1) + '…' : s.step });
+    lab.append(sv('title', { text: s.step })); svg.append(lab);
+    if (i > 0) svg.append(sv('line', { x1: x(steps[i - 1].p), x2: x(s.p), y1: yy, y2: yy, stroke: 'var(--axis)', 'stroke-width': 2 }));
+    svg.append(sv('circle', { cx: x(s.p), cy: yy, r: 5, fill: i === steps.length - 1 ? 'var(--s3)' : 'var(--ink-2)', stroke: 'var(--surface)', 'stroke-width': 2 }));
+    svg.append(sv('text', { x: svgW - 2, y: yy + 4, 'text-anchor': 'end', class: 'lbl', text: pct(s.p, 1) }));
+  });
+  return svg;
+}
+function whyEl(c) {
+  const md = c.model || {}, rb = (md.rule || {}).by_party || {}, pb = (md.passage || {}).by_party || {};
+  const wk = (md.timing && md.timing.weeks_meta) || [];
+  const cc = md.calibration_check || {};
+  const items = [];
+  if (rb.R && rb.D) items.push(['The rule is the hurdle', `Rules are party-line. With ${md.vote_math ? md.vote_math.R : '?'} Republicans and ${md.vote_math ? md.vote_math.D : '?'} Democrats seated, the model expects ${rb.R.no_mean.toFixed(1)} Republican no votes and ${rb.R.absent_mean.toFixed(1)} Republican absences against ${rb.D.absent_mean.toFixed(1)} Democratic absences on a random day. Median margin ${signed((md.rule || {}).margin_p10_p50_p90 ? md.rule.margin_p10_p50_p90[1] : null, 0)} (10th to 90th percentile ${(md.rule || {}).margin_p10_p50_p90 ? md.rule.margin_p10_p50_p90[0] + ' to ' + md.rule.margin_p10_p50_p90[2] : '?'}).`]);
+  if (wk.length) items.push(['When leadership calls it', 'Chance the count looks safe if leadership tries, by week: ' + wk.map(w => `${w.label} ${pct(w.p_bring)}`).join(' · ') + `. The model's own count looks safe ${pct(wk[0].p_count_safe_model)} of the time this week, against ${pct(wk[0].p_count_safe_generic_model)} for a generic rule; leadership brings most planned rules, so the weekly chance is set relative to that (generic rules reach the floor ${pct((md.sim_params || {}).bring_generic_real)} of planned weeks).`]);
+  if (pb.R && pb.D) items.push(['Final passage is bipartisan', `Expected ${pb.R.yes_mean.toFixed(0)} Republicans and ${pb.D.yes_mean.toFixed(0)} Democrats for, ${pb.R.no_mean.toFixed(0)} and ${pb.D.no_mean.toFixed(0)} against: passes ${pct(md.p_passage_given_floor)} once on the floor. Suspension (two-thirds) ${pct(md.p_suspension)}.`]);
+  if (cc.model && cc.actual) items.push(['Back-test', `On a generic leadership rule the model predicts ${isNum(cc.model.mean_r_no) ? cc.model.mean_r_no.toFixed(1) : '?'} Republican no votes and fails ${pct(cc.model.fail_rate_if_brought)} of called votes. This Congress: ${cc.actual.mean_r_no} and ${pct(cc.actual.fail_rate_if_brought)} over ${cc.actual.n} rules.`]);
+  const hd = c.headline || {};
+  if (isNum(hd.model) && isNum(hd.price)) items.push(['What would close the gap', hd.model < hd.price ? 'The official floor schedule listing the bill (scheduling is evidence leadership has the count), Republican lame ducks voting again (attendance since Nov 3), or a whip count reported in the press. The Simulator tab shows how far each moves the odds.' : 'Reports of absences, a hardliner revolt on the rule or a Democratic whip operation against final passage.']);
+  return h('div', { class: 'grid', style: 'gap:10px' }, items.map(([t, d]) => h('div', {}, h('div', { style: 'font-weight:600;font-size:14px' }, t), h('div', { class: 'small' }, d))));
+}
+
+/* ---------------------------------------------------------------- whip board */
+function tabWhip(c, body) {
+  const W = STATE.wb;
+  const members = c.members || [];
+  const counts = (c.whip && c.whip.counts) || {};
+  const segBox = h('div'), hemiBox = h('div', { class: 'svgbox' }), tblBox = h('div'), riskBox = h('div');
+  const pick = m => openDrawer(memberDetail(m, c));
+  const modeSeg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Vote' },
+    h('button', { type: 'button', 'aria-pressed': W.mode === 'rule' ? 'true' : 'false', onclick: () => { W.mode = 'rule'; redraw(); } }, 'Rule vote'),
+    h('button', { type: 'button', 'aria-pressed': W.mode === 'pass' ? 'true' : 'false', onclick: () => { W.mode = 'pass'; redraw(); } }, 'Final passage'));
+  const q = h('input', { type: 'search', placeholder: 'Find a member or state', 'aria-label': 'Find a member', value: W.q });
+  q.addEventListener('input', () => { W.q = q.value; drawTable(); });
+  const party = h('select', { 'aria-label': 'Party' }, [['all', 'Both parties'], ['D', 'Democrats'], ['R', 'Republican conference']].map(([v, t]) => h('option', { value: v, selected: W.party === v ? '' : null }, t)));
+  party.addEventListener('change', () => { W.party = party.value; drawTable(); });
+  const only = h('select', { 'aria-label': 'Show' }, [['all', 'Everyone'], ['middle', 'The middle (swing and leaners)'], ['lame', 'Lame ducks'], ['att', 'Attendance risk'], ['stance', 'Public stance on record']].map(([v, t]) => h('option', { value: v, selected: W.only === v ? '' : null }, t)));
+  only.addEventListener('change', () => { W.only = only.value; drawTable(); });
+  function redraw() {
+    modeSeg.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', (i === 0) === (W.mode === 'rule') ? 'true' : 'false'));
+    const ct = counts[W.mode === 'rule' ? 'rule' : 'passage'] || {};
+    const tot = TIERS.reduce((a, t) => a + (ct[t] || 0), 0) || members.length;
+    segBox.replaceChildren(segBar(TIERS.map(t => ({ label: t, n: ct[t] || 0, color: tierVar(t), on: tierOn(t) })), tot),
+      h('div', { class: 'legend', style: 'margin-top:8px' }, TIERS.map(t => h('span', {}, h('span', { class: 'sw', style: 'background:' + tierVar(t) }), `${t} ${ct[t] || 0}`)),
+        h('span', {}, h('span', { class: 'sw', style: 'background:var(--surface);border:2px solid var(--ink-2)' }), 'ring = under 85% to show up')));
+    STATE.renders = [];
+    hemicycle(hemiBox, members, W.mode, pick);
+    drawTable(); drawRisks();
+  }
+  function filtered() {
+    const key = W.mode === 'rule' ? 'p_rule' : 'p_pass';
+    const qq = W.q.trim().toLowerCase();
+    return members.filter(m => {
+      if (W.party !== 'all' && (m.conference || m.party) !== W.party) return false;
+      if (qq && !(`${m.name} ${m.label} ${m.state}`.toLowerCase().includes(qq))) return false;
+      if (W.only === 'middle' && !(m[key] > 0.1 && m[key] < 0.9)) return false;
+      if (W.only === 'lame' && !m.lame_duck) return false;
+      if (W.only === 'att' && !(m.p_vote < 0.9)) return false;
+      if (W.only === 'stance' && !(m.stance || m.stance_rule)) return false;
+      return true;
+    }).sort((a, b) => {
+      if (W.mode !== 'rule') return Math.abs(a[key] - 0.5) - Math.abs(b[key] - 0.5);
+      const ra = (a.conference || a.party) === 'R', rb = (b.conference || b.party) === 'R';
+      if (ra !== rb) return ra ? -1 : 1;                       // Republicans decide a party-line rule
+      return ra ? (a[key] * a.p_vote) - (b[key] * b.p_vote) : b[key] - a[key];
+    });
+  }
+  function drawTable() {
+    const key = W.mode === 'rule' ? 'p_rule' : 'p_pass', tk = W.mode === 'rule' ? 'tier_rule' : 'tier_pass', pk = W.mode === 'rule' ? 'pivot_rule' : 'pivot_pass';
+    const rows = filtered();
+    tblBox.replaceChildren(h('div', { class: 'small muted', style: 'margin:6px 0' }, `${rows.length} members · sorted ${W.mode === 'rule' ? 'Republicans first, by chance of a yes that counts (yes × shows up), lowest first; then Democrats most likely to help' : 'closest to 50-50 first'} · click a row for the full profile`),
+      tableOf([
+        { label: 'Member', v: m => h('span', {}, h('b', {}, m.name), h('div', { class: 'tiny muted' }, `${m.party}-${m.state}${m.district != null && m.district !== '' ? '-' + m.district : ''} · ${m.bloc}`)) },
+        { label: W.mode === 'rule' ? 'Yes on rule' : 'Yes on bill', r: true, v: m => h('span', {}, h('span', { class: 'sw', style: `background:${tierVar(m[tk])};margin-right:6px` }), pct(m[key], 1)) },
+        { label: 'Shows up', r: true, v: m => pct(m.p_vote, 0) },
+        { label: 'Pivotal', r: true, v: m => isNum(m[pk]) ? (m[pk] * 100).toFixed(1) : '–', title: 'Share of simulations where flipping this member flips the outcome (×100)' },
+        { label: 'Lame duck', v: m => m.lame_duck ? m.lame_duck.replace('_', ' ') : '' },
+        { label: 'Stance', v: m => [m.stance_rule && 'rule: ' + m.stance_rule, m.stance && 'bill: ' + m.stance].filter(Boolean).join(' · ') },
+        { label: 'What could sway them', v: m => h('span', { class: 'tiny' }, (m.what_sways || [])[0] || '') }
+      ], rows.slice(0, 250), { onClick: pick, maxH: 560 }));
+  }
+  function drawRisks() {
+    const ids = (c.whip && c.whip.rule_risks) || [];
+    const by = Object.fromEntries(members.map(m => [m.bioguide, m]));
+    const list = ids.map(i => by[i]).filter(Boolean).slice(0, 12);
+    riskBox.replaceChildren(list.length ? h('div', { class: 'grid cards' }, list.map(m => h('button', { type: 'button', class: 'card', style: 'text-align:left;cursor:pointer', onclick: () => pick(m) },
+      h('div', { class: 'row spread' }, h('b', {}, m.name), h('span', { class: 'badge' }, m.party + '-' + m.state)),
+      h('div', { class: 'small', style: 'margin-top:4px' }, `Rule yes ${pct(m.p_rule, 0)} · shows up ${pct(m.p_vote, 0)}`),
+      h('div', { class: 'tiny muted' }, [m.lame_duck && ('lame duck (' + m.lame_duck.replace('_', ' ') + ')'), (m.caucuses || [])[0], m.stance_rule && 'rule: ' + m.stance_rule].filter(Boolean).join(' · '))))) : empty('No rule risks flagged'));
+  }
+  put(body, 
+    h('div', { class: 'row spread' }, modeSeg, h('div', { class: 'seats-note' }, 'Seats ordered by party, then by chance of voting yes. The middle of the chamber is where the vote is decided.')),
+    h('div', { class: 'card', style: 'margin-top:12px' }, segBox, h('div', { style: 'max-width:820px;margin:8px auto 0' }, hemiBox)),
+    h('h2', {}, 'Republicans who could sink the rule'),
+    h('p', { class: 'small muted' }, 'A no vote or an absence counts the same when Democrats all vote no. Ranked by the model\'s rule risk.'), riskBox,
+    h('h2', {}, 'Every member'),
+    h('div', { class: 'row' }, q, party, only), tblBox);
+  redraw();
+}
+
+/* ---------------------------------------------------------------- simulator */
+function makeRng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function makeNormal(rng) { let spare = null; return () => { if (spare !== null) { const v = spare; spare = null; return v; } let u, v, s; do { u = rng() * 2 - 1; v = rng() * 2 - 1; s = u * u + v * v; } while (s >= 1 || s === 0); const f = Math.sqrt(-2 * Math.log(s) / s); spare = v * f; return u * f; }; }
+const BLOCS = ['R-hardliner', 'R-mainstream', 'R-moderate', 'D-progressive', 'D-mainstream', 'D-moderate', 'other'];
+function simVote(M, which, P, n, seed, threshold) {
+  const rng = makeRng(seed), nrm = makeNormal(rng);
+  const sig = BLOCS.map(b => ((P.bloc_sd || {})[b] ?? 0.5) * P.corr);
+  const k = M.length, zb = new Float64Array(BLOCS.length);
+  let pass = 0, brought = 0, passBrought = 0;
+  const margins = new Int16Array(n);
+  const agg = { R: { y: 0, n: 0, a: 0 }, D: { y: 0, n: 0, a: 0 } };
+  for (let d = 0; d < n; d++) {
+    for (let b = 0; b < zb.length; b++) zb[b] = nrm();
+    const zn = nrm(), za = Math.max(0, nrm());
+    let yes = 0, no = 0, ry = 0, rn = 0, ra = 0, dy = 0, dn = 0, da = 0;
+    for (let i = 0; i < k; i++) {
+      const m = M[i];
+      const pv = m.pv - P.lame_absence_sd * m.lame * za;
+      if (rng() >= pv) { if (m.R) ra++; else da++; continue; }
+      const L = m.base + zb[m.bi] * sig[m.bi] + P.news_sd * zn * (which === 'rule' ? m.ps : 1) + P.idio_sd * nrm();
+      if (rng() < 1 / (1 + Math.exp(-L))) { yes++; if (m.R) ry++; else dy++; } else { no++; if (m.R) rn++; else dn++; }
+    }
+    let ok, cushion;
+    if (threshold === 'two_thirds') { ok = yes * 3 >= (yes + no) * 2; cushion = yes - 2 * no; } else { ok = yes > no; cushion = yes - no - 1; }
+    const br = P.whip_count_sd > 0 ? (cushion + nrm() * P.whip_count_sd >= P.bring_threshold) : true;
+    if (ok) pass++; if (br) { brought++; if (ok) passBrought++; }
+    margins[d] = yes - no;
+    agg.R.y += ry; agg.R.n += rn; agg.R.a += ra; agg.D.y += dy; agg.D.n += dn; agg.D.a += da;
+  }
+  for (const p of ['R', 'D']) for (const q of ['y', 'n', 'a']) agg[p][q] /= n;
+  return { p_pass: pass / n, p_brought: brought / n, p_given_brought: brought ? passBrought / brought : 0, margins, agg };
+}
+function lognormCdf(x, mu, sg) { if (x <= 0) return 0; return 0.5 * (1 + erf((Math.log(x) - mu) / (sg * Math.SQRT2))); }
+function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return s * y; }
+function timingJS(pSuccess, T, fb, pBring, deadlines, lawDeadlines) {
+  let state = new Map([[0, 1]]), cum = 0; const sched = [];
+  T.weeks.forEach((w, i) => {
+    const a = w.p_attempt * pBring[i]; const ns = new Map(); let now = 0;
+    for (const [f, mass] of state) { const s = pSuccess * Math.pow(T.retry_penalty ?? 0.85, f); now += mass * a * s; ns.set(f + 1, (ns.get(f + 1) || 0) + mass * a * (1 - s)); ns.set(f, (ns.get(f) || 0) + mass * (1 - a)); }
+    state = ns; cum += now; sched.push({ label: w.label, ends: w.ends, p_floor_vote: a, p_pass_this_week: now, p_cum: cum });
+  });
+  if (fb) {
+    const pRide = fb.p_ride_if_standalone_stalls || 0;
+    const clears = Object.entries(fb.clears_by || {}).map(([d, v]) => [new Date(d + 'T12:00:00Z'), v]).sort((a, b) => a[0] - b[0]);
+    let alive = 1, cumSa = 0, prevShare = 0; cum = 0;
+    sched.forEach(w => {
+      const ends = new Date(w.ends + 'T12:00:00Z');
+      const u = 1 - cumSa; const hsa = u > 1e-9 ? w.p_pass_this_week / u : 0; cumSa += w.p_pass_this_week;
+      const sa = alive * hsa; alive -= sa;
+      const lim = new Date(ends.getTime() + 2 * 86400000);
+      const share = Math.max(0, ...clears.filter(([d]) => d <= lim).map(([, v]) => v));
+      const den = 1 - pRide * prevShare; const hr = den > 1e-9 ? pRide * Math.max(0, share - prevShare) / den : 0;
+      const ride = alive * hr; alive -= ride; prevShare = share; cum += sa + ride;
+      w.p_standalone = sa; w.p_ride = ride; w.p_pass_this_week = sa + ride; w.p_cum = cum;
+    });
+  }
+  const mid = w => new Date(new Date(w.ends + 'T12:00:00Z').getTime() - 2 * 86400000);
+  const by = {}; for (const d of deadlines) { const dd = new Date(d + 'T12:00:00Z'); by[d] = sched.filter(w => mid(w) < dd).reduce((a, w) => a + w.p_pass_this_week, 0); }
+  const sd = T.sign_delay_days || { p10: 2, p50: 7, p90: 20 };
+  const mu = Math.log(sd.p50), sg = Math.max(0.05, (Math.log(sd.p90) - Math.log(sd.p10)) / (2 * 1.2816));
+  const law = {}; for (const d of lawDeadlines) { const dd = new Date(d + 'T12:00:00Z'); law[d] = sched.reduce((a, w) => a + w.p_pass_this_week * lognormCdf((dd - mid(w)) / 86400000, mu, sg), 0) * (T.p_sign_if_passed ?? 0.96); }
+  return { sched, by, law };
+}
+function feeJS(p, rate) { if (!(p > 0 && p < 1)) return 0; return Math.ceil(rate * 100 * p * (1 - p) * 100 - 1e-9) / 100 / 100; }
+const SIM_DEFAULT = { att: 1, lameExtra: 0, rCoh: 0, hard: 0, dHelp: 0, dPass: 0, rPass: 0, corr: 1, signal: null, generic: null, ledger: true, n: 4000 };
+function tabSim(c, body) {
+  const md = c.model, SP = md.sim_params || {};
+  const T = SP.timing || {}, weeksMeta = (md.timing && md.timing.weeks_meta) || [];
+  if (!STATE.sim || STATE.sim.case !== c.id) STATE.sim = { case: c.id, v: { ...SIM_DEFAULT, signal: (weeksMeta[0] || {}).signal || 'none', generic: SP.bring_generic_real ?? 0.85 } };
+  const V = STATE.sim.v;
+  const res = h('div');
+  const ctl = (key, label, min, max, step, fmt, hint) => {
+    const out = h('output', {}, fmt(V[key]));
+    const inp = h('input', { type: 'range', min, max, step, value: V[key], 'aria-label': label });
+    inp.addEventListener('input', () => { V[key] = parseFloat(inp.value); out.textContent = fmt(V[key]); schedule(); });
+    return h('div', { class: 'ctl' }, h('label', {}, label, out), inp, hint ? h('div', { class: 'hint' }, hint) : null);
+  };
+  const sigSel = h('select', { 'aria-label': 'Schedule signal this week' }, [['none', 'Not scheduled'], ['reported', 'Reported in the press'], ['official', 'On the official floor schedule']].map(([v, t]) => h('option', { value: v, selected: V.signal === v ? '' : null }, t)));
+  sigSel.addEventListener('change', () => { V.signal = sigSel.value; schedule(); });
+  const led = h('input', { type: 'checkbox', checked: V.ledger ? '' : null, id: 'ledgerToggle' });
+  led.addEventListener('change', () => { V.ledger = led.checked; schedule(); });
+  const fmtX = v => '×' + v.toFixed(2), fmtL = v => signed(v, 1), fmtP = v => (v * 100).toFixed(0) + '%';
+  const controls = h('div', { class: 'card grid', style: 'gap:14px;align-content:start' },
+    h('h3', {}, 'Assumptions', h('button', { class: 'btn', type: 'button', onclick: () => { Object.assign(V, SIM_DEFAULT, { signal: (weeksMeta[0] || {}).signal || 'none', generic: SP.bring_generic_real ?? 0.85 }); tabRe(); } }, 'Reset')),
+    ctl('att', 'Absences', 0, 2.5, 0.05, v => v === 0 ? 'everyone shows' : fmtX(v), 'Scales every member\'s chance of missing the vote. 1 = the model (recent attendance on a whipped vote).'),
+    ctl('lameExtra', 'Extra lame-duck absences', 0, 0.4, 0.01, v => '+' + Math.round(v * 100) + ' pts', 'Adds to each lame duck\'s chance of staying home.'),
+    ctl('rCoh', 'Republican unity on the rule', -1.5, 1.5, 0.1, fmtL, 'Log-odds for every Republican. +0.8 ≈ Trump whips hard.'),
+    ctl('hard', 'Hardliner revolt on the rule', -2.5, 1, 0.1, fmtL, 'Freedom Caucus and members right of the conference. −1.5 = open revolt.'),
+    ctl('dHelp', 'Moderate Democrats help the rule', 0, 3, 0.1, fmtL, 'Democrats almost never vote for a GOP rule (0.16 per rule this Congress).'),
+    ctl('dPass', 'Democratic support for the bill', -1.5, 1.5, 0.1, fmtL, 'Negative = Jeffries whips against final passage.'),
+    ctl('rPass', 'Republican support for the bill', -1.5, 1.5, 0.1, fmtL, ''),
+    ctl('corr', 'How much blocs move together', 0.5, 2, 0.05, fmtX, 'Higher = fatter tails (whole blocs flip at once).'),
+    ctl('generic', 'Planned rules that reach the floor that week', 0.5, 0.97, 0.01, fmtP, 'Leadership\'s track record for a generic rule (judgment; default 85%).'),
+    h('div', { class: 'ctl' }, h('label', {}, 'Floor schedule this week'), sigSel, h('div', { class: 'hint' }, 'Scheduling is evidence leadership has the count: reported ×1.5, official ×3 on the odds.')),
+    h('label', { class: 'small', style: 'display:flex;gap:8px;align-items:center' }, led, 'Apply the judgment ledger (Trump support +0.3 for Republicans, offshore-wind hardliners −0.3)'));
+  let t = null; let runId = 0;
+  function schedule() { clearTimeout(t); t = setTimeout(run, 180); }
+  function tabRe() { body.replaceChildren(); tabSim(c, body); }
+  function run() {
+    const my = ++runId; res.style.opacity = '.55';
+    setTimeout(() => {
+      if (my !== runId) return;
+      const r = simulateCase(c, V);
+      res.style.opacity = '1';
+      drawResults(r);
+    }, 10);
+  }
+  function drawResults(r) {
+    STATE.renders = [];
+    const histBox = h('div', { class: 'svgbox' }), weekBox = h('div', { class: 'svgbox' });
+    const L = c.ladder || {};
+    const rows = [...(L.passes_congress || []).map(x => ({ ...x, kind: 'Passes Congress', p: r.by[x.deadline] })), ...(L.becomes_law || []).map(x => ({ ...x, kind: 'Becomes law', p: r.law[x.deadline] }))];
+    const fairBy = Object.fromEntries((c.fair || []).map(f => [f.ticker, f]));
+    const fee = SP.kalshi_fee ?? 0.07, wM = SP.w_market ?? 0.6, wD = SP.w_model ?? 0.4;
+    res.replaceChildren(
+      h('div', { class: 'kpis' },
+        kpi('Floor vote this week', pct(r.weeks[0].p_bring * T.weeks[0].p_attempt), `count looks safe ${pct(r.weeks[0].p_bring)} × leadership tries ${pct(T.weeks[0].p_attempt)}`),
+        kpi('Rule passes once called', pct(r.p_rule), `random day ${pct(r.p_rule_any_day)}`),
+        kpi('Bill passes on the floor', pct(r.p_pass), `suspension ${pct(r.p_susp)}`),
+        kpi('House passes once called', pct(r.p_house), 'rule then bill, or suspension')),
+      h('h3', { style: 'margin-top:16px' }, 'Your odds against the market'),
+      tableOf([
+        { label: 'Contract', v: x => h('span', {}, x.kind + ' before ' + fmtDayY(x.deadline)) },
+        { label: 'Market', r: true, v: x => { const f = fairBy[x.ticker]; return f ? pct(f.market_mid) : '–'; } },
+        { label: 'Published model', r: true, v: x => { const f = fairBy[x.ticker]; return f ? pct(f.model) : '–'; } },
+        { label: 'Your model', r: true, v: x => h('b', {}, pct(x.p)) },
+        { label: 'Your fair', r: true, v: x => { const f = fairBy[x.ticker]; if (!f || !isNum(x.p)) return '–'; const fv = sigm(wM * logit(f.market_calibrated) + wD * logit(x.p)); x._fv = fv; return pct(fv); } },
+        { label: 'YES gap', r: true, v: x => { const f = fairBy[x.ticker]; if (!f || !isNum(x._fv) || !isNum(f.ask)) return '–'; return ptsTxt(x._fv - f.ask - feeJS(f.ask, fee)); } },
+        { label: 'NO gap', r: true, v: x => { const f = fairBy[x.ticker]; if (!f || !isNum(x._fv) || !isNum(f.bid)) return '–'; const np = 1 - f.bid; return ptsTxt((1 - x._fv) - np - feeJS(np, fee)); } }
+      ], rows),
+      h('div', { class: 'grid two', style: 'margin-top:14px' },
+        h('div', { class: 'card flat' }, h('h3', {}, 'Rule vote margin on a random day'), histBox),
+        h('div', { class: 'card flat' }, h('h3', {}, 'Chance it passes each week'), weekBox)),
+      h('h3', { style: 'margin-top:14px' }, 'Expected votes'),
+      tableOf([
+        { label: 'Vote', v: x => x.vote }, { label: 'Party', v: x => x.p },
+        { label: 'Yes', r: true, v: x => x.a.y.toFixed(1) }, { label: 'No', r: true, v: x => x.a.n.toFixed(1) }, { label: 'Absent', r: true, v: x => x.a.a.toFixed(1) }
+      ], [{ vote: 'Rule', p: 'Republican conference', a: r.aggRule.R }, { vote: 'Rule', p: 'Democrats', a: r.aggRule.D }, { vote: 'Bill', p: 'Republican conference', a: r.aggPass.R }, { vote: 'Bill', p: 'Democrats', a: r.aggPass.D }]),
+      h('p', { class: 'tiny muted', style: 'margin-top:8px' }, `${r.n.toLocaleString('en-US')} simulated votes per question in your browser (the published model runs 20,000). Same structure as the published model: correlated bloc shocks, a shared news shock, attendance with a lame-duck shock, leadership's whip count, then week-by-week timing with the must-pass fallback.`));
+    const hist = {}; for (const v of r.marginsRule) hist[v] = (hist[v] || 0) + 1;
+    const keys = Object.keys(hist).map(Number).sort((a, b) => a - b);
+    const lo = Math.max(keys[0], -40), hi = Math.min(keys[keys.length - 1], 40);
+    const bars = []; for (let v = lo; v <= hi; v++) { const cnt = hist[v] || 0; bars.push({ label: String(v), up: cnt / r.n, color: v > 0 ? 'var(--yes2)' : 'var(--no2)', title: `Margin ${v > 0 ? '+' : ''}${v}`, tip: [{ value: pct(cnt / r.n, 1), label: v > 0 ? 'rule passes' : 'rule fails' }] }); }
+    barChart(histBox, bars, { h: 190, yfmt: v => pct(Math.abs(v)), legend: [['Rule passes (yes minus no above 0)', 'var(--yes2)'], ['Rule fails', 'var(--no2)']] });
+    barChart(weekBox, r.sched.map(w => ({ label: w.label.replace(/ - .*/, ''), up: w.p_standalone ?? w.p_pass_this_week, up2: w.p_ride || 0, title: w.label, tip: [{ color: 'var(--s1)', value: pct(w.p_standalone ?? w.p_pass_this_week, 1), label: 'passes on its own' }, { color: 'var(--s2)', value: pct(w.p_ride || 0, 1), label: 'rides a must-pass bill' }, { value: pct(w.p_cum, 1), label: 'cumulative' }] })),
+      { h: 190, yfmt: v => pct(Math.abs(v)), legend: [['Passes on its own', 'var(--s1)'], ['Rides a must-pass bill', 'var(--s2)']] });
+  }
+  put(body, h('p', { class: 'sub' }, 'Change the assumptions and the whole chain re-runs here: every member\'s vote and attendance, leadership\'s decision to call the vote, then the odds by each Kalshi deadline.'),
+    h('div', { class: 'grid', style: 'grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px' }, controls, res));
+  const g = body.querySelector('.grid[style*="340px"]');
+  const mq = matchMedia('(max-width: 900px)'); const fit = () => { g.style.gridTemplateColumns = mq.matches ? 'minmax(0,1fr)' : 'minmax(0,340px) minmax(0,1fr)'; }; fit(); mq.addEventListener('change', fit);
+  run();
+}
+function simulateCase(c, V) {
+  const md = c.model, SP = md.sim_params || {}, T = SP.timing || {};
+  const cap = SP.attendance_cap ?? 0.6;
+  const shifts = (md.ledger_shifts || {});
+  const shiftFor = (m, table) => { let s = 0; if (!table) return 0; for (const [k, v] of Object.entries(table)) { if (k === 'all' || k === m.bloc || k === (m.conference || m.party) || k === m.bioguide) s += v; } return s; };
+  const bi = m => { const i = BLOCS.indexOf(m.bloc); return i < 0 ? BLOCS.length - 1 : i; };
+  const ms = c.members || [];
+  const mk = (which) => ms.map(m => {
+    const R = (m.conference || m.party) === 'R';
+    let base = which === 'rule' ? m.logit_rule : m.logit_pass;
+    if (!isNum(base)) base = logit(which === 'rule' ? m.p_rule : m.p_pass);
+    if (V.ledger) base += shiftFor(m, which === 'rule' ? shifts.rule : shifts.pass);
+    if (which === 'rule') { if (R) base += V.rCoh; if (m.bloc === 'R-hardliner') base += V.hard; if (m.bloc === 'D-moderate') base += V.dHelp; }
+    else { base += R ? V.rPass : V.dPass; }
+    const miss = Math.min(cap, (1 - m.p_vote) * V.att + (m.lame_duck ? V.lameExtra : 0));
+    return { base, pv: 1 - miss, bi: bi(m), lame: m.lame_duck ? 1 : 0, ps: R ? 1 : -1, R };
+  });
+  const P = { bloc_sd: SP.bloc_sd || {}, corr: V.corr, news_sd: SP.news_sd ?? 0.35, idio_sd: SP.idio_sd ?? 0.3, lame_absence_sd: SP.lame_absence_sd ?? 0.06, whip_count_sd: SP.whip_count_sd ?? 2.5, bring_threshold: SP.bring_threshold ?? 1 };
+  const n = V.n;
+  const rule = simVote(mk('rule'), 'rule', P, n, 11, 'majority');
+  const pm = mk('pass');
+  const pass = simVote(pm, 'pass', P, n, 13, 'majority');
+  const susp = simVote(pm, 'pass', P, n, 17, 'two_thirds');
+  const pRule = rule.p_given_brought, pTry = SP.p_try_suspension_if_rule_fails ?? 0.45;
+  const pHouse = pRule * pass.p_pass + (1 - pRule) * pTry * susp.p_pass;
+  const meta = (md.timing && md.timing.weeks_meta) || [];
+  const generic = (md.calibration_check && md.calibration_check.model && md.calibration_check.model.p_brought) || null;
+  const LR = T.schedule_signal_lr || { none: 1, reported: 1.5, official: 3 };
+  const raw0 = rule.p_brought;
+  const weeks = (T.weeks || []).map((w, i) => {
+    const m0 = meta[0] || {}, mi = meta[i] || {};
+    let raw = raw0;
+    if (isNum(mi.p_count_safe_model) && isNum(m0.p_count_safe_model)) raw = sigm(logit(raw0) + logit(mi.p_count_safe_model) - logit(m0.p_count_safe_model));
+    const rel = generic && V.generic ? sigm(logit(V.generic) + logit(raw) - logit(generic)) : raw;
+    const sig = i === 0 ? (V.signal || 'none') : (mi.signal || w.signal || 'none');
+    const lr = LR[sig] ?? 1;
+    const post = rel * lr / (rel * lr + 1 - rel);
+    return { label: w.label, p_bring: post };
+  });
+  const L = c.ladder || {};
+  const tm = timingJS(pHouse, T, SP.fallback, weeks.map(w => w.p_bring), (L.passes_congress || []).map(x => x.deadline), (L.becomes_law || []).map(x => x.deadline));
+  return { n, p_rule_any_day: rule.p_pass, p_rule: pRule, p_pass: pass.p_pass, p_susp: susp.p_pass, p_house: pHouse, weeks, sched: tm.sched, by: tm.by, law: tm.law, marginsRule: rule.margins, aggRule: rule.agg, aggPass: pass.agg };
+}
+
+/* ---------------------------------------------------------------- market */
+function tabMarket(c, body) {
+  const ann = c.annotations || {};
+  const tickers = (c.fair || []).map(f => f.ticker).filter(t => ann[t]).concat(Object.keys(ann).filter(t => !(c.fair || []).some(f => f.ticker === t)));
+  if (!tickers.length) { put(body, empty('No price history yet')); return; }
+  const st = STATE.market[c.id] || (STATE.market[c.id] = { t: c.primary && ann[c.primary] ? c.primary : tickers[0], hourly: false });
+  const mkBy = Object.fromEntries((c.markets || []).map(m => [m.ticker, m]));
+  const picker = h('div', { class: 'chips' });
+  const gran = h('div', { class: 'seg' });
+  const chartBox = h('div', { class: 'svgbox' }), movesBox = h('div'), bookBox = h('div'), flowBox = h('div');
+  function draw() {
+    picker.replaceChildren(...tickers.map(t => h('button', { type: 'button', class: 'chip' + (t === st.t ? ' accent' : ''), style: 'border:0;cursor:pointer', onclick: () => { st.t = t; draw(); } }, (mkBy[t] && mkBy[t].subtitle) || t)));
+    gran.replaceChildren(h('button', { type: 'button', 'aria-pressed': !st.hourly ? 'true' : 'false', onclick: () => { st.hourly = false; draw(); } }, 'Daily'), h('button', { type: 'button', 'aria-pressed': st.hourly ? 'true' : 'false', onclick: () => { st.hourly = true; draw(); } }, 'Hourly'));
+    const a = ann[st.t] || {};
+    const pts = st.hourly ? a.hourly : a.daily;
+    const mv = st.hourly ? (a.hourly_moves || []) : (a.daily_moves || []);
+    STATE.renders = [];
+    priceChart(chartBox, pts, mv, c.timeline || [], { hourly: st.hourly });
+    movesBox.replaceChildren(mv.length ? h('div', {}, mv.map((m, i) => moveEl(m, i, c))) : empty('No moves above the threshold in this view', st.hourly ? 'Hourly threshold: 6¢ and 3 standard deviations.' : 'Daily threshold: 8¢ and 2.5 standard deviations.'));
+    const mk = mkBy[st.t] || {};
+    bookBox.replaceChildren(bookEl(mk));
+    flowBox.replaceChildren(flowEl((c.flow || {})[st.t]));
+  }
+  put(body, h('div', { class: 'row spread' }, picker, gran),
+    h('div', { class: 'card', style: 'margin-top:12px' }, chartBox),
+    h('div', { class: 'grid side', style: 'margin-top:14px' },
+      h('div', { class: 'card' }, h('h3', {}, 'Every big move, explained'), h('p', { class: 'tiny muted' }, 'Explained: a timeline event that day or the day before. Possible: matching headlines within 24 hours before. Unexplained: nothing found, so either noise or somebody knew first.'), movesBox),
+      h('div', { class: 'grid', style: 'align-content:start' }, h('div', { class: 'card' }, h('h3', {}, 'Order book now'), bookBox), h('div', { class: 'card' }, h('h3', {}, 'Money flow'), flowBox))),
+    venuesEl(c));
+  draw();
+}
+function moveEl(m, i, c) {
+  const u = m.status === 'UNEXPLAINED';
+  return h('div', { class: 'move' }, h('div', { class: 'n' + (u ? ' u' : '') }, String(i + 1)),
+    h('div', {}, h('div', { class: 'row' }, h('b', {}, `${cents(m.from)} → ${cents(m.to)}`), h('span', { class: m.delta > 0 ? 'dirup' : 'dirdown', style: 'font-weight:650' }, ptsTxt(m.delta)),
+      h('span', { class: 'badge ' + (u ? 'warn' : m.status === 'possible' ? '' : 'good') }, u ? 'Unexplained' : m.status === 'possible' ? 'Possible cause' : 'Explained'),
+      h('span', { class: 'muted small' }, (m.ts ? new Date(m.ts * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric' }) : m.date) + ` · ${fmtNum(m.volume || 0)} contracts`)),
+      (m.why || []).map(w => h('div', { class: 'why', style: 'margin-top:4px' },
+        w.url ? ext(w.url, w.title || 'headline') : h('span', { style: 'font-weight:600' }, w.title || ''),
+        w.source ? h('span', { class: 'muted' }, ' · ' + w.source + (w.when ? ', ' + w.when : '')) : null,
+        w.detail ? h('div', {}, w.detail) : null,
+        (w.sources || []).length ? h('div', { class: 'tiny' }, w.sources.map((s, j) => [j ? ' · ' : '', ext(s.url, (s.outlet || s.id) + (s.date ? ' (' + fmtDay(s.date) + ')' : ''))])) : null,
+        w.link && w.link !== 'reported' ? h('span', { class: 'badge', style: 'margin-left:6px' }, w.link) : null))));
+}
+function bookEl(mk) {
+  const b = mk.book; if (!b) return h('div', { class: 'muted small' }, 'No book snapshot');
+  const yb = (b.yes_bids || []).slice(0, 6), nb = (b.no_bids || []).slice(0, 6);
+  return h('div', {}, h('div', { class: 'small', style: 'margin-bottom:6px' }, `Bid ${cents(mk.bid)} · ask ${cents(mk.ask)} · open interest ${fmtNum(mk.open_interest)} · volume ${fmtNum(mk.volume)}`),
+    h('div', { class: 'grid two', style: 'gap:8px' },
+      tableOf([{ label: 'YES bids', v: r => cents(r[0]) }, { label: 'Size', r: true, v: r => fmtNum(r[1]) }], yb),
+      tableOf([{ label: 'NO bids', v: r => cents(r[0]) }, { label: 'Size', r: true, v: r => fmtNum(r[1]) }], nb)),
+    h('div', { class: 'tiny muted', style: 'margin-top:6px' }, 'A NO bid at x is a YES offer at 100 − x.'));
+}
+function flowEl(f) {
+  if (!f) return h('div', { class: 'muted small' }, 'No trades recorded');
+  return h('div', {}, h('div', { class: 'small' }, `${f.n_trades} trades, ${fmtUsd(f.usd_total)} total; ${pct(f.yes_share)} of contracts bought YES.`),
+    (f.surges || []).length ? h('div', { style: 'margin-top:8px' }, h('div', { class: 'small', style: 'font-weight:600' }, 'Surges (an hour far above normal)'),
+      h('ul', { class: 'small', style: 'margin:4px 0 0;padding-left:18px' }, f.surges.slice(0, 6).map(s => h('li', {}, `${s.when}: ${fmtNum(s.contracts)} contracts (${fmtUsd(s.usd)})${isNum(s.x_median) ? `, ${Math.round(s.x_median)}× the median hour` : ''}${s.side ? ', mostly ' + s.side : ''}`)))) : null,
+    (f.big_trades || []).length ? h('div', { style: 'margin-top:8px' }, h('div', { class: 'small', style: 'font-weight:600' }, 'Largest single trades'),
+      h('ul', { class: 'small', style: 'margin:4px 0 0;padding-left:18px' }, f.big_trades.slice(0, 6).map(t => h('li', {}, `${new Date(t.ts * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}: ${fmtNum(t.count)} ${String(t.taker_side || '').toUpperCase()} at ${cents(t.price)} (${fmtUsd(t.usd)})`)))) : null);
+}
+function venuesEl(c) {
+  const v = c.venues || [], pm = (c.polymarket || []).filter(p => p && p.question), sm = c.smart_money || [];
+  if (!v.length && !pm.length && !sm.length) return h('div');
+  return h('section', {}, h('h2', {}, 'Other venues and tracked wallets'),
+    v.length ? tableOf([{ label: 'Venue', v: r => r.venue || r.source || '' }, { label: 'Question', v: r => ext(r.url, r.question || r.title || '') }, { label: 'Probability', r: true, v: r => pct(r.prob ?? r.probability ?? r.price) }, { label: 'Volume', r: true, v: r => isNum(r.volume) ? fmtUsd(r.volume) : '–' }], v) : null,
+    pm.length ? h('div', { style: 'margin-top:10px' }, tableOf([{ label: 'Polymarket question', v: r => ext(r.url, r.question) }, { label: 'Yes price', r: true, v: r => Array.isArray(r.prices) ? pct(Number(r.prices[0])) : '–' }, { label: 'Volume', r: true, v: r => fmtUsd(r.volume) }, { label: 'Ends', v: r => fmtDay(r.end_date) }], pm.slice(0, 12))) : null,
+    sm.length ? h('div', { style: 'margin-top:10px' }, tableOf([{ label: 'Wallet', v: r => r.alias || r.user_name || String(r.wallet || '').slice(0, 10) }, { label: 'Market', v: r => r.title || r.question || '' }, { label: 'Side', v: r => r.outcome || '' }, { label: 'Size', r: true, v: r => fmtNum(r.size) }, { label: 'Avg price', r: true, v: r => cents(r.avg_price) }, { label: 'Politics profit', r: true, v: r => fmtUsd(r.politics_pnl_all ?? r.pnl) }], sm.slice(0, 20))) : null);
+}
+
+/* ---------------------------------------------------------------- signals */
+function tabSignals(c, body) {
+  const momBox = h('div', { class: 'svgbox' }), gdBox = h('div', { class: 'svgbox' });
+  const mom = c.momentum || [];
+  const gv = ((c.gdelt || {}).volume || []).map(p => { const d = String(p.date || ''); const iso = d.length >= 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : null; return iso ? { x: new Date(iso + 'T12:00:00Z').getTime() / 1000, y: p.value } : null; }).filter(Boolean);
+  const statusChips = Object.entries(c.social_status || {}).map(([k, v]) => h('span', { class: 'chip ' + (v === 'ok' ? 'good' : 'warn') }, `${k.replace(':', ' · ')}: ${v}`));
+  put(body, 
+    h('div', { class: 'grid two' },
+      h('div', { class: 'card' }, h('h3', {}, 'Headline tone, last three weeks'), h('p', { class: 'tiny muted' }, 'Counts of headlines with progress words (passes, deal, scheduled) against trouble words (stalls, delay, opposes). A rough gauge; the analyst reads the stories.'), momBox),
+      h('div', { class: 'card' }, h('h3', {}, 'News volume (GDELT)'), gdBox)),
+    h('div', { class: 'grid two', style: 'margin-top:14px' },
+      h('div', { class: 'card' }, h('h3', {}, 'Latest news', h('span', { class: 'tiny muted' }, (c.news || []).length + ' items')), newsList(c.news || [], 30)),
+      h('div', { class: 'card' }, h('h3', {}, 'Social posts (Bluesky)'), h('div', { class: 'chips', style: 'margin-bottom:8px' }, statusChips), newsList(c.social || [], 25),
+        h('p', { class: 'tiny muted', style: 'margin-top:8px' }, 'X and Reddit refuse automated readers from the runner, so posts from X arrive through news coverage and the timeline sources.'))));
+  barChart(momBox, mom.map(d => ({ label: fmtDay(d.date), up: d.pos, down: d.neg, color: 'var(--yes2)', colorDown: 'var(--no2)', title: fmtDayY(d.date), tip: [{ color: 'var(--yes2)', value: String(d.pos), label: 'progress headlines' }, { color: 'var(--no2)', value: String(d.neg), label: 'trouble headlines' }, { value: String(d.n), label: 'headlines that day' }] })), { h: 200, legend: [['Progress words', 'var(--yes2)'], ['Trouble words', 'var(--no2)']], emptyText: 'No headlines in the window' });
+  lineChart(gdBox, [{ name: 'Articles mentioning the bill', color: 'var(--s1)', pts: gv, area: true }], { h: 200, xfmt: v => fmtDay(v), yfmt: v => fmtNum(v), emptyText: 'GDELT returned no volume this run' });
+}
+function newsList(items, n) {
+  if (!items.length) return h('div', { class: 'muted small' }, 'Nothing collected this run');
+  const sorted = items.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, n);
+  return h('ul', { class: 'list small' }, sorted.map(x => h('li', {}, ext(x.url, x.title || '(untitled)'), h('div', { class: 'tiny muted' }, [x.source, x.ts ? ago(x.ts) : null].filter(Boolean).join(' · ')))));
+}
+
+/* ---------------------------------------------------------------- ledger & checks */
+function tabLedger(c, body) {
+  const md = c.model || {};
+  const srcLink = id => { const s = (c.sources || {})[id]; return s ? ext(s.url, s.outlet + (s.date ? ' ' + fmtDay(s.date) : '')) : h('span', {}, id); };
+  const ledger = (c.ledger || []);
+  put(body, h('p', { class: 'sub' }, 'The quantitative model cannot read a room. Every judgment it misses goes in the ledger as one line: a log-odds shift, the evidence, and an expiry date. Nothing hides in a fudge factor.'),
+    ledger.length ? h('div', { class: 'grid two' }, ledger.map(e => h('div', { class: 'card' },
+      h('div', { class: 'row spread' }, h('b', {}, e.id), h('span', { class: 'badge ' + (e.active ? 'good' : '') }, e.active ? 'active' : 'expired')),
+      h('div', { class: 'row', style: 'margin:6px 0' }, h('span', { class: 'chip' }, (e.scope === 'rule' ? 'Rule vote' : e.scope === 'pass' ? 'Final passage' : e.scope === 'fair' ? 'Fair value' : e.scope) + ' · ' + e.target),
+        h('span', { class: 'chip ' + (e.logodds > 0 ? 'good' : e.logodds < 0 ? 'bad' : '') }, signed(e.logodds, 1) + ' log-odds'),
+        h('span', { class: 'tiny muted' }, `added ${fmtDay(e.added)} · expires ${fmtDay(e.expires)}`)),
+      h('p', { class: 'small' }, e.why), (e.evidence || []).length ? h('div', { class: 'tiny' }, 'Evidence: ', e.evidence.map((s, i) => [i ? ' · ' : '', srcLink(s)])) : null))) : empty('No ledger entries'),
+    (c.notes || []).length ? h('div', {}, h('h2', {}, 'Analyst notes'), notesList(c.notes.slice().reverse())) : null);
+  if (md.scenarios) {
+    const dl = Object.keys((md.scenarios[0] || {}).passes_before || {});
+    put(body, h('h2', {}, 'Scenarios'), tableOf([
+      { label: 'Scenario', v: s => h('span', {}, h('b', {}, s.name), h('div', { class: 'tiny muted' }, s.desc)) },
+      { label: 'Called this week', r: true, v: s => pct(s.p_bring_relative ?? s.p_bring) },
+      { label: 'Rule once called', r: true, v: s => pct(s.p_rule) },
+      { label: 'House once called', r: true, v: s => pct(s.p_house) },
+      ...dl.map(d => ({ label: 'By ' + fmtDay(d), r: true, v: s => pct((s.passes_before || {})[d]) }))
+    ], md.scenarios));
+  }
+  const cc = md.calibration_check;
+  if (cc && cc.model) {
+    const rows = [['Fail rate when called', pct(cc.model.fail_rate_if_brought, 1), pct(cc.actual.fail_rate_if_brought, 1)], ['Republican no votes', cc.model.mean_r_no, cc.actual.mean_r_no], ['Democratic yes votes', cc.model.mean_d_yes, cc.actual.mean_d_yes], ['Republican absences', cc.model.mean_r_abs, cc.actual.mean_r_abs], ['Democratic absences', cc.model.mean_d_abs, cc.actual.mean_d_abs]];
+    put(body, h('h2', {}, 'Back-test: the model against this Congress'), h('p', { class: 'small muted' }, cc.note),
+      tableOf([{ label: 'On a generic leadership rule', v: r => r[0] }, { label: 'Model', r: true, v: r => isNum(r[1]) ? r[1].toFixed(2) : String(r[1]) }, { label: `Actual (${cc.actual.n} rules)`, r: true, v: r => isNum(r[2]) ? r[2].toFixed(2) : String(r[2]) }], rows));
+  }
+  const rr = md.rule_record;
+  if (rr && rr.n) {
+    put(body, h('h2', {}, 'Rules that failed on the floor this Congress'), tableOf([
+      { label: 'Date', v: r => fmtDayY(r.date) }, { label: 'Rule', v: r => r.desc }, { label: 'Republicans no', r: true, v: r => r.r_no ?? r.R_no ?? '–' }, { label: 'Result', v: r => r.result || 'failed' }
+    ], rr.failed || []), h('p', { class: 'tiny muted', style: 'margin-top:6px' }, rr.note || ''));
+  }
+}
+
+/* ---------------------------------------------------------------- timeline & sources */
+function tabSources(c, body) {
+  const src = c.sources || {};
+  const dirIc = d => ({ up: ['▲', 'dirup', 'helped'], down: ['▼', 'dirdown', 'hurt'], mixed: ['◆', 'dirmixed', 'mixed'], neutral: ['•', 'dirneutral', 'neutral'] }[d] || ['•', 'dirneutral', '']);
+  const tl = (c.timeline || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  put(body, h('div', { class: 'grid side' },
+    h('div', { class: 'card' }, h('h3', {}, 'Timeline', h('span', { class: 'tiny muted' }, '▲ helped · ▼ hurt · ◆ mixed')), h('ul', { class: 'list' }, tl.map(e => { const [ic, cls, word] = dirIc(e.dir); return h('li', {},
+      h('div', { class: 'row' }, h('span', { class: cls, 'aria-label': word, style: 'font-weight:700' }, ic), h('b', { class: 'small' }, fmtDayY(e.date)), h('span', { style: 'font-weight:600' }, e.title), e.link && e.link !== 'reported' ? h('span', { class: 'badge warn' }, e.link) : null),
+      e.detail ? h('div', { class: 'small', style: 'margin-top:2px' }, e.detail) : null,
+      (e.src || []).length ? h('div', { class: 'tiny muted', style: 'margin-top:2px' }, e.src.map((s, i) => [i ? ' · ' : '', src[s] ? ext(src[s].url, src[s].outlet) : s])) : null); }))),
+    h('div', { class: 'card' }, h('h3', {}, 'Sources'), h('ul', { class: 'list small' }, Object.entries(src).sort((a, b) => String(b[1].date || '').localeCompare(String(a[1].date || ''))).map(([id, s]) => h('li', {}, h('span', { class: 'badge' }, id), ' ', ext(s.url, s.title || s.outlet), h('div', { class: 'tiny muted' }, [s.outlet, s.date ? fmtDayY(s.date) : null].filter(Boolean).join(' · '))))))));
+}
+
+/* ====================================================================== scout */
+async function viewScout(app) {
+  if (STATE.scout === undefined) STATE.scout = await getJSON('data/scout.json');
+  const S = STATE.scout;
+  if (!S) { setKids(app, empty('No scout results yet')); return; }
+  const sec = (title, desc, rows, cols) => h('section', {}, h('h2', {}, title, h('span', { class: 'muted small', style: 'font-weight:400;margin-left:8px' }, rows.length + ' found')), h('p', { class: 'small muted' }, desc),
+    rows.length ? tableOf(cols, rows.slice(0, 60)) : empty('Nothing this run'));
+  const base = [
+    { label: 'Market', v: r => h('span', {}, ext(kalshiUrl(r.event || r.earlier), r.title || r.event), h('div', { class: 'tiny muted mono' }, r.event || '')) },
+    { label: 'What we found', v: r => r.detail },
+    { label: 'Locked edge', r: true, v: r => isNum(r.locked_edge) ? ptsTxt(r.locked_edge) : '–', title: 'Guaranteed profit per pair of contracts after fees, if both fills happen at these prices' },
+    { label: 'Logic', v: r => h('span', { class: 'tiny' }, r.action_logic || '') }];
+  setKids(app, 
+    h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'Scout'), h('p', { class: 'sub' }, `Every run checks all ${fmtNum(S.n_markets)} open policy markets (${fmtNum(S.n_events)} events) on Kalshi for prices that cannot all be right, plus the biggest moves. A hit is a lead to check, not a trade.`)),
+      h('div', { class: 'chips' }, h('span', { class: 'chip' }, 'Scanned ' + (S.as_of ? ago(S.as_of.utc) : '–')))),
+    sec('Date ladders', 'A "before an earlier date" contract can never be worth more than "before a later date". When the earlier bid tops the later ask, both legs together cost under $1 and pay at least $1.', S.date_ladders || [], base),
+    sec('Passes Congress vs becomes law', 'Becoming law requires passing Congress first, so "becomes law by X" should never trade above "passes by X".', S.law_vs_pass || [], base),
+    sec('Mutually exclusive outcomes', 'Outcomes that cannot happen together whose YES asks sum below $1 (or bids above $1).', S.exclusive || [], base),
+    sec('Numeric ladders', '"At least N" contracts must fall as N rises.', S.numeric_ladders || [], base),
+    sec('Calibration flags', 'Prices where the history lab says the crowd is reliably off (long shots overpriced, near-certain outcomes underpriced).', S.calibration || [], base),
+    sec('Biggest 24-hour moves', 'Check whether the news timing explains the move and whether it went too far.', S.movers || [], [
+      { label: 'Market', v: r => h('span', {}, ext(kalshiUrl(r.event || r.earlier), r.title || r.event), h('div', { class: 'tiny muted mono' }, r.earlier || '')) },
+      { label: 'Move', v: r => r.detail }, { label: 'Size', r: true, v: r => h('span', { class: r.move > 0 ? 'dirup' : 'dirdown', style: 'font-weight:650' }, ptsTxt(r.move)) }]));
+}
+
+/* ====================================================================== history lab */
+async function viewHistory(app) {
+  if (STATE.history === undefined) STATE.history = await getJSON('data/history.json');
+  const H = STATE.history;
+  const head = h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'History lab'), h('p', { class: 'sub' }, 'Every settled Kalshi politics and policy market: how often a price actually came true, when the crowd was wrong, how shocks behave and how "by date" markets decay into their deadline. The fair value uses this table to correct the market price.')));
+  if (!H) {
+    setKids(app, head, h('div', { class: 'card' }, h('h3', {}, 'The full pull is still running'),
+      h('p', { class: 'small' }, 'The collector is reading every settled market in Kalshi\'s politics, economics-policy and world categories (about 2,900 series), then their daily price histories. This page fills in automatically when it finishes.'),
+      h('p', { class: 'small muted' }, 'Until then, the fair value uses the literature\'s rule for political markets: they are under-confident, so prices are pushed away from 50% by a factor that grows with time to resolution (1.2 inside 30 days, 1.3 to 100 days, 1.4 beyond).')));
+    return;
+  }
+  const hz = ['T-30d', 'T-14d', 'T-7d', 'T-3d', 'T-1d'].filter(k => H.calibration && H.calibration[k]);
+  const cal7 = (H.calibration || {})['T-7d'] || (H.calibration || {})[hz[0]] || {};
+  const relBox = h('div', { class: 'svgbox' }), decayBox = h('div', { class: 'svgbox' });
+  const S = H.shocks || {};
+  const up = H.upset_rate_T7 || {};
+  setKids(app, head,
+    h('div', { class: 'kpis' },
+      kpi('Settled markets', fmtNum(H.n_markets), fmtNum(H.n_events) + ' events'),
+      kpi('Favorite won (7 days out)', pct(cal7.favorite_right), 'price above 55% or below 45%'),
+      kpi('Brier score (7 days out)', isNum(cal7.brier) ? cal7.brier.toFixed(3) : '–', '0 perfect, 0.25 a coin flip'),
+      kpi('Shocks that held', S.n ? pct(1 - S.reversal_3d_rate) : '–', S.n ? `${fmtNum(S.n)} moves of 15¢+; ${pct(S.toward_outcome_rate)} pointed the right way` : '')),
+    h('div', { class: 'grid two', style: 'margin-top:14px' },
+      h('div', { class: 'card' }, h('h3', {}, 'When the price says X, how often does it happen?'), h('p', { class: 'tiny muted' }, 'Seven days before close. On the diagonal = perfectly calibrated. Whiskers: 95% interval.'), relBox),
+      h('div', { class: 'card' }, h('h3', {}, '"By date" markets: the average path to the deadline'), h('p', { class: 'tiny muted' }, 'Mean price over the final 21 days, split by how the market resolved.'), decayBox)),
+    h('h2', {}, 'Accuracy by horizon'),
+    tableOf([{ label: 'Days before close', v: k => k.replace('T-', '').replace('d', ' days') }, { label: 'Markets', r: true, v: k => fmtNum(H.calibration[k].n) }, { label: 'Brier', r: true, v: k => H.calibration[k].brier?.toFixed(4) }, { label: 'Favorite right', r: true, v: k => pct(H.calibration[k].favorite_right, 1) }, { label: 'Reliability', r: true, v: k => H.calibration[k].murphy ? H.calibration[k].murphy.reliability.toFixed(4) : '–', title: 'Lower is better calibrated' }, { label: 'Resolution', r: true, v: k => H.calibration[k].murphy ? H.calibration[k].murphy.resolution.toFixed(4) : '–', title: 'Higher = prices separate winners from losers' }], hz),
+    h('h2', {}, 'Upsets: how often long shots win and favorites lose'),
+    tableOf([{ label: 'Price band 7 days out', v: r => r[0].replace('_', ' ') }, { label: 'Markets', r: true, v: r => fmtNum(r[1].n) }, { label: 'Upset rate', r: true, v: r => pct(r[1].upset_rate, 1) }], Object.entries(up)),
+    h('h2', {}, 'By question type'),
+    tableOf([{ label: 'Type', v: r => r[0] }, { label: 'Markets', r: true, v: r => fmtNum(r[1].n) }, { label: 'Resolved YES', r: true, v: r => pct(r[1].yes_rate) }, { label: 'Settled early', r: true, v: r => pct(r[1].early_settle_rate) }, { label: 'Brier 7d', r: true, v: r => ((H.calibration_by_type_T7 || {})[r[0]] || {}).brier?.toFixed(3) ?? '–' }], Object.entries(H.base_rates || {}).sort((a, b) => b[1].n - a[1].n)),
+    h('h2', {}, 'Biggest shocks'),
+    tableOf([{ label: 'Market', v: r => h('span', { class: 'mono' }, r.ticker) }, { label: 'Move', r: true, v: r => h('span', { class: r.move > 0 ? 'dirup' : 'dirdown' }, `${cents(r.from)} → ${cents(r.to)}`) }, { label: 'Days to close', r: true, v: r => r.days_to_close }, { label: 'Right direction', v: r => r.toward_outcome ? 'yes' : 'no' }, { label: 'Reversed in 3 days', v: r => r.reversed_3d ? 'yes' : 'no' }], (S.biggest || []).slice(0, 25)),
+    h('h2', {}, 'Notable upsets'),
+    tableOf([{ label: 'Market', v: r => r.title }, { label: '7 days out', r: true, v: r => pct(r.p_T7) }, { label: '1 day out', r: true, v: r => pct(r.p_T1) }, { label: 'Result', v: r => r.result }, { label: 'Closed', v: r => fmtDayY(r.end) }], (H.upsets_T7 || []).slice(0, 25)));
+  const tbl = cal7.table || [];
+  lineChart(relBox, [{ name: 'Realized frequency', color: 'var(--s1)', dotsOnly: true, pts: tbl.map(b => ({ x: b.mean_price, y: b.freq, lo: b.ci ? b.ci[0] : null, hi: b.ci ? b.ci[1] : null, r: clamp(3 + Math.sqrt(b.n) / 3, 3.5, 9), tip: [`Priced ${pct(b.lo)}–${pct(b.hi)}`, { value: pct(b.freq, 1), label: `came true (${b.n} markets)` }, { value: pct(b.mean_price, 1), label: 'average price' }] })) }],
+    { h: 260, xmin: 0, xmax: 1, ymin: 0, ymax: 1, diag: true, noCross: true, xticks: [0, .25, .5, .75, 1], yticks: [0, .25, .5, .75, 1], xfmt: v => pct(v), yfmt: v => pct(v), label: 'Calibration diagram' });
+  const dd = H.deadline_decay || {};
+  lineChart(decayBox, [{ name: 'Resolved YES', color: 'var(--s1)', pts: (dd.yes || []).map(p => ({ x: p.days_before, y: p.mean })) }, { name: 'Resolved NO', color: 'var(--s2)', pts: (dd.no || []).map(p => ({ x: p.days_before, y: p.mean })) }],
+    { h: 260, xmin: 0, xmax: 21, ymin: 0, ymax: 1, reverseX: true, xticks: [21, 14, 7, 0], yticks: [0, .25, .5, .75, 1], xfmt: v => v + 'd', yfmt: v => pct(v), label: 'Deadline decay' });
+}
+
+/* ====================================================================== whales */
+async function viewWhales(app) {
+  if (STATE.whales === undefined) STATE.whales = await getJSON('data/whales.json');
+  const W = STATE.whales || {};
+  const lb = W.leaderboard || [], wl = W.wallets || [], dl = W.deltas || [];
+  setKids(app, 
+    h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'Whales'), h('p', { class: 'sub' }, 'Polymarket wallets are public, so the desk follows the most profitable politics traders and flags when they open or add to a policy position. Kalshi trades are anonymous; its big trades and surges appear on each case\'s Market tab.')),
+      h('div', { class: 'chips' }, h('span', { class: 'chip' }, 'Updated ' + (W.as_of ? ago(W.as_of.utc) : '–')))),
+    dl.length ? h('section', {}, h('h2', {}, 'New since the last run'), tableOf([{ label: 'Wallet', v: r => r.alias || String(r.wallet || '').slice(0, 10) }, { label: 'Change', v: r => r.what || r.change || '' }, { label: 'Market', v: r => r.title || '' }, { label: 'Size', r: true, v: r => fmtNum(r.size) }], dl)) : null,
+    h('h2', {}, 'Politics leaderboard'),
+    lb.length ? tableOf([{ label: 'Rank', r: true, v: r => r.rank }, { label: 'Trader', v: r => r.user_name || String(r.proxy_wallet || r.wallet || '').slice(0, 12) }, { label: 'Profit', r: true, v: r => fmtUsd(r.pnl) }, { label: 'Volume', r: true, v: r => fmtUsd(r.volume) }, { label: 'Period', v: r => r.period || '' }], lb.slice(0, 50)) : empty('Leaderboard not collected yet', 'Polymarket moved its leaderboard to a new API this year; the next runner pass reads it.'),
+    h('h2', {}, 'Tracked wallets'),
+    wl.length ? h('div', { class: 'grid cards' }, wl.map(w => h('div', { class: 'card' }, h('div', { class: 'row spread' }, h('b', {}, w.alias || 'wallet'), h('span', { class: 'mono tiny muted' }, String(w.wallet || '').slice(0, 10) + '…')),
+      h('div', { class: 'small', style: 'margin-top:4px' }, `Politics profit ${fmtUsd(w.profit_all ?? w.politics_pnl_all)} all-time · ${fmtUsd(w.profit_30d ?? w.politics_pnl_30d)} last 30 days`),
+      h('div', { class: 'small muted' }, `${w.n_positions || 0} open positions, ${w.n_policy || 0} on policy`),
+      (w.policy_positions || []).length ? h('ul', { class: 'small', style: 'margin:6px 0 0;padding-left:18px' }, w.policy_positions.slice(0, 5).map(p => h('li', {}, `${p.title} · ${p.outcome} ${fmtNum(p.size)} @ ${cents(p.avg_price)}`))) : null))) : empty('No wallets tracked'));
+}
+
+/* ====================================================================== pundits */
+async function viewPundits(app) {
+  if (STATE.pundits === undefined) STATE.pundits = await getJSON('data/pundits.json');
+  const P = STATE.pundits || {};
+  const pop = P.population || {};
+  let who = 'all';
+  const callsBox = h('div');
+  const drawCalls = () => callsBox.replaceChildren(tableOf([
+    { label: 'Date', v: r => fmtDayY(r.date_made) }, { label: 'Who', v: r => h('span', {}, h('b', {}, r.pundit), h('div', { class: 'tiny muted' }, r.outlet)) },
+    { label: 'Call', v: r => h('span', {}, r.claim, h('div', { class: 'tiny muted' }, r.event)) },
+    { label: 'Implied', r: true, v: r => pct(Number(r.implied_prob)) }, { label: 'Outcome', v: r => r.outcome === '1' ? 'happened' : r.outcome === '0' ? 'did not' : '–' },
+    { label: 'Brier', r: true, v: r => r.brier.toFixed(3) }, { label: 'Source', v: r => r.source_url ? ext(r.source_url, r.verified ? 'link' : 'link (snippet)') : '–' }
+  ], (P.calls || []).filter(r => who === 'all' || r.pundit === who)));
+  setKids(app, 
+    h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'Pundit scorecard'), h('p', { class: 'sub' }, 'Checkable calls by analysts, reporters and forecasters, scored with the Brier score. Small samples lie, so each score is shrunk toward the average, and nobody gets weight in the fair value until they have 50 resolved calls (Tetlock\'s rule of thumb). The scorecard grows every run.'))),
+    h('div', { class: 'kpis' }, kpi('Calls scored', String(pop.n ?? 0), `${pop.pundits ?? 0} people`), kpi('Average Brier', isNum(pop.brier_mean) ? pop.brier_mean.toFixed(3) : '–', 'coin flip at 50% = 0.250'), kpi('Policy calls', isNum(pop.policy_brier) ? pop.policy_brier.toFixed(3) : '–', `elections ${isNum(pop.election_brier) ? pop.election_brier.toFixed(3) : '–'}`), kpi('Confident calls right', pop.confident_calls ? `${pop.confident_right} of ${pop.confident_calls}` : '–', '90%+ or 10%−')),
+    h('h2', {}, 'Scorecard'),
+    tableOf([
+      { label: 'Pundit', v: r => h('span', {}, h('b', {}, r.pundit), h('div', { class: 'tiny muted' }, [r.outlet, r.role].filter(Boolean).join(' · '))) },
+      { label: 'Calls', r: true, v: r => r.n }, { label: 'Brier', r: true, v: r => r.brier.toFixed(3) }, { label: 'Shrunk', r: true, v: r => r.brier_shrunk.toFixed(3), title: 'Pulled toward the average with 6 pseudo-calls' },
+      { label: 'Direction right', r: true, v: r => r.direction_n ? `${r.direction_hits}/${r.direction_n}` : '–' }, { label: 'Confident right', r: true, v: r => r.confident_calls ? `${r.confident_right}/${r.confident_calls}` : '–' },
+      { label: 'Weight', r: true, v: r => r.weight ? r.weight.toFixed(2) : '0 (needs 50 calls)' }, { label: 'Sample', v: r => h('span', { class: 'badge ' + (r.confidence === 'high' ? 'good' : r.confidence === 'medium' ? 'warn' : '') }, r.confidence) }
+    ], P.pundits || [], { onClick: r => { who = who === r.pundit ? 'all' : r.pundit; drawCalls(); } }),
+    h('h2', {}, 'Every call'), h('p', { class: 'small muted' }, 'Click a pundit above to filter.'), callsBox);
+  drawCalls();
+}
+
+/* ====================================================================== protocol & research */
+function viewProtocol(app) {
+  const steps = [
+    ['Read the rules', 'Resolution source, exact wording, time zone, what counts. "Or other legislation containing its core reforms" changes everything for a bill that can ride a must-pass vehicle. Gate 2 fails until the reading is written down.'],
+    ['Map the path', 'Every stage the question must clear, with dates, plus the alternate routes (suspension, riding a funding bill, a second Senate vote). The timing model is built from this map.'],
+    ['Start from the base rate', 'The history lab: how Kalshi policy markets at this price and horizon actually resolved, the base rate for the question type, and how "by date" markets decay. Action-by-deadline questions get a status-quo prior.'],
+    ['Run the structural model', 'For a House vote: every seated member\'s chance of voting yes on the rule and on passage and of showing up, then 20,000 correlated simulations with leadership\'s whip count deciding when the vote is called, then week-by-week timing.'],
+    ['Read the market', 'Kalshi ladder and book, Polymarket and other venues, the calibrated price, money flow (big trades, surges, whether money moved before or after the news) and tracked wallets.'],
+    ['Write the judgment ledger', 'Every judgment the numbers miss is one line: a log-odds shift, the evidence, a date added and an expiry. The total shift is capped at 1.0. This is how feel enters without hiding.'],
+    ['Blend to a fair value', '60% calibrated market and 40% model, on the log-odds scale, plus the ledger. The model earns more weight only through a scored track record.'],
+    ['Price the gap', 'Gap after fees for YES and for NO using Kalshi\'s fee, ceil(0.07 × contracts × P × (1 − P)) per order, and the break-even price.'],
+    ['Check the five gates', 'Liquidity (200+ contracts each side, spread 6¢ or less) · Rules read · Fresh data (6 hours) · Model vs market within 12 points or explained in the ledger · 45 days or less to resolution.'],
+    ['Grade confidence', 'A: model inputs complete and within 12 points of the market. B: one input missing or a 12 to 25 point gap explained in the ledger. C: anything else.'],
+    ['Set re-run triggers', 'Rules Committee posts a rule, the floor schedule changes, a whip count is reported, the price moves 8¢+, a surge arrives with no matching news, a pivotal member takes a position.'],
+    ['Post-mortem after resolution', 'Score the fair value and the market at 7 days and 1 day out, mark which ledger entries helped, then adjust weights and priors. Nothing changes weight without this step.']];
+  setKids(app, 
+    h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'The protocol'), h('p', { class: 'sub' }, 'The stock protocol scores companies; this one scores a single prediction-market contract. Every case follows the same twelve steps in the same order, so markets can be compared and every call can be scored afterwards. The output is a probability, a gap after fees, five gates and an opportunity score: never a buy or sell call and never a position size.'))),
+    h('div', { class: 'steps' }, steps.map(([t, d], i) => h('div', { class: 'card' }, h('span', { class: 'step-n' }, String(i + 1)), h('div', {}, h('div', { style: 'font-weight:650' }, t), h('div', { class: 'small' }, d))))),
+    h('h2', {}, 'Opportunity score (0 to 100)'), h('p', { class: 'small muted' }, 'A ranking aid for comparing markets. A market that fails any gate shows its score greyed out.'),
+    tableOf([{ label: 'Block', v: r => r[0] }, { label: 'Points', r: true, v: r => r[1] }, { label: 'Full marks when', v: r => r[2] }], [
+      ['Gap after fees', 40, 'the better side\'s gap is 10¢ or more (0 at no gap)'], ['Confidence grade', 20, 'grade A (B = 12, C = 5)'], ['Liquidity', 15, '500+ contracts each side and a 3¢ spread'], ['Time to resolution', 10, '14 days or less (45 days = 6, longer = 2)'], ['Catalyst', 15, 'a scheduled decision inside the window (floor vote, ruling)']]),
+    h('h2', {}, 'Execution notes (method, not advice)'),
+    h('ul', { class: 'prose small' }, h('li', {}, 'Kalshi takers lose far more than makers in the literature (about −31% vs −10% average returns): resting limit orders beat paying the spread.'), h('li', {}, 'Long shots are systematically overpriced; never pay taker fees on them.'), h('li', {}, 'Do not fade unexplained moves in contracts where a few people know the answer first.'), h('li', {}, 'Deadline standoffs are hazards: model the odds week by week, not the market\'s first guess of how long they last.')));
+}
+const LINKS = { brain: '', review: '', repo: 'https://github.com/shourya0mehta/prediction-desk/tree/foresight/foresight' };
+function viewResearch(app) {
+  const rules = [
+    ['Political markets are under-confident', 'Push prices away from 50%: log-odds × 1.2 inside 30 days, 1.3 to 100 days, 1.4 beyond (Page & Clemen 2013; recent Kalshi and Polymarket studies). Replaced by the history lab table as it fills.'],
+    ['Status quo wins deadline questions', 'Action-by-a-date questions resolve NO more often than retail flow implies; the base rate and the deadline-decay curve set the prior.'],
+    ['Leaders only call votes they expect to win', 'Rules pass about 91% of the time once called because leadership pulls the rest (Cox & McCubbins; Evans on whip counts). The model reproduces this selection with a noisy whip count.'],
+    ['Departing members skip votes, they do not flip', 'The lame-duck literature finds attendance falls but ideology holds once you control for the Congress. Attendance is modeled member by member; no ideological shift is applied.'],
+    ['Votes are correlated', 'Blocs move together (a Trump post, a leadership deal). Treating votes as independent turns a 52-48 favorite into a false 95% lock, so the simulation shocks whole blocs.'],
+    ['Pundits get no weight until proven', 'Tetlock: expert political forecasts barely beat chance. A pundit needs 50 resolved calls before the scorecard can move the fair value.'],
+    ['Makers beat takers', 'On Kalshi, takers lose about three times more than makers on average; long shots lose most. Execution notes follow from this.'],
+    ['Deadlines are hazards', 'Shutdowns and standoffs resolve on a hazard curve; model the odds per week.']];
+  setKids(app, 
+    h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'Research and method'), h('p', { class: 'sub' }, 'What the desk is built on: the literature on prediction markets, legislative behavior and forecasting, turned into rules the engine follows.'))),
+    h('div', { class: 'grid two' },
+      h('div', { class: 'card' }, h('h3', {}, 'Documents'), h('ul', { class: 'list small' },
+        h('li', {}, LINKS.brain ? ext(LINKS.brain, 'Brain document: plan, architecture, roadmap and decision log') : 'Brain document (publishing)'),
+        h('li', {}, LINKS.review ? ext(LINKS.review, 'Literature review: prediction markets, legislative modeling, forecasting') : 'Literature review (publishing)'),
+        h('li', {}, ext(LINKS.repo, 'Code: collectors, model, analysis and this page (GitHub)')))),
+      h('div', { class: 'card' }, h('h3', {}, 'How the data flows'), h('ol', { class: 'small', style: 'margin:0;padding-left:18px' },
+        h('li', {}, 'A GitHub runner collects Kalshi, Polymarket, Manifold and PredictIt prices and trades, House votes and the floor schedule, news feeds, GDELT and Bluesky.'),
+        h('li', {}, 'The build scores 433 members, runs the simulations, annotates moves, blends the fair value and checks the gates.'),
+        h('li', {}, 'The analyst reads the new bundle, writes the judgment ledger and notes, and republishes this page.')))),
+    h('h2', {}, 'Rules the engine follows'),
+    h('div', { class: 'grid two' }, rules.map(([t, d]) => h('div', { class: 'card flat' }, h('div', { style: 'font-weight:650' }, t), h('div', { class: 'small' }, d)))));
+}
+
+/* ====================================================================== ask the analyst */
+let SAMPLE = null, askCtl = null;
+const askPanel = h('aside', { class: 'drawer', id: 'askPanel', 'aria-hidden': 'true' });
+document.body.append(askPanel);
+function closeAsk() { askPanel.classList.remove('open'); askPanel.setAttribute('aria-hidden', 'true'); if (askCtl) { askCtl.abort(); askCtl = null; } }
+function caseContext(c) {
+  const md = c.model || {};
+  const risks = ((c.whip || {}).rule_risks || []).slice(0, 15).map(id => (c.members || []).find(m => m.bioguide === id)).filter(Boolean).map(m => ({ name: m.label, p_rule: m.p_rule, p_vote: m.p_vote, lame_duck: m.lame_duck }));
+  return {
+    title: c.title, question: c.question, rules: c.rules_note, data_as_of: c.as_of, headline: c.headline,
+    ladder: (c.fair || []).map(f => ({ market: f.subtitle, bid: f.bid, ask: f.ask, calibrated: f.market_calibrated, model: f.model, fair: f.fair, yes_gap_after_fees: f.yes_edge, no_gap_after_fees: f.no_edge, grade: f.grade })),
+    gates: c.gates, model: md.timing ? { p_rule_once_called: md.p_rule, p_rule_random_day: md.p_rule_any_day, p_bill_on_floor: md.p_passage_given_floor, p_house_once_called: md.p_house_passes_if_brought_up, weeks: md.timing.weeks_meta, passes_before: md.timing.passes_congress_before, law_before: md.timing.law_before, rule_votes_by_party: md.rule && md.rule.by_party, bill_votes_by_party: md.passage && md.passage.by_party, scenarios: (md.scenarios || []).map(s => ({ name: s.name, passes_before: s.passes_before })), backtest: md.calibration_check } : null,
+    ledger: (c.ledger || []).map(e => ({ id: e.id, scope: e.scope, target: e.target, logodds: e.logodds, why: e.why, active: e.active })),
+    timeline: (c.timeline || []).slice(-14).map(e => ({ date: e.date, dir: e.dir, title: e.title })), upcoming: c.upcoming,
+    news: (c.news || []).slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 12).map(n => ({ title: n.title, source: n.source, when: n.ts ? new Date(n.ts * 1000).toISOString().slice(0, 16) : null })),
+    rule_risks: risks, notes: (c.notes || []).slice(-3)
+  };
+}
+function openAsk() {
+  const c = STATE.current; if (!c || !SAMPLE) return;
+  const ta = h('textarea', { placeholder: 'e.g. What has to happen for the Dec 5 contract to resolve YES? Which Republicans matter most?', 'aria-label': 'Question for the analyst' });
+  const out = h('div', { class: 'answer', 'aria-live': 'polite' });
+  const btn = h('button', { class: 'btn primary', type: 'button' }, 'Ask');
+  const status = h('div', { class: 'tiny muted' });
+  const tools = c.members ? [
+    { name: 'find_member', description: 'Look up House members in this case by name or state. Returns vote odds on the rule and the bill, chance of showing up, lame-duck status, stance and the factors behind the odds.', inputSchema: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] },
+      execute: ({ query }) => { const q = String(query || '').toLowerCase(); return (c.members || []).filter(m => `${m.name} ${m.label}`.toLowerCase().includes(q)).slice(0, 6).map(m => ({ name: m.label, bloc: m.bloc, p_rule: m.p_rule, p_bill: m.p_pass, p_shows_up: m.p_vote, lame_duck: m.lame_duck, stance: m.stance, stance_rule: m.stance_rule, terms_rule: m.terms_rule, terms_bill: m.terms_pass, sways: m.what_sways, attendance_since_nov3: (m.attendance || {}).since_nov3 })); } },
+    { name: 'run_scenario', description: 'Re-run the member simulation with changed assumptions and return the odds of passing Congress before each deadline. absences: multiplier on every member\'s chance of missing (1 = model). r_rule_shift, hardliner_shift, dem_rule_help, dem_bill_shift, r_bill_shift: log-odds shifts. signal: none | reported | official.', inputSchema: { type: 'object', properties: { absences: { type: 'number' }, r_rule_shift: { type: 'number' }, hardliner_shift: { type: 'number' }, dem_rule_help: { type: 'number' }, dem_bill_shift: { type: 'number' }, r_bill_shift: { type: 'number' }, signal: { type: 'string' } } },
+      execute: (a) => { const V = { ...SIM_DEFAULT, n: 2500, signal: a.signal || ((c.model.timing.weeks_meta || [])[0] || {}).signal || 'none', generic: (c.model.sim_params || {}).bring_generic_real ?? 0.85, att: isNum(a.absences) ? a.absences : 1, rCoh: a.r_rule_shift || 0, hard: a.hardliner_shift || 0, dHelp: a.dem_rule_help || 0, dPass: a.dem_bill_shift || 0, rPass: a.r_bill_shift || 0 }; const r = simulateCase(c, V); return { p_rule_once_called: +r.p_rule.toFixed(3), p_house_once_called: +r.p_house.toFixed(3), floor_vote_this_week: +(r.weeks[0].p_bring * c.model.sim_params.timing.weeks[0].p_attempt).toFixed(3), passes_before: Object.fromEntries(Object.entries(r.by).map(([k, v]) => [k, +v.toFixed(3)])), law_before: Object.fromEntries(Object.entries(r.law).map(([k, v]) => [k, +v.toFixed(3)])) }; } }] : undefined;
+  btn.addEventListener('click', async () => {
+    const q = ta.value.trim(); if (!q) { ta.focus(); return; }
+    if (askCtl) askCtl.abort();
+    askCtl = new AbortController(); btn.disabled = true; out.textContent = 'Thinking…'; status.textContent = '';
+    const prompt = 'You are the analyst on Cloakroom, a political prediction-market desk. Answer using the case data below plus general knowledge of how Congress works. Be direct and concise (under 220 words), lead with the answer, give numbers, and say what would change your view. Give probabilities, estimates and reasoning only; never tell the reader to buy, sell or size a position. Use the tools to look up members or re-run the simulation when it helps.\n\nCASE DATA (JSON):\n' + JSON.stringify(caseContext(c)) + '\n\nQUESTION: ' + q;
+    try {
+      const r = await SAMPLE(prompt, { onText: ({ text }) => { out.textContent = text; }, signal: askCtl.signal, tools, cache: false });
+      out.textContent = r.text || out.textContent;
+      if (r.truncated) status.textContent = 'Answer was cut short.';
+    } catch (err) {
+      if (err && err.code === 'not_granted') { status.textContent = 'The analyst is not available in this view.'; SAMPLE = null; document.body.classList.remove('has-sample'); }
+      else if (err && err.code === 'rate_limited') status.textContent = 'Too many questions in a short time. Try again in a minute.';
+      else if (err && err.name === 'AbortError') status.textContent = '';
+      else status.textContent = 'The analyst could not answer: ' + ((err && (err.message || err.code)) || 'unknown error');
+      if (err && err.text) out.textContent = err.text;
+    } finally { btn.disabled = false; askCtl = null; }
+  });
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) btn.click(); });
+  askPanel.replaceChildren(h('button', { class: 'close', type: 'button', onclick: closeAsk }, 'Close'),
+    h('h3', { style: 'font-size:18px;margin-top:4px' }, 'Ask the analyst'),
+    h('p', { class: 'small muted' }, 'Claude answers from this case\'s data and can look up members or re-run the simulation. Estimates and reasoning, not trade advice.'),
+    ta, h('div', { class: 'row', style: 'margin:8px 0 12px' }, btn, status), out);
+  askPanel.classList.add('open'); askPanel.setAttribute('aria-hidden', 'false'); ta.focus();
+}
+$('#askFab').addEventListener('click', openAsk);
+async function initSample() {
+  try {
+    if (typeof claude !== 'undefined' && claude && typeof claude.use === 'function') {
+      SAMPLE = await claude.use('sample');
+      document.body.classList.toggle('has-sample', !!SAMPLE);
+    }
+  } catch { SAMPLE = null; }
+}
+
+/* ====================================================================== boot */
+(async function boot() {
+  buildNav();
+  STATE.index = await getJSON('data/index.json');
+  const prim = STATE.index && (STATE.index.cases.find(c => c.depth === 'full') || STATE.index.cases[0]);
+  if (prim) { const a = document.querySelector('nav.main a[data-r="case-baaja"]'); if (a) { a.dataset.r = 'case-' + prim.id; a.href = '#case-' + prim.id; a.textContent = prim.short || 'Lead case'; } }
+  if (STATE.index && STATE.index.links) Object.assign(LINKS, Object.fromEntries(Object.entries(STATE.index.links).filter(([, v]) => safeUrl(v))));
+  await route();
+  setTimeout(initSample, 0);
+})();
+</script>
+</body>
+</html>
