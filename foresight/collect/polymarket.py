@@ -19,8 +19,7 @@ from .http import Fetcher
 
 GAMMA = "https://gamma-api.polymarket.com"
 CLOB = "https://clob.polymarket.com"
-DATA = "https://data-api.polymarket.com"
-LB = "https://lb-api.polymarket.com"
+DATA = "https://data-api.polymarket.com/v2"   # v1 and lb-api were retired in 2026
 
 DECOY_WALLET = "0x9c2dfba5885f5602b9339f8e4ee862ea8537350b"  # never poll (see v1)
 
@@ -92,89 +91,96 @@ class Polymarket:
         return list(out.values())
 
     # --------------------------------------------------------------- history
-    def price_history(self, token_id: str, start_ts: int | None = None, fidelity: int = 60) -> list[list]:
-        """[[ts, price], ...] for the YES token. Tries interval=max then a start/end window."""
+    def price_history(self, token_id: str, start_ts: int | None = None, fidelity: int = 1440) -> list[list]:
+        """[[ts, price], ...] for the YES token: daily over the market's life,
+        falling back to raw ticks and then the last week hourly."""
         for params in ({"market": token_id, "interval": "max", "fidelity": fidelity},
-                       {"market": token_id, "startTs": start_ts or int(time.time()) - 86400 * 120,
-                        "endTs": int(time.time()), "fidelity": fidelity},
-                       {"market": token_id, "interval": "1m", "fidelity": 60}):
+                       {"market": token_id, "interval": "max"},
+                       {"market": token_id, "interval": "1w", "fidelity": 60}):
             d = self.fx.get(f"{CLOB}/prices-history", params)
             hist = (d or {}).get("history") or []
             if hist:
                 return [[int(h["t"]), fnum(h["p"])] for h in hist if "t" in h]
         return []
 
+    @staticmethod
+    def _rows(d):
+        if isinstance(d, dict):
+            d = d.get("data")
+        return d if isinstance(d, list) else []
+
     def trades(self, condition_id: str, limit: int = 500, pages: int = 6) -> list[dict]:
-        out = []
+        out, seen = [], set()
         for i in range(pages):
-            rows = self.fx.get(f"{DATA}/trades", {"market": condition_id, "limit": limit,
-                                                  "offset": i * limit, "takerOnly": "false"})
-            if not rows:
-                break
+            rows = self._rows(self.fx.get(f"{DATA}/trades", {"condition_id": condition_id, "limit": limit,
+                                                             "offset": i * limit}))
+            new = 0
             for t in rows:
+                key = (t.get("transaction_hash"), t.get("timestamp"), t.get("proxy_wallet"), t.get("size"))
+                if key in seen:
+                    continue
+                seen.add(key)
+                new += 1
+                size, price = fnum(t.get("size"), 0.0), fnum(t.get("price"), 0.0)
                 out.append({
                     "ts": int(t.get("timestamp") or 0),
-                    "wallet": (t.get("proxyWallet") or "").lower(),
+                    "wallet": (t.get("proxy_wallet") or "").lower(),
                     "name": t.get("name") or t.get("pseudonym") or "",
                     "side": t.get("side"), "outcome": t.get("outcome"),
-                    "size": fnum(t.get("size"), 0.0), "price": fnum(t.get("price")),
-                    "usd": round(fnum(t.get("size"), 0.0) * (fnum(t.get("price"), 0.0) or 0.0), 2),
+                    "outcome_index": t.get("outcome_index"),
+                    "price": price, "size": size, "usd": round(size * price, 2),
                 })
-            if len(rows) < limit:
+            if new == 0 or len(rows) < limit:
                 break
         return out
 
     def holders(self, condition_id: str, limit: int = 25) -> list[dict]:
-        d = self.fx.get(f"{DATA}/holders", {"market": condition_id, "limit": limit})
         out = []
-        for block in d or []:
+        for block in self._rows(self.fx.get(f"{DATA}/holders", {"condition_id": condition_id, "limit": limit})):
             for h in block.get("holders", []) or []:
                 out.append({
-                    "wallet": (h.get("proxyWallet") or "").lower(),
+                    "wallet": (h.get("proxy_wallet") or "").lower(),
                     "name": h.get("name") or h.get("pseudonym") or "",
                     "amount": fnum(h.get("amount"), 0.0),
-                    "outcome_index": h.get("outcomeIndex"),
-                    "token": block.get("token"),
+                    "outcome_index": h.get("outcome_index"),
+                    "token": block.get("token_id"),
                 })
         return out
 
-    # --------------------------------------------------------------- wallets
+    # ---------------------------------------------------------------- wallets
     def positions(self, wallet: str) -> list[dict]:
         if wallet.lower() == DECOY_WALLET:
             raise ValueError("refusing to poll the decoy wallet")
-        rows = self.fx.get(f"{DATA}/positions", {"user": wallet, "limit": 500, "sizeThreshold": 1})
-        return rows or []
+        rows = self._rows(self.fx.get(f"{DATA}/positions", {"user": wallet, "limit": 500}))
+        out = []
+        for r in rows:
+            size = fnum(r.get("current_size", r.get("size")), 0.0)
+            cur = fnum(r.get("current_price", r.get("cur_price")))
+            out.append({
+                "title": r.get("title") or r.get("market_title") or r.get("question") or "",
+                "outcome": r.get("outcome"), "condition_id": r.get("condition_id"),
+                "size": size, "avg_price": fnum(r.get("avg_price")), "cur_price": cur,
+                "value": round(size * cur, 2) if cur is not None else fnum(r.get("current_value")),
+                "cost": fnum(r.get("total_cost_usdc", r.get("entry_cost_usdc"))),
+                "pnl": fnum(r.get("cash_pnl", r.get("unrealized_pnl"))),
+                "end": r.get("end_date"), "slug": r.get("event_slug") or r.get("slug"),
+            })
+        return out
 
-    def profit(self, wallet: str, window: str = "all") -> float | None:
-        rows = self.fx.get(f"{LB}/profit", {"window": window, "limit": 1, "address": wallet})
-        if isinstance(rows, list) and rows:
-            return fnum(rows[0].get("amount"))
+    def value(self, wallet: str) -> float | None:
+        d = self.fx.get(f"{DATA}/value", {"user": wallet})
+        if isinstance(d, dict) and isinstance(d.get("data"), dict):
+            return fnum(d["data"].get("value"))
         return None
 
-    def politics_leaderboard(self, limit: int = 50) -> list[dict]:
-        """Top wallets by politics P&L. Endpoint shapes have changed over time,
-        so try the category leaderboard first, then the all-market profit board."""
-        attempts = [
-            (f"{DATA}/v1/leaderboard", {"category": "POLITICS", "timePeriod": "ALL", "orderBy": "PNL", "limit": limit}),
-            (f"{DATA}/v1/leaderboard", {"category": "politics", "timePeriod": "all", "orderBy": "PNL", "limit": limit}),
-            (f"{LB}/profit", {"window": "all", "limit": limit}),
-        ]
-        for url, p in attempts:
-            rows = self.fx.get(url, p)
-            if isinstance(rows, dict):
-                rows = rows.get("data") or rows.get("leaderboard") or []
-            if rows:
-                out = []
-                for r in rows:
-                    out.append({
-                        "wallet": (r.get("proxyWallet") or r.get("address") or r.get("user") or "").lower(),
-                        "name": r.get("userName") or r.get("name") or r.get("pseudonym") or "",
-                        "pnl": fnum(r.get("pnl", r.get("amount"))),
-                        "volume": fnum(r.get("vol", r.get("volume"))),
-                        "source": url.rsplit("/", 1)[-1] + ("" if "category" not in p else f":{p['category']}"),
-                    })
-                return out
-        return []
+    def politics_leaderboard(self, limit: int = 50, period: str = "ALL") -> list[dict]:
+        """Top wallets by politics P&L (data API v2 leaderboard)."""
+        rows = self._rows(self.fx.get(f"{DATA}/leaderboard", {"category": "POLITICS", "timePeriod": period,
+                                                              "orderBy": "PNL", "limit": limit}))
+        return [{"wallet": (r.get("user_id") or r.get("proxy_wallet") or "").lower(),
+                 "name": r.get("user_name") or r.get("pseudonym") or "", "rank": r.get("rank"),
+                 "pnl": fnum(r.get("pnl")), "volume": fnum(r.get("volume")), "period": period}
+                for r in rows]
 
 
 def market_view(m: dict) -> dict:

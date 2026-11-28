@@ -12,14 +12,13 @@ outlets:
   - {name: Punchbowl, url: "https://punchbowl.news/feed/", weight: 1.0}
   - {name: Utility Dive, url: "https://www.utilitydive.com/feeds/news/", weight: 0.8}
   - {name: Canary Media, url: "https://www.canarymedia.com/rss", weight: 0.6}
-  - {name: Heatmap, url: "https://heatmap.news/rss", weight: 0.7}
+  - {name: Heatmap, url: "https://heatmap.news/feeds/feed.rss", weight: 0.7}
   - {name: Latitude Media, url: "https://www.latitudemedia.com/feed", weight: 0.6}
   - {name: Semafor, url: "https://www.semafor.com/rss.xml", weight: 0.8}
-  - {name: NOTUS, url: "https://www.notus.org/feed", weight: 0.8}
   - {name: Washington Examiner, url: "https://www.washingtonexaminer.com/feed/", weight: 0.6}
   - {name: Deseret News Politics, url: "https://www.deseret.com/arc/outboundfeeds/rss/category/politics/", weight: 0.6}
   - {name: House Rules Committee, url: "https://rules.house.gov/rss.xml", weight: 1.2}
-  - {name: Majority Leader floor, url: "https://www.majorityleader.gov/rss.xml", weight: 1.2}
+  - {name: Majority Leader, url: "https://www.majorityleader.gov/news/rss.aspx", weight: 1.2}
 
 # Bluesky accounts read with the public getAuthorFeed endpoint (no login).
 # Filled from the pundit scorecard research; handles must be verified, never guessed.

@@ -207,15 +207,19 @@ def collect_web(args) -> int:
                 if not v["closed"] and v["condition_id"]:
                     v["trades"] = pm.trades(v["condition_id"], pages=4)
                     v["holders"] = pm.holders(v["condition_id"])
-            write_json(f"polymarket/cases/{c['id']}.json", {"as_of": stamp(), "markets": list(found.values())},
+            write_json(f"polymarket/cases/{c['id']}.json", {"as_of": stamp(), "markets": list(found.values())[:25]},
                        compact=True)
             print(f"polymarket {c['id']}: {len(found)} markets", flush=True)
         # Whales: politics leaderboard + v1 roster, positions restricted to policy questions.
-        lb = pm.politics_leaderboard(60)
+        lb = pm.politics_leaderboard(60, "ALL")
+        lb_month = {r["wallet"]: r for r in pm.politics_leaderboard(100, "MONTH")}
+        for r in lb:
+            r["pnl_30d"] = (lb_month.get(r["wallet"]) or {}).get("pnl")
         roster = dict(V1_ROSTER)
         for r in lb[:30]:
             if r["wallet"]:
                 roster.setdefault(r["name"] or r["wallet"][:10], r["wallet"])
+        lb_by = {r["wallet"]: r for r in lb}
         wallets = []
         for alias, w in roster.items():
             try:
@@ -223,16 +227,13 @@ def collect_web(args) -> int:
             except ValueError:
                 continue
             pol = [p for p in pos if is_policy(p.get("title") or "")]
+            rec = lb_by.get(w.lower()) or {}
             wallets.append({
-                "alias": alias, "wallet": w,
-                "profit_all": pm.profit(w, "all"), "profit_30d": pm.profit(w, "1m"),
+                "alias": alias, "wallet": w, "portfolio_value": pm.value(w),
+                "politics_pnl_all": rec.get("pnl"), "politics_pnl_30d": rec.get("pnl_30d"),
+                "politics_rank": rec.get("rank"), "in_v1_roster": alias in V1_ROSTER,
                 "n_positions": len(pos), "n_policy": len(pol),
-                "policy_positions": [{"title": p.get("title"), "outcome": p.get("outcome"),
-                                      "size": p.get("size"), "avg_price": p.get("avgPrice"),
-                                      "cur_price": p.get("curPrice"), "value": p.get("currentValue"),
-                                      "pnl": p.get("cashPnl"), "condition_id": p.get("conditionId"),
-                                      "end": p.get("endDate"), "slug": p.get("eventSlug") or p.get("slug")}
-                                     for p in pol][:80],
+                "policy_positions": sorted(pol, key=lambda p: -(p.get("value") or 0))[:80],
             })
         if (DATA / "polymarket/whales.json").exists():
             (DATA / "polymarket/whales_prev.json").write_bytes((DATA / "polymarket/whales.json").read_bytes())
@@ -442,11 +443,7 @@ def collect_web(args) -> int:
                 sstat[f"bluesky:{q}"] = st
                 for p in posts:
                     social[p["id"]] = p
-                if c.get("depth") == "full":
-                    rposts, rst = nw.reddit_search(q)
-                    sstat[f"reddit:{q}"] = rst
-                    for p in rposts:
-                        social[p["id"]] = p
+                # Reddit refuses GitHub's runner IPs (JSON 403, RSS 404), so it is skipped.
             for h in feeds.get("bluesky_handles") or []:
                 for p in nw.bluesky_author(h if isinstance(h, str) else h.get("handle")):
                     if matches(p, c.get("match_terms", [])):

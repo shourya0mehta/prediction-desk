@@ -107,15 +107,15 @@ def polymarket_smart_money(markets: list[dict], wallets: list[dict]) -> list[dic
             w = rec.get(h["wallet"])
             out.append({"market": m.get("question"), "wallet": h["wallet"], "name": h.get("name"),
                         "outcome_index": h.get("outcome_index"), "amount": h.get("amount"),
-                        "known": bool(w), "profit_all": (w or {}).get("profit_all"),
-                        "profit_30d": (w or {}).get("profit_30d"), "kind": "holder"})
+                        "known": bool(w), "profit_all": (w or {}).get("politics_pnl_all"),
+                        "profit_30d": (w or {}).get("politics_pnl_30d"), "kind": "holder"})
         for t in (m.get("trades") or [])[:400]:
             if (t.get("usd") or 0) >= 500:
                 w = rec.get(t["wallet"])
                 out.append({"market": m.get("question"), "wallet": t["wallet"], "name": t.get("name"),
                             "side": t.get("side"), "outcome": t.get("outcome"), "usd": t.get("usd"),
                             "price": t.get("price"), "ts": t.get("ts"), "known": bool(w),
-                            "profit_all": (w or {}).get("profit_all"), "kind": "trade"})
+                            "profit_all": (w or {}).get("politics_pnl_all"), "kind": "trade"})
     return out
 
 

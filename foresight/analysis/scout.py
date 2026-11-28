@@ -25,7 +25,9 @@ from datetime import date, datetime
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 DATE_RX = re.compile(r"\b(before|by|on or before)\s+([A-Z][a-z]{2})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})", re.I)
 TICK_DATE = re.compile(r"-(\d{2})([A-Z]{3})(\d{2})$")
-NUM_RX = re.compile(r"\b(above|over|more than|at least|greater than|>=?|below|under|less than|fewer than)\s*\$?(-?[\d,.]+)", re.I)
+NUM_RX = re.compile(r"\b(above|over|more than|at least|greater than|>=?|below|under|less than|fewer than)\s*\$?(-?[\d,.]+)\s*(trillion|billion|million|thousand|tn|bn|mn|k|t|b|m)?\b", re.I)
+UNIT = {"trillion": 1e12, "tn": 1e12, "t": 1e12, "billion": 1e9, "bn": 1e9, "b": 1e9, "million": 1e6, "mn": 1e6,
+        "m": 1e6, "thousand": 1e3, "k": 1e3}
 
 
 def fee(p: float) -> float:
@@ -34,24 +36,31 @@ def fee(p: float) -> float:
     return math.ceil(0.07 * 100 * p * (1 - p) * 100 - 1e-9) / 100 / 100
 
 
+DATE_FULL = re.compile(r"\b(before|by|on or before|no later than)\s+([A-Z][a-z]{2,8})\.?\s+(\d{1,2}),?\s+(\d{4})", re.I)
+DATE_MON = re.compile(r"\b(before|by|on or before|no later than)\s+([A-Z][a-z]{2,8})\.?\s+(\d{4})\b", re.I)
+DATE_YEAR = re.compile(r"\b(before|by)\s+(\d{4})\b", re.I)
+
+
 def strike_date(m: dict) -> date | None:
-    for text in (m.get("subtitle") or "", m.get("event_sub") or "", m.get("title") or ""):
-        g = DATE_RX.search(text)
-        if g:
-            mon = MONTHS.get(g.group(2).lower()[:3])
-            if mon:
-                try:
-                    return date(int(g.group(4)), mon, int(g.group(3)))
-                except ValueError:
-                    pass
-    g = TICK_DATE.search(m.get("ticker") or "")
+    """Deadline of a cumulative "before/by" market, from its own subtitle only.
+    "On <date>" questions ask about a state on a day and are not monotone."""
+    text = m.get("subtitle") or ""
+    g = DATE_FULL.search(text)
     if g:
-        mon = MONTHS.get(g.group(2).lower())
+        mon = MONTHS.get(g.group(2).lower()[:3])
         if mon:
             try:
-                return date(2000 + int(g.group(1)), mon, int(g.group(3)))
+                return date(int(g.group(4)), mon, int(g.group(3)))
             except ValueError:
-                pass
+                return None
+    g = DATE_MON.search(text)
+    if g:
+        mon = MONTHS.get(g.group(2).lower()[:3])
+        if mon:
+            return date(int(g.group(3)), mon, 1)
+    g = DATE_YEAR.search(text)
+    if g:
+        return date(int(g.group(2)), 1, 1)
     return None
 
 
@@ -62,20 +71,30 @@ def mid(m):
     return m.get("last")
 
 
+def live_book(m: dict) -> bool:
+    b, a = m.get("bid"), m.get("ask")
+    return b is not None and a is not None and 0 < b < a < 1 and a - b <= 0.30
+
+
 def date_ladders(board: list[dict]) -> list[dict]:
     by_event = defaultdict(list)
+    today = date.today()
     for m in board:
         d = strike_date(m)
-        if d:
+        if d and d > today and live_book(m):
             by_event[m["event"]].append((d, m))
     hits = []
     for ev, rows in by_event.items():
         if len(rows) < 2:
             continue
         rows.sort(key=lambda x: x[0])
+        if len({d for d, _ in rows}) < len(rows):
+            continue  # duplicate dates: not a pure date ladder
         for i in range(len(rows)):
             for j in range(i + 1, len(rows)):
                 (di, mi), (dj, mj) = rows[i], rows[j]
+                if not di < dj:
+                    continue
                 bi, aj = mi.get("bid"), mj.get("ask")
                 if bi is None or aj is None or not aj:
                     continue
@@ -87,7 +106,7 @@ def date_ladders(board: list[dict]) -> list[dict]:
                                  "detail": f"'{mi.get('subtitle')}' bid {bi:.2f} > '{mj.get('subtitle')}' ask {aj:.2f}",
                                  "locked_edge": round(1 - cost - costs, 4), "size_hint": None,
                                  "action_logic": "NO on the earlier date + YES on the later date costs less than $1 and pays at least $1."})
-                else:
+                elif j == i + 1:
                     pmi, pmj = mid(mi), mid(mj)
                     if pmi is not None and pmj is not None and pmi - pmj > 0.04:
                         hits.append({"check": "date ladder (soft)", "event": ev, "title": mi.get("title"),
@@ -145,16 +164,21 @@ def exclusive_books(board: list[dict]) -> list[dict]:
 def numeric_ladders(board: list[dict]) -> list[dict]:
     by_event = defaultdict(list)
     for m in board:
-        g = NUM_RX.search(m.get("subtitle") or "")
+        sub = m.get("subtitle") or ""
+        if re.search(r"[\u2013\u2014]|\bto\b|\bbetween\b|\d\s*-\s*\d", sub):
+            continue  # range buckets, not thresholds
+        g = NUM_RX.search(sub)
         if g:
             try:
-                x = float(g.group(2).replace(",", ""))
+                x = float(g.group(2).replace(",", "").rstrip("."))
             except ValueError:
                 continue
+            x *= UNIT.get((g.group(3) or "").lower(), 1.0)
             up = g.group(1).lower() in ("above", "over", "more than", "at least", "greater than", ">", ">=")
-            by_event[(m["event"], up)].append((x, m))
+            tail = re.sub(r"[^a-z%]", "", sub[g.end():].strip().split(" ")[0].lower()) if sub[g.end():].strip() else ""
+            by_event[(m["event"], up, tail)].append((x, m))
     hits = []
-    for (ev, up), rows in by_event.items():
+    for (ev, up, _unit), rows in by_event.items():
         rows.sort(key=lambda r: r[0])
         for i in range(len(rows) - 1):
             (x1, m1), (x2, m2) = rows[i], rows[i + 1]
@@ -229,4 +253,7 @@ def run(board: list[dict], calib_table: list[dict] | None = None) -> dict:
         "calibration": calibration_flags(board, calib_table),
     }
     res["counts"] = {k: len(v) for k, v in res.items()}
+    for k in list(res):
+        if isinstance(res[k], list):
+            res[k] = sorted(res[k], key=lambda h: -(h.get("locked_edge") or 0))[:150]
     return res
