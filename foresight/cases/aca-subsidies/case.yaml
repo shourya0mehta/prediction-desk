@@ -1,0 +1,114 @@
+# Case file: when the enhanced ACA premium tax credits come back. Hand-curated
+# facts live here; collected data lives on the foresight-data branch; the
+# build joins them. Researched Nov 28, 2026. Kalshi's rules were read through
+# its public API; bill actions come from Congress.gov through the runner probe
+# (aca_bills).
+id: aca-subsidies
+title: ACA enhanced subsidies extended
+vehicle: "No live bill in the lame duck. The enhanced credits lapsed on Dec 31, 2025. The House passed a three-year extension (H.R. 1834) 230-196 on Jan 8, 2026; the Senate never took it up. Democrats take both chambers on Jan 3 and say restoring the credits comes first"
+question: >
+  When will a law extending or reinstating the enhanced ACA premium tax
+  credits be signed? Kalshi asks before Jan 1, 2027, Jul 1, 2027 and Jan 1,
+  2028.
+rules_reviewed: true
+rules_note: >
+  Each contract is YES if legislation extending or reinstating the enhanced
+  premium tax credits becomes law after the contract was listed and before
+  the date, Eastern time. Kalshi's Nov 14, 2025 clarification: any extension
+  counts regardless of changes to its structure, including smaller credits or
+  new eligibility limits, for any length of time. So:
+  (1) a scaled-back deal (income caps, minimum premiums, a health savings
+  account option, abortion limits) counts if it continues the enhanced
+  credits in some form; replacing them with something else entirely, such as
+  payments into health savings accounts alone, likely does not;
+  (2) the credits riding inside a funding law or a budget reconciliation law
+  counts;
+  (3) the Jan 1, 2027 and Jan 1, 2028 contracts close at 10 AM ET on Jan 1;
+  the Jul 1, 2027 contract at 10 AM ET on Jul 1.
+primary_market: KXACAEXT-26JAN-28
+
+senate:
+  control: "Republicans 53-47 until Jan 3; Democrats won at least 54 seats for the 120th Congress (CBS, Nov 4)"
+  notes: >
+    On Dec 11, 2025 both parties' bills failed 51-48 against the 60-vote bar:
+    the Democrats' three-year extension drew four Republicans (Collins, Hawley,
+    Murkowski, Sullivan), and the Crapo-Cassidy alternative lost Rand Paul.
+    Bipartisan talks led by Sen. Bernie Moreno on a two-year extension with
+    income limits, a $5 minimum premium and a health savings account option
+    ended on Feb 5, 2026: Democrats said over abortion limits on the savings
+    accounts (Hyde language), and Moreno blamed Schumer. The House-passed
+    H.R. 1834 reached the Senate calendar on Feb 10 and never got a vote.
+    Thune voted against the three-year extension. From Jan 3,
+    Democrats hold the majority but fewer than 60 seats, so a standalone bill
+    still needs at least six Republicans; budget reconciliation needs only a
+    majority, since the credits are tax law (our reading).
+house:
+  control: "Republican majority in a lame duck; Democrats won at least 237 seats for 2027 (CBS, Nov 4)"
+  passed: "2026-01-08"
+  tally: "230-196 (H.R. 1834, three-year extension; 17 Republicans)"
+  notes: >
+    The vote came through a discharge petition that four swing-district
+    Republicans signed in December, over Speaker Johnson's objection. Incoming
+    Speaker Jeffries: "Right out of the gate, we will aggressively work on
+    fixing" the damage (Boston Globe, Nov 27). A House Democratic working
+    group's memo lists permanently restoring the credits among its
+    first-100-hours priorities (Forvis Mazars, citing Politico).
+white_house:
+  asks: >
+    Trump said on Jan 11, 2026 he might veto an extension (Reuters), after
+    asking conservatives on Jan 6 to be "flexible" on abortion language. In
+    November 2025 the White House had floated a two-year extension with income
+    limits and minimum premiums. After the election he said, "I don't want to
+    just be sitting there for two years vetoing everything" (CBS, Nov 4); a
+    spokesperson called Democrats' health plans "socialist" (Boston Globe,
+    Nov 27).
+
+path_title: "What has to happen for the credits to come back by Jan 1, 2028"
+path:
+  - {stage: "Democrats take both chambers", status: next, date: "2027-01-03", note: "At least 237 House and 54 Senate seats; open enrollment ends Jan 15 in most states, so advocates want action within days"}
+  - {stage: "The House passes a reinstatement", status: pending, note: "Jeffries promises it first; the House passed a three-year version 230-196 in January"}
+  - {stage: "The Senate passes it", status: pending, note: "Sixty votes for a standalone bill (four Republicans voted yes in December), or a majority in budget reconciliation"}
+  - {stage: "Trump signs it", status: pending, note: "The crux: he has threatened a veto, but floated a two-year version with income limits in 2025, and a scaled-back extension counts for Kalshi"}
+alternate_paths:
+  - "Inside a must-pass funding law: the Dec 11 stopgap's end date sets when a Democratic Congress next has leverage (see the shutdown case). A health policy expert expects the credits to be 'rolled into a broader budget negotiation' (CBS)."
+  - "A veto override needs two-thirds of both chambers; an economist quoted in the Boston Globe put the chance of overriding Trump at zero."
+  - "The lame duck: nobody expects the credits in the Dec 11 bill (CBS), and the Jan 1, 2027 contract trades about 2c."
+
+key_dates:
+  - {date: "2026-12-11", what: "Government funding runs out at 11:59 PM ET; the credits are not expected in the stopgap"}
+  - {date: "2027-01-01", what: "Kalshi's Jan 1, 2027 contract closes at 10 AM ET"}
+  - {date: "2027-01-03", what: "Democrats take control of both chambers"}
+  - {date: "2027-01-15", what: "Open enrollment ends in most states (CBS)"}
+  - {date: "2027-07-01", what: "Kalshi's Jul 1, 2027 contract closes at 10 AM ET"}
+
+reference_class:
+  - title: "Health bills an opposition Congress sent a president of the other party"
+    cols: ["Year", "The bill", "What happened"]
+    note: "Bill actions from Congress.gov, read through the runner on Nov 28. Red: not law while that president served."
+    rows:
+      - {when: "2007", setup: "Democrats' children's health expansion (H.R. 976) passed 265-159 and 67-29, a veto-proof Senate margin", outcome: "Bush vetoed it Oct 3; the House override failed 273-156. A second version (H.R. 3963, 265-142 and 64-30) was vetoed Dec 12 and its override failed 260-152 on Jan 23, 2008", flag: true}
+      - {when: "2009", setup: "The same expansion (H.R. 2) under a new president", outcome: "Passed 289-139 and 66-32; signed Feb 4, 2009, fifteen days after Bush left office"}
+      - {when: "2016", setup: "Republicans' ACA repeal through budget reconciliation (H.R. 3762) passed 240-189 and 52-47, around the filibuster", outcome: "Obama vetoed it Jan 8; the House override failed 241-186 on Feb 2", flag: true}
+      - {when: "2019", setup: "House Democrats' pre-existing conditions bill (H.R. 986) passed 230-183 with a Republican Senate", outcome: "Placed on the Senate calendar May 15 and never brought up", flag: true}
+      - {when: "2015", setup: "A bipartisan deal both parties and the president wanted: Medicare doctor pay (H.R. 2)", outcome: "Passed 392-37 and 92-8; signed Apr 16, 2015"}
+      - {when: "2020", setup: "Surprise medical billing protections, folded into the year-end omnibus (H.R. 133)", outcome: "Signed Dec 27, 2020 with the government's funding"}
+      - {when: "2026", setup: "The three-year ACA credit extension (H.R. 1834) passed the House 230-196 with 17 Republicans; the Senate fell short 51-48 in December", outcome: "Never voted on in the Senate. Democrats hold both chambers from Jan 3, Trump keeps the veto"}
+    takeaway: "None of these opposition-party health bills became law over a president who opposed it: two-thirds is out of reach, even for the 2007 children's health bill with a veto-proof Senate vote. Health changes in divided government came as deals the president also wanted (2015) or riding must-pass year-end bills (2020). So the 2027 question is less whether Democrats can pass a clean extension, which they can in the House and maybe through reconciliation, than whether Trump trades for a scaled-back version (income caps, minimum premiums, savings accounts, abortion limits), which Kalshi counts. The market says about 32% by the end of 2027 and 2% this year."
+
+sources:
+  - {name: "Kalshi: Will the ACA premium tax credits be extended? (rules and Nov 14, 2025 clarification, read Nov 28, 2026)", url: "https://kalshi.com/markets/kxacaext"}
+  - {name: "Washington Times: Senate rejects dueling health care bills (Dec 11, 2025)", url: "https://m.washingtontimes.com/news/2025/dec/11/senate-rejects-dueling-health-care-bills-enhanced-obamacare-subsidy/"}
+  - {name: "AAMC: House passes three-year extension of enhanced premium tax credits (Jan 9, 2026)", url: "https://www.aamc.org/advocacy-policy/washington-highlights/house-passes-3-year-extension-enhanced-premium-tax-credits"}
+  - {name: "NPR: House votes to renew ACA subsidies (Jan 8, 2026)", url: "https://npr.org/2026/01/08/nx-s1-5662625/house-vote-affordable-care-act-subsidies"}
+  - {name: "Reuters via Yahoo: Trump says he may veto extension of Obamacare subsidies (Jan 11, 2026)", url: "https://www.yahoo.com/news/articles/trump-says-may-veto-extension-021936581.html"}
+  - {name: "Becker's: Senate effort to extend ACA subsidies 'effectively over' (Feb 6, 2026)", url: "https://www.beckerspayer.com/finance/senate-effort-to-extend-aca-subsidies-effectively-over/"}
+  - {name: "NOTUS: ACA tax credit negotiations have stalled (Feb 5, 2026)", url: "https://www.notus.org/congress/aca-republicans-democrats-abortion-health-care"}
+  - {name: "Politico via J&R Report: Why Congress failed to reach an Obamacare deal (Feb 17, 2026)", url: "https://jrreport.wordandbrown.com/2026/02/19/why-congress-failed-to-reach-an-obamacare-deal/"}
+  - {name: "CBS News / KFF Health News: Democrats' election rout is poised to reorder federal health policy (Nov 4, 2026)", url: "https://www.cbsnews.com/news/democrats-2026-midterm-election-health-policy/"}
+  - {name: "Forvis Mazars: What the 2026 midterm election means for healthcare policy (Nov 23, 2026)", url: "https://www.forvismazars.us/forsights/2026/11/what-the-2026-midterm-election-means-for-healthcare-policy"}
+  - {name: "Boston Globe: Democrats dream big on health care, but a Trump veto looms first (Nov 27, 2026)", url: "https://bostonglobe.com/2026/11/27/metro/democrats-medicaid-trump-massachusetts"}
+  - {name: "Congress.gov: H.R. 1834 actions (read through the runner, Nov 28)", url: "https://www.congress.gov/bill/119th-congress/house-bill/1834/all-actions"}
+  - {name: "Congress.gov: H.R. 976 (110th), the 2007 children's health bill, actions", url: "https://www.congress.gov/bill/110th-congress/house-bill/976/all-actions"}
+  - {name: "Congress.gov: H.R. 3963 (110th), the second 2007 children's health bill, actions", url: "https://www.congress.gov/bill/110th-congress/house-bill/3963/all-actions"}
+  - {name: "Congress.gov: H.R. 3762 (114th), the 2016 ACA repeal, actions", url: "https://www.congress.gov/bill/114th-congress/house-bill/3762/all-actions"}
+  - {name: "Congress.gov: H.R. 986 (116th), the 2019 pre-existing conditions bill, actions", url: "https://www.congress.gov/bill/116th-congress/house-bill/986/all-actions"}

@@ -1,0 +1,42 @@
+# The brain's pages, grouped the way questions come. Paths are relative to
+# foresight/ on the foresight branch.
+tree:
+  - {name: "Start here", page: brain/README.md, what: "What Cloakroom is and how the brain is organized"}
+  - {name: "Literature review", url: "https://claude.ai/artifact/HZFGm4gWaL3EfJR2j8JYaV", what: "Prediction markets, legislative vote modeling, polls, expert judgment and how political-risk firms work, with what each means for the desk (Claude Doc)"}
+  - name: How it works
+    children:
+      - {name: Architecture, page: brain/pages/architecture.md}
+      - {name: Data sources, page: brain/pages/data-sources.md}
+      - {name: Runbook, page: brain/pages/runbook.md}
+  - name: The model
+    children:
+      - {name: Member vote model, page: brain/pages/member-model.md}
+      - {name: Simulation and timing, page: brain/pages/simulation-timing.md}
+      - {name: "Fair value, gates and grade", page: brain/pages/fair-value.md}
+      - {name: Model parameters, page: config/model.yaml}
+  - name: Reading the market
+    children:
+      - {name: Protocol, page: PROTOCOL.md}
+      - {name: Scout, page: brain/pages/scout.md}
+      - {name: Whales and money flow, page: brain/pages/whales-flow.md}
+      - {name: History lab, page: brain/pages/history-lab.md}
+      - {name: Pundit scorecard, page: brain/pages/pundits.md}
+  - name: People and judgment
+    children:
+      - {name: Analyst, page: brain/pages/analyst.md}
+      - {name: Analyst instructions, page: analyst/INSTRUCTIONS.md}
+      - {name: Edge thesis, page: brain/pages/edge.md}
+  - name: Cases
+    children:
+      - {name: Permitting bill case file, page: cases/baaja/case.yaml}
+      - {name: Permitting bill ledger, page: cases/baaja/ledger.yaml}
+      - {name: Permitting bill timeline, page: cases/baaja/timeline.yaml}
+      - {name: Member stances, page: cases/baaja/members.csv}
+      - {name: All tracked markets, page: config/cases.yaml}
+  - name: The registry behind this page
+    children:
+      - {name: System map, page: brain/registry/system.yaml}
+      - {name: Everything asked for, page: brain/registry/asks.yaml}
+      - {name: Ideas, page: brain/registry/ideas.yaml}
+      - {name: Decisions, incidents, tests, questions, page: brain/registry/record.yaml}
+      - {name: Roadmap and edge thesis, page: brain/registry/plan.yaml}

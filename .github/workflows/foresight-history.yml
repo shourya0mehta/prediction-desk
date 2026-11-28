@@ -1,0 +1,42 @@
+name: foresight-history
+# Daily price histories for settled Kalshi markets (the history lab's pull).
+# Kalshi allows about 45 candlestick calls a minute per machine, so this job
+# pulls from the least-traded end of the list while the cloud session pulls
+# from the most-traded end; each skips what the other has done.
+# Read-only GETs to Kalshi's public API. Writes only the
+# foresight-history-runner branch (one force-pushed commit).
+on:
+  workflow_dispatch:
+  push:
+    branches: [foresight]
+    paths: ["foresight/history/pull_runner.py", "foresight/history/PULL", ".github/workflows/foresight-history.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: foresight-history
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: foresight}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Fetch the todo list and any earlier runner output
+        run: |
+          set -eu
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 --branch foresight-history "$URL" _hist
+          mkdir -p _out
+          if git ls-remote --exit-code --heads "$URL" foresight-history-runner >/dev/null 2>&1; then
+            git clone -q --depth 1 --branch foresight-history-runner "$URL" _prev
+            if [ -f _prev/candles_runner.jsonl.gz ]; then gunzip -c _prev/candles_runner.jsonl.gz > _out/candles_runner.jsonl; fi
+          fi
+          if [ -f _hist/done_sandbox.txt.gz ]; then gunzip -c _hist/done_sandbox.txt.gz > skip.txt; fi
+          wc -l _out/candles_runner.jsonl skip.txt 2>/dev/null || true
+      - name: Pull (stops itself before the job limit)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python foresight/history/pull_runner.py _hist/todo.jsonl.gz _out/candles_runner.jsonl 19200 "bash foresight/history/checkpoint.sh" skip.txt

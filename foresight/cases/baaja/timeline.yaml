@@ -1,0 +1,97 @@
+# Annotated timeline for the permitting bill. Each entry explains a price move
+# or a structural event. `link` says how sure we are that the event caused the
+# move: "reported" (a source ties them), "inferred" (our reading of timing),
+# "unverified" (secondhand). The build matches entries to daily candles and
+# flags any big move with no entry as UNEXPLAINED for the analyst.
+# Dates and the prices quoted in details are Eastern days (D-26: until Nov 28
+# the details used the UTC stamp of Kalshi's daily candles, one day late).
+# Source ids refer to `sources` at the bottom (from research/baaja/case-research.md).
+events:
+  - {date: "2026-09-16", dir: neutral, title: "Project-certainty cutoff date set", detail: "Authorizations in effect on or after Sept 16 are protected.", link: reported, src: [S1, S18]}
+  - {date: "2026-09-18", dir: up, title: "Senate permitting talks reach a turning point", detail: "Semafor headline.", link: reported, src: [H1]}
+  - {date: "2026-09-21", dir: down, title: "Senators could leave town early without a deal", link: reported, src: [H2]}
+  - {date: "2026-09-24", dir: down, title: "Talks stall; no pre-election vote", detail: "Roll Call: 'off until after midterms even as talks close in'; Deseret: 'talks fall apart'.", link: reported, src: [H3, H4, H5]}
+  - {date: "2026-09-30", dir: up, title: "Deal announced; S. 5653 introduced", detail: "Capito, Heinrich, Lee, Whitehouse. API welcomes it.", link: reported, src: [S1, S18, H6, H7]}
+  - {date: "2026-10-01", dir: neutral, title: "Text released", link: reported, src: [H9, H10]}
+  - {date: "2026-10-02", dir: neutral, title: "Kalshi 'law before Jan 1' opens at 56-64c", link: reported, src: [H11]}
+  - {date: "2026-10-09", dir: down, title: "Axios: 'How the permitting bill could collapse'", link: reported, src: [H12]}
+  - {date: "2026-10-13", dir: down, title: "Justice Dept. moves to remand three offshore wind approvals", detail: "Asks judges to send Maryland Offshore Wind, New England Wind and Revolution Wind approvals back to Interior. Likely driver of the same day's fall to ~44-48c.", link: inferred, src: [S18]}
+  - {date: "2026-10-16", dir: down, title: "BGov: Trump and attendance issues threaten lame-duck win", link: reported, src: [S19]}
+  - {date: "2026-10-19", dir: down, title: "Whitehouse conditions Democratic votes on ending 'regulatory misbehavior'", link: reported, src: [S18]}
+  - {date: "2026-10-21", dir: down, title: "Whitehouse: 'This is how you blow up a permitting deal'", link: reported, src: [S18]}
+  - {date: "2026-10-22", dir: up, title: "Sponsors seek industry help; Pentagon clears wind farms", link: reported, src: [H13, H14]}
+  - {date: "2026-10-24", dir: down, title: "Lead Democrat warns Trump's offshore-wind fight could blow up the deal", detail: "The drop to ~34-38c came the day before, on Oct 23, on light volume (30 contracts).", link: inferred, src: [S18]}
+  - {date: "2026-10-29", dir: down, title: "Four Senate Democrats reportedly threaten to block the Nov 9 vote", detail: "Over canceled clean-energy grants. Secondhand via a Manifold comment.", link: unverified, src: [S21]}
+  - {date: "2026-11-03", dir: down, title: "Midterms: Democrats win both chambers", detail: "Raises the incentive for Democrats to wait for 2027.", link: reported, src: [S15, S16]}
+  - {date: "2026-11-04", dir: mixed, title: "Heinrich: 'I'm not going to wait.' TD Cowen cuts odds to ~25%", link: reported, src: [S16, H17]}
+  - {date: "2026-11-05", dir: down, title: "Analysts cut odds; Jeffries says the bill 'falls short'", detail: "Rapidan 20-25%; Capstone, Jefferies and ClearView negative; Huffman demands fixes. The price crashed from 37c to 13c that day on about 1,260 contracts, the heaviest volume to that point.", link: reported, src: [S15, S17, H18]}
+  - {date: "2026-11-06", dir: mixed, title: "Thune keeps Monday's vote as opposition grows", detail: "BGov: the Nov 9 procedural vote stays on schedule even as pushback grows. Same day: Sierra Club 'cannot support', Davids breaks with Jeffries. The price rebounded from 13c to 39c on about 1,280 contracts; which of these drove it is not verified.", link: inferred, src: [S22, S17, H19]}
+  - {date: "2026-11-07", dir: up, title: "Sponsors unveil a revised version", detail: "The price held near 39c over the weekend; the rebound itself came on Friday, Nov 6.", link: inferred, src: [S13, S14, S22]}
+  - {date: "2026-11-08", dir: up, title: "Trump endorses on social media", link: reported, src: [S13]}
+  - {date: "2026-11-09", dir: mixed, title: "SAP 'strongly supports'; cloture to proceed 73-25", detail: "Trump also says 'I will not approve wind turbines' and the bill 'hasn't been fully negotiated'. The price jumped from 34c to 69c that day on about 2,630 contracts, the heaviest volume so far.", link: reported, src: [S5, S14, S2, H23]}
+  - {date: "2026-11-10", dir: up, title: "Motion to proceed agreed 62-21", detail: "The price eased to ~57-60c on light volume after the Nov 9 jump.", link: reported, src: [S2, S11, H24, H39]}
+  - {date: "2026-11-11", dir: down, title: "Falls to ~48-52c; trigger unverified", detail: "Around then: AFL-CIO endorses; Jeffries 'falls short' remarks; Senate floor on judges.", link: unverified, src: [S12, S11, S2]}
+  - {date: "2026-11-13", dir: up, title: "CBO: deficit increase under $1B over ten years", link: reported, src: [S4]}
+  - {date: "2026-11-14", dir: up, title: "Bipartisan substitute filed to address tribal opposition", detail: "S.Amdt. 6883. Likely driver of the same day's move from 56c to 65c.", link: inferred, src: [S12, S6]}
+  - {date: "2026-11-16", dir: up, title: "Cloture on the substitute 70-27", link: reported, src: [S2, S12, S11, H27]}
+  - {date: "2026-11-17", dir: mixed, title: "Hageman and V. Gonzalez back it; Stansbury and Pueblo governors urge no", link: reported, src: [S10, S12]}
+  - {date: "2026-11-18", dir: up, title: "Substitute adopted 69-27; cloture on the bill 65-31", link: reported, src: [S2, S10]}
+  - {date: "2026-11-19", dir: up, title: "Senate passes it 62-33", detail: "Kalshi rose from 74c to 82c over Nov 16-18, then fell to ~71c on passage day.", link: reported, src: [S3, S2, S7, S10]}
+  - {date: "2026-11-20", dir: mixed, title: "Scalise endorses; five House Democrats come out against", detail: "Johnson asks members to return. New Dem leaders want 'House action this year'. Kalshi back to ~75c.", link: reported, src: [S6, S8, S10]}
+  - {date: "2026-11-22", dir: down, title: "AOC, Levin, Casten, Grijalva, Beyer, Doggett, Tonko oppose", detail: "Bommarito simulator 55.3%.", link: reported, src: [S10, S8]}
+  - {date: "2026-11-24", dir: mixed, title: "House to take up the Senate bill under a rule next week", detail: "Democratic letter urges colleagues to oppose the current text. 'Passes Congress by Dec 5' jumped from 9c to 43c that day on about 2,600 contracts.", link: reported, src: [S8, S6, S10]}
+  - {date: "2026-11-25", dir: up, title: "Rules Committee noticed for Nov 30; TD Cowen 75%", detail: "'Passes Congress by Dec 5' rose further, to ~52-56c.", link: reported, src: [S8, S9, S10]}
+  - {date: "2026-11-26", dir: neutral, title: "NPR: critics want to stop it in the House", link: reported, src: [H30]}
+  - {date: "2026-11-28", dir: down, title: "Washington Examiner: House Democratic holdouts want changes on four fronts", detail: "Permit certainty, tribal sovereignty, data centers and endangered species. Many House Democrats are expected to vote no unless Republicans agree to substantial changes; the vote is set for next week. The free part of the story names no members and gives no count, so it adds the demands, not new opponents.", link: reported, src: [H40]}
+upcoming:
+  - {date: "2026-11-30", what: "House Rules Committee meets, 4 p.m.", src: [S10]}
+  - {date: "2026-12-01", what: "Rule vote (reported, not official)", src: [S10]}
+  - {date: "2026-12-02", what: "Possible final vote, Dec 2-3 (reported)", src: [S10]}
+  - {date: "2026-12-11", what: "Government funding deadline", src: [S6, S11]}
+  - {date: "2027-01-03", what: "New Congress convenes; unpassed bills die"}
+sources:
+  S1: {outlet: "Congressional Research Service", title: "R49506, summary of BAAJA as introduced", date: "2026-11-05", url: "https://www.everycrsreport.com/files/2026-11-05_R49506_ed46053de5d7f54d481a79f9cc90a922997b23c7.pdf"}
+  S2: {outlet: "U.S. Senate", title: "Roll call votes, 119th Congress, 2nd session", date: "2026-11-20", url: "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm"}
+  S3: {outlet: "U.S. Senate", title: "Roll call vote 270, passage of H.R. 2347 as amended", date: "2026-11-19", url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00270.htm"}
+  S4: {outlet: "CBO", title: "Preliminary estimate, BAAJA as substitute to H.R. 2347", date: "2026-11-13", url: "https://www.cbo.gov/system/files/2026-11/62908-Johnson-Letter-BAAJA.pdf"}
+  S5: {outlet: "White House / OMB", title: "Statement of Administration Policy, S. 5653", date: "2026-11-09", url: "https://www.whitehouse.gov/wp-content/uploads/2026/11/SAP-S5653.pdf"}
+  S6: {outlet: "Holland & Knight", title: "Senate Passes Bipartisan Permitting Reform Package; House Action Is Next", date: "2026-11-24", url: "https://www.hklaw.com/en/insights/publications/2026/11/senate-passes-bipartisan-permitting-reform-package"}
+  S7: {outlet: "Roll Call", title: "Sweeping permitting overhaul passes Senate, on to House", date: "2026-11-19", url: "https://www.rollcall.com/2026/11/19/sweeping-permitting-overhaul-passes-senate-on-to-house"}
+  S8: {outlet: "Roll Call", title: "Johnson banks on GOP unity as permitting bill vote nears", date: "2026-11-25", url: "https://rollcall.com/2026/11/25/johnson-banks-on-gop-unity-as-permitting-bill-vote-nears"}
+  S9: {outlet: "Axios", title: "Get ready for the House permitting showdown", date: "2026-11-25", url: "https://www.axios.com/2026/11/25/house-energy-permitting-bill-vote-schedule"}
+  S10: {outlet: "Bommarito Consulting", title: "BAAJA House Vote: Schedule & Forecast", date: "2026-11-25", url: "https://bommaritollc.com/insights/baaja-house-vote/"}
+  S11: {outlet: "HNGN", title: "Senate Advances Permitting Bill 70-27 As Jeffries Opposes It", date: "2026-11-16", url: "https://www.hngn.com/articles/273848/20261116/senate-advances-permitting-bill-70-27-jeffries-opposes-it.htm"}
+  S12: {outlet: "Source NM", title: "Heinrich's permitting bill takes another step toward Senate passage", date: "2026-11-17", url: "https://www.newsfromthestates.com/node/438745"}
+  S13: {outlet: "Bloomberg via Energy Connects", title: "Trump Says He Backs Energy Permitting Bill on Eve of Senate Vote", date: "2026-11-09", url: "https://www.energyconnects.com/news/renewables/2026/november/trump-says-he-backs-energy-permitting-bill-on-eve-of-senate-vote/"}
+  S14: {outlet: "Newsweek", title: "Trump backs energy bill '100%' before balking at wind turbines", date: "2026-11-10", url: "https://www.newsweek.com/trump-wind-turbines-bipartisan-energy-permitting-bill-12691384"}
+  S15: {outlet: "Axios", title: "Democrats' big win clouds the permitting picture", date: "2026-11-05", url: "https://www.axios.com/2026/11/05/democrats-midterms-lame-duck-permitting-bill"}
+  S16: {outlet: "Reuters via Arab News", title: "Democrat permitting bill authors 'not going to wait' for new US Congress", date: "2026-11-04", url: "https://www.arabnews.com/world/democrat-permitting-bill-authors-not-going-to-wait-for-new-us-congress-3009870"}
+  S17: {outlet: "The Center Square via Just The News", title: "Democrats' midterm gains complicate path forward on permitting bill", date: "2026-11-07", url: "https://justthenews.com/nation/states/center-square/democrats-midterm-gains-complicate-path-forward-permitting-bill"}
+  S18: {outlet: "Daily Caller", title: "Democrat Behind Permitting Deal Warns Trump's Offshore Wind Fight Could Blow It Up", date: "2026-10-24", url: "https://dailycaller.com/2026/10/24/offshore-wind-permitting-deal-sheldon-whitehouse-revolution-wind-erik-milito-steve-milloy/"}
+  S19: {outlet: "Bloomberg Government", title: "Trump, Attendance Issues Threaten Permitting Win in Lame Duck", date: "2026-10-16", url: "https://news.bgov.com/bloomberg-government-news/trump-attendance-issues-threaten-permitting-win-in-lame-duck"}
+  S20: {outlet: "E&E News", title: "Offshore wind foes vow to block permitting bill", date: "2025-12-16", url: "https://www.eenews.net/articles/offshore-wind-foes-vow-to-block-permitting-bill/"}
+  S21: {outlet: "Manifold Markets", title: "Will BAAJA become law?", date: "2026-11-28", url: "https://manifold.markets/MichaelLipman/will-baaja-become-law"}
+  S22: {outlet: "Bloomberg Government", title: "Senate Permitting Vote Set for Monday Even as Pushback Grows", date: "2026-11-06", url: "https://news.bgov.com/bloomberg-government-news/senate-permitting-vote-set-for-monday-even-as-pushback-grows"}
+  S23: {outlet: "Manifold Markets", title: "[Short Fuse] Will BAAJA clear the cloture vote to proceed?", date: "2026-11-28", url: "https://manifold.markets/Dssc/short-fuse-will-baaja-permitting-re"}
+  H1: {outlet: "Semafor", title: "Senate permitting talks reach a turning point", date: "2026-09-18", url: "https://www.semafor.com/article/09/18/2026/senate-permitting-talks-reach-a-turning-point"}
+  H2: {outlet: "Daily Caller", title: "Senators Reportedly Could Ditch Washington Early If They Fail To Make Permitting Reform Deal", date: "2026-09-21", url: "https://dailycaller.com/2026/09/21/senate-leave-town-permitting-reform-midterm-elections/"}
+  H3: {outlet: "Roll Call", title: "Permitting deal down to the wire as senators look to the exits", date: "2026-09-23", url: "https://rollcall.com/2026/09/23/permitting-deal-down-to-the-wire-as-senators-look-to-the-exits/"}
+  H4: {outlet: "Roll Call", title: "Permitting bill off until after midterms even as talks close in", date: "2026-09-24", url: "https://rollcall.com/2026/09/24/permitting-bill-off-until-after-midterms-even-as-talks-close-in/"}
+  H5: {outlet: "Deseret News", title: "Permitting reform talks fall apart in Senate", date: "2026-09-24", url: "https://www.deseret.com/politics/2026/09/24/permitting-reform-talks-fall-apart-in-senate/"}
+  H6: {outlet: "AP via KSAT", title: "Senate reaches bipartisan deal on permitting bill", date: "2026-09-30", url: "https://www.ksat.com/business/2026/09/30/senate-reaches-bipartisan-deal-on-permitting-bill-to-speed-approvals-of-new-energy-projects/"}
+  H7: {outlet: "API", title: "API welcomes Bipartisan American Affordability and Jobs Act", date: "2026-09-30", url: "https://www.api.org/news-policy-and-issues/news/2026/09/30/api-welcomes-bipartisan-american-affordability-and-jobs-act-to-modernize-permitt"}
+  H9: {outlet: "Holland & Knight", title: "Bipartisan Senate Committee Leaders Release Permitting Reform Text", date: "2026-10-01", url: "https://www.hklaw.com/en/insights/publications/2026/10/bipartisan-senate-committee-leaders-release-permitting-reform-text"}
+  H10: {outlet: "Axios", title: "The rocky road to a new permitting law", date: "2026-10-01", url: "https://www.axios.com/2026/10/01/senate-permitting-bill"}
+  H11: {outlet: "Inside Climate News", title: "Long-Awaited Senate Deal to Speed Permitting Faces Familiar Hurdles", date: "2026-10-02", url: "https://insideclimatenews.org/news/02102026/senate-introduces-energy-permitting-bill/"}
+  H12: {outlet: "Axios", title: "How the permitting bill could collapse", date: "2026-10-09", url: "https://www.axios.com/2026/10/09/congress-permitting-bill-risks"}
+  H13: {outlet: "Roll Call", title: "Permitting bill writers seek industry aid ahead of Senate vote", date: "2026-10-22", url: "https://rollcall.com/2026/10/22/permitting-bill-writers-seek-industry-aid-ahead-of-senate-vote/"}
+  H14: {outlet: "Boston Globe", title: "Pentagon clears wind farms in Trump's permitting reform push", date: "2026-10-22", url: "https://www.bostonglobe.com/2026/10/22/business/pentagon-clears-wind-farms-trumps-permitting-reform-push/"}
+  H17: {outlet: "Ben Geman on X", title: "TD Cowen cuts lame-duck odds from 40% to 25%", date: "2026-11-04", url: "https://x.com/Ben_Geman/status/2117949661457559594"}
+  H18: {outlet: "Rep. Jared Huffman on X", title: "'we must have a chance to fix the most glaring flaws in BAAJA'", date: "2026-11-05", url: "https://x.com/JaredHuffman/status/2118509927425860005"}
+  H19: {outlet: "National Trust for Historic Preservation", title: "Statement on BAAJA", date: "2026-11-06", url: "https://savingplaces.org/press-center/media-resources/statement-baaja-11-6-2026"}
+  H23: {outlet: "SDPB", title: "Rounds is lone Republican vote against permitting reform", date: "2026-11-10", url: "https://www.sdpb.org/politics/2026-11-10/rounds-is-lone-republican-vote-against-permitting-reform-noting-state-level-concerns"}
+  H24: {outlet: "World Oil", title: "AXPC welcomes Senate vote to advance bipartisan permitting reform", date: "2026-11-10", url: "https://worldoil.com/news/2026/11/10/axpc-welcomes-senate-vote-to-advance-bipartisan-permitting-reform/"}
+  H27: {outlet: "SDPB", title: "Thune pushes for passage of major permitting reform bill", date: "2026-11-16", url: "https://www.sdpb.org/politics/2026-11-16/thune-pushes-for-passage-of-major-permitting-reform-bill"}
+  H30: {outlet: "NPR", title: "A sweeping permitting reform bill is headed to the House. Critics want to stop it", date: "2026-11-26", url: "https://www.npr.org/2026/11/26/nx-s1-6046134/a-sweeping-permitting-reform-bill-is-headed-to-the-house-critics-want-to-stop-it"}
+  H39: {outlet: "Al Jazeera", title: "US Senate advances major bill boosting energy infrastructure", date: "2026-11-10", url: "https://www.aljazeera.com/news/2026/11/10/us-senate-advances-major-bill-boosting-energy-infrastructure"}
+  H40: {outlet: "Washington Examiner", title: "Here's what House Democratic holdouts want to change in the bipartisan permitting reform bill", date: "2026-11-28", url: "https://www.washingtonexaminer.com/policy/energy-and-environment/4815147/what-house-democrats-want-bipartisan-permitting-reform-bill/"}

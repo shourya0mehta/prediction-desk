@@ -1,0 +1,73 @@
+# Outlet feeds polled every run. Items are kept only if they match a case's
+# match_terms. A feed that fails three runs in a row is reported, not silently
+# dropped (fail loud).
+outlets:
+  - {name: Roll Call, url: "https://rollcall.com/feed/", weight: 1.0}
+  - {name: Politico Congress, url: "https://rss.politico.com/congress.xml", weight: 1.0}
+  - {name: Politico Energy, url: "https://rss.politico.com/energy.xml", weight: 1.0}
+  - {name: The Hill House, url: "https://thehill.com/homenews/house/feed/", weight: 0.8}
+  - {name: The Hill Senate, url: "https://thehill.com/homenews/senate/feed/", weight: 0.8}
+  - {name: The Hill Energy, url: "https://thehill.com/policy/energy-environment/feed/", weight: 0.8}
+  - {name: Axios, url: "https://api.axios.com/feed/", weight: 0.9}
+  - {name: Punchbowl, url: "https://punchbowl.news/feed/", weight: 1.0}
+  - {name: Utility Dive, url: "https://www.utilitydive.com/feeds/news/", weight: 0.8}
+  - {name: Canary Media, url: "https://www.canarymedia.com/rss", weight: 0.6}
+  - {name: Heatmap, url: "https://heatmap.news/feeds/feed.rss", weight: 0.7}
+  - {name: Latitude Media, url: "https://www.latitudemedia.com/feed", weight: 0.6}
+  - {name: Semafor, url: "https://www.semafor.com/rss.xml", weight: 0.8}
+  - {name: Washington Examiner, url: "https://www.washingtonexaminer.com/feed/", weight: 0.6}
+  - {name: Deseret News Politics, url: "https://www.deseret.com/arc/outboundfeeds/rss/category/politics/", weight: 0.6}
+  - {name: House Rules Committee, url: "https://rules.house.gov/rss.xml", weight: 1.2}
+  - {name: Majority Leader, url: "https://www.majorityleader.gov/news/rss.aspx", weight: 1.2}
+
+# Bluesky accounts, read without login (collect/bluesky.py). Every account is
+# pinned by its DID, its permanent ID: posts are read by DID, so a handle that
+# later passes to someone else cannot slip in (jbouie.bsky.social now belongs
+# to a suspended impostor; the real account moved to jamellebouie.net). DIDs,
+# follower counts and bios were checked on the runner on Nov 28, 2026
+# (foresight/probe). An entry without a DID falls back to the old checks: a
+# domain handle by its own resolution, a *.bsky.social handle only when its
+# display name contains `name`. Results land in social/bluesky_accounts.json.
+# Dropped Nov 28: rollcall.com (no posts), notus.org and utilitydive.com (no
+# such account), eenews.net (outlet account has 2 posts; its reporters moved to
+# Politico), thedispatch.com (now thedispatchmedia.bsky.social, silent since
+# April 2026), redistrict.bsky.social (one post, Nov 2024).
+bluesky_accounts:
+  # Outlets that cover Congress, energy and permitting.
+  - {handle: politico.com, did: "did:plc:yf6hctt2ug3qyfty4in64yob"}
+  - {handle: punchbowlnews.bsky.social, name: Punchbowl, did: "did:plc:xlclrlbyua2bbz6rd5d4oq45"}
+  - {handle: axios.com, did: "did:plc:f6avy7jkujdhusski5n64joj"}
+  - {handle: thehill.com, did: "did:plc:longoqrn76dzlzuczatyu6np"}
+  - {handle: semafor.com, did: "did:plc:2jwxoziacifmtqa5felhqms6"}
+  - {handle: heatmap.news, did: "did:plc:7gk35tkrkugkdcqdteviyara"}
+  - {handle: latitudemedia.bsky.social, name: Latitude Media, did: "did:plc:wsq6yojxnmmbossaoskinvpm"}
+  - {handle: canarymedia.com, did: "did:plc:mec75muei3zce23djcw2afqa"}
+  - {handle: nytimes.com, did: "did:plc:eclio37ymobqex2ncko63h4r"}
+  - {handle: washingtonpost.com, did: "did:plc:k5nskatzhyxersjilvtnz4lh"}
+  - {handle: apnews.com, did: "did:plc:a67zdrt4nl2tv2qojpngogbq"}
+  - {handle: reuters.com, did: "did:plc:jbvnehrrdqoulco4rf5gxg5r"}
+  - {handle: npr.org, did: "did:plc:ln72v57ivz2g46uqf4xxqiuh"}
+  - {handle: bloomberg.com, did: "did:plc:uewxgchsjy4kmtu7dcxa77us"}
+  - {handle: cnn.com, did: "did:plc:dzezcmpb3fhcpns4n4xm4ur5"}
+  - {handle: nbcnews.com, did: "did:plc:wmho6q2uiyktkam3jsvrms3s"}
+  - {handle: talkingpointsmemo.com, did: "did:plc:x7srox3it3f7oynvzjbfeq4e"}
+  - {handle: cookpolitical.com, did: "did:plc:s7soaepovbjzupe4qxayfppj"}
+  # Capitol Hill reporters: floor timing, whip counts, Rules Committee scoops.
+  - {handle: bresreports.bsky.social, name: Bresnahan, did: "did:plc:iye7zkfi2lu62qq424v2louw"}
+  - {handle: pkcapitol.bsky.social, name: Paul Kane, did: "did:plc:vqueu3b2o4xv4kcscj4dxdwf"}
+  - {handle: mkraju.bsky.social, name: Manu Raju, did: "did:plc:rsuodb36zil2xulhvmi3t3kq"}
+  - {handle: sahilkapur.bsky.social, name: Sahil Kapur, did: "did:plc:ihpglfqq3dapqjmwl2ntktil"}
+  - {handle: jamiedupree.bsky.social, name: Jamie Dupree, did: "did:plc:haw3ukxfc5ppinj2rhd5gcoa"}
+  - {handle: jennifershutt.bsky.social, name: Jennifer Shutt, did: "did:plc:xtq7dribmblz64w4zwtqxc57"}
+  - {handle: lacaldwelldc.bsky.social, name: Leigh Ann Caldwell, did: "did:plc:z6jeqe2z5h6lkbzckz2dr4na"}
+  # Energy and permitting reporters.
+  - {handle: jael.bsky.social, name: holzman, did: "did:plc:qqx7bauacsfwi7yufzfqio32"}
+  - {handle: zcolman.bsky.social, name: Zack Colman, did: "did:plc:k2urk5rhc23dq2tutw7u2ldz"}
+  - {handle: ethanhowl.bsky.social, name: Ethan Howland, did: "did:plc:puzyhfvkombbfh3nj7a3pnjx"}
+  # Energy and politics analysts.
+  - {handle: volts.wtf, name: David Roberts, did: "did:plc:twjze4qqf6fgxz33ct52wlnl"}
+  - {handle: jessedjenkins.com, name: Jenkins, did: "did:plc:mpwajc42svvrwbxnuiym62vq"}
+  - {handle: gelliottmorris.com, name: Morris, did: "did:plc:sbdnltkjqzeb5qshxmi7wu2i"}
+  - {handle: joshtpm.bsky.social, name: Josh Marshall, did: "did:plc:sgti3jsgu3luif24tokvth3a"}
+  - {handle: kylegriffin1.bsky.social, name: Kyle Griffin, did: "did:plc:s5b3x4exyludm73jcgvupe7q"}
+  - {handle: jamellebouie.net, name: jamelle, did: "did:plc:nvfposmpmhegtyvhbs75s3pw"}

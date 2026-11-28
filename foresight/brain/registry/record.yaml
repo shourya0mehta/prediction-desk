@@ -1,0 +1,495 @@
+# The record: decisions, incidents, tests, open questions and the glossary.
+# Newest first within each list. Model changes bump config/model.yaml version
+# and get a decision here.
+decisions:
+  - id: D-36
+    date: 2026-11-28
+    who: Claude
+    title: Each case keeps the headlines earlier runs found, for 45 days
+    status: in-force
+    decision: "When the runner collects a case's news it merges this run's items with the previous file's, keeping anything from the last 45 days (up to 600 items, newest first; this run's copy of an item wins). The site still shows the newest 80."
+    why: "Google News and GDELT return a different slice of the news on every run, and GDELT often refuses cloud IPs. A move's candidate headlines (the 'possible' label) came and went between runs: the NDAA case flipped between 2 and 5 unexplained moves on Nov 28 with no new trading. An archive also gives the daily headline counts and the surge check (did news land near a burst of trading?) a complete record instead of a 250-item window."
+    alternatives: "A separate news database (more moving parts); widening each search (still a different slice each run)."
+  - id: D-35
+    date: 2026-11-28
+    who: Claude
+    title: A timeline event can name the people whose contracts it explains
+    status: in-force
+    decision: "A timeline event may carry `who`, a list of names. It then explains moves only in contracts on those people: the market's subtitle (a senator's name on the 'backs' ladders), or its title when the subtitle is Yes or No. Events without `who` still match every contract in the case."
+    why: "The leader race has 84 contracts on one timeline. An event about six senators-elect (the Washington Examiner's Nov 26 freshman roundup) should explain the slides in Peltola's and Cooper's 'backs Schumer' contracts, not a jump in Tim Kaine's 'backs Van Hollen' the same afternoon. Without names, any same-day event marks every move explained, which overstates what we know."
+    alternatives: "One timeline per contract (84 files to keep current); leaving case-wide matching and accepting false explanations."
+  - id: D-34
+    date: 2026-11-28
+    who: Claude
+    title: Leadership races are read member by member against the "backs" contracts
+    status: in-force
+    decision: "A case file may carry a `whip` section: the candidates, each with its Kalshi event, and every voting member's public stance with a quote, date and source. The build joins each member to each candidate's 'backs' contract by name, adds the prices up into the number of public backers the market expects, counts members on record who have no contract, and flags a price far from the record (on record for him but under 75c; on record against him but over 15c; silent but 85c or more). The case page shows the table in place of the ladder chart."
+    why: "Kalshi lists 83 contracts on which senators will publicly back Schumer or Van Hollen. Each is a bet on disclosure, not on the vote: the ballot is secret, and a senator who never says how they voted resolves NO. Only a member-by-member read against the record shows which prices carry news and which records are stale. On Nov 28 it caught our own stale entry: Warner's 95c 'backs Schumer' looked like an outlier against Drop Site's list until his Nov 25 statement turned up."
+    alternatives: "One chart of all 83 prices (hides who is who); a model of each senator's vote (the contracts pay on public statements, not votes)."
+  - id: D-33
+    date: 2026-11-28
+    who: Claude
+    title: Date ladders are read as a "when" distribution
+    status: in-force
+    decision: "For any event with two or more live 'Before <date>' contracts, the build reads the chance it happens in each window as the later contract's mid minus the earlier one's (range across both spreads), plus the chance it has not happened by the last date, and the case page shows it as bars beside the count ladder."
+    why: "The farm bill on Nov 28: 'before Jan 1' at 9.5c, 'before Apr 1' at 30c and 'before Jul 1' at 38c say about 21% for Jan 1 to Apr 1 but only 8% for the next quarter, so traders see the new Congress's first three months as the likeliest window and give the next three far less. A single Jan 1 price hides that, and the case's reference class is about December, not the spring."
+    alternatives: "Show only the contract the case is about (loses the shape); fit a hazard curve (more than three points can carry)."
+  - id: D-32
+    date: 2026-11-28
+    who: Claude
+    title: Count ladders are read as a distribution, and case files can list positions outside Congress
+    status: in-force
+    decision: "For any event with two or more live 'At least N' contracts, the build derives the chance of exactly N as the gap between neighboring rungs (from mids, with a range across both spreads; settled rungs count as certain) and the case page shows it as bars. Case files may give `stands` (label, status, notes) in place of the Senate, House and White House when a market is decided by states, governors or agencies."
+    why: "The state data-center moratorium count on Nov 28: 'at least 4' at 42c and 'at least 5' at 34c imply only about an 8% chance of exactly four, so the ladder treats a fourth and fifth state as likely to arrive together, which nothing found supports. The monotonicity check in the scout cannot see this; the gaps can. The same case is decided in state capitals, which the chamber-by-chamber card could not show."
+    alternatives: "Flag only strict ladder violations (misses the shape); fit a smooth distribution to the rungs (hides what each contract says)."
+  - id: D-31
+    date: 2026-11-28
+    who: Claude
+    title: Words already on a watched page when watching begins never count as news
+    status: in-force
+    decision: "The runner records, for each watched page, which look_for terms were present the first time it checked them (`baseline`). Only terms that appear later are `hits`; the app lists the old ones under 'Already on the page before watching began'. A baseline term that leaves the page stops counting as old, so its return is news. Pages watched by several cases are fetched once with the union of their terms, and each case keeps its own."
+    why: "The first runner read of the House Armed Services press page (Nov 28) found 'text of the FY27' in an older release, which would have put a false 'now shows' chip on the NDAA case. Checking every new term by hand before it ships does not scale to case files the analyst adds. The new ratepayer case also watches the permitting bill's Rules page, and keying results by URL let the second case overwrite the first one's terms."
+    alternatives: "Check each term by hand on the first read (kept as a habit, not the safeguard); compare against a diff of the page text (noisy: OPM and the Rules home page change daily)."
+  - id: D-30
+    date: 2026-11-28
+    who: Claude
+    title: Markets that ride on another market get a "what the prices imply" card
+    status: in-force
+    decision: "A case file can name a link to another case (case.yaml `links`: this contract, that contract, a label). The build divides this market's mid price by the other's to read the market's implied chance of the extra step, with a range across both spreads (my bid over their ask to my ask over their bid), and warns when this price sits above the other's ask. Chip export law by Dec 31 links to the NDAA by Dec 31; ratepayer law by Dec 31 links to the permitting bill by Dec 31."
+    why: "Writing the chip export and ratepayer case files showed both can pay before Jan 1 mostly through another bill. On Nov 28 the prices implied an 80% chance (72-89%) that binding chip language survives if the NDAA becomes law, against last year's precedent of the chip provision being stripped, and a 93% chance (85-103%) that the permitting bill's data-center section counts for the ratepayer market. Both are claims a person can argue with, which a raw price is not."
+    alternatives: "A joint model of both bills (needs more structure than two prices give); show the two prices side by side and let the reader divide."
+  - id: D-29
+    date: 2026-11-28
+    who: Claude
+    title: A move off a quote nobody had traded at is labeled first trades
+    status: in-force
+    decision: "When the candle before a big move had zero open interest and no volume, the annotator labels the move 'opening' (shown as 'First trades' with the thin-trading marker) instead of matching it to news or flagging it UNEXPLAINED. A timeline event on that day still wins."
+    why: "The ratepayer market showed an untraded 30-40c quote from Sep 11; the first heavy trading on Sep 17 (about 6,700 contracts) set the price near 12c, and the annotator flagged a 'move' that was really the market finding its first price."
+    alternatives: "Start each chart at the first trade (hides the quote people saw); treat the first traded price as the opening price (needs per-market special cases)."
+  - id: D-28
+    date: 2026-11-28
+    who: Claude
+    title: Big moves on fewer than 20 contracts are labeled thin, not unexplained
+    status: in-force
+    decision: "When a daily or hourly move clears the size threshold but fewer than 20 contracts traded in that candle and no timeline event matches, the annotator labels it 'thin' instead of looking for a headline or flagging it UNEXPLAINED. The app shows it with a neutral 'Thin trading' badge and a hollow dashed marker; it stays out of the analyst's unexplained list. A thin move that matches an event is still 'explained'."
+    why: "The 11:38 UTC rebuild on Nov 28 added two 'unexplained' hourly moves on the ratepayer contract: 50c to 23c on 17.5 contracts, then back to 54c on none. That is a quote moving in an empty book, and treating it as a possible leak sends the analyst chasing nothing. The same rule takes the NDAA Dec 15 contract's Oct 21-22 swing (15 contracts in all) off the unexplained list."
+    alternatives: "Raise the move threshold for thin markets (would also hide real moves on real volume); weight moves by volume in the threshold (harder to explain on the page)."
+  - id: D-27
+    date: 2026-11-28
+    who: Claude
+    title: The NDAA case gets a final-text clock from 16 years of Congress.gov actions
+    status: in-force
+    decision: "The probe read every action on each enacted NDAA's final bill, FY2011 to FY2026 (conference report filed, House and Senate votes, presentment, signing, veto), and committee press releases gave the text dates for the years without a conference report. Two new tables on the NDAA case: final text to law for each year, and how many past years would beat Dec 15 and Dec 25 for each possible text date this year. Reference tables can now name their own columns (reference_class[].cols). No model change."
+    why: "D-25 left this out for want of verified text dates. They show a steady clock: both chambers finished 7 to 11 days after text in 14 of 16 years, and text to law took 10 to 33 days without a veto (median 17). That makes the text date the main thing to watch for the Dec 25 contract: half the past paces beat Dec 25 from a Dec 7 text, under a fifth from Dec 9. Law before Dec 15 without a package needs text this week and the fastest pace on record."
+    alternatives: "A fitted hazard model (16 points, and the President's signing lag is not a stable process); waiting for text and reading it then (loses the scenario view that tells the analyst what a given text date means)."
+  - id: D-26
+    date: 2026-11-28
+    who: Claude
+    title: Big moves are matched to news by Eastern day, not by the candle's UTC stamp
+    status: in-force
+    decision: "Kalshi's daily candles end at midnight ET, so the candle stamped 05:00 UTC on Nov 6 covers Nov 5 (ET). The annotator now gives every point and move its Eastern day and matches a daily move to timeline events on that day or the day before; an hourly move to its own Eastern day, plus the day before when it came before 9 AM ET. The app shows daily moves by that day and hourly moves by the hour. The permitting timeline's price notes were re-dated to Eastern days (the Nov 5 crash to 13c, the Nov 6 rebound, the Nov 9 jump to 69c, the Nov 24 jump in the Dec 5 contract)."
+    why: "The old code used the UTC date of the candle's end as 'the move's day', which let a story from the day after explain a move, and it had led the permitting timeline to put the crash on Nov 6 and Nov 9's jump on Nov 10. Rebuilt on the Nov 28 data, six moves gain a match from that day or the evening before (the permitting bill's two unexplained moves on Nov 14 now match the substitute filed that day; the shutdown market's Nov 7 jump matches Kaine's Nov 6 interview) and six lose one that came from later (they become 'direction unclear', 'possible' or unexplained, such as the NDAA Dec 1 contract's Sep 29 drop, a day before the Senate left)."
+    alternatives: "Keep UTC stamps and re-date the timelines to match them (every curator would have to remember the offset); match a window of hours around each event (needs event times, which most sources don't give)."
+  - id: D-25
+    date: 2026-11-28
+    who: Claude
+    title: The NDAA timing ladder gets a curated case file, not a model
+    status: in-force
+    decision: "cases/ndaa-fy27 now has a case file and timeline: rules read (what counts is the day it becomes law; the NDAA inside a bigger package counts; a bill not passed by Jan 3 dies with the 119th Congress), where each chamber stands, the path, 15 dated events, and two tables: when each of the 16 NDAAs since FY2011 became law (from Congress.gov's law records, read through the probe) and this year's Kalshi ladder against those base rates. Case pages now show the vehicle and each chamber's notes, and say whether the bill is on the House floor schedule (cases.yaml floor_terms, matched on title because a final NDAA or stopgap often moves on an unrelated bill number)."
+    why: "The ladder had five unexplained moves, no rules reading and no history. The history is sharp: no lame-duck NDAA became law before Dec 19 (four landed Dec 19 to 23, three Jan 1 to 7), and only three of 16 became law before Dec 15, against about 21c for 'before Dec 15'. The one new route is a package with the Dec 11 stopgap, which Rogers says House Republicans are weighing. A timing model would rest on 16 dates; the case file shows the evidence and leaves the price as fair value."
+    alternatives: "A hazard model of days from final text to law (needs text-release dates we have not verified for most years); leaving it as a watch case."
+  - id: D-24
+    date: 2026-11-28
+    who: Claude
+    title: The Dec 11 shutdown market gets a curated case file, not a model
+    status: in-force
+    decision: "KXGOVTSHUTDOWN-26DEC12 (26c, about 620,000 contracts traded, the deepest book we track) now has cases/shutdown-dec12/case.yaml and timeline.yaml: rules read (YES needs a shutdown in effect at 10:00 AM ET Saturday; a bill signed hours late or a technical lapse is NO; a partial lapse is YES), the path to a stopgap by 11:59 PM Dec 11, the White House's asks and the Iran war-funding fight, 18 dated events, and two past-case tables (11 lame ducks since 2000, one lapse; Kalshi's last six shutdown deadlines). The app shows past-case tables for any case that lists them (spec.reference_class). Its fair value is still the calibrated price: there is no shutdown model."
+    why: "Five big moves were flagged unexplained (three on the Dec 12 contract, two on the 2026 count ladder in August) and the Rule clarity gate failed for want of a reading; two of the three Dec 12 moves are now explained, and the Nov 7 jump and the August pair stay flagged. A lapse model would rest on 11 lame ducks and six Kalshi deadlines, too few to fit; the edge here is reading the politics, which the case file now lays out. Kalshi's own record says two-week-out prices carry little: January 2026 sat at 36% a week out and lapsed; December 2024 hit 58% the day before and didn't."
+    alternatives: "A reference-class lapse model (too few cases to test out of sample); leaving it as a watch case (no rules reading, unexplained moves)."
+  - id: D-23
+    date: 2026-11-28
+    who: Claude
+    title: The history table stops where its horizons stop
+    status: in-force
+    decision: "The history table calibrates a price only when the contract is within 45 days of its scheduled close (blend.history_max_days, model version 1.4). Further out, the calibrated price is the market price, the history band is not shown, and the scout raises no history flag. 16 contracts changed, all due 65 to 399 days out, and each now uses its own price (before, the table had moved the ACA Jan 2028 contract from its 33% price to 36%, and the 4-shutdowns-by-2027 contract from 11.5% to 9%). For the permitting bill's March 1 contract the fair value moves from 78.2% to 78.5%; the near contracts don't change."
+    why: "The tables are measured 1, 3, 7, 14 and 30 days before the scheduled close. An audit found the 30-day table applied to contracts 93 to 399 days out, an extrapolation no test supports. 45 days is 1.5 times the longest measured horizon: close enough that the 30-day table is the nearest evidence, far enough to stop before months-out contracts."
+    alternatives: "Measure 60, 90 and 180-day tables (few markets trade that long before close with enough volume; worth doing once the pull is refreshed); keep using the nearest table (no evidence it holds months out)."
+  - id: D-22
+    date: 2026-11-28
+    who: Claude
+    title: Follow Bluesky accounts by their permanent ID
+    status: in-force
+    decision: "Every followed Bluesky account is pinned by its DID in feeds.yaml and read by that DID; the handle is only a label. Before an account goes in, the probe (foresight/probe) shows its profile, follower count, Bluesky verification and latest post. 34 accounts: 18 outlets, 7 Capitol Hill reporters (John Bresnahan, Paul Kane, Manu Raju, Sahil Kapur, Jamie Dupree, Jennifer Shutt, Leigh Ann Caldwell), 3 energy reporters (Jael Holzman, Zack Colman, Ethan Howland) and 6 analysts. Unpinned handles now count only when the account's DID document claims them back."
+    why: "Handles change hands. jbouie.bsky.social, the handle followed for Jamelle Bouie, now belongs to a suspended impostor (he moved to jamellebouie.net), and notus.org pointed one way at an account calling itself The Washington Sun, whose posts the app showed as NOTUS's. A display-name check passes anyone who copies a name; a DID cannot be taken over."
+    alternatives: "Handle plus display-name checks (fails when a handle changes hands); Bluesky's blue check only (most reporters don't have one)."
+  - id: D-19
+    date: 2026-11-28
+    who: Claude
+    title: Seat lean is shown, not modeled
+    status: in-force
+    decision: "Each House member carries the Cook PVI of their seat (Wikipedia table, parsed on the runner). The app shows it in the member drawer and the whip table, adds a crossover-seat filter, and lists members whose district now leans to the other party with their own SPEED Act vote and lame-duck status. It is not a term in the vote model."
+    why: "The table follows the district lines as now drawn, and several states redrew in 2025-26, so a cross-tab of 2025 votes by today's lean would mix two maps (Al Green's TX-09 shows R+9). The SPEED Act vote already sits in every member's odds. A separate term would double count until it is fitted on members without an analog vote."
+    alternatives: "A fitted PVI term (deferred until the table shows crossovers that the analog vote misses)."
+  - id: D-21
+    date: 2026-11-28
+    who: Claude
+    title: The history table replaces the literature prior
+    status: in-force
+    decision: "From Nov 28 (coverage 90.9%), the calibrated market price is the history-lab table (each band shrunk toward the price by n/(n+100), made monotone). When the table is too thin, the price is used as is: the literature's extremizing prior is retired (blend.extremize_prior empty; model version 1.3)."
+    why: "T-02: out of sample the table beat both the raw price and the prior at 1, 3, 7, 14 and 30 days, and the prior (push away from 50%) did worse than the raw price at every horizon. On Kalshi policy markets the mid range runs slightly rich, not underconfident: 50-70c resolved 54.8% against 59.7% (55.1% on the full pull). For the permitting bill's Dec 5 contract at 57c this moves the calibrated price from 58% to 55% and the fair value from 53% to 51%."
+    alternatives: "Keep the literature prior until resolved cases score it (slower, and it loses on all 14,446 markets); raw price only (loses to the table out of sample)."
+  - id: D-20
+    date: 2026-11-28
+    who: Claude
+    title: Count days from the scheduled close
+    status: in-force
+    decision: "The history lab measures every horizon (30, 14, 7, 3 and 1 days out) from the date the market was scheduled to close, and counts a market only while it was still open then. The scheduled date is the deadline the question names ('before Jul 1, 2026'), else the expected expiration minus the series' usual gap, else the actual close."
+    why: "Kalshi closes a market early once its answer is known and moves its close time to that moment. Measured from that early close, a surprise YES is sampled a week before the surprise while NO markets are sampled a week before their deadline, so the table looked ahead. With 5,367 markets: from the actual close, 32.2% came true at an average price of 28.9% a week out, and YES beat its price in 13 of 14 bands; from the scheduled close, 24.0% came true at 24.0%, 7 of 14 bands above. The 'YES is underpriced' pattern was mostly the look-ahead. The fair value uses days to the scheduled close for live markets, so the table must too."
+    alternatives: "Actual close (looks ahead); sampling every open day (no look-ahead but mixes horizons); days since open (no link to the deadline a trader watches)."
+  - id: D-18
+    date: 2026-11-28
+    who: Claude
+    title: The history table waits for 90% coverage
+    status: in-force
+    decision: "Calibrated fair values switch from the literature prior to the history lab only when the pull covers at least 3,000 markets and 90% of eligible markets (blend.history_min_coverage)."
+    why: "The pull runs most-traded first, and in a many-outcome event the eventual winner draws most of the trading, so volume order over-samples winners. In the first 1,522 markets, YES came in more often than its price a week out in all 14 price bands (34% of markets resolved YES). A volume-ordered sample is not a random one. (Most of that YES excess turned out to be look-ahead in how days were counted; see D-20. The gate stays, because the sample is still not random.)"
+    alternatives: "Count-only gate at 3,000 markets (the earlier rule); a random-order pull with stratum weights (not needed, because the full pull finishes in about five hours)."
+  - id: D-17
+    date: 2026-11-28
+    who: Claude
+    title: Score ourselves against the market, every day
+    status: in-force
+    decision: "Each build appends one snapshot per tracked market per day (market price, model, fair value, grade) to ledger/calls.jsonl on the data branch. When a market settles, all three get a Brier score. The board shows the running result."
+    why: "The only honest test of an edge is whether fair value beats the price it trades against, across many settled markets. Without a running score the desk can fool itself."
+  - id: D-16
+    date: 2026-11-28
+    who: Claude
+    title: One word table for pundit calls
+    status: in-force
+    decision: "Verbal calls map to will 0.9, likely 0.7, lean 0.6, toss-up 0.5, unlikely 0.3, won't 0.1 (pundits/README.md). The second batch, collected with a finer table, was re-mapped before merging."
+    why: "Pooled Brier scores are only comparable on one table, and a coarse table keeps the mapper's choices from deciding who looks skilled."
+    alternatives: "The finer table (0.95 / 0.75 / 0.25): rejected because most seed rows were mapped coarsely and could not be re-read word by word."
+  - id: D-15
+    date: 2026-11-28
+    who: Claude
+    title: Match venues by question and outcome separately
+    status: in-force
+    decision: "The consensus page pairs a Kalshi market with a Polymarket or PredictIt market only when the question stems match and the outcomes (person, bill, number) match, and when numbers, years, negation, stage (passes vs law, nominated vs confirmed), chamber, race vs deadline and named people all agree. Overrides live in config/consensus_pairs.yaml."
+    why: "Plain title similarity paired 'Who will Trump pardon? (Donald Trump)' with 'Who wins 2028? Donald Trump'. A wrong twin shows a fake gap, which is worse than no twin."
+    alternatives: "Hand-curated pairs only (does not scale past a few dozen); embeddings (not available offline on the runner, harder to audit)."
+  - id: D-14
+    date: 2026-11-28
+    who: Claude
+    title: Analog votes weigh differently by party
+    status: in-force
+    decision: "A vote cast with the whole party says little; a vote against the party line says a lot. SPEED Act: Republican yes +0.3, Democratic yes +1.4, Republican no -0.8, Democratic no -0.3. Added the 2023 Lower Energy Costs Act. Model version 1.2."
+    why: "Once the runner returned real analog votes, one flat weight would have pushed every Democrat who opposed the House GOP's SPEED Act toward no on a bipartisan Senate bill."
+    alternatives: "Flat weights (rejected for the reason above); dropping analogs (loses the 11 Democrats who crossed over)."
+  - id: D-13
+    date: 2026-11-28
+    who: Claude
+    title: Floor schedule listing is an official signal
+    status: in-force
+    decision: "When docs.house.gov lists the vehicle for a week, that week's chance of a vote gets a likelihood ratio of 3 (reported in the press 1.5, nothing 1)."
+    why: Leadership schedules a vote when its count looks safe; a listing is evidence about the count, not a certainty.
+  - id: D-12
+    date: 2026-11-28
+    who: Claude
+    title: Weekly chance of a vote is set relative to a generic rule
+    status: in-force
+    decision: "logit(0.85) + logit(case) - logit(generic rule in the model). 0.85 is the share of planned rules that reach the floor in their planned week (judgment)."
+    why: "The raw whip-count step says leadership finds a safe count for a generic rule only about 27% of weeks, yet leadership brings planned rules almost every week and whips the stragglers."
+    alternatives: "Raw whip-count output (far too pessimistic); a flat weekly attempt rate (ignores how hard this vote is)."
+  - id: D-11
+    date: 2026-11-28
+    who: Claude
+    title: Rule bases from a back-test, not judgment
+    status: in-force
+    decision: "Rule base log-odds R 4.8, D -7.5 with a whip-count error of 2.5 votes, chosen by grid search against this Congress's 58 leadership rules."
+    why: "The earlier judgment values (R 4.5, D -4.6) predicted 2.6 Democratic yes votes per rule against 0.16 in reality."
+    note: The build re-runs the back-test every pass and shows it on the case's Ledger tab.
+  - id: D-10
+    date: 2026-11-28
+    who: Claude
+    title: Pundits earn weight only with 50 resolved calls
+    status: in-force
+    decision: Every pundit's Brier score is shrunk toward the average and their weight in the fair value is zero until 50 resolved calls.
+    why: Small samples lie; forecasting research needed 25 to 50 calls to separate skill from luck.
+  - id: D-09
+    date: 2026-11-28
+    who: Claude
+    title: Five gates before a gap counts
+    status: in-force
+    decision: "Liquidity (200 contracts each side, spread 6c or less), rules read, data 6 hours old or less, model within 12 points of the market or explained, 45 days or less to resolution."
+    why: Most apparent edges in thin markets are spread, stale data or a misread rule.
+  - id: D-08
+    date: 2026-11-28
+    who: Claude
+    title: Fair value is mostly the market
+    status: in-force
+    decision: 60% calibrated market and 40% model on the log-odds scale, plus a capped judgment ledger.
+    why: Markets beat models on average in the literature; the model earns more weight only through a scored record.
+    alternatives: "Model only (overconfident, untested); market only (no reason to bet)."
+  - id: D-07
+    date: 2026-11-28
+    who: Claude
+    title: The app is a private artifact fed from the data branch
+    status: in-force
+    decision: "One HTML page plus JSON data files republished as an artifact; no public website."
+    why: "Private by default and nothing to host. GitHub Pages would make the repo's data public and needs Shourya's go-ahead."
+  - id: D-06
+    date: 2026-11-28
+    who: Claude
+    title: Collect on GitHub, store data on an orphan branch
+    status: in-force
+    decision: "A GitHub Actions runner collects every source and force-pushes one data commit to foresight-data."
+    why: "Cloud threads can reach Kalshi and GitHub but not Polymarket, news sites or Voteview. One force-pushed commit keeps the repo small."
+  - id: D-05
+    date: 2026-11-28
+    who: Shourya
+    title: Odds and reasoning only, never buy or sell calls
+    status: in-force
+    decision: "The engine reports probabilities, gaps after fees, gates and scores. It never recommends a trade or a size."
+    why: Personalized investment advice is out of bounds; Shourya makes every call.
+  - id: D-04
+    date: 2026-11-28
+    who: Claude
+    title: Read-only by construction
+    status: in-force
+    decision: "No exchange keys or wallet keys anywhere. A CI check fails the build if a trading credential appears in the repo."
+    why: A research engine cannot place a trade by mistake if it cannot place a trade at all.
+  - id: D-03
+    date: 2026-11-28
+    who: Claude
+    title: Model the House only for the permitting bill
+    status: in-force
+    decision: "The Senate passed the bill 62-33, so the remaining path is the House rule, House passage of the Senate amendment, and the President."
+    why: Every remaining risk is in the House; a Senate model is not needed for this case.
+  - id: D-02
+    date: 2026-11-28
+    who: Shourya
+    title: Start with the permitting bill
+    status: in-force
+    decision: "The first full case is the Bipartisan American Affordability and Jobs Act on Kalshi (KXPERMITBILL); seven more markets are tracked at watch depth."
+    why: Shourya's political knowledge is the edge, and this vote is the nearest high-volume policy market.
+  - id: D-01
+    date: 2026-11-28
+    who: Shourya
+    title: Build a full foresight engine, not a one-off bet
+    status: in-force
+    decision: "Protocol, data, member-level model, simulator, history lab, whales, pundits, scout, analyst and a professional app, on GitHub."
+    why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
+
+incidents:
+  - id: X-12
+    date: 2026-11-28
+    title: Followed Bluesky accounts were wrong, gone or not who they said
+    cost: "The app showed three posts labeled @notus.org (two on the permitting case, one on the Dec 12 funding case) that came from an account calling itself The Washington Sun. Seven of 30 followed accounts never verified, so no signal came from them: four outlet handles that do not exist (punchbowl.news, latitudemedia.com, utilitydive.com, thedispatch.com), E&E News (its handle does not resolve; its outlet account has two posts), Jesse Jenkins' old handle (now a signpost) and Jamelle Bouie's old handle (now a suspended impostor)."
+    cause: "Handles were guessed from outlet domains and old profiles instead of looked up, and a domain handle was trusted on a one-way pointer without the account's DID document confirming it."
+    done: "Looked up every account on the runner with its DID, followers and latest post; replaced four (Punchbowl, Latitude Media, Jenkins, Bouie), dropped six dead or silent accounts and NOTUS, added ten Hill and energy reporters, pinned all 34 by DID (D-22), and made unpinned handles need two-way confirmation."
+    checked: "Tests cover a moved handle, the data-server fallback with DID links and a one-way handle; the next collector pass lists every account's status in social/bluesky_accounts.json."
+  - id: X-11
+    date: 2026-11-28
+    title: The history table looked ahead, and the scout believed it
+    cost: "The History lab showed YES beating its price in 13 of 14 bands, and the scout turned that into 80 'mispriced' flags. Fair values were safe: the 90% coverage gate (D-18) kept the table out of them."
+    cause: "Horizons were counted back from each market's actual close. Kalshi closes a market early once the answer is known, so a surprise YES was sampled a week before the surprise. Separately, the scout used one 14-day table for every market and a costs-only threshold, so one band two standard errors off flagged dozens of markets."
+    done: "Horizons count from the scheduled close and only open markets count (D-20). Scout flags use the nearest horizon, need about 2.8 standard errors and cap six markets per band. Regression tests for both."
+    checked: "Corrected table at 7,221 markets: 22.7% came true at an average price of 23.4% a week out; the scout finds no band off by more than chance."
+  - id: X-10
+    date: 2026-11-28
+    title: The Kalshi price-history pull was crawling
+    cost: "About 33 markets a minute: the full 14,447-market pull would have taken seven hours."
+    cause: "The pull paused after every request whenever Kalshi's rate-limit headroom read under 120, which on this tier is always."
+    done: "A threaded puller waits only when the bucket is nearly empty and keeps the most-traded-first order, so partial results cover the markets that matter."
+    checked: "Pull finished Nov 28 at 09:50 UTC: 14,446 of 14,447 eligible markets, from this session and a GitHub runner working from opposite ends of the list."
+  - id: X-09
+    date: 2026-11-28
+    title: Polymarket stopped serving trades to the collector
+    cost: "No Polymarket trade tape, so no Polymarket money surges, for two runner passes."
+    cause: "The v2 trades endpoint answers 400 to both parameter spellings we know."
+    done: "The collector now tries smaller pages and the other spelling, stops after one failed round, and the fetcher keeps the start of every 4xx body so the next pass names the problem."
+    checked: Pending the next runner pass.
+  - id: X-08
+    date: 2026-11-28
+    title: The member model failed once real analog votes arrived
+    cost: One runner pass without a member-level model for the permitting bill (caught locally before publishing).
+    cause: "PyYAML reads bare yes and no keys as booleans, so the config's {yes: 1.4, no: -1.4} had no 'yes' key. Latent until analog votes existed."
+    done: Keys quoted in config and the code accepts both spellings. Analog weights became per party in the same change.
+    checked: Rebuilt from the fresh data branch; build reports no errors.
+  - id: X-07
+    date: 2026-11-28
+    title: The floor schedule listing was missed
+    cost: "The week of Nov 30 stayed at 'reported' instead of 'official', understating the chance of a vote that week by about 10 points."
+    cause: "The schedule lists the vehicle as 'Senate amendment to H.R. 2347'; the matcher compared the whole string."
+    done: Bill numbers are now matched wherever they appear in the entry.
+    checked: "Week of Nov 30 now reads official; the model before Dec 5 moved from 40% to 45%."
+  - id: X-06
+    date: 2026-11-28
+    title: Whale 'policy' positions included the Oscars
+    cost: Noise on the whales page.
+    cause: "The policy word filter had no word boundary at the end, so 'act' matched 'Best Actor' and 'house' matched 'White House'."
+    done: Word-boundary categories (legislation, nominations, executive, courts, Fed, geopolitics) with an exclusion list.
+    checked: Spot-checked 13 titles; the consensus table now shows only policy markets.
+  - id: X-05
+    date: 2026-11-28
+    title: Polymarket's v1 data API was retired
+    cost: The first passes collected no wallets and no leaderboard.
+    cause: Polymarket moved its data API to v2 paths during 2026.
+    done: Collector moved to v2 (probe run first); trades use the market parameter.
+    checked: "60 leaderboard traders and 38 wallets collected on the Nov 28 07:15 UTC pass."
+  - id: X-04
+    date: 2026-11-28
+    title: Moderates labeled as hardliners
+    cost: "Fitzpatrick, Lawler, Bacon and Kiley shared hardliner shocks in the simulator."
+    cause: Bloc rules leaned on rule-vote rebellion, which moderates also show.
+    done: Bloc assignment checks caucus and ideology before rebellion.
+    checked: All four now in the Republican moderate bloc.
+  - id: X-03
+    date: 2026-11-28
+    title: NDAA headline read a finished market
+    cost: The board showed a settled contract as the NDAA's lead price.
+    cause: The primary market was picked before checking whether it was still open.
+    done: The headline falls back to the nearest live contract.
+    checked: NDAA card now reads the Dec 15 contract.
+  - id: X-02
+    date: 2026-11-28
+    title: GDELT and Bluesky refuse the runner
+    cost: Web collection took about 20 minutes of back-off per pass.
+    cause: "GDELT throttles shared GitHub IPs (429); Bluesky's public.api.bsky.app refuses logged-out search (403)."
+    done: "Both stop after their first refusals in a run. Later the same night: api.bsky.app still serves search (about 100 posts a case), so it is now tried first and the ten 403s a run are gone."
+    checked: "Next pass should take minutes less; run-web.json failures should drop from 15 to about 5 (GDELT and the empty Thanksgiving floor week)."
+  - id: X-01
+    date: 2026-11-28
+    title: Research budgets ran out during the pundit seed
+    cost: Only 31 scored pundit calls; 20 roster members with none.
+    cause: Web fetch and search limits are shared across a session.
+    done: A second research pass is growing the scorecard; calls are saved row by row so partial work survives.
+
+rules:
+  - Write the bar before looking at the result.
+  - Test on data the parameter was not tuned on whenever there is any.
+  - Report the miss as plainly as the hit.
+  - A change that moves a live number gets a decision line and a config version bump.
+  - Nothing gains weight in the fair value without a scored record.
+
+experiments:
+  - id: T-07
+    date: 2026-11-28
+    name: Does each market type need its own calibration?
+    window: "14,446 settled Kalshi policy markets (the full pull), 1 to 30 days before the scheduled close"
+    bar: "Fixed before running: adopt a type's own table (the all-markets table plus the type's excess in its price band, shrunk by n/(n+100)) only if it beats the all-markets table out of sample at 4 or more of 5 horizons and on Brier pooled over horizons."
+    result: "Prompted by legislation markets at 40-80c a week out resolving 43% against 58% priced (44 markets), which would have pulled the permitting bill's fair values down. Pooled over 1, 3, 7 and 14 days the gap shrinks to 57.9% against 60.0% (178 market-days, 66 events; 95% interval from resampling events: -11.9 to +8.9 points). Event split: legislation wins 3 of 5 (not adopted); nomination and shutdown win 4 of 5 by tiny pooled margins. Forward split (train on markets due before 2026, test on 2026's 8,531): legislation 3, nomination 1, shutdown 3, geopolitics 4. No type passes both splits, so each pass is noise. Forward check of D-21 itself: the table beats the raw price a day out in both splits (z about -2) and is indistinguishable from it at 3 to 30 days; the literature prior is clearly worse a day or three out (z +2.6 and +3.4) and not clearly better anywhere, though it edges ahead at 7 to 30 days on 2026 markets."
+    verdict: failed
+    files: history/t07_test.py
+  - id: T-06
+    date: 2026-11-28
+    name: App checks on desktop and phone
+    window: All pages and case tabs, 1280px and 390px wide
+    bar: No script errors, no blank values (null, NaN), no sideways scroll.
+    result: Passes after fixes; the only miss is the history file, which is not built yet.
+    verdict: passed
+    files: site/index.html
+  - id: T-05
+    date: 2026-11-28
+    name: Pundit scorecard seed
+    window: May 2023 to Nov 2026, 31 calls
+    bar: None set; exploratory.
+    result: "Mean Brier 0.216; policy calls 0.252 against election calls 0.201; calls made at 90% or more came true 73% of the time."
+    verdict: exploratory
+    led_to: D-10
+    files: pundits/predictions.csv
+  - id: T-04
+    date: 2026-11-28
+    name: Generic rule reach test
+    window: 58 leadership rules this Congress
+    bar: The model's chance a generic planned rule reaches the floor should be near the real rate (about 0.85).
+    result: The raw whip-count step gave about 0.27.
+    verdict: failed
+    led_to: D-12
+  - id: T-03
+    date: 2026-11-28
+    name: Rule model back-test
+    window: 58 leadership rules, Jan 2025 to Nov 19, 2026
+    bar: "Within 1 vote of actual mean Republican no (1.59) and Democratic yes (0.16), and fail rate within 5 points of 8.6%."
+    result: "Generic rule after re-basing: 1.2 Republican no, 0.24 Democratic yes, 10.6% failing when brought."
+    verdict: passed
+    led_to: D-11
+    files: analysis/build.py calibration_check
+  - id: T-02
+    date: 2026-11-28
+    name: Kalshi policy market calibration
+    window: Every settled Kalshi policy market since 2021
+    bar: "Measure, then decide: if prices at 50-70c with under 2 weeks left resolve within 5 points of price, the calibration step stays off. Decided on the stronger test: which calibration predicts best out of sample."
+    result: "13,130 of 14,447 markets (90.9%), days from the scheduled close (D-20). At 50-70c with 1 to 14 days left, 54.8% came true against 59.7% priced (1,083 market-days), right at the 5-point line. Out of sample (two halves split by event, each scored on a table built from the other), Brier at 1/3/7/14/30 days: history table 0.0626/0.0798/0.0674/0.0722/0.0818, raw price 0.0627/0.0799/0.0676/0.0725/0.0818, literature prior 0.0632/0.0807/0.0677/0.0726/0.0820. The table wins at every horizon, also inside 50-70c; the literature prior loses to the raw price at every horizon. Re-run on the full pull (14,446 of 14,447 markets, Nov 28 09:50 UTC): at 50-70c, 55.1% came true against 59.7% priced (1,215 market-days at 1, 3, 7 and 14 days). Brier at 1/3/7/14/30 days: table 0.06220/0.07938/0.06812/0.07373/0.08332, raw price 0.06234/0.07957/0.06832/0.07410/0.08329, prior 0.06275/0.08023/0.06845/0.07427/0.08352. The table wins from 1 to 14 days and ties the raw price at 30 days; the prior still loses everywhere. Verdict unchanged."
+    verdict: passed
+    led_to: D-21
+    files: analysis/history.py
+
+questions:
+  - id: Q-01
+    asked: 2026-11-28
+    owner: Shourya
+    status: open
+    question: Merge the foresight branch into main so the collector runs every two hours on its own?
+    why_it_matters: "GitHub only runs scheduled workflows from the default branch. Until then data refreshes when code is pushed or the analyst runs."
+    pointer: The pull request on prediction-desk
+  - id: Q-02
+    asked: 2026-11-28
+    owner: Shourya
+    status: open
+    question: Which market gets the full member-level model next, the Dec 11 funding deadline or the NDAA?
+    why_it_matters: Both are House votes; each takes a case file and member stances.
+  - id: Q-03
+    asked: 2026-11-28
+    owner: Shourya
+    status: open
+    question: Where should alerts go when a trigger fires (Rules Committee posting, an 8c move, a surge without news)?
+    why_it_matters: The analyst can only reach you in this project unless you name a channel.
+  - id: Q-04
+    asked: 2026-11-28
+    owner: Shourya
+    status: open
+    question: Pay for X API access, or settle for Bluesky, Reddit and news?
+    why_it_matters: Many Hill reporters post first on X.
+  - id: Q-05
+    asked: 2026-11-28
+    owner: Claude
+    status: open
+    question: Does the Rules Committee report a rule for H.R. 2347 at its Nov 30 meeting, and with what amendments?
+    why_it_matters: A reported rule is the last procedural step before the floor vote.
+    pointer: rules.house.gov, case timeline
+  - id: Q-06
+    asked: 2026-11-28
+    owner: Claude
+    status: open
+    question: How many House Democrats vote yes on final passage? The model expects about 44.
+    why_it_matters: "Passage margin depends on Democratic help if 20 or more Republicans defect."
+  - id: Q-07
+    asked: 2026-11-28
+    owner: Claude
+    status: open
+    question: Are Kalshi policy markets at 50-60c with under a week left calibrated, or do they lean toward yes?
+    why_it_matters: Sets whether the calibrated market step shifts the permitting bill's price.
+    pointer: History lab
+
+glossary:
+  - {plain: Rule vote, internal: rule, means: "The House vote that sets the terms of debate for a bill. It is party-line, so it fails when majority rebels plus absences outrun the minority's absences."}
+  - {plain: Suspension, internal: suspension, means: "A fast track that skips the rule but needs two-thirds of those voting."}
+  - {plain: Whip count, internal: whip_count, means: "Leadership's private tally of yes votes. Leaders schedule a vote when the count looks safe."}
+  - {plain: Vehicle, internal: vehicle, means: "The bill number that carries the text. The permitting bill rides H.R. 2347 as a Senate amendment."}
+  - {plain: Analog vote, internal: analog, means: "A past roll call on a similar bill used as evidence of how a member will vote."}
+  - {plain: Ideology score, internal: DW-NOMINATE dim1, means: "Voteview's left-right score from every roll call, -1 to 1."}
+  - {plain: Lame duck, internal: lame_duck, means: "A member leaving in January: lost, retired or running for another office."}
+  - {plain: Fair value, internal: fair, means: "The blended probability: mostly the calibrated market, partly the model, plus the ledger."}
+  - {plain: Gap after fees, internal: yes_edge / no_edge, means: "Fair value minus the price you would pay, minus Kalshi's fee, per contract."}
+  - {plain: Gates, internal: gates, means: "Five checks that must all pass before a gap is treated as real."}
+  - {plain: Grade, internal: grade, means: "A, B or C confidence in the model inputs and how well the model agrees with the market."}
+  - {plain: Opportunity score, internal: opportunity, means: "0 to 100 ranking aid: gap, grade, liquidity, time and catalyst."}
+  - {plain: Ledger, internal: ledger.yaml, means: "One line per judgment the numbers miss, with a log-odds shift, evidence and an expiry date."}
+  - {plain: Calibrated market, internal: calibrated price, means: "The market price corrected for how markets at that price have actually resolved."}
+  - {plain: Favorite-longshot bias, internal: FLB, means: "Long shots tend to be overpriced and favorites underpriced."}
+  - {plain: Brier score, internal: brier, means: "Average squared gap between a forecast and what happened. 0 is perfect; always saying 50% scores 0.25."}
+  - {plain: Maker and taker, internal: maker / taker, means: "A maker rests an order on the book; a taker crosses the spread and pays the higher fee."}
+  - {plain: Date ladder, internal: ladder, means: "The same question with several deadlines. A later deadline can never be worth less than an earlier one."}
+  - {plain: Surge, internal: surge, means: "Trading far above the market's normal pace in a short window."}
+  - {plain: Unexplained move, internal: UNEXPLAINED, means: "A big price move with no matching event or headline: noise, or someone knew first."}

@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 local_state/
 
+foresight/data/*
+!foresight/data/README.md

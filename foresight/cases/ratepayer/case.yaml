@@ -1,0 +1,108 @@
+# Case file: when a data-center power-cost standard becomes law. Hand-curated
+# facts live here; collected data lives on the foresight-data branch; the
+# build joins them. Researched Nov 28, 2026. The permitting bill's text was
+# read from GovInfo through the runner probe (foresight/probe/probe.py,
+# baaja_text); Kalshi's rules were read from the market.
+id: ratepayer
+title: Ratepayer protection law
+vehicle: "The permitting bill (BAAJA). Its Senate-passed text adds a data-center cost floor to the Federal Power Act (new section 229). The House passed the Ratepayer Protection Act itself (H.R. 9340) 417-3 on Sep 16; the Senate has not taken it up"
+question: >
+  When will a federal standard make large data centers pay the full cost of
+  the grid upgrades they need? Kalshi asks before Jan 1, 2027 and before Jul
+  1, 2027.
+rules_reviewed: true
+rules_note: >
+  Each contract is YES if a law establishing data-center power-cost standards
+  becomes law after the market opened (Sep 11, 2026) and before that date,
+  Eastern time. The provision may ride in any bill. It must set a standard
+  for data-center customers with peak demand of at least 100 megawatts at one
+  site: the customer pays the full incremental cost of generation,
+  transmission or distribution upgrades, including after it ends its
+  contract, and posts financial assurances or contributions before upgrades.
+  The Ratepayer Protection Act's PURPA mechanism (state regulators and
+  utilities must consider the standard) qualifies without any state adopting
+  it, and so does a substantively equivalent mandatory federal standard.
+  Committee action or one chamber's passage does not count. So:
+  (1) the permitting bill's section 229 is a mandatory federal standard that
+  covers every data center (so every 100-megawatt site), bars other customers
+  from paying a data center's incremental cost, keeps recovery going after
+  the data center exits a contract and requires financial assurances before
+  upgrades. Our reading is that it is "substantively equivalent", so the
+  permitting bill becoming law with section 229 intact should resolve this
+  YES; Kalshi decides, and its lack of a 100-megawatt line and its route
+  through the Federal Power Act rather than PURPA are the risks;
+  (2) the Jan 1 contract closes at 11:59 PM ET on Dec 31, the same day the
+  permitting bill's "becomes law before Jan 1" contract asks for.
+primary_market: KXRATEPAYERLAW-26SEP-YES
+
+senate:
+  control: "Republicans 53-47 until Jan 3; Democrats take control in the 120th Congress"
+  passed: "2026-11-19"
+  tally: "62-33 (the permitting bill, with section 229)"
+  notes: >
+    The Senate passed the permitting bill, the Senate amendment to H.R. 2347,
+    on Nov 19. Its section 2107 tells FERC to charge data centers the embedded
+    and incremental cost of transmission, and its new Federal Power Act section
+    229 sets the retail floor described above (Senate-passed text, GovInfo).
+    The Senate has not acted on the House's Ratepayer Protection Act.
+house:
+  control: "Republican majority in a lame duck; Democrats take control Jan 3"
+  notes: >
+    The House passed the Ratepayer Protection Act (H.R. 9340) 417-3 under
+    suspension on Sep 16 (House Clerk roll 312). It now has to concur in the
+    Senate's permitting bill: Rules meets Nov 30, with a rule vote reported for
+    Dec 1 and a final vote Dec 2-3 (see the permitting bill case). House
+    Democratic holdouts want changes that include data centers (Washington
+    Examiner, Nov 28); any House change sends the bill back to the Senate.
+white_house:
+  asks: >
+    Trump endorsed the permitting bill on Nov 8 and the White House "strongly
+    supports" it (Statement of Administration Policy, Nov 9), while saying he
+    will not approve wind turbines (see the permitting bill case).
+
+path_title: "What has to happen for the data-center cost floor to become law"
+path:
+  - {stage: "The House passes the Ratepayer Protection Act", status: done, date: "2026-09-16", note: "417-3 under suspension; the Senate never took it up"}
+  - {stage: "The Senate passes the permitting bill with an equivalent floor", status: done, date: "2026-11-19", note: "62-33; new Federal Power Act section 229"}
+  - {stage: "The House concurs without changing section 229", status: next, note: "Rules meets Nov 30 at 4 PM; final vote reported for Dec 2-3. The permitting bill case has the member-by-member odds"}
+  - {stage: "The President signs it by Dec 31", status: pending, note: "Trump endorsed the bill; a House change would add a Senate round trip first"}
+alternate_paths:
+  - "The House changes the permitting bill (the holdouts' list includes data centers): it returns to the Senate, and section 229 could change or stay."
+  - "The Senate passes the Ratepayer Protection Act itself. It has not moved there since September."
+  - "Kalshi reads section 229 as not equivalent: then only the Ratepayer Protection Act or another bill would count, and the Jan 1 contract would be worth much less than the permitting bill's."
+
+key_dates:
+  - {date: "2026-11-30", what: "House Rules Committee meets on the permitting bill, 4 PM"}
+  - {date: "2026-12-01", what: "Rule vote (reported)"}
+  - {date: "2026-12-02", what: "Possible final House vote, Dec 2-3 (reported)"}
+  - {date: "2026-12-31", what: "Kalshi's 'before Jan 1' contract closes at 11:59 PM ET"}
+  - {date: "2027-01-03", what: "119th Congress ends; unpassed bills die"}
+
+reference_class:
+  - title: "How the ratepayer price caught up with the permitting bill"
+    cols: ["Day (ET)", "Permitting law / ratepayer law by Dec 31", "Ratepayer as a share"]
+    note: "Daily Kalshi prices (mid of bid and ask, or last trade). If the permitting bill carries the standard, the ratepayer contract can be worth little more than the permitting contract."
+    rows:
+      - {when: "Nov 9", setup: "69c / 35c", outcome: "51%"}
+      - {when: "Nov 14", setup: "66c / 46c", outcome: "69%"}
+      - {when: "Nov 19", setup: "71c / 54c", outcome: "76%"}
+      - {when: "Nov 22", setup: "76c / 66c", outcome: "87%"}
+      - {when: "Nov 24", setup: "77c / 73c", outcome: "95%"}
+      - {when: "Nov 27", setup: "75c / 70c", outcome: "93%"}
+    takeaway: "Through November the ratepayer market moved from pricing the House bill alone toward pricing the permitting bill. At 93% of the permitting price it now treats section 229 as almost certain to count; the rest is the chance Kalshi reads it differently or the House rewrites it."
+
+# The ratepayer contract can pay by Dec 31 mostly through the permitting bill.
+links:
+  - {case: baaja, mine: "Before Jan 1, 2027", theirs: "Before Jan 1, 2027", label: "The data-center floor counts, given the permitting bill becomes law by Dec 31", note: "The price of a ratepayer law by Dec 31 divided by the price of the permitting bill becoming law by Dec 31. The Senate-passed bill carries the standard, so the gap is mostly the chance Kalshi reads section 229 as not equivalent or the House changes it; the House's own Ratepayer Protection Act passing the Senate would add a little."}
+
+watch_urls:
+  - {name: "Rules Committee page for H.R. 2347 (the permitting bill carries section 229)", url: "https://rules.house.gov/bill/119/hr-2347", look_for: ["H. Res.", "concur in the Senate amendment", "with an amendment"]}
+
+sources:
+  - {name: "Kalshi: ratepayer protection law (rules read Nov 28, 2026)", url: "https://kalshi.com/markets/kxratepayerlaw"}
+  - {name: "GovInfo: Senate amendment to H.R. 2347 as engrossed (sections 2107 and 229; read Nov 28)", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr2347eas/xml/BILLS-119hr2347eas.xml"}
+  - {name: "House Clerk: roll call 312, Ratepayer Protection Act (H.R. 9340), Sep 16, 2026", url: "https://clerk.house.gov/Votes/2026312"}
+  - {name: "U.S. Senate: roll call vote 270, passage of H.R. 2347 as amended (Nov 19)", url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00270.htm"}
+  - {name: "Heatmap: What the permitting bill says about data centers (Nov 25)", url: "https://heatmap.news/politics/baaja-data-centers"}
+  - {name: "Washington Examiner: What House Democratic holdouts want to change in the permitting bill (Nov 28)", url: "https://www.washingtonexaminer.com/policy/energy-and-environment/4815147/what-house-democrats-want-bipartisan-permitting-reform-bill/"}
+  - {name: "White House / OMB: Statement of Administration Policy on S. 5653 (Nov 9)", url: "https://www.whitehouse.gov/wp-content/uploads/2026/11/SAP-S5653.pdf"}

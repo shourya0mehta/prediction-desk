@@ -1,0 +1,118 @@
+# Everything Shourya asked for in the Nov 28, 2026 brief, and where each lives.
+# status: done | partial | building | blocked
+asks:
+  - id: A-01
+    ask: A set protocol for prediction markets, like the one for stocks
+    status: done
+    where: Protocol tab; foresight/PROTOCOL.md
+    how: Twelve steps from reading the rules to the post-mortem, five gates, an A/B/C grade and a 0 to 100 opportunity score. Odds and gaps, never buy or sell calls.
+  - id: A-02
+    ask: Odds and trading history across Kalshi, Polymarket and other big markets
+    status: done
+    where: Case > Market tab (price chart with bid-ask band, ladder, order book, venues)
+    how: Kalshi candles and trades every pass; Polymarket, Manifold and PredictIt matched per case. Polymarket has no permitting market; Manifold's BAAJA market is the cross-check.
+  - id: A-03
+    ask: An annotation explaining every big move up or down
+    status: done
+    where: Case > Market tab, moves list and chart markers
+    how: Each move is explained from the dated timeline, matched to a headline from the day before, or flagged unexplained (noise, or somebody knew first).
+  - id: A-04
+    ask: Every member of Congress, from surefire yes to surefire no and who is in the middle
+    status: done
+    where: Case > Whip board
+    how: All seated members in five tiers by modeled odds, a hemicycle, a sortable table and a drawer per member.
+  - id: A-05
+    ask: What could sway each member
+    status: done
+    where: Whip board > member drawer
+    how: Every term behind a member's odds (ideology, caucus, analog votes, lame duck, stance), evidence lines with sources, and recent coverage of the 30 most pivotal members on the bill (Google News, 120 days) plus every tracked headline that names them.
+  - id: A-06
+    ask: How they voted on recent related legislation
+    status: done
+    where: Whip board > member drawer; Case > Sources
+    how: SPEED Act (Dec 2025), Ratepayer Protection Act (Sep 2026), Fiscal Responsibility Act and Lower Energy Costs Act (2023), the 2025 reconciliation bill, and each member's record on this Congress's 58 rule votes.
+  - id: A-07
+    ask: A world-model simulation with as many parameters as possible
+    status: done
+    where: Case > Simulator
+    how: The full chain re-runs in the browser with knobs for attendance, extra lame-duck absences, Republican cohesion, hardliner defections, Democratic help, the schedule signal, shock correlation and the ledger. 20,000 runs in the build.
+  - id: A-08
+    ask: Social sentiment on X, pundits, political advisors, leaks
+    status: partial
+    where: Case > Signals
+    how: News from 17 feeds plus Google News; pundit posts from Bluesky author feeds. Every headline is tagged (leak or sourcing, whip count, floor schedule, leadership, White House, opinion) and linked to the members it names. Still partial because X has no free API and Bluesky search refuses logged-out callers.
+    next: I-07
+  - id: A-09
+    ask: Historical trends for similar bills, time of year, re-election incentives, the landscape
+    status: building
+    where: History lab; member drawer (lame-duck terms); Simulator (week-by-week attendance)
+    how: Lame ducks and departing members get attendance and ideology terms; December weeks carry their own attendance scale; the history lab measures base rates by question type, month of close and the lame-duck window against the rest of the year, filling in as the price-history pull runs (most-traded markets first).
+    next: I-09
+  - id: A-10
+    ask: Quantitative and qualitative reporting with critical thought
+    status: done
+    where: Board > The read; Case > Overview and Ledger
+    how: Every number comes with a plain-language read, and every judgment the model misses is a ledger line with evidence and an expiry date.
+  - id: A-11
+    ask: The latest news
+    status: done
+    where: Case > Signals; Board
+    how: Feeds refresh every runner pass and are filtered to each case's terms.
+  - id: A-12
+    ask: Whales, winning bettors and sudden surges of money
+    status: done
+    where: Whales page; Case > Market (flow)
+    how: The Polymarket politics leaderboard, 38 tracked wallets, where they agree market by market, and changes between passes. Kalshi trades are anonymous, so Kalshi surges are measured from the tape.
+  - id: A-13
+    ask: An AI agent always analyzing, with live updates
+    status: building
+    where: Ask the analyst (in the app); scheduled analyst
+    how: The app's chat answers with the case data and the simulator. A scheduled Claude session re-reads the data, writes what changed and republishes.
+    next: I-16
+  - id: A-14
+    ask: A scorecard of real pundits over the past two to three years, weighted
+    status: partial
+    where: Pundits page
+    how: "147 sourced calls from 44 people (2023 to 2026), 30 of the newest on shutdown and funding deadlines; Brier scores with shrinkage and one house word table for verbal calls (pundits/README.md). Weight in the fair value stays at zero until a pundit has 50 resolved calls, because small samples lie; Strategas, ClearView, Rapidan, Beacon, Capital Alpha, Height and Signum still have no scored call."
+    next: I-18
+  - id: A-15
+    ask: Automatically scout other open positions
+    status: done
+    where: Scout page; Board
+    how: Every open Kalshi policy market is scanned each pass for contradictions between deadlines, locked edges and big moves.
+  - id: A-16
+    ask: Every past Kalshi policy market, with jumps, when the crowd was right or wrong, shocks, timelines and consistent whales
+    status: building
+    where: History lab
+    how: 3,182 settled policy events are being pulled with their price paths. Kalshi trades carry no account names, so consistent winners can only be tracked on Polymarket.
+    next: I-22
+  - id: A-17
+    ask: An in-depth literature review of political modeling, polling and prediction markets
+    status: done
+    where: "Literature review doc (https://claude.ai/artifact/HZFGm4gWaL3EfJR2j8JYaV); Research tab"
+    how: "About 7,000 words in nine sections: prediction-market accuracy and biases, legislative vote modeling, whip counts, polling and aggregation, expert judgment, how political-risk firms work, and what each means for the desk. Sources the research notes summarized from memory are marked, and the gaps the literature leaves (no study of 'by date' policy contracts) are named."
+  - id: A-18
+    ask: A brain document like the weather bot's
+    status: done
+    where: This page
+    how: Now, everything asked for, system map, edge thesis, roadmap, tree, idea ledger and the record (decisions, incidents, tests, open questions, glossary).
+  - id: A-19
+    ask: A clean, professional UI that is easy to use
+    status: done
+    where: Cloakroom app
+    how: Board, case files, scout, history lab, whales, pundits, protocol and research, in light and dark, on desktop and phone.
+  - id: A-20
+    ask: Build it on GitHub
+    status: done
+    where: prediction-desk, branch foresight
+    how: Code on the foresight branch, data on foresight-data, a pull request into main for review.
+  - id: A-21
+    ask: Community consensus like Oddpool
+    status: done
+    where: Consensus page; Case > Market > Venues
+    how: Every liquid Kalshi politics and economics market matched to its twin on Polymarket and PredictIt, with one liquidity-weighted consensus number and the gap between venues. Oddpool's own data is not public, so the engine builds its own cross-venue view.
+  - id: A-22
+    ask: What would being number one in the world at this take
+    status: done
+    where: This page > Edge thesis
+    how: Ten principles the system is built around, from reading procedure faster than the market to keeping score on every call.

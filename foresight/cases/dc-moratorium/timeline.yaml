@@ -1,0 +1,44 @@
+# Annotated timeline for the state data-center moratorium markets
+# (KXDCMORATORIUMLAW, the law market; KXMORATORIUMCOUNT, the state count).
+# Each entry explains a price move or a structural event. `dir` is the
+# direction the event should push YES prices (for the count, the "at least 4"
+# rung and up); `link` says how sure we are that it caused a move: "reported"
+# (a source ties them, or a structural fact), "inferred" (our reading of
+# timing), "unverified" (secondhand). Dates are Eastern days (D-26).
+# Researched Nov 28, 2026.
+events:
+  - {date: "2026-04-24", dir: down, title: "Maine's governor vetoes the first statewide pause bill", detail: "LD 307 would have paused data centers of 20 MW or more through November 2027. Mills objected to the missing exemption for a brownfield project in Jay and said she backs a pause in principle; the override failed 72-65 on Apr 29. Before either market opened.", link: reported, src: [BH1, PG1]}
+  - {date: "2026-06-04", dir: up, title: "New York's legislature passes a one-year pause on permits for data centers of 20 MW or more", detail: "A.11560 passed the Assembly, was substituted for S.10642 in the Senate and passed there the same day (Assembly action list); 102-39 and 44-16 (Resistbot). It goes to the governor only when she asks for it.", link: reported, src: [AS1, NL1, RB1]}
+  - {date: "2026-07-14", dir: up, title: "Hochul issues Executive Order 62 instead of acting on the bill", detail: "DEC holds incomplete discretionary permits for data centers of 50 MW or more. Kalshi counts New York as its first state.", link: reported, src: [RF1, K2]}
+  - {date: "2026-07-21", dir: neutral, title: "Kalshi's state-count market opens with a count of 1", link: reported, src: [K2]}
+  - {date: "2026-09-08", dir: up, title: "Oregon pauses state land for data centers; Massachusetts adds a permit prerequisite", detail: "A letter from Kotek's chief of staff halts state land requests for data centers until Jul 1, 2027; Massachusetts EO 658 sets a permit prerequisite for 25 MW and up. 'At least 3' rose from 71c to 87c on about 8,900 contracts.", link: inferred, src: [WW1, EC1, K2]}
+  - {date: "2026-09-21", dir: up, title: "Abbott tells TCEQ to halt all data center permits until ERCOT's audit", detail: "A letter to TCEQ's director; no other agency is to move forward either. 'At least 3' did not jump and drifted to 70c by Sep 30.", link: reported, src: [TX1]}
+  - {date: "2026-10-13", dir: up, title: "Kotek's letter asking DEQ to pause air and water permits for data centers becomes public", detail: "Dated Oct 9, it runs until Jul 1, 2027 and covers new or expanded data centers. 'At least 3' rose from 77c to 92c.", link: inferred, src: [OP1, CL1]}
+  - {date: "2026-10-18", dir: up, title: "Kalshi settles 'at least 3 states' YES", detail: "Kalshi did not name the three.", link: reported, src: [K2]}
+  - {date: "2026-11-03", dir: mixed, title: "Election: governors-elect promise pauses, but take office after the count closes", detail: "Hinojosa beat Abbott in Texas promising a moratorium on new approvals; Acton won Ohio calling for a 'conditional moratorium'; Ohio voters passed all 21 local data-center measures. 'At least 5' traded 46c on about 1,150 contracts on Nov 5.", link: reported, src: [NW2, WB1]}
+  - {date: "2026-11-09", dir: down, title: "Hochul's office answers the bill's sponsor with the executive order", detail: "Gonzalez urged a signature, citing the election and a 63% poll; the office said Hochul 'listened, acted' and did not address the bill.", link: reported, src: [SP1]}
+  - {date: "2026-11-13", dir: neutral, title: "Abbott lifts the Texas pause; TCEQ resumes permits by Nov 16", detail: "His office said ERCOT had gathered what it needed; its findings are due Dec 10. A pause that took effect still counts after it ends.", link: reported, src: [NW2]}
+  - {date: "2026-11-18", dir: down, title: "Reports spread that Texas has restarted data center permit reviews", detail: "'At least 4' fell from 72c to 55c on about 770 contracts, its heaviest day since August, as if traders had seen Texas as the likeliest fourth state rather than one of the three already counted.", link: inferred, src: [NW2]}
+upcoming:
+  - {date: "2026-12-10", what: "ERCOT's data center findings due (Texas)", src: [NW2]}
+  - {date: "2026-12-31", what: "Law contract closes at 11:59 PM ET; New York's two-year session ends"}
+  - {date: "2027-01-01", what: "State-count contracts close at 9:59 AM ET"}
+  - {date: "2027-01-19", what: "Hinojosa takes office in Texas", src: [NW2]}
+  - {date: "2027-01-29", what: "Maine's Data Center Advisory Council recommendations due", src: [BH1]}
+sources:
+  K1: {outlet: "Kalshi", title: "Will any state enact data center moratorium legislation?", date: "2026-10-05", url: "https://kalshi.com/markets/kxdcmoratoriumlaw"}
+  K2: {outlet: "Kalshi", title: "How many states will impose data center moratoriums in 2026?", date: "2026-07-21", url: "https://kalshi.com/markets/kxmoratoriumcount"}
+  BH1: {outlet: "Brownstein", title: "Data Center Moratoriums and Executive Action: New York and Maine's Near Miss", date: "2026-09-11", url: "https://www.bhfs.com/insight/data-center-moratoriums-and-executive-action-new-york-and-maines-near-miss/"}
+  PG1: {outlet: "Programs.com", title: "Data Center Moratoriums by State: Tracker", date: "2026-11-25", url: "https://programs.com/resources/data-center-moratoriums-tracker/"}
+  AS1: {outlet: "New York State Assembly", title: "A11560 summary and actions", date: "2026-06-04", url: "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A11560&term=2025&Summary=Y&Actions=Y"}
+  NL1: {outlet: "National Law Review", title: "NYS' Responsible Data Center Development Act Now in Hochul's Hand", date: "2026-06-12", url: "https://natlawreview.com/article/new-york-legislature-passes-data-center-moratorium-bill-awaits-governors-approval"}
+  RB1: {outlet: "Resistbot", title: "New York Told Big Tech No. Now Hochul Has to Sign It.", date: "2026-07-07", url: "https://resistbot.substack.com/p/new-york-told-big-tech-no-now-hochul"}
+  RF1: {outlet: "Route Fifty", title: "New York governor signs nation's first moratorium on large data centers", date: "2026-07-14", url: "https://www.route-fifty.com/artificial-intelligence/2026/07/new-york-governor-signs-nations-first-moratorium-large-data-centers/414752/"}
+  WW1: {outlet: "Willamette Week", title: "Kotek pauses all consideration of state land for data centers", date: "2026-09-08", url: "https://www.wweek.com/news/state/2026/09/08/kotek-pauses-all-consideration-of-state-land-for-data-centers/"}
+  EC1: {outlet: "ElectricChoice", title: "Data Center Moratoriums: Which States Are Restricting Data Centers?", date: "2026-11-05", url: "https://www.electricchoice.com/datacenters/moratoriums/"}
+  TX1: {outlet: "Office of the Texas Governor", title: "Governor Abbott Directs TCEQ To Halt Data Center Permits", date: "2026-09-21", url: "https://gov.texas.gov/news/post/governor-abbott-directs-tceq-to-halt-data-center-permits"}
+  OP1: {outlet: "OPB", title: "Gov. Kotek expands Oregon data center moratorium", date: "2026-10-13", url: "https://www.opb.org/article/2026/10/13/oregon-data-centers-technology-amazon-tina-kotek/"}
+  CL1: {outlet: "Compute Law", title: "Oregon's governor asks regulators to pause data center permits until July 2027", date: "2026-10-16", url: "https://computelaw.blog/brief/oregon-s-governor-asks-regulators-to-pause-data-center-permits-until-july-2027/"}
+  NW2: {outlet: "Newsweek", title: "Abbott Lifts Texas Data Center Pause After Hinojosa Win", date: "2026-11-28", url: "https://newsweek.com/greg-abbott-lifts-texas-data-center-pause-after-gina-hinojosa-win-12775037"}
+  WB1: {outlet: "WOUB", title: "Data center action is one question facing Ohio lawmakers during the lame duck session", date: "2026-11-24", url: "https://woub.org/2026/11/24/data-center-action-ohio-lawmakers-lame-duck-session/"}
+  SP1: {outlet: "Spectrum News", title: "N.Y. state senator continues push for more data center rules", date: "2026-11-09", url: "https://nystateofpolitics.com/state-of-politics/new-york/ny-state-of-politics/2026/11/09/new-york-data-center-moratorium"}

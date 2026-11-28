@@ -1,0 +1,341 @@
+"""Endpoint probe: exercises new collector code paths in one quick runner job
+and prints what came back, so a fix can be checked without a full pass.
+Read-only. Pick the checks to run in CHECKS.
+
+  law_dates  when each NDAA from FY2011 to FY2026 became law, from the
+             Congress.gov law endpoint (primary source for the NDAA case's
+             past-years table), plus the FY2027 bills' latest actions
+  bill_actions  every recorded action on the two FY2027 NDAA bills
+  final_texts  for each NDAA that became law, FY2011 to FY2026, the actions
+             on its final vehicle from the last 75 days before it became law
+             (conference report filed, House and Senate votes, presented,
+             signed, veto): how long final text took to become law
+  watch_pages  candidate pages to watch for the NDAA's final text (Rules
+             Committee home and legislation list, Armed Services press pages):
+             can the runner read them, and do they already mention the NDAA
+             (a watched term must be absent until something happens)
+  baaja_text  the Senate-passed permitting bill's text, linked from the Rules
+             Committee page: does it carry the Ratepayer Protection Act's
+             data-center cost standard (100 MW, full upgrade costs, PURPA)?
+  ny_bill    New York's data-center pause bill (S.10642/A.11560) on the Senate
+             and Assembly sites: can the runner read them, which status words
+             (delivered to governor, signed, vetoed) already appear, and the
+             bill's action list
+  farm_bills  this year's farm bills (H.R. 7567, S. 5526) and past lame-duck
+             farm bill outcomes from Congress.gov actions: the 2018 law, the
+             2012 and 2024 bills that stalled, and the laws that extended
+             the 2008 and 2018 farm bills instead
+  aca_bills  the House-passed three-year ACA credit extension (H.R. 1834) and
+             health bills that opposition Congresses sent a president of the
+             other party (2007 children's health vetoes, 2016 ACA repeal
+             veto, 2019 House bill), plus divided-government health laws
+  bluesky    every followed Bluesky account in feeds.yaml plus candidate
+             replacements, with each account's permanent DID, follower count,
+             Bluesky verification and latest post; then an actor search for
+             Hill and energy reporters worth following
+"""
+import json
+import sys
+
+import yaml
+
+sys.path.insert(0, ".")
+from foresight.collect.http import Fetcher  # noqa: E402
+
+CHECKS = ["aca_bills"]
+
+fx = Fetcher(timeout=30)
+APPVIEW = "https://public.api.bsky.app/xrpc/"
+CONGRESS = "https://api.congress.gov/v3/"
+KEY = {"api_key": "DEMO_KEY", "format": "json"}
+
+# NDAA public laws. FY2011-FY2020 were read from the Congress.gov law endpoint
+# in the Nov 28 run (it then hit the shared DEMO_KEY's hourly limit); this run
+# reads the last six, with GovTrack (no key) as a second source.
+NDAA_LAWS = {2021: "116-283", 2022: "117-81", 2023: "117-263", 2024: "118-31", 2025: "118-159",
+             2026: "119-60"}
+FY27_BILLS = [("hr", "8800"), ("s", "4784")]
+GOVTRACK = "https://www.govtrack.us/api/v2/bill"
+GT_BILLS = [(2021, 116, "house_bill", 6395), (2022, 117, "senate_bill", 1605), (2023, 117, "house_bill", 7776),
+            (2024, 118, "house_bill", 2670), (2025, 118, "house_bill", 5009), (2026, 119, "senate_bill", 1071),
+            ("FY27 House", 119, "house_bill", 8800), ("FY27 Senate", 119, "senate_bill", 4784)]
+
+
+def section(t):
+    print(f"\n### {t}", flush=True)
+
+
+def law_dates():
+    section("GovTrack: NDAA bills, status and major actions")
+    for fy, cong, btype, num in GT_BILLS:
+        d = fx.get(GOVTRACK, {"congress": cong, "bill_type": btype, "number": num}, tries=2) or {}
+        objs = d.get("objects") or []
+        if not objs:
+            print(json.dumps({"fy": fy, "bill": f"{btype} {num} ({cong})", "found": False}), flush=True)
+            continue
+        b = objs[0]
+        acts = [[str(a[0])[:10], (a[-1] if isinstance(a[-1], str) else "")[:160]] for a in (b.get("major_actions") or [])]
+        print(json.dumps({"fy": fy, "bill": b.get("display_number"), "congress": cong,
+                          "title": (b.get("title_without_number") or b.get("title") or "")[:90],
+                          "status": b.get("current_status"), "status_date": b.get("current_status_date"),
+                          "major_actions": acts[-8:]}), flush=True)
+    section("NDAA laws: date each became law (Congress.gov)")
+    for fy, pl in NDAA_LAWS.items():
+        cong, num = pl.split("-")
+        d = fx.get(f"{CONGRESS}law/{cong}/pub/{num}", KEY, tries=2) or {}
+        b = d.get("bill") or {}
+        la = b.get("latestAction") or {}
+        print(json.dumps({"fy": fy, "law": pl, "bill": f"{b.get('type')} {b.get('number')}", "title": (b.get("title") or "")[:90],
+                          "latest_action_date": la.get("actionDate"), "latest_action": (la.get("text") or "")[:120]}),
+              flush=True)
+    section("FY2027 NDAA bills: latest action (Congress.gov)")
+    for t, n in FY27_BILLS:
+        d = fx.get(f"{CONGRESS}bill/119/{t}/{n}", KEY, tries=2) or {}
+        b = d.get("bill") or {}
+        la = b.get("latestAction") or {}
+        print(json.dumps({"bill": f"{t.upper()} {n}", "title": (b.get("title") or "")[:90],
+                          "latest_action_date": la.get("actionDate"), "latest_action": (la.get("text") or "")[:200]}),
+              flush=True)
+
+
+
+def bill_actions():
+    """Every recorded action on the two FY2027 NDAA bills (votes, cloture,
+    motions), for the NDAA case's timeline."""
+    for t, n in FY27_BILLS:
+        section(f"{t.upper()} {n}: actions (Congress.gov)")
+        d = fx.get(f"{CONGRESS}bill/119/{t}/{n}/actions", {**KEY, "limit": 250}, tries=2) or {}
+        for a in reversed(d.get("actions") or []):
+            rv = [f"{v.get('chamber')} roll {v.get('rollNumber')}" for v in (a.get("recordedVotes") or [])]
+            print(json.dumps({"date": a.get("actionDate"), "text": (a.get("text") or "")[:240], "votes": rv}), flush=True)
+
+
+# The bill that carried each enacted NDAA's final text (FY2016: the vetoed
+# H.R. 1735 and the revised S. 1356 that became law).
+FINAL_VEHICLES = [(2026, 119, "s", 1071), (2025, 118, "hr", 5009), (2024, 118, "hr", 2670),
+                  (2023, 117, "hr", 7776), (2022, 117, "s", 1605), (2021, 116, "hr", 6395),
+                  (2020, 116, "s", 1790), (2019, 115, "hr", 5515), (2018, 115, "hr", 2810),
+                  (2017, 114, "s", 2943), (2016, 114, "s", 1356), (2016, 114, "hr", 1735),
+                  (2015, 113, "hr", 3979), (2014, 113, "hr", 3304), (2013, 112, "hr", 4310),
+                  (2012, 112, "hr", 1540), (2011, 111, "hr", 6523)]
+# The Nov 28 run read FY2017-FY2026, then the shared DEMO_KEY ran out; this
+# run reads the rest.
+FINAL_YEARS = range(2011, 2017)
+
+
+def final_texts():
+    """Late actions on each enacted NDAA's final vehicle, oldest first."""
+    from datetime import date, timedelta
+    section("NDAA final vehicles: actions in the last 75 days (Congress.gov)")
+    for fy, cong, t, n in FINAL_VEHICLES:
+        if fy not in FINAL_YEARS:
+            continue
+        d = fx.get(f"{CONGRESS}bill/{cong}/{t}/{n}/actions", {**KEY, "limit": 250}, tries=2) or {}
+        acts = d.get("actions") or []
+        if not acts:
+            print(json.dumps({"fy": fy, "bill": f"{t.upper()} {n} ({cong})", "found": False}), flush=True)
+            continue
+        last = max(date.fromisoformat(a["actionDate"]) for a in acts if a.get("actionDate"))
+        seen, rows = set(), []
+        for a in sorted(acts, key=lambda a: (a.get("actionDate") or "", a.get("actionTime") or "")):
+            day = a.get("actionDate") or ""
+            if not day or date.fromisoformat(day) < last - timedelta(days=75):
+                continue
+            text = (a.get("text") or "").strip()
+            key = (day, text[:90])
+            if key in seen:
+                continue
+            seen.add(key)
+            rv = [f"{v.get('chamber')} roll {v.get('rollNumber')}" for v in (a.get("recordedVotes") or [])]
+            rows.append([day, a.get("actionTime") or "", text[:200], rv])
+        print(json.dumps({"fy": fy, "bill": f"{t.upper()} {n} ({cong})", "count": (d.get("pagination") or {}).get("count"),
+                          "actions": rows}), flush=True)
+
+
+WATCH_CANDIDATES = ["https://rules.house.gov/", "https://rules.house.gov/legislation",
+                    "https://rules.house.gov/bill/119/hr-8800",
+                    "https://armedservices.house.gov/news/press-releases",
+                    "https://www.armed-services.senate.gov/press-releases",
+                    "https://democrats-armedservices.house.gov/"]
+WATCH_TERMS = ["National Defense Authorization", "NDAA", "Fiscal Year 2027", "FY27", "H.R. 8800", "S. 4784"]
+
+
+def watch_pages():
+    import re
+    import html as _html
+    for url in WATCH_CANDIDATES:
+        section(url)
+        raw = fx.get(url, kind="text", tries=2)
+        if not raw:
+            print("   no text (refused or failed)", flush=True)
+            continue
+        t = re.sub(r"(?is)<(script|style|noscript).*?</\1>", " ", raw)
+        t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+        print(f"   {len(t)} chars of text", flush=True)
+        for term in WATCH_TERMS:
+            hits = [m.start() for m in re.finditer(re.escape(term), t)]
+            print(f"   {term!r}: {len(hits)}", flush=True)
+            for i in hits[:3]:
+                print("      ...", t[max(0, i - 120):i + 160], flush=True)
+        print("   start:", t[:600], flush=True)
+
+
+BAAJA_TERMS = ["megawatt", "Public Utility Regulatory Policies Act", "PURPA", "data center", "large load",
+               "Ratepayer Protection", "incremental", "financial assurance", "terminat", "upgrade"]
+
+
+def baaja_text():
+    import re
+    import html as _html
+    page = fx.get("https://rules.house.gov/bill/119/hr-2347", kind="text", tries=2) or ""
+    links = sorted(set(re.findall(r'href="([^"]+\.(?:xml|pdf|htm|html))"', page, re.I)))
+    section("Text links on the Rules page")
+    for u in links:
+        print("   ", u, flush=True)
+    xml = [u for u in links if u.lower().endswith(".xml")] or [u for u in links if "htm" in u.lower()]
+    for u in xml[:2]:
+        url = u if u.startswith("http") else "https://rules.house.gov" + u
+        section(url)
+        raw = fx.get(url, kind="text", tries=2)
+        if not raw:
+            print("   no text", flush=True)
+            continue
+        t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+        print(f"   {len(t)} chars", flush=True)
+        for term in ["megawatt"]:
+            hits = [m.start() for m in re.finditer(re.escape(term), t, re.I)]
+            print(f"   {term!r}: {len(hits)}", flush=True)
+            for i in hits:
+                print("      ...", t[max(0, i - 260):i + 200], flush=True)
+        for anchor in ["229. Ratepayer protection with respect to data centers (a)", "2107. Ratepayer protection (a)",
+                       "computational load site means", "computational load site The term"]:
+            i = t.find(anchor)
+            section(f"{anchor!r} at {i}")
+            if i >= 0:
+                for k in range(0, 9000, 1500):
+                    print("   ", t[i + k:i + k + 1500], flush=True)
+
+
+NY_PAGES = ["https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A11560&term=2025&Summary=Y&Actions=Y",
+            "https://www.nysenate.gov/legislation/bills/2025/S10642",
+            "https://legislation.nysenate.gov/pdf/bills/2025/S10642"]
+NY_TERMS = ["delivered to governor", "signed chap", "vetoed memo", "signed by governor", "vetoed", "2026 delivered",
+            "passed assembly", "returned to senate", "substituted"]
+
+
+def ny_bill():
+    import re
+    import html as _html
+    for url in NY_PAGES:
+        section(url)
+        raw = fx.get(url, kind="text", tries=2)
+        if not raw:
+            print("   no text (refused or failed)", flush=True)
+            continue
+        t = re.sub(r"(?is)<(script|style|noscript).*?</\1>", " ", raw)
+        t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+        low = t.lower()
+        print(f"   {len(t)} chars of text", flush=True)
+        for term in NY_TERMS:
+            hits = [m.start() for m in re.finditer(re.escape(term), low)]
+            print(f"   {term!r}: {len(hits)}", flush=True)
+            for i in hits[:3]:
+                print("      ...", t[max(0, i - 140):i + 140], flush=True)
+        i = low.find("actions")
+        print("   around 'actions':", t[max(0, i - 100):i + 1500] if i >= 0 else "(none)", flush=True)
+        print("   start:", t[:500], flush=True)
+
+
+# (label, congress, type, number): this year's two bills, then past farm
+# bills and the laws that extended old ones instead.
+FARM_BILLS = [("2026 House farm bill", 119, "hr", 7567), ("2026 Senate farm bill", 119, "s", 5526),
+              ("2018 farm bill (became law)", 115, "hr", 2), ("2012 Senate farm bill", 112, "s", 3240),
+              ("2012 fiscal-cliff law (extended the 2008 farm bill)", 112, "hr", 8),
+              ("2024 House farm bill", 118, "hr", 8467), ("2024 American Relief Act (extension)", 118, "hr", 10545),
+              ("2025 continuing resolution (extension)", 119, "hr", 5371)]
+
+
+def farm_bills():
+    bill_actions_for(FARM_BILLS)
+
+
+# Health bills an opposition Congress sent a president of the other party, and
+# the bills that created and extended the enhanced ACA credits.
+ACA_BILLS = [("2026 House three-year extension (Breaking the Gridlock Act)", 119, "hr", 1834),
+             ("2007 children's health expansion, first veto", 110, "hr", 976),
+             ("2007 children's health expansion, second veto", 110, "hr", 3963),
+             ("2009 children's health law (new president)", 111, "hr", 2),
+             ("2016 ACA repeal (reconciliation), veto", 114, "hr", 3762),
+             ("2019 House pre-existing conditions bill", 116, "hr", 986),
+             ("2015 Medicare doctor-pay law (bipartisan, divided government)", 114, "hr", 2),
+             ("2020 year-end omnibus (surprise billing law)", 116, "hr", 133)]
+
+
+def aca_bills():
+    bill_actions_for(ACA_BILLS)
+
+
+def bill_actions_for(bills):
+    for label, cg, t, n in bills:
+        section(f"{label}: {t.upper()} {n} ({cg}th)")
+        d = fx.get(f"{CONGRESS}bill/{cg}/{t}/{n}/actions", {**KEY, "limit": 250}, tries=2) or {}
+        acts = d.get("actions") or []
+        print(f"   {len(acts)} actions", flush=True)
+        keep = [a for a in acts if any(k in (a.get("text") or "").lower() for k in (
+            "passed", "agreed to", "became public law", "signed by president", "presented to president",
+            "conference report", "cloture", "reported", "ordered to be reported", "vetoed", "placed on",
+            "veto", "objections of the president", "failed", "discharge"))]
+        for a in reversed(keep[:60]):
+            rv = [f"{v.get('chamber')} roll {v.get('rollNumber')}" for v in (a.get("recordedVotes") or [])]
+            print(json.dumps({"date": a.get("actionDate"), "text": (a.get("text") or "")[:220], "votes": rv}), flush=True)
+
+
+def bluesky():
+    cfg = yaml.safe_load(open("foresight/config/feeds.yaml"))
+    handles = [a["handle"] for a in cfg.get("bluesky_accounts") or []]
+    extra = ["punchbowlnews.bsky.social", "latitudemedia.bsky.social", "thedispatchmedia.bsky.social",
+             "jessedjenkins.com", "jamellebouie.net", "bresreports.bsky.social", "ethanhowl.bsky.social"]
+    searches = ["Josh Siegel", "Jael Holzman", "Robinson Meyer", "Kelsey Brugger", "Nick Sobczyk", "Ben Geman",
+                "Jennifer Dlouhy", "Burgess Everett", "Manu Raju", "Paul Kane", "Olivia Beavers", "Jamie Dupree",
+                "Sahil Kapur", "Jennifer Shutt", "Mychael Schnell", "Lisa Desjardins", "Leigh Ann Caldwell",
+                "Emma Dumain", "Ari Natter", "Zack Colman"]
+
+    def latest(actor):
+        f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed", {"actor": actor, "limit": 1, "filter": "posts_no_replies"},
+                   tries=1) or {}
+        items = f.get("feed") or []
+        return ((items[0].get("post") or {}).get("record") or {}).get("createdAt", "")[:10] if items else ""
+
+    def show(p, with_latest=True):
+        if not p:
+            return "none"
+        v = p.get("verification") or {}
+        return json.dumps({
+            "handle": p.get("handle"), "did": p.get("did"), "name": p.get("displayName"),
+            "followers": p.get("followersCount"), "posts": p.get("postsCount"),
+            "verified": v.get("verifiedStatus"), "latest": latest(p["did"]) if with_latest and p.get("did") else "",
+            "bio": (p.get("description") or "")[:120].replace("\n", " "),
+        })
+
+    section("Followed and candidate accounts")
+    for h in handles + [e for e in extra if e not in handles]:
+        p = fx.get(APPVIEW + "app.bsky.actor.getProfile", {"actor": h}, tries=1)
+        print(h, "->", show(p), flush=True)
+    section("Reporter search")
+    for q in searches:
+        r = fx.get(APPVIEW + "app.bsky.actor.searchActors", {"q": q, "limit": 5}, tries=1)
+        if r is None:
+            print(q, "-> refused", flush=True)
+            continue
+        for a in (r.get("actors") or [])[:3]:
+            full = fx.get(APPVIEW + "app.bsky.actor.getProfile", {"actor": a.get("did")}, tries=1)
+            print(q, "->", show(full or a), flush=True)
+
+
+for name in CHECKS:
+    {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
+     "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky}[name]()
+
+section("Failures")
+for f in fx.failures()[:40]:
+    print("   ", json.dumps(f)[:200], flush=True)

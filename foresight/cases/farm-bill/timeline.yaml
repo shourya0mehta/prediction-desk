@@ -1,0 +1,44 @@
+# Annotated timeline for Kalshi's farm bill ladder (KXFARMBILL: law before
+# Jan 1, Apr 1 and Jul 1, 2027). Each entry explains a price move or a
+# structural event. `dir` is the direction the event should push YES prices;
+# `link` says how sure we are that it caused a move: "reported" (a source ties
+# them, or a structural fact), "inferred" (our reading of timing),
+# "unverified" (secondhand). Dates are Eastern days (D-26). Prices quoted are
+# the Jan 1 contract's. Researched Nov 28, 2026.
+events:
+  - {date: "2026-03-05", dir: up, title: "House Agriculture approves H.R. 7567, 34-17", link: reported, src: [CG1]}
+  - {date: "2026-04-30", dir: up, title: "The House passes its farm bill 224-200", detail: "Roll call 154, the day before Kalshi's market opened.", link: reported, src: [CG1]}
+  - {date: "2026-05-01", dir: neutral, title: "Kalshi opens the farm bill ladder", detail: "Contracts for a new law before Jan 1, Apr 1 and Jul 1, 2027. The Jan 1 contract was quoted near 80c through May with almost no trading.", link: reported, src: [K1]}
+  - {date: "2026-06-23", dir: mixed, title: "Boozman releases the Senate draft without the House's Prop 12 override", detail: "It also leaves out year-round E15 and pesticide-label preemption, and raises farm loan limits. Prop 12 becomes the main gap between the chambers.", link: reported, src: [FP1]}
+  - {date: "2026-07-14", dir: down, title: "Boozman says the Senate markup is 'next week at the earliest' and may be hard without McConnell", detail: "McConnell had been out since mid-June after a fall, leaving Republicans 11-11 on the committee, and Boozman said he did not know a SNAP deal with Democrats was possible yet. The Jan 1 contract slid from about 67c on Jul 10 to 60c on Jul 16. On Saturday Jul 18 a seller took 55c for 300 contracts and quotes reset to 27-34c; no new report was found for that day (on Jul 19 there was still no return date for McConnell).", link: inferred, src: [AP2, EE1, RR1]}
+  - {date: "2026-08-06", dir: down, title: "Senate Agriculture fails to advance its farm bill", detail: "Split 11-11 with McConnell absent; proxy votes cannot report a bill. Democrats wanted a two-year delay before states share SNAP costs; Boozman offered one. The Jan 1 contract traded from 30c down to 22c on 600 contracts, its heaviest day to then, and the bid fell to 15c. Boozman later said passage before the midterms would take a 'miracle'.", link: inferred, src: [FP2, WE1, HA1]}
+  - {date: "2026-09-16", dir: up, title: "Senate Agriculture advances S. 5526 12-11 as McConnell returns", detail: "Party-line vote after about three months away for McConnell. CBO: $1.374 trillion over 2026-2036, $985 billion of it nutrition. Traded from 15c to 20c on about 500 contracts.", link: inferred, src: [ND1]}
+  - {date: "2026-09-24", dir: neutral, title: "S. 5526 is formally reported and placed on the Senate calendar", detail: "No floor vote since. Traded 15c on 400 contracts the next day.", link: reported, src: [CG2]}
+  - {date: "2026-11-03", dir: down, title: "Election: Democrats win both chambers, taking over Jan 3", detail: "Both Agriculture ranking members are leaving, and Democrats can write their own bill in 2027. The Jan 1 contract had drifted to 6-8c; on Nov 5 it traded 3-6c on 2,890 contracts, by far its heaviest day.", link: inferred, src: [BM1, DT1]}
+  - {date: "2026-11-13", dir: up, title: "Boozman says SNAP cost-share talks with Democrats are 'close'", detail: "He backs at least a one-year delay; Democrats want two. Trades on Nov 12 and 14 lifted the contract from 1c to 5-6c on about 980 contracts.", link: inferred, src: [BM1]}
+  - {date: "2026-11-19", dir: up, title: "Trump says Republicans 'MUST PASS A NEW FARM BILL' before the new Congress", detail: "More than 400 farm and food groups have also urged passage. On Saturday Nov 21 buyers took 500 contracts at 5c, then swept 282 more from 6c to 9c.", link: inferred, src: [DT2, KT1]}
+  - {date: "2026-11-20", dir: down, title: "Sens. Rick Scott and Susan Collins write against the House's Prop 12 override", detail: "Thompson calls the override a red line; the Senate bill leaves it out.", link: reported, src: [AP1]}
+  - {date: "2026-11-27", dir: neutral, title: "One market order sweeps the book to 45c", detail: "At 9:20 AM ET, the day after Thanksgiving, a buyer took 857 contracts: 800 at 6-9c and the last 57 at 45c, where nobody was offering in between. About $95 in all, with no news found. The book refilled at 7-9c that day and 9-10c on Nov 28, so the 45c last trade is not the market's price.", link: reported, src: [KT1]}
+upcoming:
+  - {date: "2026-12-11", what: "Government funding runs out at 11:59 PM ET; a farm bill deal could ride in the package", src: [DT1]}
+  - {date: "2026-12-18", what: "Scheduled adjournment", src: [BM1]}
+  - {date: "2027-01-01", what: "Dairy programs fall back to permanent law; the Jan 1 contract closes at 10 AM ET", src: [CR1]}
+  - {date: "2027-01-03", what: "120th Congress begins with Democrats controlling both chambers"}
+sources:
+  CG1: {outlet: "Congress.gov", title: "H.R. 7567, Farm, Food, and National Security Act of 2026: all actions", date: "2026-04-30", url: "https://www.congress.gov/bill/119th-congress/house-bill/7567/all-actions"}
+  CG2: {outlet: "Congress.gov", title: "S. 5526, Agricultural Act of 2026: all actions", date: "2026-09-24", url: "https://www.congress.gov/bill/119th-congress/senate-bill/5526/all-actions"}
+  K1: {outlet: "Kalshi", title: "Farm bill becomes law", date: "2026-05-01", url: "https://kalshi.com/markets/kxfarmbill"}
+  KT1: {outlet: "Kalshi", title: "Public trade record for the Jan 1 contract (read Nov 28)", date: "2026-11-28", url: "https://kalshi.com/markets/kxfarmbill"}
+  FP1: {outlet: "Farm Policy News", title: "Senate Farm Bill Omits E15, Prop 12 and Pesticide Labeling", url: "https://farmpolicynews.illinois.edu/2026/06/senate-farm-bill-omits-e15-prop-12-and-pesticide-labeling/"}
+  AP2: {outlet: "Agri-Pulse", title: "Earliest Senate farm bill markup would be next week, Boozman says", date: "2026-07-14", url: "https://www.agri-pulse.com/articles/24983-earliest-senate-farm-bill-markup-would-be-next-week-boozman-says"}
+  EE1: {outlet: "E&E News", title: "McConnell's absence creates new farm bill roadblock", date: "2026-07-15", url: "https://www.eenews.net/articles/mcconnells-absence-creates-new-farm-bill-roadblock/"}
+  RR1: {outlet: "Red River Farm Network", title: "Farm bill markup complicated by McConnell absence", date: "2026-07-19", url: "https://www.rrfn.com/2026/07/19/farm-bill-mark-up-complicated-by-mcconnell-absence/"}
+  FP2: {outlet: "Farm Policy News", title: "Senate Farm Bill Fails, Ag Committee to Vote Again in September", date: "2026-08-07", url: "https://farmpolicynews.illinois.edu/?p=34837"}
+  WE1: {outlet: "Washington Examiner", title: "McConnell absence foils GOP plans to advance farm bill before August recess", date: "2026-08-06", url: "https://www.washingtonexaminer.com/?p=4677982"}
+  HA1: {outlet: "House Agriculture Committee", title: "Thompson statement on the Senate committee's failure to advance the farm bill", date: "2026-08-06", url: "https://agriculture.house.gov/news/documentsingle.aspx?DocumentID=8259"}
+  ND1: {outlet: "The National News Desk", title: "Senate farm bill clears key hurdle in razor-thin vote, aided by McConnell's return", date: "2026-09-16", url: "https://katu.com/news/nation-world/mcconnell-returns-to-back-senate-farm-bill-as-panel-advances-it-on-party-line-vote"}
+  DT1: {outlet: "DTN", title: "Farm bill competes in a crowded lame duck", date: "2026-11-09", url: "https://www.dtnpf.com/agriculture/web/ag/news/article/2026/11/09/farm-bill-competes-crowded-lame-duck"}
+  BM1: {outlet: "Beef Magazine", title: "A blue wave, a lame duck and a farm bill short on runway", date: "2026-11-13", url: "https://www.beefmagazine.com/policy/a-blue-wave-a-lame-duck-and-a-farm-bill-short-on-runway"}
+  DT2: {outlet: "DTN", title: "Trump presses Congress to pass farm bill in lame-duck session", date: "2026-11-20", url: "https://www.dtnpf.com/agriculture/web/ag/news/article/2026/11/20/trump-presses-congress-pass-farm-2"}
+  AP1: {outlet: "Agri-Pulse", title: "'Save Our Bacon' weighs on farm bill talks amid GOP opposition", date: "2026-11-20", url: "https://www.agri-pulse.com/articles/25541-save-our-bacon-weighs-on-farm-bill-talks-amid-gop-opposition"}
+  CR1: {outlet: "Congressional Research Service", title: "Farm Bill Primer: overview and status", date: "2026-11-06", url: "https://www.everycrsreport.com/files/2026-11-06_IF12047_82e0ebf2e3cbe31ec16cd4c5556e9737d78f5a01.html"}

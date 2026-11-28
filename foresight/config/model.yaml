@@ -1,0 +1,155 @@
+# Foresight model parameters, version 1.0 (Nov 28, 2026).
+# Every number here is a judgment call written down so it can be tested.
+# Change a value -> bump `version` and log why in foresight/brain/registry/decisions.yaml.
+version: "1.4"
+
+passage:
+  # Party base log-odds of a YES on final passage for a member with no other
+  # information. Set from the bloc expectation for a bipartisan Senate bill
+  # (Senate 62-33): most Republicans yes, Democrats split by faction.
+  base: {R: 2.5, D: -0.6}
+  ideology:
+    # One-sided penalty per unit of DW-NOMINATE distance beyond the party's
+    # "yes pole": Republicans right of 0.45 drift toward no on a bipartisan
+    # bill; Democrats left of -0.25 (progressives) drift toward no.
+    pole: {R: 0.45, D: -0.25}
+    slope: {R: 3.0, D: 5.5}
+  # Closest past votes: the log-odds a YES or NO on that vote adds here, per
+  # party where the signal differs. A vote the whole party cast carries little
+  # information (every Republican backed the SPEED Act); a vote against the
+  # party line carries a lot (the 11 Democrats who backed it).
+  analogs:
+    speed_act:                            # SPEED Act (NEPA permitting), House passage Dec 18 2025, 221-196
+      "yes": {R: 0.3, D: 1.4}
+      "no": {R: -0.8, D: -0.3}
+    ratepayer: {"yes": 0.0, "no": -0.5}   # Ratepayer Protection Act, Sep 2026, 417-3: only a no says anything
+    fra_2023: {"yes": 0.2, "no": -0.4}    # Fiscal Responsibility Act 2023 (carried NEPA reforms), 314-117
+    leca_2023:                            # Lower Energy Costs Act (H.R. 1) 2023, 225-204, mostly party line
+      "yes": {R: 0.0, D: 0.8}
+      "no": {R: -0.5, D: 0.0}
+  caucus:
+    New Democrat Coalition: 0.9
+    Blue Dog Coalition: 0.8
+    Problem Solvers Caucus: 0.8
+    Progressive Caucus: -1.3
+    Freedom Caucus: -0.9
+    Main Street Caucus: 0.3
+    Republican Governance Group: 0.3
+    Conservative Climate Caucus: 0.4
+    Western Caucus: 0.5
+  lame_duck: {R: -0.2, D: 0.2}            # free of the whip: drift toward the middle
+  stance_weight: 1.0
+
+rule:
+  # Rules are party-line votes. Democrats almost never vote for a GOP rule.
+  # Back-tested against this Congress's 58 leadership rules (through Nov 19:
+  # mean 1.6 Republican no votes, 0.16 Democratic yes votes, 5 failed). A grid
+  # search over the bases and the whip-count error picked R 4.8 / D -7.5 /
+  # sd 2.5: generic rule -> 1.2 R no, 0.24 D yes, 10.6% fail when brought.
+  # The build re-runs this back-test every time (model.calibration_check).
+  base: {R: 4.8, D: -7.5}
+  shrink_prior_n: 40          # pseudo-votes pulling a member's rebel rate to the party mean
+  rebel_slope: 1.0            # how strongly past rule rebellion predicts this one
+  bill_heat: -0.2             # extra rule risk for members right of 0.4 on a bipartisan Senate bill (Freedom Caucus is "generally on board with permitting", S8)
+  caucus:
+    Freedom Caucus: -0.3      # beyond their own rule record (already in rebel_record)
+  lame_duck: {R: -0.3, D: 0.0}
+  passage_no_spill: -1.2      # a Republican publicly against the bill is a rule risk too
+
+attendance:
+  # Prior miss rate by status, updated with each member's votes since Nov 3
+  # (beta-binomial with prior_n pseudo-votes). Lame ducks: the literature finds
+  # departing members shirk attendance, not ideology.
+  default_miss: 0.04
+  prior_n: 10
+  lost_prior: 0.12            # members who lost Nov 3
+  retiring_prior: 0.07
+  other_office_prior: 0.08    # ran for Senate / governor / other office
+  # A whipped key vote draws better attendance than routine votes: scale the
+  # posterior miss rate by this.
+  key_vote_factor: 0.7
+  cap: 0.6
+  speaker_p_vote: 0.98        # the Speaker rarely votes, but votes when it is close
+
+simulation:
+  draws: 20000
+  bloc_sd:                    # correlated shocks: how much a whole bloc can move together
+    R-hardliner: 1.0
+    R-mainstream: 0.5
+    R-moderate: 0.6
+    D-progressive: 0.9
+    D-mainstream: 0.7
+    D-moderate: 0.8
+    other: 0.6
+  news_sd: 0.35               # one shared shock (a Trump post, a leadership deal)
+  idio_sd: 0.3
+  lame_absence_sd: 0.06
+  # Leadership's whip count of the cushion (votes to spare) has this much error
+  # (votes, 1 sd); leaders call the vote only when the count shows at least
+  # `bring_threshold` to spare. 12 special rules failed on the floor Jan 2023 -
+  # Jul 2026 (lit review), so counts are imperfect but mostly right.
+  whip_count_sd: 2.5
+  bring_threshold: 1
+  # The whip-count step alone says leadership finds a safe count for a generic
+  # rule only ~30% of weeks, yet in practice leadership brings planned rules
+  # almost every week and whips the stragglers. So the weekly chance of a
+  # floor vote is set relative to a generic rule: logit(generic_real) +
+  # logit(case) - logit(generic in the model). generic_real is the share of
+  # planned rules that reach the floor in their planned week (judgment: 0.85).
+  bring_generic_real: 0.85
+
+path:
+  p_try_suspension_if_rule_fails: 0.45   # leadership pulls the bill to suspension instead of re-doing the rule
+  # Fallback vehicle: if the standalone bill has not cleared, the reforms ride a
+  # must-pass bill (Dec 11 funding bill, omnibus or NDAA). Kalshi counts "other
+  # legislation containing its core permitting reforms".
+  fallback:
+    p_ride_if_standalone_stalls: 0.30
+    clears_by: {"2026-12-12": 0.35, "2026-12-20": 0.85, "2027-01-03": 1.0}   # cumulative share of rides that clear by each date
+
+timing:
+  # Probability leadership brings the bill to the floor in each House week,
+  # given it has not passed yet. From the announced schedule; updated by the
+  # analyst when the Majority Leader's weekly schedule posts.
+  # attendance_scale multiplies every member's chance of missing the vote that
+  # week: members fly back for must-pass votes (the Dec 11 funding deadline)
+  # and drift home at the holidays. signal: what we know about the schedule
+  # (none / reported / official); the build upgrades a week to "official" when
+  # the House floor schedule (docs.house.gov) lists the bill.
+  weeks:
+    - {label: "Nov 30 - Dec 4", ends: "2026-12-04", p_attempt: 0.80, attendance_scale: 1.0, signal: reported}   # Rules Committee noticed for Nov 30, 4 p.m.
+    - {label: "Dec 7 - Dec 11", ends: "2026-12-11", p_attempt: 0.55, attendance_scale: 0.7, signal: none}       # funding deadline week: everyone returns
+    - {label: "Dec 14 - Dec 18", ends: "2026-12-18", p_attempt: 0.45, attendance_scale: 0.9, signal: none}
+    - {label: "Dec 21 - Jan 2", ends: "2027-01-02", p_attempt: 0.15, attendance_scale: 1.4, signal: none}       # holidays
+  # Leadership scheduling a vote is evidence that its whip count looks safe.
+  # Likelihood ratio P(scheduled | count safe) / P(scheduled | count short),
+  # applied to the model's chance the count looks safe that week.
+  schedule_signal_lr: {none: 1.0, reported: 1.5, official: 3.0}
+  retry_penalty: 0.85         # each failed attempt lowers the next attempt's odds of success
+  # Days from final congressional passage to the President's signature:
+  # enrollment + presentment + up to 10 days (Sundays excepted).
+  # Recent bills Trump backed: GENIUS Act 1 day, OBBBA 1 day, Laken Riley 7,
+  # Take It Down 21. A 400-plus page bill takes days to enroll.
+  sign_delay_days: {p10: 2, p50: 7, p90: 20}
+  p_sign_if_passed: 0.96      # no veto threat on record (update if one appears)
+
+blend:
+  # Log-odds weights for the fair value. Markets are well calibrated in the
+  # literature; a new structural model earns weight only with a track record.
+  w_market: 0.6
+  w_model: 0.4
+  ledger_cap: 1.0             # max total |log-odds| shift from qualitative adjustments
+  calibrate_market: true      # map price -> probability with the Kalshi history lab table
+  history_min_markets: 3000   # ...but only once the history pull covers this many settled markets
+  history_min_coverage: 0.9   # ...and this share of eligible markets: the pull runs most-traded first, and heavy trading follows surprises (D-18)
+  history_max_days: 45        # ...and only for contracts up to this many days from their scheduled close: the tables stop at 30 days (D-23)
+  # Fallback when the history table is too thin. The literature says political
+  # markets run underconfident (extremize log-odds by beta 1.2-1.4: Page &
+  # Clemen 2013), but on 14,446 settled Kalshi policy markets (the full pull) that rule scored
+  # worse than the raw price at 1, 3, 7, 14 and 30 days out of sample (T-02,
+  # D-21), so the fallback is the price itself. Days to resolution -> beta.
+  extremize_prior: []
+
+fees:
+  kalshi_taker: 0.07          # fee = ceil(0.07 * C * P * (1-P)) dollars per order
+  kalshi_maker_share: 0.25

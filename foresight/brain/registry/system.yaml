@@ -1,0 +1,345 @@
+# The system map: every part of the engine, how data flows between parts,
+# and the figures the brain page draws. Status words:
+#   live        running and feeding the board
+#   building    partly built, in use with gaps
+#   running     a long job in progress (a data pull, a test)
+#   candidate   designed, not built yet
+#   watch-only  collected but not trusted for decisions yet
+#   blocked     cannot run as designed (says why)
+#   n-a         a person or a place, not a component
+nodes:
+  # ------------------------------------------------------------ sources
+  - id: kalshi_api
+    name: Kalshi prices and trades
+    status: live
+    what: Ladders, order books, daily and hourly candles and the trade tape for every tracked case, plus every open Kalshi policy event for the scout. Public API, no account.
+    internal: collect/kalshi.py, cli.py collect-kalshi
+    where: GitHub runner (and reachable from cloud threads)
+    page: pages/data-sources.md
+  - id: kalshi_history
+    name: Kalshi settled policy markets
+    status: running
+    what: "Every settled Kalshi market in policy categories since 2021 (17,460 markets, 4,837 events), with daily price paths for the 14,447 that traded. Kalshi allows about 45 price-history calls a minute per machine, so the pull runs from two ends at once and checkpoints to two branches."
+    internal: history/pull_runner.py, history/checkpoint.sh, history/merge_history.py, analysis/history.py; branches foresight-history and foresight-history-runner
+    where: cloud thread (most-traded first) and the foresight-history workflow (least-traded first)
+    page: pages/history-lab.md
+  - id: polymarket
+    name: Polymarket prices and trades
+    status: live
+    what: Matching Polymarket markets, full price history and the trade tape (v2 data API). Reference prices; Shourya trades Kalshi.
+    internal: collect/polymarket.py
+    where: GitHub runner only (blocked from cloud threads)
+    page: pages/data-sources.md
+  - id: polymarket_wallets
+    name: Polymarket wallets
+    status: live
+    what: The politics profit leaderboard (top 60) and the open positions of 38 tracked wallets, so the desk can see where winning traders' policy money sits.
+    internal: collect/polymarket.py positions, value, politics_leaderboard
+    where: GitHub runner
+    page: pages/whales-flow.md
+  - id: other_venues
+    name: Manifold and PredictIt
+    status: live
+    what: Community consensus from Manifold (play money, often the only other market on a bill; it has BAAJA) and PredictIt.
+    internal: cli.py collect-web venues
+    where: GitHub runner
+    page: pages/data-sources.md
+  - id: congress_votes
+    name: House and Senate roll calls
+    status: live
+    what: Voteview ideology and every roll call this Congress (687 House, 938 Senate), the 58 leadership rule votes, and the analog votes from the Clerk's XML (SPEED Act, Ratepayer, FRA 2023, LECA 2023, OBBBA 2025).
+    internal: collect/congress.py
+    where: GitHub runner
+    page: pages/member-model.md
+  - id: floor_schedule
+    name: House floor schedule
+    status: live
+    what: The weekly floor schedule from docs.house.gov, Rules Committee notices and the Majority Leader's page. Lists the permitting bill for the week of Nov 30.
+    internal: cli.py parse_floor_xml, analysis/build.py bill_on_floor_schedule
+    where: GitHub runner
+    page: pages/simulation-timing.md
+  - id: legislators
+    name: Members, committees, caucuses
+    status: live
+    what: Seated members (congress-legislators), committee seats, nine caucus rosters read from Wikipedia (Freedom, Problem Solvers, New Dems, Blue Dogs, Progressives and others) and each seat's Cook PVI (district lean on the lines as now drawn), shown in the drawer, the crossover-seat filter and the list of members whose district now leans to the other party.
+    internal: collect/congress.py, collect/district.py, analysis/build.py load_members, district_effect
+    where: GitHub runner
+    page: pages/member-model.md
+  - id: news_feeds
+    name: News feeds
+    status: live
+    what: 17 RSS feeds (Punchbowl, Politico, The Hill, Roll Call, Axios, Semafor, energy trade press, Rules Committee, Majority Leader) plus Google News queries per case.
+    internal: collect/news.py, config/feeds.yaml
+    where: GitHub runner
+    page: pages/data-sources.md
+  - id: gdelt
+    name: GDELT news volume
+    status: watch-only
+    what: Daily article volume per case. GDELT throttles shared GitHub runners, so it is secondary and stops after three refusals per run.
+    internal: collect/news.py gdelt_timeline
+    where: GitHub runner
+    page: pages/data-sources.md
+  - id: social
+    name: Social posts
+    status: live
+    what: "Posts by 34 followed outlets, Capitol Hill and energy reporters and analysts on Bluesky, each pinned by its permanent ID (DID) so a handle that changes hands cannot slip in (D-22), read once per run and filtered per case, plus public posts from Bluesky search when it answers (it refused early passes and answered from 08:33 UTC Nov 28: 118 public posts on the permitting bill, mostly organized opposition from Indivisible, Food & Water Watch and Earthjustice supporters). The Signals tab keeps the two apart and has a Read the mood button: Claude sorts the public posts by stance and flags campaigns. X has no free API; Reddit refuses the runner."
+    internal: collect/bluesky.py, config/feeds.yaml bluesky_accounts
+    where: GitHub runner
+    page: pages/data-sources.md
+  - id: pundit_calls
+    name: Pundit call log
+    status: building
+    what: Dated, checkable calls by reporters, policy analysts and forecasters since 2023, each with its implied probability, outcome and source.
+    internal: pundits/predictions.csv
+    where: repo
+    page: pages/pundits.md
+  - id: case_research
+    name: Case files
+    status: live
+    what: Hand-written reading of each market's rules, the path, member stances with evidence, the judgment ledger and a dated timeline of events with sources.
+    internal: cases/<id>/case.yaml, members.csv, ledger.yaml, timeline.yaml
+    where: repo
+    page: pages/runbook.md
+  # ------------------------------------------------------------ model
+  - id: member_model
+    name: Member vote model
+    status: live
+    what: Each seated member's odds of voting yes on the rule and on passage, built from party base, ideology, analog votes, caucus, lame-duck status and stated stance. Every term is shown in the app.
+    internal: model/members.py score_members
+    where: build step
+    page: pages/member-model.md
+  - id: attendance
+    name: Attendance model
+    status: live
+    what: Each member's chance of missing the vote, from their misses since Nov 3 with a status prior (lost, retiring, ran for other office), better turnout on whipped votes and a per-week scale (must-pass weeks up, holidays down).
+    internal: model/members.py, analysis/build.py _scaled_attendance
+    where: build step
+    page: pages/member-model.md
+  - id: backtest
+    name: Rule back-test
+    status: live
+    what: Re-runs the rule model on the 58 leadership rules this Congress every build and reports how far the model is from what happened.
+    internal: analysis/build.py calibration_check
+    where: build step
+    page: pages/member-model.md
+  - id: whip_count
+    name: Leadership whip count
+    status: live
+    what: Leadership calls the vote only when its count looks safe (cushion plus count error of 2.5 votes is at least 1). The weekly chance of a vote is set relative to a generic rule and updated by the schedule.
+    internal: model/simulate.py, analysis/build.py weekly_bring
+    where: build step
+    page: pages/simulation-timing.md
+  - id: simulator
+    name: Correlated simulator
+    status: live
+    what: 20,000 runs with shared shocks by bloc, a news shock and an absence shock, so defections and absences cluster the way they do on real votes.
+    internal: model/simulate.py chain
+    where: build step and in the app (4,000 runs per change)
+    page: pages/simulation-timing.md
+  - id: timing
+    name: Deadline timing
+    status: live
+    what: Week-by-week chance of a vote and of passing, with a penalty after a failed try, a must-pass vehicle as a competing path and a signing delay, turned into odds for each Kalshi deadline.
+    internal: model/timing.py
+    where: build step
+    page: pages/simulation-timing.md
+  - id: annotate
+    name: Move annotations
+    status: live
+    what: Every big daily or hourly price move gets an explanation from the timeline (explained), a headline from the day before (possible), or none (unexplained).
+    internal: analysis/annotate.py
+    where: build step
+    page: pages/whales-flow.md
+  - id: flow
+    name: Money flow
+    status: live
+    what: Large trades, surges against the market's normal pace, and whether money moved before or after the news.
+    internal: analysis/flow.py
+    where: build step
+    page: pages/whales-flow.md
+  - id: history_lab
+    name: History lab
+    status: building
+    what: "How Kalshi policy markets at each price and horizon actually resolved, the biggest jumps, the shocks that recur, and when the crowd was wrong. Days are counted from the scheduled close, never the early one (D-20). First read: a week out, policy markets are calibrated on average (24.0% came true at 24.0%)."
+    internal: analysis/history.py
+    where: build step once the pull lands
+    page: pages/history-lab.md
+  - id: pundit_score
+    name: Pundit scorecard
+    status: building
+    what: Brier score per pundit, shrunk toward the average, with zero weight until 50 resolved calls.
+    internal: analysis/pundits.py
+    where: build step
+    page: pages/pundits.md
+  - id: ledger
+    name: Judgment ledger
+    status: live
+    what: Every judgment the numbers miss, as one line with a log-odds shift, evidence and an expiry date. Total shift is capped.
+    internal: cases/<id>/ledger.yaml, analysis/build.py ledger_view
+    where: repo and build step
+    page: pages/fair-value.md
+  - id: blend
+    name: Fair value blend
+    status: live
+    what: 60% calibrated market and 40% model on the log-odds scale, plus the ledger. The model gains weight only through a scored record.
+    internal: model/blend.py
+    where: build step
+    page: pages/fair-value.md
+  - id: gates
+    name: Gates, grade, opportunity
+    status: live
+    what: The five gates (liquidity, rules read, fresh data, gap explained, 45 days or less), the A/B/C confidence grade and the 0 to 100 opportunity score.
+    internal: analysis/build.py grade, opportunity
+    where: build step
+    page: pages/fair-value.md
+  - id: scout
+    name: Scout
+    status: live
+    what: Scans every open Kalshi policy market for date-ladder contradictions, locked edges, numeric ladders and the biggest 24-hour moves, with novelty markets filtered out.
+    internal: analysis/scout.py
+    where: build step
+    page: pages/scout.md
+  - id: consensus
+    name: Cross-venue consensus
+    status: live
+    what: "Every liquid Kalshi politics and economics market matched to its twin on Polymarket and PredictIt: each venue's price, one liquidity-weighted consensus number and the gap between venues. Question and outcome are matched separately, with checks on numbers, years, stage, chamber and named people."
+    internal: analysis/consensus.py, config/consensus_pairs.yaml
+    where: build step
+    page: pages/scout.md
+  - id: headline_tags
+    name: Headline tags and member coverage
+    status: live
+    what: "Every headline tagged for leaks and sourcing, whip counts, floor schedule, leadership, White House and opinion, and linked to the members it names. The 30 most pivotal members get their own coverage search."
+    internal: analysis/tags.py, cli.py member_coverage
+    where: runner (coverage search), build step (tags)
+    page: pages/data-sources.md
+  - id: track_record
+    name: Track record
+    status: live
+    what: "One snapshot per tracked market per day (market, model, fair value), scored by Brier score when the market settles. The honest test of whether the desk beats the market."
+    internal: analysis/build.py track_record, data branch ledger/calls.jsonl
+    where: build step
+    page: pages/fair-value.md
+  # ------------------------------------------------------------ outputs
+  - id: runner
+    name: GitHub runner
+    status: live
+    what: Collects, builds and publishes on every push to the foresight branch and, once the workflow is on main, every two hours.
+    internal: .github/workflows/foresight.yml
+    where: GitHub Actions
+    page: pages/runbook.md
+  - id: data_branch
+    name: Data branch
+    status: live
+    what: All collected data and the app's data bundle as one force-pushed commit, so history never bloats.
+    internal: branch foresight-data, site/ folder
+    where: GitHub
+    page: pages/runbook.md
+  - id: app
+    name: Cloakroom app
+    status: live
+    what: The board, each case file (overview, whip board, simulator, market, signals, ledger, sources), scout, history lab, whales, pundits, protocol and research.
+    internal: site/index.html
+    where: private artifact
+    page: pages/runbook.md
+  - id: ask_analyst
+    name: Ask the analyst
+    status: live
+    what: A chat box in the app that answers with the case data and can look up a member or run a scenario through the simulator.
+    internal: site/index.html openAsk
+    where: in the app
+    page: pages/analyst.md
+  - id: analyst
+    name: Scheduled analyst
+    status: building
+    what: A Claude session on a schedule that reads the newest data, writes what changed and why, updates the ledger and timeline, and republishes the app.
+    internal: analyst/INSTRUCTIONS.md
+    where: scheduled cloud session
+    page: pages/analyst.md
+  - id: shourya
+    name: Shourya
+    status: n-a
+    what: Reads the board and the case, makes the call, and places any trade by hand on Kalshi. The engine holds no trading credentials of any kind.
+    where: Kalshi app
+
+edges:
+  - [kalshi_api, consensus, "every liquid market"]
+  - [polymarket, consensus, "every open market"]
+  - [other_venues, consensus, "PredictIt contracts"]
+  - [consensus, app, "consensus page"]
+  - [news_feeds, headline_tags, "headlines"]
+  - [headline_tags, app, "tagged news, member coverage"]
+  - [headline_tags, analyst, "leaks and whip counts"]
+  - [blend, track_record, "daily fair value"]
+  - [track_record, app, "scores"]
+  - [kalshi_api, annotate, "price candles"]
+  - [kalshi_api, flow, "trade tape"]
+  - [kalshi_api, blend, "ladder and book"]
+  - [kalshi_api, scout, "every open policy event"]
+  - [kalshi_history, history_lab, "settled markets"]
+  - [history_lab, blend, "calibration curve"]
+  - [polymarket, flow, "trade tape"]
+  - [polymarket, app, "venue prices"]
+  - [polymarket_wallets, flow, "tracked positions"]
+  - [other_venues, app, "community consensus"]
+  - [congress_votes, member_model, "ideology, rebel record, analog votes"]
+  - [congress_votes, backtest, "58 rule votes"]
+  - [congress_votes, attendance, "misses since Nov 3"]
+  - [legislators, member_model, "roster and caucuses"]
+  - [case_research, member_model, "stances and evidence"]
+  - [case_research, ledger, "judgments"]
+  - [case_research, annotate, "dated timeline"]
+  - [news_feeds, annotate, "headlines"]
+  - [news_feeds, analyst, "what changed"]
+  - [gdelt, analyst, "news volume"]
+  - [social, analyst, "pundit posts"]
+  - [pundit_calls, pundit_score, "resolved calls"]
+  - [pundit_score, ledger, "whose word counts"]
+  - [floor_schedule, whip_count, "official schedule"]
+  - [backtest, member_model, "rule bases"]
+  - [member_model, simulator, "member odds"]
+  - [attendance, simulator, "show-up odds"]
+  - [whip_count, simulator, "vote called or not"]
+  - [simulator, timing, "passes if called"]
+  - [timing, blend, "model odds by deadline"]
+  - [ledger, blend, "log-odds shifts"]
+  - [blend, gates, "fair value and gap"]
+  - [gates, app, "grade and opportunity"]
+  - [scout, app, "open opportunities"]
+  - [flow, app, "surges and whales"]
+  - [annotate, app, "explained moves"]
+  - [runner, data_branch, "one commit per pass"]
+  - [data_branch, app, "data bundle"]
+  - [analyst, app, "notes and republish"]
+  - [analyst, ledger, "new judgments"]
+  - [app, shourya, "the read"]
+  - [ask_analyst, shourya, "answers with the model"]
+
+figures:
+  - id: flow
+    title: From sources to the board
+    caption: What each source feeds and where the fair value comes from. The market is the prior; the model, the history lab and the ledger move it; the gates decide whether a gap counts.
+    start: blend
+    columns:
+      - {title: Sources, nodes: [kalshi_api, kalshi_history, polymarket, polymarket_wallets, other_venues, news_feeds, pundit_calls]}
+      - {title: Reading, nodes: [scout, consensus, headline_tags, annotate, flow, history_lab, pundit_score]}
+      - {title: Deciding, nodes: [timing, ledger, blend, gates, track_record]}
+      - {title: Using, nodes: [app, analyst, shourya]}
+  - id: house
+    title: The House vote model
+    caption: How a floor vote is simulated. Members get odds to vote yes and to show up; leadership calls the vote only when its count looks safe; correlated shocks make defections cluster; timing turns one vote into odds for each deadline.
+    start: simulator
+    columns:
+      - {title: Inputs, nodes: [congress_votes, legislators, case_research, floor_schedule]}
+      - {title: Members, nodes: [backtest, member_model, attendance]}
+      - {title: The vote, nodes: [whip_count, simulator]}
+      - {title: Odds, nodes: [timing, blend]}
+  - id: ops
+    title: How it runs
+    caption: The GitHub runner collects what cloud threads cannot reach and publishes one data commit; the app reads that bundle; the scheduled analyst reads the same data, writes the notes and republishes.
+    start: runner
+    columns:
+      - {title: Collect, nodes: [runner, gdelt, social]}
+      - {title: Store, nodes: [data_branch]}
+      - {title: Read, nodes: [app, ask_analyst]}
+      - {title: Act, nodes: [analyst, shourya]}

@@ -1,0 +1,107 @@
+# Case file: when a new farm bill becomes law. Hand-curated facts live here;
+# collected data lives on the foresight-data branch; the build joins them.
+# Researched Nov 28, 2026. Kalshi's rules were read through its public API;
+# bill actions come from Congress.gov through the runner probe (farm_bills).
+id: farm-bill
+title: Farm bill becomes law
+vehicle: "A new multiyear farm bill. The House passed H.R. 7567, the Farm, Food, and National Security Act of 2026, 224-200 on Apr 30; Senate Agriculture advanced S. 5526, the Agricultural Act of 2026, 12-11 on Sep 16. No House-Senate text yet; a deal could ride in the December funding package"
+question: >
+  Will a new omnibus, multiyear farm bill become law before Jan 1, 2027?
+  Kalshi's ladder also asks before Apr 1 and Jul 1, 2027.
+rules_reviewed: true
+rules_note: >
+  Each contract is YES if an omnibus, multiyear law that governs an array of
+  agricultural and food programs becomes law after the market opened (May 1,
+  2026) and before the date, Eastern time. Kalshi adds no more detail. So:
+  (1) another short extension of the 2018 farm bill should not count: it is
+  neither new nor multiyear;
+  (2) a farm bill carried inside the December funding package would count if
+  the farm part is itself multiyear and covers an array of programs; a narrow
+  "skinny" bill of a few titles is a judgment call;
+  (3) the 2025 reconciliation law (P.L. 119-21) already renewed most commodity
+  programs through crop year 2031 and changed SNAP and conservation money; it
+  became law before the market opened and does not count, so what is left is
+  mostly SNAP rules, credit, rural development, research and trade;
+  (4) the Jan 1 contract closes at 10 AM ET on Jan 1.
+primary_market: KXFARMBILL-26MAY-JAN01
+
+senate:
+  control: "Republicans 53-47 until Jan 3; Democrats take control in the 120th Congress"
+  notes: >
+    Senate Agriculture (Boozman, chair; Klobuchar, ranking) could not advance
+    the bill at its Aug 6 markup: with McConnell out sick the panel was split
+    11-11, and proxy votes cannot report a bill. Thompson blamed Democrats.
+    Boozman then said passage before the midterms would take a "miracle". The
+    panel advanced S. 5526 12-11 on Sep 16, the day McConnell returned (formally
+    reported Sep 24). CBO put it at $1.374 trillion over 2026-2036, $985 billion
+    of it nutrition. Floor passage needs 60 votes, so Democrats must sign on,
+    and they take control on Jan 3. The open
+    issue is when states start paying a share of SNAP: Boozman backs at least
+    a one-year delay, Democrats want two, and Boozman says talks are "close"
+    (Beef, Nov 13). Klobuchar is leaving for Minnesota's governorship; Bennet
+    is the likeliest Agriculture chair in 2027 (Beef).
+house:
+  control: "Republican majority in a lame duck; Democrats take control Jan 3"
+  passed: "2026-04-30"
+  tally: "224-200 (H.R. 7567)"
+  notes: >
+    Chairman Thompson is "very optimistic" and calls the House bill's
+    override of California's Prop 12 ("Save Our Bacon") a red line. The Senate
+    bill leaves it out, and Sens. Rick Scott and Susan Collins wrote against it
+    (Agri-Pulse, Nov 20). Rep. Pingree said the House would likely pass a
+    Senate bill, while Democrats also say they can fix SNAP themselves in 2027
+    (Beef). Ranking member Angie Craig is leaving Congress.
+white_house:
+  asks: >
+    Trump posted on Nov 19 that the Republican majority "MUST PASS A NEW FARM
+    BILL" in the remaining days of Congress, for certainty before the 2027
+    planting season (DTN). More than 400 farm and food groups, led by the Farm
+    Bureau, sent a letter urging passage.
+
+path_title: "What has to happen for a new farm bill to become law by Dec 31"
+path:
+  - {stage: "The House passes its farm bill", status: done, date: "2026-04-30", note: "H.R. 7567, 224-200"}
+  - {stage: "Senate Agriculture reports its bill", status: done, date: "2026-09-16", note: "S. 5526, 12-11 on party lines once McConnell returned; the Aug 6 markup had failed without him"}
+  - {stage: "A House-Senate deal on SNAP cost-sharing and Prop 12", status: next, note: "Boozman says talks are close; Thompson calls the Prop 12 override a red line, and the Senate bill leaves it out"}
+  - {stage: "Both chambers pass it, alone or inside the funding package, by about Dec 18", status: pending, note: "The House plans to adjourn Dec 18 (Beef). The Senate needs 60 votes, so Democrats must agree"}
+  - {stage: "Trump signs it by Dec 31", status: pending, note: "He has asked for it"}
+alternate_paths:
+  - "Inside the Dec 11 funding package or a December omnibus, which would skip separate floor votes (DTN, Nov 9)."
+  - "Another extension of the 2018 law instead: would not count for this market."
+  - "The next Congress: Democrats control both chambers from Jan 3, with new Agriculture leaders and SNAP rewritten on their terms. That is why the Apr 1 and Jul 1, 2027 contracts trade near 30c and 38c."
+
+key_dates:
+  - {date: "2026-12-11", what: "Government funding runs out at 11:59 PM ET"}
+  - {date: "2026-12-18", what: "Scheduled adjournment (Beef)"}
+  - {date: "2027-01-01", what: "Dairy programs fall back to permanent law (CRS); Kalshi's Jan 1 contract closes at 10 AM ET"}
+  - {date: "2027-01-03", what: "120th Congress begins; Democrats take control of both chambers"}
+
+reference_class:
+  - title: "Farm bills at the end of a Congress"
+    cols: ["Year", "Where the bill stood in December", "What happened"]
+    note: "Bill actions from Congress.gov, read through the runner on Nov 28. Red: no new farm bill by Dec 31, which is what Kalshi's Jan 1 contract asks."
+    rows:
+      - {when: "2012", setup: "The Senate passed S. 3240 64-35 on Jun 21; the House bill never reached the floor", outcome: "The 2008 law was extended inside the fiscal-cliff law (H.R. 8), passed Jan 1 and signed Jan 2, 2013. The next farm bill became law in February 2014", flag: true}
+      - {when: "2018", setup: "Both chambers had passed bills by Jun 28 (House 213-211 on a second try, Senate 86-11); conferees named in July; Democrats had just won the House", outcome: "Conference report filed Dec 10; Senate 87-13 on Dec 11, House 369-47 on Dec 12; signed Dec 20 (P.L. 115-334)"}
+      - {when: "2024", setup: "House Agriculture approved H.R. 8467 33-21 in May; no floor vote in either chamber", outcome: "Extended for a year inside the American Relief Act, passed 366-34 and 85-11 and signed Dec 21, 2024", flag: true}
+      - {when: "2025", setup: "No new bill; July's reconciliation law (P.L. 119-21) renewed most commodity programs through 2031", outcome: "Extended again inside the Nov 12 funding law that ended the shutdown (H.R. 5371)", flag: true}
+      - {when: "2026", setup: "The House passed H.R. 7567 224-200 on Apr 30; Senate Agriculture advanced S. 5526 12-11 on Sep 16 with no Democratic votes; no floor vote or conference; Democrats take both chambers Jan 3", outcome: "Open. Kalshi's Jan 1 contract is 9c bid, 10c asked on Nov 28"}
+    takeaway: "The one December success, 2018, came after both chambers had passed bills six months earlier with large bipartisan Senate votes, and the conference had a finished text by Dec 10. The two Decembers that began with a bill short of the Senate floor, 2012 and 2024, ended in extensions, which do not count here. This year looks like those two: no Senate floor vote, a committee bill with no Democratic votes, about two weeks of session left, and incoming Democratic majorities who can write their own bill in 2027. The live route is a deal folded into the funding package, which the Apr 1 and Jul 1 contracts (about 30c and 38c) suggest traders expect to slip into the new Congress if it comes at all."
+
+sources:
+  - {name: "Kalshi: farm bill becomes law (rules read Nov 28, 2026)", url: "https://kalshi.com/markets/kxfarmbill"}
+  - {name: "DTN: Trump presses Congress to pass farm bill in lame-duck session (Nov 20)", url: "https://www.dtnpf.com/agriculture/web/ag/news/article/2026/11/20/trump-presses-congress-pass-farm-2"}
+  - {name: "House Agriculture: Thompson statement on failure to advance the farm bill in Senate Agriculture (Aug 6)", url: "https://agriculture.house.gov/news/documentsingle.aspx?DocumentID=8259"}
+  - {name: "DTN: A growing congressional to-do list (Nov 9)", url: "https://www.dtnpf.com/agriculture/web/ag/news/article/2026/11/09/farm-bill-competes-crowded-lame-duck"}
+  - {name: "Beef Magazine: A blue wave, a lame duck and a farm bill short on runway (Nov 13)", url: "https://www.beefmagazine.com/policy/a-blue-wave-a-lame-duck-and-a-farm-bill-short-on-runway"}
+  - {name: "Agri-Pulse: 'Save Our Bacon' weighs on farm bill talks amid GOP opposition (Nov 20)", url: "https://www.agri-pulse.com/articles/25541-save-our-bacon-weighs-on-farm-bill-talks-amid-gop-opposition"}
+  - {name: "CRS: Farm Bill Primer, overview and status (Nov 6)", url: "https://www.everycrsreport.com/files/2026-11-06_IF12047_82e0ebf2e3cbe31ec16cd4c5556e9737d78f5a01.html"}
+  - {name: "Holland & Knight: Congress faces converging year-end deadlines (Oct 9)", url: "https://www.hklaw.com/en/insights/publications/2026/10/beyond-the-midterms-congress-faces-converging-year-end-deadlines"}
+  - {name: "RFD-TV: Congress faces year-end window for farm bill completion (Nov 3)", url: "https://www.rfdtv.com/congress-faces-year-end-window-for-farm-bill-completion"}
+  - {name: "Congress.gov: H.R. 7567 actions (read through the runner, Nov 28)", url: "https://www.congress.gov/bill/119th-congress/house-bill/7567/all-actions"}
+  - {name: "Congress.gov: S. 5526 actions (read through the runner, Nov 28)", url: "https://www.congress.gov/bill/119th-congress/senate-bill/5526/all-actions"}
+  - {name: "Congress.gov: H.R. 2, the 2018 farm bill, actions", url: "https://www.congress.gov/bill/115th-congress/house-bill/2/all-actions"}
+  - {name: "Congress.gov: H.R. 10545, the American Relief Act, 2025, actions", url: "https://www.congress.gov/bill/118th-congress/house-bill/10545/all-actions"}
+  - {name: "E&E News: McConnell's absence creates new farm bill roadblock (Jul 15)", url: "https://www.eenews.net/articles/mcconnells-absence-creates-new-farm-bill-roadblock/"}
+  - {name: "Farm Policy News: Senate farm bill fails, Ag Committee to vote again in September (Aug 7)", url: "https://farmpolicynews.illinois.edu/?p=34837"}
+  - {name: "The National News Desk: Senate farm bill clears key hurdle in razor-thin vote (Sep 16)", url: "https://katu.com/news/nation-world/mcconnell-returns-to-back-senate-farm-bill-as-panel-advances-it-on-party-line-vote"}

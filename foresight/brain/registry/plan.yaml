@@ -1,0 +1,87 @@
+# Dates ahead, the roadmap and the edge thesis.
+ahead:
+  - {date: 2026-11-30, what: "Rules Committee meets at 4 PM ET on the Senate amendment to H.R. 2347 (the permitting bill).", needs: "Check whether a rule is reported and which amendments it allows."}
+  - {date: 2026-12-01, what: "Week of Nov 30: the permitting bill is on the House floor schedule. Rule vote, then passage, likely midweek."}
+  - {date: 2026-12-04, what: "Last House day before Kalshi's 'Before Dec 5' deadline for the permitting bill."}
+  - {date: 2026-12-04, what: "Reagan National Defense Forum (Dec 4-5). Last year's final NDAA text came out just after it.", needs: "Check whether the final FY2027 NDAA text is out; it moves the Dec 15 and Dec 25 NDAA contracts."}
+  - {date: 2026-12-11, what: "Government funding runs out at midnight (Kalshi shutdown market). Must-pass week: attendance high, floor time scarce."}
+  - {date: 2026-12-12, what: "Kalshi deadline: permitting bill passes Congress before Dec 12."}
+  - {date: 2026-12-20, what: "Kalshi deadline: permitting bill passes Congress before Dec 20."}
+  - {date: 2027-01-01, what: "Kalshi deadline: permitting bill becomes law before Jan 1."}
+  - {date: 2027-01-03, what: "The 119th Congress ends. Anything not passed dies and must start over in the 120th."}
+  - {date: 2027-03-01, what: "Kalshi deadline: permitting bill becomes law before Mar 1."}
+
+roadmap:
+  - phase: Tonight (Nov 28)
+    status: done
+    items:
+      - Protocol, collectors, member model, simulator, timing, back-test
+      - Cloakroom app with board, case file, scout, history lab, whales, pundits
+      - Brain map, literature review, scheduled analyst
+      - "Kalshi history pull finished (14,446 markets) and folded into fair values; out-of-sample test re-run, the history table still wins (T-02, D-21)"
+      - "Followed Bluesky accounts looked up, fixed and pinned by permanent ID; ten Hill and energy reporters added (D-22)"
+      - "Per-type price tables tested and rejected (T-07); the history table checked forward on 2026 markets"
+      - "History table limited to contracts within 45 days of close; months-out contracts keep their price (D-23)"
+      - "Dec 11 shutdown market: full case file with rules read, path to a stopgap, dated timeline and two past-case tables (D-24)"
+      - "Pundit scorecard pass 3: 74 more calls read from source, 147 in all from 44 people"
+      - "NDAA timing ladder: case file with rules read, the 16 past signing dates from Congress.gov and this year's ladder against them (D-25)"
+      - "Big moves matched to news by Eastern day; permitting timeline re-dated (D-26)"
+      - "Case pages show each chamber's position and whether the bill is on the House floor schedule"
+      - "Collector no longer stalls when Congress.gov's shared key asks for an hour's wait"
+      - "Board shows one calendar of the next three weeks across every market"
+      - "NDAA final-text clock: 16 years of text-to-law days from Congress.gov and a table of what each text date this year would mean (D-27)"
+      - "Calendar also lists every Kalshi contract closing in the next three weeks"
+      - "Ask the analyst now sees each case file: where it stands, the path and the past-case tables"
+      - "Until the PR is merged, the analyst starts a runner pass itself when web data is over 2 hours old"
+      - "Bluesky search reads from the server that still allows it; README for the engine"
+      - "Moves on fewer than 20 contracts are labeled thin trading, not unexplained (D-28)"
+      - "Watched pages shown on each case (Rules Committee pages for the permitting bill and the NDAA, OPM status); a page that starts showing a watched term puts a chip on the case header"
+      - "News searches widened for the NDAA and ACA subsidies (13 and 10 stories, none in four days); permitting, shutdown and NDAA timelines brought up to Nov 28"
+      - "Chip export law and ratepayer law case files: rules read, positions, path, dated timelines; the Senate-passed permitting bill text read for its data-center section"
+      - "'What the prices imply' card for markets that ride on another: chip language 80% given the NDAA, ratepayer 93% given the permitting bill (D-30)"
+      - "Moves off an untraded opening quote labeled first trades (D-29); watched-page words already there at the first read kept out of alerts (D-31)"
+      - "State data-center moratorium case file: the three states counted, New York's unsigned bill (not delivered as of Nov 28, from the Assembly's action list), and a count-ladder readout (D-32)"
+      - "Farm bill case file: lame-duck history from Congress.gov (2018 law after both chambers passed by June; 2012 and 2024 extensions), 13 annotated events, the Nov 27 45c print shown to be one $95 order, and a date-ladder readout (D-33)"
+      - "ACA credit case file: the Dec 2025 Senate votes, the House's three-year extension (H.R. 1834, 230-196), the Feb 5 collapse of Senate talks, Trump's veto threat, and opposition-Congress health bills from Congress.gov (2007 children's health vetoes, 2016 repeal veto, 2019 House bill)"
+      - "Senate Democratic leader race case file: all 55 voting senators' public records beside Kalshi's 83 'backs' contracts (D-34), Kalshi's disclosure rules, and past secret-ballot leader and whip races (in 1971 Kennedy expected 28 votes and got 24)"
+  - phase: Week of Nov 30
+    status: next
+    items:
+      - Watch the permitting bill's Rules Committee meeting and floor vote; the analyst re-runs on every procedural step
+      - "NDAA: watch for the final text (expected around the Dec 4-5 Reagan forum) and any package with the Dec 11 stopgap"
+      - First post-mortem as soon as the permitting markets resolve
+  - phase: December
+    status: planned
+    items:
+      - Member-level model for the Dec 11 funding deadline and the NDAA
+      - Senate model for bills still in the Senate
+      - Alerts to the channel Shourya picks
+      - Pundit scorecard past 150 calls
+  - phase: January 2027 onward
+    status: planned
+    items:
+      - New roster and rules for the 120th Congress; re-run every back-test
+      - Any bill on Kalshi gets a case file in an hour (template, stances, analogs)
+      - Model weight earned from the post-mortem record, never assumed
+
+edge:
+  - title: Read procedure faster than the market
+    body: "Rules Committee notices, the floor schedule XML and whip reports are public but read late. The engine parses them every pass and turns each into a number."
+  - title: Count votes like a whip, not like a pundit
+    body: "Policy markets price the headline. Lame-duck votes are decided by who shows up and who defects, member by member. The whip board is built for that."
+  - title: Price time, not just the outcome
+    body: "Deadline ladders decay week by week. A bill that will pass in January is a NO for December. Timing is modeled as a hazard per week."
+  - title: Start from the market and explain every gap
+    body: "The market is the prior. A gap only counts when the five gates pass and the ledger says why the market is wrong."
+  - title: Trade like a maker
+    body: "Takers lose far more than makers on Kalshi, and long shots are overpriced. The protocol's execution notes say how to avoid paying for both."
+  - title: Read the money, not the noise
+    body: "Money that moves before the news may know something; money after the news is the crowd catching up. Several winning wallets agreeing beats one big one."
+  - title: Keep score on everything
+    body: "Every fair value, every ledger line and every pundit is scored after resolution. Weight is earned from the record, never assumed."
+  - title: Write judgment down with an expiry
+    body: "Feel enters as a ledger line with evidence and a date it lapses, so it can be scored and cannot hide in a fudge factor."
+  - title: Specialize where you know more
+    body: "Shourya's edge is political knowledge. The engine handles the arithmetic so that knowledge goes where it matters: pivotal members, leadership intent, leaks."
+  - title: Respect liquidity
+    body: "A thin book makes most edges illusory. Depth and spread are gates, not afterthoughts."
