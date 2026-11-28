@@ -21,6 +21,10 @@ Read-only. Pick the checks to run in CHECKS.
              and Assembly sites: can the runner read them, which status words
              (delivered to governor, signed, vetoed) already appear, and the
              bill's action list
+  farm_bills  this year's farm bills (H.R. 7567, S. 5526) and past lame-duck
+             farm bill outcomes from Congress.gov actions: the 2018 law, the
+             2012 and 2024 bills that stalled, and the laws that extended
+             the 2008 and 2018 farm bills instead
   bluesky    every followed Bluesky account in feeds.yaml plus candidate
              replacements, with each account's permanent DID, follower count,
              Bluesky verification and latest post; then an actor search for
@@ -34,7 +38,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["ny_bill"]
+CHECKS = ["farm_bills"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -238,6 +242,29 @@ def ny_bill():
         print("   start:", t[:500], flush=True)
 
 
+# (label, congress, type, number): this year's two bills, then past farm
+# bills and the laws that extended old ones instead.
+FARM_BILLS = [("2026 House farm bill", 119, "hr", 7567), ("2026 Senate farm bill", 119, "s", 5526),
+              ("2018 farm bill (became law)", 115, "hr", 2), ("2012 Senate farm bill", 112, "s", 3240),
+              ("2012 fiscal-cliff law (extended the 2008 farm bill)", 112, "hr", 8),
+              ("2024 House farm bill", 118, "hr", 8467), ("2024 American Relief Act (extension)", 118, "hr", 10545),
+              ("2025 continuing resolution (extension)", 119, "hr", 5371)]
+
+
+def farm_bills():
+    for label, cg, t, n in FARM_BILLS:
+        section(f"{label}: {t.upper()} {n} ({cg}th)")
+        d = fx.get(f"{CONGRESS}bill/{cg}/{t}/{n}/actions", {**KEY, "limit": 250}, tries=2) or {}
+        acts = d.get("actions") or []
+        print(f"   {len(acts)} actions", flush=True)
+        keep = [a for a in acts if any(k in (a.get("text") or "").lower() for k in (
+            "passed", "agreed to", "became public law", "signed by president", "presented to president",
+            "conference report", "cloture", "reported", "ordered to be reported", "vetoed", "placed on"))]
+        for a in reversed(keep[:60]):
+            rv = [f"{v.get('chamber')} roll {v.get('rollNumber')}" for v in (a.get("recordedVotes") or [])]
+            print(json.dumps({"date": a.get("actionDate"), "text": (a.get("text") or "")[:220], "votes": rv}), flush=True)
+
+
 def bluesky():
     cfg = yaml.safe_load(open("foresight/config/feeds.yaml"))
     handles = [a["handle"] for a in cfg.get("bluesky_accounts") or []]
@@ -282,7 +309,7 @@ def bluesky():
 
 for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
-     "baaja_text": baaja_text, "ny_bill": ny_bill, "bluesky": bluesky}[name]()
+     "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "bluesky": bluesky}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
