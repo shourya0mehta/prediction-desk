@@ -16,11 +16,12 @@ Questions it answers, from every settled Kalshi policy market since 2021:
 
 ## Status
 
-Nov 28, 2026, 09:30 UTC: 13,130 of 14,447 traded markets pulled (90.9%), so the
-table now feeds fair values (D-21). A week before the scheduled close, 21.9%
-came true at an average price of 23.4%; mid-range prices (50-70c) run about 5
-points rich; long shots are slightly overpriced. Out of sample the table beats
-the raw price and the literature prior at every horizon (T-02).
+Complete since Nov 28, 2026, 09:50 UTC: 14,446 of 14,447 traded markets
+(D-21 switched the table on at 90.9%). A week before the scheduled close, 22.1%
+came true at an average price of 23.7% (5,581 markets); mid-range prices
+(50-70c, 1 to 14 days out) resolved 55.1% against 59.7% priced; long shots at
+5-15c won 7.5% of the time. Out of sample the table beats the raw price and the
+literature prior from 1 to 14 days and ties the raw price at 30 (T-02).
 
 ## How the pull ran
 

@@ -392,10 +392,12 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
     out["coverage"] = {"settled_markets_in_pull": sum(1 for m in markets.values() if m.get("result") in ("yes", "no")),
                        "eligible_by_volume": eligible, "with_price_history": len(usable), "min_volume": min_vol,
                        "events_in_pull": len(events),
-                       "note": "Price histories are pulled from both ends at once (most-traded and least-traded first), "
-                               "so the middle fills last. In a many-outcome event the eventual winner draws most of the "
-                               "trading, so a partial pull is not a random sample. Fair values ignore the table until "
-                               "the pull covers 90% of markets."}
+                       "note": ("Complete: every settled market with enough trading has its price history."
+                                if len(usable) >= 0.99 * max(eligible, 1) else
+                                "Price histories are pulled from both ends at once (most-traded and least-traded "
+                                "first), so the middle fills last. In a many-outcome event the eventual winner draws "
+                                "most of the trading, so a partial pull is not a random sample. Fair values ignore "
+                                "the table until the pull covers 90% of markets.")}
     c7 = cal.get("T-7d") or {}
     lng = (out["upset_rate_T7"] or {}).get("longshot_0.05-0.15") or {}
     out["headline"] = {"n_markets": len(usable), "brier_T7": c7.get("brier"), "favorite_right_T7": c7.get("favorite_right"),

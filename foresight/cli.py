@@ -454,7 +454,7 @@ def collect_web(args) -> int:
         bs, bsky_posts, bsky_status = Bluesky(fx), [], []
         for acct in feeds.get("bluesky_accounts") or []:
             a = acct if isinstance(acct, dict) else {"handle": acct}
-            posts, st = bs.account(a["handle"], a.get("name"))
+            posts, st = bs.account(a["handle"], a.get("name"), did=a.get("did"))
             st["posts"] = len(posts)
             bsky_status.append(st)
             bsky_posts += posts

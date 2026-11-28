@@ -82,7 +82,7 @@ nodes:
   - id: social
     name: Social posts
     status: live
-    what: "Posts by 30 followed outlets and analysts on Bluesky (23 verify: domain handles by their own resolution, others by display name), read once per run and filtered per case, plus public posts from Bluesky search when it answers (it refused early passes and answered from 08:33 UTC Nov 28: 118 public posts on the permitting bill, mostly organized opposition from Indivisible, Food & Water Watch and Earthjustice supporters). The Signals tab keeps the two apart and has a Read the mood button: Claude sorts the public posts by stance and flags campaigns. X has no free API; Reddit refuses the runner."
+    what: "Posts by 34 followed outlets, Capitol Hill and energy reporters and analysts on Bluesky, each pinned by its permanent ID (DID) so a handle that changes hands cannot slip in (D-22), read once per run and filtered per case, plus public posts from Bluesky search when it answers (it refused early passes and answered from 08:33 UTC Nov 28: 118 public posts on the permitting bill, mostly organized opposition from Indivisible, Food & Water Watch and Earthjustice supporters). The Signals tab keeps the two apart and has a Read the mood button: Claude sorts the public posts by stance and flags campaigns. X has no free API; Reddit refuses the runner."
     internal: collect/bluesky.py, config/feeds.yaml bluesky_accounts
     where: GitHub runner
     page: pages/data-sources.md

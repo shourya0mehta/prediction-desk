@@ -41,11 +41,12 @@ def records(params):
                                    "description": "Leaders still short of votes"}}}}]}
 
 
-def routes(display):
+def routes(display, aka=("at://politico.com", "at://jessejenkins.bsky.social")):
     return [
         ("https://public.api.bsky.app", 403),
         ("https://bsky.social/xrpc/com.atproto.identity.resolveHandle", {"did": DID}),
-        ("https://plc.directory/", {"service": [{"id": "#atproto_pds", "type": "AtprotoPersonalDataServer",
+        ("https://plc.directory/", {"alsoKnownAs": list(aka),
+                                    "service": [{"id": "#atproto_pds", "type": "AtprotoPersonalDataServer",
                                                  "serviceEndpoint": PDS}]}),
         (f"{PDS}/xrpc/com.atproto.repo.getRecord", {"value": {"displayName": display}}),
         (f"{PDS}/xrpc/com.atproto.repo.listRecords", records),
@@ -78,3 +79,57 @@ def test_domain_handles_and_post_shape():
            "embed": {"external": {"uri": "https://heatmap.news/x", "title": "The permitting bill's House math"}}}
     assert post_item("heatmap.news", "Heatmap", "3k2", rec)["title"] == "The permitting bill's House math"
     assert post_item("heatmap.news", "Heatmap", "3k3", {"text": "Vote no on the bill"})["title"] == "Vote no on the bill"
+
+
+def test_pinned_did_is_read_by_did_even_after_the_handle_moves():
+    # AppView answers for the DID; the account now goes by a new handle.
+    def feed(params):
+        assert params["actor"] == DID
+        return {"feed": [
+            {"post": {"uri": f"at://{DID}/app.bsky.feed.post/3kx", "author": {"handle": "jamellebouie.net",
+                                                                                "displayName": "jamelle"},
+                      "record": {"text": "the rule vote slipped", "createdAt": "2026-11-27T21:04:00Z"},
+                      "likeCount": 40, "repostCount": 9}},
+            {"post": {"uri": "at://did:plc:zzzzzzzzzzzzzzzzzzzzzzzz/app.bsky.feed.post/3ky",
+                      "author": {"handle": "someone.bsky.social"}, "record": {"text": "a repost"}},
+             "reason": {"$type": "app.bsky.feed.defs#reasonRepost"}}]}
+    fx = FakeFx([("https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed", feed)])
+    posts, st = Bluesky(fx).account("jbouie.bsky.social", "Bouie", did=DID)
+    assert st["verified"] and st["did"] == DID and st["route"] == "appview"
+    assert "handle is now jamellebouie.net" in st["note"]
+    assert len(posts) == 1 and posts[0]["source"] == "@jamellebouie.net" and posts[0]["likes"] == 40
+    # No handle lookups at all: the old handle could belong to anyone now.
+    assert not any("resolveHandle" in x["url"] for x in fx.log)
+
+
+def test_pinned_did_falls_back_to_its_data_server_with_did_links():
+    r = routes("jamelle")
+    r[1] = ("https://plc.directory/", {"alsoKnownAs": ["at://jamellebouie.net"],
+                                       "service": [{"id": "#atproto_pds", "serviceEndpoint": PDS}]})
+    posts, st = Bluesky(FakeFx(r)).account("jbouie.bsky.social", did=DID)
+    assert st["verified"] and st["route"] == "pds" and st["display"] == "jamelle"
+    assert posts[0]["url"] == f"https://bsky.app/profile/{DID}/post/3kabc" and posts[0]["source"] == "@jamellebouie.net"
+
+
+def test_handle_must_be_claimed_back_by_the_did_document():
+    # notus.org pointed one way at an account calling itself "The Washington Sun",
+    # whose DID document claims a different handle: not NOTUS, so not used.
+    bs = Bluesky(FakeFx(routes("The Washington Sun", aka=("at://washingtonsun.example",))))
+    posts, st = bs.account("notus.org")
+    assert posts == [] and not st["verified"] and "does not claim" in st["note"]
+
+
+def test_build_drops_posts_from_accounts_no_longer_followed(tmp_path):
+    from types import SimpleNamespace
+    from foresight.analysis.build import still_followed
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "feeds.yaml").write_text(
+        "bluesky_accounts:\n"
+        f"  - {{handle: jbouie.bsky.social, did: \"{DID}\"}}\n"
+        "  - {handle: heatmap.news}\n")
+    keep = still_followed(SimpleNamespace(ROOT=tmp_path))
+    assert keep({"via": "bluesky_account", "did": DID, "source": "@jamellebouie.net"})     # moved, same DID
+    assert keep({"via": "bluesky_account", "source": "@heatmap.news"})                      # older item, no DID
+    assert not keep({"via": "bluesky_account", "source": "@notus.org"})                     # dropped account
+    assert not keep({"via": "bluesky_account", "did": "did:plc:zzzzzzzzzzzzzzzzzzzzzzzz"})  # unknown DID
+    assert keep({"via": "bluesky_search", "source": "@anyone.bsky.social"})                 # public posts untouched

@@ -12,10 +12,13 @@ personal data server (PDS). So for each account:
 3. PDS -> posts: com.atproto.repo.listRecords on app.bsky.feed.post, and the
    profile record for the display name.
 
-Verification ("handles must be verified, never guessed"): a domain handle
+Verification ("handles must be verified, never guessed"): an account pinned by
+its DID in feeds.yaml is read by that DID, which never changes hands, so a
+handle that later moves to someone else (jbouie.bsky.social did: it now
+belongs to a suspended impostor) cannot slip in. Unpinned, a domain handle
 (politico.com) is proven by its own resolution, because only the domain owner
-can point it at a DID. A *.bsky.social handle is used only when the profile's
-display name contains the name we expect.
+can point it at a DID, and a *.bsky.social handle is used only when the
+profile's display name contains the name we expect.
 """
 
 from __future__ import annotations
@@ -53,7 +56,8 @@ def _post_title(text: str | None, card_title: str | None, card: str) -> str:
     return t
 
 
-def post_item(handle: str, display: str | None, rkey: str, rec: dict, likes=None, reposts=None) -> dict:
+def post_item(handle: str, display: str | None, rkey: str, rec: dict, likes=None, reposts=None,
+              did: str | None = None) -> dict:
     """One post in the shape the news pipeline uses (title = text, summary = link card)."""
     emb = rec.get("embed") or {}
     ext = emb.get("external") or (emb.get("media") or {}).get("external") or {}
@@ -65,7 +69,7 @@ def post_item(handle: str, display: str | None, rkey: str, rec: dict, likes=None
             "link": ext.get("uri") if str(ext.get("uri") or "").startswith("https://") else None,
             "source": "@" + handle, "author_name": display,
             "url": f"https://bsky.app/profile/{handle}/post/{rkey}", "via": "bluesky_account",
-            "likes": likes, "reposts": reposts}
+            "likes": likes, "reposts": reposts, "did": did}
 
 
 class Bluesky:
@@ -74,6 +78,8 @@ class Bluesky:
         self.appview_refused = False
         self.entryway_refused = False
         self.route: dict[str, str] = {}
+        self.aka: dict[str, str | None] = {}
+        self.aka_all: dict[str, list[str]] = {}
 
     def _blocked(self) -> bool:
         """True when the last request was refused by the host (403 or a CDN
@@ -113,6 +119,9 @@ class Bluesky:
             doc = self.fx.get(f"{PLC}/{did}", tries=2)
         else:
             doc = self.fx.get(f"https://{did.split(':', 2)[2]}/.well-known/did.json", tries=1)
+        aka = [x[5:].lower() for x in (doc or {}).get("alsoKnownAs") or [] if str(x).startswith("at://")]
+        self.aka[did] = aka[0] if aka else None
+        self.aka_all[did] = aka
         for s in (doc or {}).get("service") or []:
             if str(s.get("id", "")).endswith("#atproto_pds") and str(s.get("serviceEndpoint", "")).startswith("https://"):
                 return s["serviceEndpoint"].rstrip("/")
@@ -140,8 +149,9 @@ class Bluesky:
                 continue
             a = p.get("author") or {}
             rkey = (p.get("uri") or "").rsplit("/", 1)[-1]
-            out.append(post_item(a.get("handle") or handle, a.get("displayName"), rkey, p.get("record") or {},
-                                 p.get("likeCount"), p.get("repostCount")))
+            hd = a.get("handle") if a.get("handle") not in (None, "", "handle.invalid") else handle
+            out.append(post_item(hd, a.get("displayName"), rkey, p.get("record") or {},
+                                 p.get("likeCount"), p.get("repostCount"), did=a.get("did")))
         return out
 
     def repo_posts(self, did: str, pds: str, handle: str, display: str | None, limit: int) -> list[dict]:
@@ -152,12 +162,51 @@ class Bluesky:
             rec = r.get("value") or {}
             if rec.get("reply"):           # replies are conversation, not reporting
                 continue
-            out.append(post_item(handle, display, (r.get("uri") or "").rsplit("/", 1)[-1], rec))
+            out.append(post_item(handle, display, (r.get("uri") or "").rsplit("/", 1)[-1], rec, did=did))
         return out
 
-    def account(self, handle: str, expect: str | None = None, limit: int = 50) -> tuple[list[dict], dict]:
+    def pinned(self, h: str, did: str, limit: int, expect: str | None = None) -> tuple[list[dict], dict]:
+        """An account pinned by DID: read by the DID, whatever its handle is now.
+        The expected name is only a soft check here: a changed display name is
+        noted, never blocking, because the DID already proves the account."""
+        st = {"handle": h, "did": did, "display": None, "verified": True, "route": None, "note": "pinned by DID"}
+        feed = self.appview_feed(did, limit)
+        if feed is not None:
+            st["route"] = "appview"
+            st["display"] = next((p.get("author_name") for p in feed if p.get("author_name")), None)
+            now = next((p["source"][1:] for p in feed if p.get("source") and p["source"][1:] != did), None)
+            if now and now != h:
+                st["note"] = f"pinned by DID; handle is now {now}"
+            if not feed:
+                st["note"] += "; no recent posts of its own"
+            self._name_note(st, expect)
+            return feed, st
+        pds = self.pds(did)
+        if not pds:
+            st.update(verified=False, note="pinned DID has no PDS in its DID document")
+            return [], st
+        st["route"] = "pds"
+        st["display"] = self.profile(did, pds).get("displayName")
+        # Links use the DID (always the right account); the label uses the
+        # handle the DID document claims, else the configured one.
+        posts = self.repo_posts(did, pds, did, st["display"], limit)
+        label = self.aka.get(did) or h
+        for x in posts:
+            x["source"] = "@" + label
+        self._name_note(st, expect)
+        return posts, st
+
+    @staticmethod
+    def _name_note(st: dict, expect: str | None) -> None:
+        if expect and st.get("display") and expect.lower() not in st["display"].lower():
+            st["note"] += f"; display name is now {st['display']!r}"
+
+    def account(self, handle: str, expect: str | None = None, limit: int = 50,
+                did: str | None = None) -> tuple[list[dict], dict]:
         """Posts plus a status row: {handle, did, display, verified, route, note}."""
         h = handle.lower().lstrip("@")
+        if did and DID_RX.match(did):
+            return self.pinned(h, did, limit, expect)
         st = {"handle": h, "did": None, "display": None, "verified": False, "route": None, "note": ""}
         feed = self.appview_feed(h, limit)
         if feed is not None:
@@ -180,6 +229,12 @@ class Bluesky:
         pds = self.pds(did)
         if not pds:
             st["note"] = "no PDS in DID document"
+            return [], st
+        # A handle counts only when both sides agree: it points at the DID and
+        # the DID document claims it back. One-way pointers (a stale DNS record,
+        # a cached lookup) once passed notus.org's posts to another account.
+        if h not in (self.aka_all.get(did) or []):
+            st["note"] = "the account's DID document does not claim this handle"
             return [], st
         prof = self.profile(did, pds)
         st["display"] = prof.get("displayName") or st["display"]

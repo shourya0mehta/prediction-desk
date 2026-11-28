@@ -42,13 +42,15 @@ candles_sandbox (as candles.jsonl) into one folder, append the gunzipped
 If neither pull is running and markets are still missing, push a change to
 `foresight/history/PULL` to start another runner job (it skips what is done).
 
-The history table has fed fair values since Nov 28, 2026 (coverage 90.9%,
-T-02 passed, D-21): it beat both the raw price and the literature's
-extremizing prior out of sample at 1 to 30 days. The gate stays in the code
+The history table has fed fair values since Nov 28, 2026 (T-02 passed,
+D-21), and the pull is complete (14,446 of 14,447 markets): out of sample it
+beat both the raw price and the literature's extremizing prior from 1 to 14
+days and tied the raw price at 30. The gate stays in the code
 (`blend.history_min_markets`, `blend.history_min_coverage`; D-18), so a
-rebuilt lab with less coverage falls back to the raw price. Re-run the
-out-of-sample test when the pull finishes or the table moves a band by 3
-points or more: `python3 foresight/history/t02_test.py $S/khm /tmp/t02.json`.
+rebuilt lab with less coverage falls back to the raw price. New settled
+markets only enter when someone re-runs the pull; re-run the out-of-sample
+test after that or if a band moves by 3 points or more:
+`python3 foresight/history/t02_test.py $S/khm /tmp/t02.json`.
 
 ## 2. Find what changed (compare with the previous read)
 

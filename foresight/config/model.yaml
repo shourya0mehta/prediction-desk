@@ -144,7 +144,7 @@ blend:
   history_min_coverage: 0.9   # ...and this share of eligible markets: the pull runs most-traded first, and heavy trading follows surprises (D-18)
   # Fallback when the history table is too thin. The literature says political
   # markets run underconfident (extremize log-odds by beta 1.2-1.4: Page &
-  # Clemen 2013), but on 13,130 settled Kalshi policy markets that rule scored
+  # Clemen 2013), but on 14,446 settled Kalshi policy markets (the full pull) that rule scored
   # worse than the raw price at 1, 3, 7, 14 and 30 days out of sample (T-02,
   # D-21), so the fallback is the price itself. Days to resolution -> beta.
   extremize_prior: []

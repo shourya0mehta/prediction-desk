@@ -2,6 +2,14 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-22
+    date: 2026-11-28
+    who: Claude
+    title: Follow Bluesky accounts by their permanent ID
+    status: in-force
+    decision: "Every followed Bluesky account is pinned by its DID in feeds.yaml and read by that DID; the handle is only a label. Before an account goes in, the probe (foresight/probe) shows its profile, follower count, Bluesky verification and latest post. 34 accounts: 18 outlets, 7 Capitol Hill reporters (John Bresnahan, Paul Kane, Manu Raju, Sahil Kapur, Jamie Dupree, Jennifer Shutt, Leigh Ann Caldwell), 3 energy reporters (Jael Holzman, Zack Colman, Ethan Howland) and 6 analysts. Unpinned handles now count only when the account's DID document claims them back."
+    why: "Handles change hands. jbouie.bsky.social, the handle followed for Jamelle Bouie, now belongs to a suspended impostor (he moved to jamellebouie.net), and notus.org pointed one way at an account calling itself The Washington Sun, whose posts the app showed as NOTUS's. A display-name check passes anyone who copies a name; a DID cannot be taken over."
+    alternatives: "Handle plus display-name checks (fails when a handle changes hands); Bluesky's blue check only (most reporters don't have one)."
   - id: D-19
     date: 2026-11-28
     who: Claude
@@ -16,8 +24,8 @@ decisions:
     title: The history table replaces the literature prior
     status: in-force
     decision: "From Nov 28 (coverage 90.9%), the calibrated market price is the history-lab table (each band shrunk toward the price by n/(n+100), made monotone). When the table is too thin, the price is used as is: the literature's extremizing prior is retired (blend.extremize_prior empty; model version 1.3)."
-    why: "T-02: out of sample the table beat both the raw price and the prior at 1, 3, 7, 14 and 30 days, and the prior (push away from 50%) did worse than the raw price at every horizon. On Kalshi policy markets the mid range runs slightly rich, not underconfident: 50-70c resolved 54.8% against 59.7%. For the permitting bill's Dec 5 contract at 57c this moves the calibrated price from 58% to 55% and the fair value from 53% to 51%."
-    alternatives: "Keep the literature prior until resolved cases score it (slower, and it already loses on 13,130 markets); raw price only (loses to the table out of sample)."
+    why: "T-02: out of sample the table beat both the raw price and the prior at 1, 3, 7, 14 and 30 days, and the prior (push away from 50%) did worse than the raw price at every horizon. On Kalshi policy markets the mid range runs slightly rich, not underconfident: 50-70c resolved 54.8% against 59.7% (55.1% on the full pull). For the permitting bill's Dec 5 contract at 57c this moves the calibrated price from 58% to 55% and the fair value from 53% to 51%."
+    alternatives: "Keep the literature prior until resolved cases score it (slower, and it loses on all 14,446 markets); raw price only (loses to the table out of sample)."
   - id: D-20
     date: 2026-11-28
     who: Claude
@@ -161,6 +169,13 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-12
+    date: 2026-11-28
+    title: Followed Bluesky accounts were wrong, gone or not who they said
+    cost: "The app showed three posts labeled @notus.org (two on the permitting case, one on the Dec 12 funding case) that came from an account calling itself The Washington Sun. Seven of 30 followed accounts never verified, so no signal came from them: four outlet handles that do not exist (punchbowl.news, latitudemedia.com, utilitydive.com, thedispatch.com), E&E News (its handle does not resolve; its outlet account has two posts), Jesse Jenkins' old handle (now a signpost) and Jamelle Bouie's old handle (now a suspended impostor)."
+    cause: "Handles were guessed from outlet domains and old profiles instead of looked up, and a domain handle was trusted on a one-way pointer without the account's DID document confirming it."
+    done: "Looked up every account on the runner with its DID, followers and latest post; replaced four (Punchbowl, Latitude Media, Jenkins, Bouie), dropped six dead or silent accounts and NOTUS, added ten Hill and energy reporters, pinned all 34 by DID (D-22), and made unpinned handles need two-way confirmation."
+    checked: "Tests cover a moved handle, the data-server fallback with DID links and a one-way handle; the next collector pass lists every account's status in social/bluesky_accounts.json."
   - id: X-11
     date: 2026-11-28
     title: The history table looked ahead, and the scout believed it
@@ -174,7 +189,7 @@ incidents:
     cost: "About 33 markets a minute: the full 14,447-market pull would have taken seven hours."
     cause: "The pull paused after every request whenever Kalshi's rate-limit headroom read under 120, which on this tier is always."
     done: "A threaded puller waits only when the bucket is nearly empty and keeps the most-traded-first order, so partial results cover the markets that matter."
-    checked: History lab rebuilt from the partial pull; numbers fill in as it runs.
+    checked: "Pull finished Nov 28 at 09:50 UTC: 14,446 of 14,447 eligible markets, from this session and a GitHub runner working from opposite ends of the list."
   - id: X-09
     date: 2026-11-28
     title: Polymarket stopped serving trades to the collector
@@ -285,7 +300,7 @@ experiments:
     name: Kalshi policy market calibration
     window: Every settled Kalshi policy market since 2021
     bar: "Measure, then decide: if prices at 50-70c with under 2 weeks left resolve within 5 points of price, the calibration step stays off. Decided on the stronger test: which calibration predicts best out of sample."
-    result: "13,130 of 14,447 markets (90.9%), days from the scheduled close (D-20). At 50-70c with 1 to 14 days left, 54.8% came true against 59.7% priced (1,083 market-days), right at the 5-point line. Out of sample (two halves split by event, each scored on a table built from the other), Brier at 1/3/7/14/30 days: history table 0.0626/0.0798/0.0674/0.0722/0.0818, raw price 0.0627/0.0799/0.0676/0.0725/0.0818, literature prior 0.0632/0.0807/0.0677/0.0726/0.0820. The table wins at every horizon, also inside 50-70c; the literature prior loses to the raw price at every horizon."
+    result: "13,130 of 14,447 markets (90.9%), days from the scheduled close (D-20). At 50-70c with 1 to 14 days left, 54.8% came true against 59.7% priced (1,083 market-days), right at the 5-point line. Out of sample (two halves split by event, each scored on a table built from the other), Brier at 1/3/7/14/30 days: history table 0.0626/0.0798/0.0674/0.0722/0.0818, raw price 0.0627/0.0799/0.0676/0.0725/0.0818, literature prior 0.0632/0.0807/0.0677/0.0726/0.0820. The table wins at every horizon, also inside 50-70c; the literature prior loses to the raw price at every horizon. Re-run on the full pull (14,446 of 14,447 markets, Nov 28 09:50 UTC): at 50-70c, 55.1% came true against 59.7% priced (1,215 market-days at 1, 3, 7 and 14 days). Brier at 1/3/7/14/30 days: table 0.06220/0.07938/0.06812/0.07373/0.08332, raw price 0.06234/0.07957/0.06832/0.07410/0.08329, prior 0.06275/0.08023/0.06845/0.07427/0.08352. The table wins from 1 to 14 days and ties the raw price at 30 days; the prior still loses everywhere. Verdict unchanged."
     verdict: passed
     led_to: D-21
     files: analysis/history.py

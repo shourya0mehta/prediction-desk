@@ -579,6 +579,23 @@ def compact_news(items: list[dict], k: int = 60) -> list[dict]:
 
 
 # ------------------------------------------------------------------- per case
+def still_followed(cli):
+    """Posts from followed Bluesky accounts count only while the account is
+    still followed (by DID, else by handle), so a dropped or replaced account's
+    old posts leave the bundle at the next build instead of the next pass."""
+    accts = (_yaml(cli.ROOT / "config" / "feeds.yaml", {}) or {}).get("bluesky_accounts") or []
+    dids = {a.get("did") for a in accts if isinstance(a, dict) and a.get("did")}
+    handles = {str(a.get("handle") if isinstance(a, dict) else a).lower() for a in accts}
+
+    def keep(x: dict) -> bool:
+        if x.get("via") != "bluesky_account":
+            return True
+        if x.get("did"):
+            return x["did"] in dids
+        return (x.get("source") or "").lstrip("@").lower() in handles
+    return keep
+
+
 def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | None) -> dict:
     cid = c["id"]
     case_dir = cli.ROOT / "cases" / cid
@@ -665,7 +682,8 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
     out["gdelt"] = news.get("gdelt") or {}
     # Followed reporters and outlets are kept apart from public search posts,
     # so a burst of public posts cannot push them out of the bundle.
-    s_items = social.get("items") or []
+    keep = still_followed(cli)
+    s_items = [x for x in social.get("items") or [] if keep(x)]
     from ..collect.news import matches as _matches
     terms = c.get("match_terms") or []
     out["social"] = (compact_news([x for x in s_items if x.get("via") == "bluesky_account"
