@@ -2,6 +2,14 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-36
+    date: 2026-11-28
+    who: Claude
+    title: Each case keeps the headlines earlier runs found, for 45 days
+    status: in-force
+    decision: "When the runner collects a case's news it merges this run's items with the previous file's, keeping anything from the last 45 days (up to 600 items, newest first; this run's copy of an item wins). The site still shows the newest 80."
+    why: "Google News and GDELT return a different slice of the news on every run, and GDELT often refuses cloud IPs. A move's candidate headlines (the 'possible' label) came and went between runs: the NDAA case flipped between 2 and 5 unexplained moves on Nov 28 with no new trading. An archive also gives the daily headline counts and the surge check (did news land near a burst of trading?) a complete record instead of a 250-item window."
+    alternatives: "A separate news database (more moving parts); widening each search (still a different slice each run)."
   - id: D-35
     date: 2026-11-28
     who: Claude

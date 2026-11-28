@@ -468,6 +468,21 @@ def test_event_who_limits_matching_to_named_contracts():
     assert annotate.names_market({"title": "general"}, "Tim Kaine")
 
 
+def test_merge_news_keeps_recent_items_from_earlier_runs():
+    from foresight.collect.news import merge_news
+
+    now = 1795880000
+    fresh = {"a": {"id": "a", "ts": now - 3600, "title": "today"}}
+    prev = [{"id": "a", "ts": now - 3600, "title": "today (old copy)"},
+            {"id": "b", "ts": now - 5 * 86400, "title": "last week"},
+            {"id": "c", "ts": now - 60 * 86400, "title": "two months ago"},
+            {"title": "no id", "ts": now}]
+    out = merge_news(fresh, prev, now)
+    assert [i["id"] for i in out] == ["a", "b"]
+    assert out[0]["title"] == "today"  # this run's copy wins
+    assert len(merge_news({str(i): {"id": str(i), "ts": now - i} for i in range(10)}, [], now, cap=4)) == 4
+
+
 def test_diff_vs_prev_names_whip_contracts():
     from foresight.analysis.build import diff_vs_prev
 

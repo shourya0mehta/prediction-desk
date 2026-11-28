@@ -53,6 +53,20 @@ def clean(html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html or "")).strip()
 
 
+def merge_news(fresh: dict, previous: list, now: float, keep_days: int = 45, cap: int = 600) -> list[dict]:
+    """This run's items (keyed by id) plus earlier runs' items from the last
+    `keep_days` days, newest first (D-36). Google News and GDELT return a
+    different slice of the news each run, and GDELT often refuses cloud IPs;
+    keeping what earlier runs saw stops a price move's candidate headlines
+    from vanishing, so its label does not flicker between runs."""
+    items = dict(fresh)
+    horizon = now - keep_days * 86400
+    for it in previous or []:
+        if it.get("id") and (it.get("ts") or 0) >= horizon:
+            items.setdefault(it["id"], it)
+    return sorted(items.values(), key=lambda x: -(x.get("ts") or 0))[:cap]
+
+
 class News:
     def __init__(self, fx: Fetcher | None = None):
         self.fx = fx or Fetcher()

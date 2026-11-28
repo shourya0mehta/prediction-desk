@@ -216,7 +216,7 @@ def collect_web(args) -> int:
     from .collect.http import Fetcher
     from .collect.polymarket import Polymarket, V1_ROSTER, is_policy, market_view
     from .collect.congress import Congress, find_rolls, member_features, roll_breakdown
-    from .collect.news import News, matches
+    from .collect.news import News, matches, merge_news
 
     fx = Fetcher()
     run = {"as_of": stamp(), "sections": {}}
@@ -523,7 +523,8 @@ def collect_web(args) -> int:
                 if matches(p, c.get("match_terms", [])):
                     social[p["id"]] = p
             sstat["bluesky_accounts"] = f"{sum(1 for x in bsky_status if x['verified'])} verified accounts"
-            news_sorted = sorted(items.values(), key=lambda x: -(x.get("ts") or 0))[:250]
+            prev_news = (read_json(f"news/{c['id']}.json", {}) or {}).get("items") or []
+            news_sorted = merge_news(items, prev_news, time.time())
             write_json(f"news/{c['id']}.json", {"as_of": stamp(), "items": news_sorted, "gdelt": gd}, compact=True)
             write_json(f"social/{c['id']}.json", {"as_of": stamp(), "items": sorted(social.values(),
                                                   key=lambda x: -(x.get("ts") or 0))[:300], "status": sstat},
