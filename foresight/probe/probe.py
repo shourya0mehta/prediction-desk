@@ -6,6 +6,10 @@ Read-only. Pick the checks to run in CHECKS.
              Congress.gov law endpoint (primary source for the NDAA case's
              past-years table), plus the FY2027 bills' latest actions
   bill_actions  every recorded action on the two FY2027 NDAA bills
+  final_texts  for each NDAA that became law, FY2011 to FY2026, the actions
+             on its final vehicle from the last 75 days before it became law
+             (conference report filed, House and Senate votes, presented,
+             signed, veto): how long final text took to become law
   bluesky    every followed Bluesky account in feeds.yaml plus candidate
              replacements, with each account's permanent DID, follower count,
              Bluesky verification and latest post; then an actor search for
@@ -19,7 +23,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["bill_actions"]
+CHECKS = ["final_texts"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -87,6 +91,43 @@ def bill_actions():
             print(json.dumps({"date": a.get("actionDate"), "text": (a.get("text") or "")[:240], "votes": rv}), flush=True)
 
 
+# The bill that carried each enacted NDAA's final text (FY2016: the vetoed
+# H.R. 1735 and the revised S. 1356 that became law).
+FINAL_VEHICLES = [(2026, 119, "s", 1071), (2025, 118, "hr", 5009), (2024, 118, "hr", 2670),
+                  (2023, 117, "hr", 7776), (2022, 117, "s", 1605), (2021, 116, "hr", 6395),
+                  (2020, 116, "s", 1790), (2019, 115, "hr", 5515), (2018, 115, "hr", 2810),
+                  (2017, 114, "s", 2943), (2016, 114, "s", 1356), (2016, 114, "hr", 1735),
+                  (2015, 113, "hr", 3979), (2014, 113, "hr", 3304), (2013, 112, "hr", 4310),
+                  (2012, 112, "hr", 1540), (2011, 111, "hr", 6523)]
+
+
+def final_texts():
+    """Late actions on each enacted NDAA's final vehicle, oldest first."""
+    from datetime import date, timedelta
+    section("NDAA final vehicles: actions in the last 75 days (Congress.gov)")
+    for fy, cong, t, n in FINAL_VEHICLES:
+        d = fx.get(f"{CONGRESS}bill/{cong}/{t}/{n}/actions", {**KEY, "limit": 250}, tries=2) or {}
+        acts = d.get("actions") or []
+        if not acts:
+            print(json.dumps({"fy": fy, "bill": f"{t.upper()} {n} ({cong})", "found": False}), flush=True)
+            continue
+        last = max(date.fromisoformat(a["actionDate"]) for a in acts if a.get("actionDate"))
+        seen, rows = set(), []
+        for a in sorted(acts, key=lambda a: (a.get("actionDate") or "", a.get("actionTime") or "")):
+            day = a.get("actionDate") or ""
+            if not day or date.fromisoformat(day) < last - timedelta(days=75):
+                continue
+            text = (a.get("text") or "").strip()
+            key = (day, text[:90])
+            if key in seen:
+                continue
+            seen.add(key)
+            rv = [f"{v.get('chamber')} roll {v.get('rollNumber')}" for v in (a.get("recordedVotes") or [])]
+            rows.append([day, a.get("actionTime") or "", text[:200], rv])
+        print(json.dumps({"fy": fy, "bill": f"{t.upper()} {n} ({cong})", "count": (d.get("pagination") or {}).get("count"),
+                          "actions": rows}), flush=True)
+
+
 def bluesky():
     cfg = yaml.safe_load(open("foresight/config/feeds.yaml"))
     handles = [a["handle"] for a in cfg.get("bluesky_accounts") or []]
@@ -130,7 +171,7 @@ def bluesky():
 
 
 for name in CHECKS:
-    {"law_dates": law_dates, "bill_actions": bill_actions, "bluesky": bluesky}[name]()
+    {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "bluesky": bluesky}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
