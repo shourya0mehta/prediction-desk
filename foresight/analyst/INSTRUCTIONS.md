@@ -23,17 +23,31 @@ runner; note their age from `index.json runs.web`. Check `run-web.json`
 failures too: a source that failed twice in a row is an incident for
 `brain/registry/record.yaml`.
 
-If the Kalshi price-history pull is still running in this container
-(`$S/kh/candles.jsonl` growing; started Nov 28, most-traded markets first),
-refresh the history lab from it before building, and commit the summary:
+The Kalshi price-history pull runs from two machines (started Nov 28): this
+container works down from the most-traded market (`$S/kh/candles.jsonl`,
+checkpointed every 10 minutes to branch `foresight-history`), and the
+`foresight-history` workflow works up from the least traded (branch
+`foresight-history-runner`). Before building, merge both halves and refresh
+the lab, then commit `foresight/history/summary.json`:
 
 ```bash
-python -m foresight.analysis.history $S/kh foresight/history/summary.json
+python3 $S/khtools/merge_history.py $S/kh $S/khm /home/user/prediction-desk
 ```
 
+If this container was replaced and `$S/kh` is gone, rebuild it from the
+branches: clone `foresight-history`, gunzip events, hist_markets and
+candles_sandbox (as candles.jsonl) into one folder, append the gunzipped
+`candles_runner.jsonl.gz` from `foresight-history-runner`, and run
+`python -m foresight.analysis.history <folder> foresight/history/summary.json`.
+If neither pull is running and markets are still missing, push a change to
+`foresight/history/PULL` to start another runner job (it skips what is done).
+
 The history table only replaces the literature prior in fair values once it
-covers `blend.history_min_markets` settled markets (3,000); when it crosses
-that line, say so in the next note, because fair values will shift.
+covers 3,000 markets and 90% of eligible ones (`blend.history_min_markets`,
+`blend.history_min_coverage`; decision D-18). When it crosses that line, say
+so in the next note, because fair values will shift, and record the T-02
+experiment verdict (does the history table beat the literature prior on the
+track record?) in `brain/registry/record.yaml`.
 
 ## 2. Find what changed (compare with the previous read)
 
