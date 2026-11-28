@@ -160,7 +160,7 @@ nodes:
   - id: history_lab
     name: History lab
     status: building
-    what: How Kalshi policy markets at each price and horizon actually resolved, the biggest jumps, the shocks that recur, and when the crowd was wrong.
+    what: "How Kalshi policy markets at each price and horizon actually resolved, the biggest jumps, the shocks that recur, and when the crowd was wrong. Days are counted from the scheduled close, never the early one (D-20). First read: a week out, policy markets are calibrated on average (24.0% came true at 24.0%)."
     internal: analysis/history.py
     where: build step once the pull lands
     page: pages/history-lab.md

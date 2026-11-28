@@ -7,7 +7,14 @@ upsets, shocks, deadline-ladder decay and base rates by question type.
 Conventions
 * A market's "price" on a day is the mid of the closing yes bid/ask when both
   exist and the spread is <= 20c; otherwise the last trade close.
-* Horizons are measured back from the market's close (or settlement) time.
+* Horizons are measured back from the market's SCHEDULED close, the date a
+  trader knew in advance, and a price counts only if the market was still
+  open then. Kalshi moves close_time to the moment a market closes early
+  (the event happened), and 79% of YES markets close early against far fewer
+  NO markets, so measuring from the actual close would look ahead: it puts
+  every early YES market a week before its surprise. The scheduled close is
+  expected_expiration_time minus the series' usual gap between close and
+  expected expiration (the median over its NO markets, which close on time).
 * Each market counts once; "event-weighted" stats give each event a total
   weight of 1, so a 20-strike ladder does not outvote a single question.
 """
@@ -112,6 +119,85 @@ def series_at(rows, t):
     return best
 
 
+def price_at(u: dict, days: float):
+    """Price `days` before the scheduled close, only if the market was open
+    then (a trader cannot trade a market that already closed early)."""
+    t0 = u["sched"] - days * 86400
+    if (u.get("open") and t0 < u["open"]) or t0 >= u["end"]:
+        return None
+    p = series_at(u["rows"], t0)
+    return None if p is None else min(max(p, 0.0), 1.0)
+
+
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+_MON = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+DL_DAY = re.compile(r"\b(before|by)\s+" + _MON + r"\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)\b", re.I)
+DL_MONTH = re.compile(r"\b(before|by)\s+(?:the\s+end\s+of\s+)?" + _MON + r"\s+(20\d\d)\b", re.I)
+DL_YEAR = re.compile(r"\b(before|by)\s+(?:the\s+)?(end\s+of\s+)?(20\d\d)\b", re.I)
+ET = 5 * 3600   # deadlines are Eastern; 5 hours is close enough at day scale
+
+
+def deadline_from_text(text: str):
+    """The deadline a 'before/by <date>' question names, as a timestamp.
+    'before Jul 1, 2026' is the start of that day; 'by Dec 31, 2026' its end;
+    'before Aug 2026' the start of the month, 'by Aug 2026' its end;
+    'before 2027' the start of the year, 'by (end of) 2026' its end."""
+    def at(y, mo, d):
+        return int(datetime(y, mo, d, tzinfo=timezone.utc).timestamp()) + ET
+    t = text or ""
+    m = DL_DAY.search(t)
+    if m:
+        try:
+            base = at(int(m.group(4)), MONTHS[m.group(2).lower()[:3]], int(m.group(3)))
+        except ValueError:
+            return None
+        return base if m.group(1).lower() == "before" else base + 86400 - 60
+    m = DL_MONTH.search(t)
+    if m:
+        y, mo = int(m.group(3)), MONTHS[m.group(2).lower()[:3]]
+        start = at(y, mo, 1)
+        nxt = at(y + (mo == 12), 1 if mo == 12 else mo + 1, 1)
+        return start if m.group(1).lower() == "before" and "end of" not in m.group(0).lower() else nxt - 60
+    m = DL_YEAR.search(t)
+    if m:
+        y = int(m.group(3))
+        if m.group(1).lower() == "before" and not m.group(2):
+            return at(y, 1, 1)
+        return at(y + 1, 1, 1) - 60
+    return None
+
+
+def _scheduled_close(m: dict, title: str, end: int, offsets: dict) -> int:
+    """When the market was scheduled to close, as a trader knew it in advance.
+    1. The deadline the question names ('before Jul 1, 2026').
+    2. Else expected_expiration_time minus the series' usual gap between close
+       and expected expiration, from its NO markets (most close on schedule).
+    3. Else the actual close.
+    Only a date more than two days after the actual close counts as an early
+    close; anything nearer is settlement noise."""
+    est = deadline_from_text(" ".join(filter(None, [m.get("yes_sub_title"), m.get("title"), title])))
+    if est is None:
+        exp = ts(m.get("expected_expiration_time"))
+        off = offsets.get(m.get("_series"))
+        if exp and off is not None:
+            est = exp - off
+    return est if est and est > end + 2 * 86400 else end
+
+
+def _series_offsets(markets: dict) -> dict:
+    """Usual gap between close_time and expected_expiration_time per series,
+    from its NO markets: the median, so a minority that closed early (a rival
+    won) does not move it. Series with fewer than three NO markets get none."""
+    gaps = defaultdict(list)
+    for m in markets.values():
+        if m.get("result") != "no":
+            continue
+        c, e = ts(m.get("close_time")), ts(m.get("expected_expiration_time"))
+        if c and e and e >= c:
+            gaps[m.get("_series")].append(e - c)
+    return {k: sorted(v)[len(v) // 2] for k, v in gaps.items() if len(v) >= 3}
+
+
 def brier(pairs):
     return sum((p - y) ** 2 for p, y in pairs) / len(pairs) if pairs else None
 
@@ -162,6 +248,7 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
     HORIZONS = {"T-30d": 30, "T-14d": 14, "T-7d": 7, "T-3d": 3, "T-1d": 1}
     per_event_n = Counter()
     usable = []
+    offsets = _series_offsets(markets)
     for t, m in markets.items():
         if m.get("result") not in ("yes", "no"):
             continue
@@ -187,10 +274,11 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
         sub = m.get("yes_sub_title") or ""
         if sub and sub.lower() not in name.lower() and sub.lower() != "yes":
             name = f"{name} ({sub})"
+        sched = _scheduled_close(m, title, end, offsets)
         usable.append({"ticker": t, "event": m.get("event_ticker"), "title": title, "name": name, "type": classify(title),
-                       "y": y, "end": end, "open": ts(m.get("open_time")), "rows": rows, "vol": vol,
+                       "y": y, "end": end, "sched": sched, "open": ts(m.get("open_time")), "rows": rows, "vol": vol,
                        "category": ev.get("category") or ev.get("_series_category"),
-                       "early": bool(st and ts(m.get("close_time")) and st < ts(m.get("close_time")) - 86400)})
+                       "early": sched > end})
         per_event_n[m.get("event_ticker")] += 1
 
     out = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n_markets": len(usable),
@@ -202,10 +290,7 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
     for hname, days in HORIZONS.items():
         rows_m, rows_e, pairs = [], [], []
         for u in usable:
-            t0 = u["end"] - days * 86400
-            if u["open"] and t0 < u["open"]:
-                continue
-            p = series_at(u["rows"], t0)
+            p = price_at(u, days)
             if p is None:
                 continue
             p = min(max(p, 0.0), 1.0)
@@ -217,6 +302,14 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
                       "murphy": murphy(pairs), "table": calib_table(rows_m), "table_event_weighted": calib_table(rows_e),
                       "favorite_right": _fav_right(pairs)}
     out["calibration"] = cal
+    # The look-ahead the scheduled anchor removes, for the record: the same
+    # T-7 table measured from the actual close.
+    la = [(min(max(p, 0.0), 1.0), u["y"]) for u in usable
+          if (p := series_at(u["rows"], u["end"] - 7 * 86400)) is not None and not (u["open"] and u["end"] - 7 * 86400 < u["open"])]
+    out["lookahead_check_T7"] = {"n": len(la), "brier": round(brier(la), 5) if la else None,
+                                 "table": calib_table([(p, y, 1.0) for p, y in la]),
+                                 "early_closed": sum(1 for u in usable if u["sched"] > u["end"]),
+                                 "note": "Measured from the actual close, which looks ahead for markets that closed early."}
 
     # by type at T-7d
     bt = {}
@@ -225,7 +318,7 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
         for u in usable:
             if u["type"] != typ:
                 continue
-            p = series_at(u["rows"], u["end"] - 7 * 86400)
+            p = price_at(u, 7)
             if p is not None:
                 pairs.append((p, u["y"]))
         if len(pairs) >= 15:
@@ -237,8 +330,8 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
     # --------------------------------------------------------------- upsets
     ups = []
     for u in usable:
-        p = series_at(u["rows"], u["end"] - 7 * 86400)
-        p1 = series_at(u["rows"], u["end"] - 1 * 86400)
+        p = price_at(u, 7)
+        p1 = price_at(u, 1)
         if p is None:
             continue
         if (p <= 0.15 and u["y"] == 1) or (p >= 0.85 and u["y"] == 0):
@@ -299,10 +392,10 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
     out["coverage"] = {"settled_markets_in_pull": sum(1 for m in markets.values() if m.get("result") in ("yes", "no")),
                        "eligible_by_volume": eligible, "with_price_history": len(usable), "min_volume": min_vol,
                        "events_in_pull": len(events),
-                       "note": "Price histories are pulled most-traded first. That covers the markets that matter most, "
-                               "but in a many-outcome event the eventual winner draws most of the trading, so a partial "
-                               "pull over-samples winners and makes YES look underpriced. Fair values ignore the table "
-                               "until the pull covers 90% of markets."}
+                       "note": "Price histories are pulled from both ends at once (most-traded and least-traded first), "
+                               "so the middle fills last. In a many-outcome event the eventual winner draws most of the "
+                               "trading, so a partial pull is not a random sample. Fair values ignore the table until "
+                               "the pull covers 90% of markets."}
     c7 = cal.get("T-7d") or {}
     lng = (out["upset_rate_T7"] or {}).get("longshot_0.05-0.15") or {}
     out["headline"] = {"n_markets": len(usable), "brier_T7": c7.get("brier"), "favorite_right_T7": c7.get("favorite_right"),
@@ -318,10 +411,10 @@ def _seasonality(usable):
     about Congress acting, against the same questions the rest of the year."""
     by = defaultdict(list)
     for u in usable:
-        p = series_at(u["rows"], u["end"] - 7 * 86400)
+        p = price_at(u, 7)
         if p is None:
             continue
-        d = datetime.fromtimestamp(u["end"], timezone.utc)
+        d = datetime.fromtimestamp(u["sched"], timezone.utc)
         by[d.month].append((p, u["y"], u))
     months = {}
     for mth in range(1, 13):
@@ -338,7 +431,7 @@ def _seasonality(usable):
         for p, y, u in g:
             if u["type"] not in act:
                 continue
-            d = datetime.fromtimestamp(u["end"], timezone.utc)
+            d = datetime.fromtimestamp(u["sched"], timezone.utc)
             in_lame = d.year % 2 == 0 and (d.month == 12 or (d.month == 11 and d.day >= 5))
             (lame if in_lame else rest).append((p, y))
     def summ(g):
@@ -363,7 +456,7 @@ def _upset_rate(usable):
     for lo, hi, side in [(0, 0.05, "longshot"), (0.05, 0.15, "longshot"), (0.85, 0.95, "favorite"), (0.95, 1.01, "favorite")]:
         g = []
         for u in usable:
-            p = series_at(u["rows"], u["end"] - 7 * 86400)
+            p = price_at(u, 7)
             if p is not None and lo <= p < hi:
                 g.append(u["y"] if side == "longshot" else 1 - u["y"])
         if g:

@@ -1522,19 +1522,20 @@ async function viewHistory(app) {
       kpi('Brier score (7 days out)', isNum(cal7.brier) ? cal7.brier.toFixed(3) : '–', '0 perfect, 0.25 a coin flip'),
       kpi('Shocks that held', S.n ? pct(1 - S.reversal_3d_rate) : '–', S.n ? `${fmtNum(S.n)} moves of 15¢+; ${pct(S.toward_outcome_rate)} pointed the right way` : '')),
     h('div', { class: 'grid two', style: 'margin-top:14px' },
-      h('div', { class: 'card' }, h('h3', {}, 'When the price says X, how often does it happen?'), h('p', { class: 'tiny muted' }, 'Seven days before close. On the diagonal = perfectly calibrated. Whiskers: 95% interval.'), relBox),
+      h('div', { class: 'card' }, h('h3', {}, 'When the price says X, how often does it happen?'), h('p', { class: 'tiny muted' }, 'Seven days before the scheduled close, among markets still open then. On the diagonal = perfectly calibrated. Whiskers: 95% interval.'), relBox),
       h('div', { class: 'card' }, h('h3', {}, '"By date" markets: the average path to the deadline'), h('p', { class: 'tiny muted' }, 'Mean price over the final 21 days, split by how the market resolved.'), decayBox)),
+    lookAhead(H, cal7),
     h('h2', {}, 'Accuracy by horizon'),
-    tableOf([{ label: 'Days before close', v: k => k.replace('T-', '').replace('d', ' days') }, { label: 'Markets', r: true, v: k => fmtNum(H.calibration[k].n) }, { label: 'Brier', r: true, v: k => H.calibration[k].brier?.toFixed(4) }, { label: 'Favorite right', r: true, v: k => pct(H.calibration[k].favorite_right, 1) }, { label: 'Reliability', r: true, v: k => H.calibration[k].murphy ? H.calibration[k].murphy.reliability.toFixed(4) : '–', title: 'Lower is better calibrated' }, { label: 'Resolution', r: true, v: k => H.calibration[k].murphy ? H.calibration[k].murphy.resolution.toFixed(4) : '–', title: 'Higher = prices separate winners from losers' }], hz),
+    tableOf([{ label: 'Days before scheduled close', v: k => k.replace('T-', '').replace('d', ' days') }, { label: 'Markets', r: true, v: k => fmtNum(H.calibration[k].n) }, { label: 'Brier', r: true, v: k => H.calibration[k].brier?.toFixed(4) }, { label: 'Favorite right', r: true, v: k => pct(H.calibration[k].favorite_right, 1) }, { label: 'Reliability', r: true, v: k => H.calibration[k].murphy ? H.calibration[k].murphy.reliability.toFixed(4) : '–', title: 'Lower is better calibrated' }, { label: 'Resolution', r: true, v: k => H.calibration[k].murphy ? H.calibration[k].murphy.resolution.toFixed(4) : '–', title: 'Higher = prices separate winners from losers' }], hz),
     h('h2', {}, 'Upsets: how often long shots win and favorites lose'),
     tableOf([{ label: 'Price band 7 days out', v: r => r[0].replace('_', ' ') }, { label: 'Markets', r: true, v: r => fmtNum(r[1].n) }, { label: 'Upset rate', r: true, v: r => pct(r[1].upset_rate, 1) }], Object.entries(up)),
     h('h2', {}, 'By question type'),
     tableOf([{ label: 'Type', v: r => r[0] }, { label: 'Markets', r: true, v: r => fmtNum(r[1].n) }, { label: 'Resolved YES', r: true, v: r => pct(r[1].yes_rate) }, { label: 'Settled early', r: true, v: r => pct(r[1].early_settle_rate) }, { label: 'Brier 7d', r: true, v: r => ((H.calibration_by_type_T7 || {})[r[0]] || {}).brier?.toFixed(3) ?? '–' }], Object.entries(H.base_rates || {}).sort((a, b) => b[1].n - a[1].n)),
     h('h2', {}, 'Time of year'),
-    h('p', { class: 'small muted' }, 'By the month a market closed. "Lean" is how often things happened minus what the price said a week out: positive means the crowd under-priced action that month.'),
+    h('p', { class: 'small muted' }, 'By the month a market was scheduled to close. "Lean" is how often things happened minus what the price said a week out: positive means the crowd under-priced action that month.'),
     (() => { const sm = H.seasonality || {}; const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; const rows = Object.entries(sm.by_month || {}).sort((a, b) => Number(a[0]) - Number(b[0]));
       const ld = sm.lame_duck_congress, ry = sm.rest_of_year_congress;
-      return h('div', {}, rows.length ? tableOf([{ label: 'Month closed', v: r => MON[Number(r[0]) - 1] }, { label: 'Markets', r: true, v: r => fmtNum(r[1].n) }, { label: 'Resolved YES', r: true, v: r => pct(r[1].yes_rate) }, { label: 'Price a week out', r: true, v: r => pct(r[1].mean_price_T7) }, { label: 'Lean', r: true, v: r => h('span', { class: Math.abs(r[1].lean) >= 0.08 ? 'warnTxt' : '' }, ptsTxt(r[1].lean)) }, { label: 'Brier 7d', r: true, v: r => r[1].brier_T7.toFixed(3) }], rows) : empty('Not enough settled markets yet'),
+      return h('div', {}, rows.length ? tableOf([{ label: 'Month', v: r => MON[Number(r[0]) - 1] }, { label: 'Markets', r: true, v: r => fmtNum(r[1].n) }, { label: 'Resolved YES', r: true, v: r => pct(r[1].yes_rate) }, { label: 'Price a week out', r: true, v: r => pct(r[1].mean_price_T7) }, { label: 'Lean', r: true, v: r => h('span', { class: Math.abs(r[1].lean) >= 0.08 ? 'warnTxt' : '' }, ptsTxt(r[1].lean)) }, { label: 'Brier 7d', r: true, v: r => r[1].brier_T7.toFixed(3) }], rows) : empty('Not enough settled markets yet'),
         (ld || ry) ? h('p', { class: 'small', style: 'margin-top:8px' }, `Questions about Congress acting (bills, shutdowns): in lame-duck windows ${ld ? `${fmtNum(ld.n)} markets, YES ${pct(ld.yes_rate)} against a price of ${pct(ld.mean_price_T7)} a week out` : 'no settled markets yet'}; the rest of the year ${ry ? `${fmtNum(ry.n)} markets, YES ${pct(ry.yes_rate)} against ${pct(ry.mean_price_T7)}` : '–'}.`) : null); })(),
     h('h2', {}, 'Biggest shocks'),
     tableOf([{ label: 'Market', v: r => r.title ? h('span', {}, r.title, h('div', { class: 'tiny muted mono' }, r.ticker)) : h('span', { class: 'mono' }, r.ticker) }, { label: 'Move', r: true, v: r => h('span', { class: r.move > 0 ? 'dirup' : 'dirdown' }, `${cents(r.from)} → ${cents(r.to)}`) }, { label: 'Days to close', r: true, v: r => r.days_to_close }, { label: 'Right direction', v: r => r.toward_outcome ? 'yes' : 'no' }, { label: 'Reversed in 3 days', v: r => r.reversed_3d ? 'yes' : 'no' }], (S.biggest || []).slice(0, 25)),
@@ -1546,6 +1547,22 @@ async function viewHistory(app) {
   const dd = H.deadline_decay || {};
   lineChart(decayBox, [{ name: 'Resolved YES', color: 'var(--s1)', pts: (dd.yes || []).map(p => ({ x: p.days_before, y: p.mean })) }, { name: 'Resolved NO', color: 'var(--s2)', pts: (dd.no || []).map(p => ({ x: p.days_before, y: p.mean })) }],
     { h: 260, xmin: 0, xmax: 21, ymin: 0, ymax: 1, reverseX: true, xticks: [21, 14, 7, 0], yticks: [0, .25, .5, .75, 1], xfmt: v => v + 'd', yfmt: v => pct(v), label: 'Deadline decay' });
+}
+
+// Why days are counted from the scheduled close: the same week-out table
+// measured from the actual close looks ahead (a market that resolved YES on a
+// surprise closes early, so "a week before close" lands a week before the
+// surprise). Shown side by side so the correction is visible, not hidden.
+function lookAhead(H, cal7) {
+  const la = H.lookahead_check_T7;
+  if (!la || !la.table || !la.table.length || !cal7.table) return null;
+  const sum = t => { const n = t.reduce((a, b) => a + b.n, 0); return n ? { n, yes: t.reduce((a, b) => a + b.n * b.freq, 0) / n, price: t.reduce((a, b) => a + b.n * b.mean_price, 0) / n } : null; };
+  const ok = sum(cal7.table), bad = sum(la.table);
+  if (!ok || !bad) return null;
+  const line = (x, label) => `${label}: ${pct(x.yes, 1)} came true at an average price of ${pct(x.price, 1)}, across ${fmtNum(x.n)} markets.`;
+  return h('div', { class: 'card', style: 'margin-top:14px' }, h('h3', {}, 'Counted from the scheduled close, not the actual one'),
+    h('p', { class: 'small', style: 'margin:4px 0 6px' }, `Kalshi closes a market early once its answer is known, so ${fmtNum(la.early_closed)} of these markets closed before their date. Measured from that early close, a surprise YES gets sampled a week before the surprise while NO markets are sampled a week before their deadline, which makes YES look cheap. A trader a week before the deadline could not trade a market that had already closed, so those are left out.`),
+    h('ul', { class: 'list small' }, h('li', {}, line(ok, 'Scheduled close (used)')), h('li', { class: 'muted' }, line(bad, 'Actual close (looks ahead)'))));
 }
 
 /* ====================================================================== whales */

@@ -21,5 +21,13 @@ markets that closed before the API's historical cutoff (Sep 28, 2026) from its
 historical endpoints, so the pull uses both. Results feed the calibrated market
 price in the fair value only after test T-02 (record) passes.
 
+Days before close are counted from the date the market was scheduled to
+close (the deadline the question names, else expected expiration minus the
+series' usual gap), and a market counts only while it was still open (D-20).
+Kalshi closes a market early once its answer is known, so counting from the
+actual close puts every surprise YES a week before the surprise and makes YES
+look cheap: 32.2% came true at 28.9% that way, against 24.0% at 24.0% counted
+properly (5,367 markets, Nov 28).
+
 Kalshi trades carry no account identity, so "consistent winners" are tracked
 on Polymarket (whales page), not here.

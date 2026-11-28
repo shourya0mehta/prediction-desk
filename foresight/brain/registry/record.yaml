@@ -10,13 +10,21 @@ decisions:
     decision: "Each House member carries the Cook PVI of their seat (Wikipedia table, parsed on the runner). The app shows it in the member drawer and the whip table, adds a crossover-seat filter, and lists members whose district now leans to the other party with their own SPEED Act vote and lame-duck status. It is not a term in the vote model."
     why: "The table follows the district lines as now drawn, and several states redrew in 2025-26, so a cross-tab of 2025 votes by today's lean would mix two maps (Al Green's TX-09 shows R+9). The SPEED Act vote already sits in every member's odds. A separate term would double count until it is fitted on members without an analog vote."
     alternatives: "A fitted PVI term (deferred until the table shows crossovers that the analog vote misses)."
+  - id: D-20
+    date: 2026-11-28
+    who: Claude
+    title: Count days from the scheduled close
+    status: in-force
+    decision: "The history lab measures every horizon (30, 14, 7, 3 and 1 days out) from the date the market was scheduled to close, and counts a market only while it was still open then. The scheduled date is the deadline the question names ('before Jul 1, 2026'), else the expected expiration minus the series' usual gap, else the actual close."
+    why: "Kalshi closes a market early once its answer is known and moves its close time to that moment. Measured from that early close, a surprise YES is sampled a week before the surprise while NO markets are sampled a week before their deadline, so the table looked ahead. With 5,367 markets: from the actual close, 32.2% came true at an average price of 28.9% a week out, and YES beat its price in 13 of 14 bands; from the scheduled close, 24.0% came true at 24.0%, 7 of 14 bands above. The 'YES is underpriced' pattern was mostly the look-ahead. The fair value uses days to the scheduled close for live markets, so the table must too."
+    alternatives: "Actual close (looks ahead); sampling every open day (no look-ahead but mixes horizons); days since open (no link to the deadline a trader watches)."
   - id: D-18
     date: 2026-11-28
     who: Claude
     title: The history table waits for 90% coverage
     status: in-force
     decision: "Calibrated fair values switch from the literature prior to the history lab only when the pull covers at least 3,000 markets and 90% of eligible markets (blend.history_min_coverage)."
-    why: "The pull runs most-traded first, and in a many-outcome event the eventual winner draws most of the trading, so volume order over-samples winners. In the first 1,522 markets, YES came in more often than its price a week out in all 14 price bands (34% of markets resolved YES). A volume-ordered sample is not a random one."
+    why: "The pull runs most-traded first, and in a many-outcome event the eventual winner draws most of the trading, so volume order over-samples winners. In the first 1,522 markets, YES came in more often than its price a week out in all 14 price bands (34% of markets resolved YES). A volume-ordered sample is not a random one. (Most of that YES excess turned out to be look-ahead in how days were counted; see D-20. The gate stays, because the sample is still not random.)"
     alternatives: "Count-only gate at 3,000 markets (the earlier rule); a random-order pull with stratum weights (not needed, because the full pull finishes in about five hours)."
   - id: D-17
     date: 2026-11-28
@@ -262,7 +270,7 @@ experiments:
     name: Kalshi policy market calibration
     window: Every settled Kalshi policy market since 2021
     bar: "Measure, then decide: if prices at 50-70c with under 2 weeks left resolve within 5 points of price, the calibration step stays off."
-    result: Pull in progress.
+    result: "Interim, 5,367 of 14,447 markets, days counted from the scheduled close (D-20): at 50-70c with 1 to 14 days left, 54.4% came true against an average price of 59.6% (485 market-days; the horizons overlap, so fewer independent markets). Seven days out alone: 52.8% against 59.1% (123 markets, about 9 points either way). Verdict waits for 90% coverage."
     verdict: pending
     files: analysis/history.py
 
