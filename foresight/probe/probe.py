@@ -42,17 +42,22 @@ if tok:
               {"market": tok, "interval": "1w", "fidelity": 60}, {"market": tok, "startTs": now - 86400 * 30, "endTs": now, "fidelity": 720},
               {"market": tok, "interval": "all", "fidelity": 1440}):
         show(f"prices-history {p}", "https://clob.polymarket.com/prices-history", p, 200)
+w = list(V1_ROSTER.values())[0]
+V2 = "https://data-api.polymarket.com/v2"
+show("v2 root", V2 + "/", n=600)
 if cid:
-    show("trades market=", "https://data-api.polymarket.com/trades", {"market": cid, "limit": 3})
-    show("trades market= takerOnly", "https://data-api.polymarket.com/trades", {"market": cid, "limit": 3, "takerOnly": "true"})
-    show("holders market=", "https://data-api.polymarket.com/holders", {"market": cid, "limit": 3})
-    show("oi", "https://data-api.polymarket.com/oi", {"market": cid})
-w = V1_ROSTER[0]["wallet"] if isinstance(V1_ROSTER[0], dict) else list(V1_ROSTER.values())[0]
-show("positions", "https://data-api.polymarket.com/positions", {"user": w, "limit": 3})
-show("value", "https://data-api.polymarket.com/value", {"user": w})
-show("activity", "https://data-api.polymarket.com/activity", {"user": w, "limit": 3})
-show("lb v1 politics", "https://data-api.polymarket.com/v1/leaderboard", {"category": "POLITICS", "timePeriod": "ALL", "orderBy": "PNL", "limit": 3})
-show("lb v1 plain", "https://data-api.polymarket.com/v1/leaderboard", {"limit": 3})
+    for path, params in (("/trades", {"market": cid, "limit": 3}), ("/trades", {"condition_id": cid, "limit": 3}),
+                         ("/trades", {"conditionId": cid, "limit": 3}), ("/markets/" + cid + "/trades", {"limit": 3}),
+                         ("/holders", {"market": cid, "limit": 3}), ("/holders", {"condition_id": cid, "limit": 3}),
+                         ("/markets/" + cid + "/holders", {"limit": 3}), ("/oi", {"market": cid})):
+        show(f"v2 {path} {list(params)}", V2 + path, params)
+for path, params in (("/positions", {"user": w, "limit": 3}), ("/positions", {"address": w, "limit": 3}),
+                     ("/users/" + w + "/positions", {"limit": 3}), ("/value", {"user": w}), ("/activity", {"user": w, "limit": 3}),
+                     ("/leaderboard", {"category": "POLITICS", "timePeriod": "ALL", "orderBy": "PNL", "limit": 3}),
+                     ("/leaderboard", {"limit": 3}), ("/leaderboard/politics", {"limit": 3})):
+    show(f"v2 {path} {list(params)}", V2 + path, params)
+show("docs overview", "https://docs.polymarket.com/api-reference/data-api/overview", n=1500)
+show("docs llms", "https://docs.polymarket.com/llms.txt", n=3000)
 show("lb-api profit", "https://lb-api.polymarket.com/profit", {"window": "all", "limit": 3})
 show("lb-api profit addr", "https://lb-api.polymarket.com/profit", {"window": "all", "limit": 1, "address": w})
 show("public-search", "https://gamma-api.polymarket.com/public-search", {"q": "permitting", "limit_per_type": 5})
