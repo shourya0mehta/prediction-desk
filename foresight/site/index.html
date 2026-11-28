@@ -1054,14 +1054,21 @@ function tabOverview(c, body) {
     spec.vehicle ? h('p', { class: 'small', style: 'margin:0 0 10px' }, h('b', {}, 'Vehicle: '), spec.vehicle) : null,
     stands ? h('div', { class: 'grid three' }, stands.map(st => sideEl(st.label, { control: st.status, notes: st.notes })))
       : h('div', { class: 'grid three' }, sideEl('Senate', spec.senate), sideEl('House', spec.house), sideEl('White House', spec.white_house))) : null;
-  const ladEl = (c.count_ladder || []).length ? h('div', { class: 'card', style: 'margin-top:14px' }, h('h3', {}, 'What the count ladder implies', h('span', { class: 'tiny muted' }, 'gaps between the "at least" contracts')),
-    c.count_ladder.map(L => h('div', { style: 'margin-top:8px' },
+  const LAD = {
+    count: { h: 'What the count ladder implies', sub: 'gaps between the "at least" contracts', aria: 'Chance of each count',
+      note: 'Each chance is one contract\'s price minus the next one up; the brackets run across both spreads.' },
+    date: { h: 'When the date ladder says it happens', sub: 'gaps between the "before" contracts', aria: 'Chance of each window',
+      note: 'Each window\'s chance is the later contract\'s price minus the earlier one\'s; the last row is the chance it has not happened by the last date. The brackets run across both spreads.' },
+  };
+  const ladEl = (c.count_ladder || []).length ? c.count_ladder.map(L => { const k = LAD[L.kind] || LAD.count; return h('div', { class: 'card', style: 'margin-top:14px' }, h('h3', {}, k.h, h('span', { class: 'tiny muted' }, k.sub)),
+    h('div', { style: 'margin-top:8px' },
+      L.title ? h('div', { class: 'small', style: 'margin-bottom:6px;font-weight:600' }, L.title) : null,
       L.settled ? h('div', { class: 'small muted', style: 'margin-bottom:8px' }, 'Already settled YES: ' + L.settled + '.') : null,
-      h('div', { class: 'bars', role: 'table', 'aria-label': 'Chance of each count' }, L.rows.map(r => h('div', { class: 'barrow', role: 'row', title: `${r.label}: ${pct(r.p)}, ${pct(r.low)} to ${pct(r.high)} across the spreads` },
+      h('div', { class: 'bars', role: 'table', 'aria-label': k.aria }, L.rows.map(r => h('div', { class: 'barrow', role: 'row', title: `${r.label}: ${pct(r.p)}, ${pct(r.low)} to ${pct(r.high)} across the spreads` },
         h('span', { class: 'small', role: 'cell', style: 'white-space:nowrap' }, r.label),
         h('span', { class: 'bartrack', role: 'cell' }, h('span', { class: 'barfill', style: `width:${Math.max(0.6, Math.min(1, r.p) * 100).toFixed(1)}%` })),
         h('span', { class: 'small', role: 'cell', style: 'white-space:nowrap;font-variant-numeric:tabular-nums' }, pct(r.p), h('span', { class: 'muted' }, ` (${pct(r.low)} to ${pct(r.high)})`))))),
-      h('p', { class: 'small muted', style: 'margin:8px 0 0' }, 'Each chance is one contract\'s price minus the next one up; the brackets run across both spreads.')))) : null;
+      h('p', { class: 'small muted', style: 'margin:8px 0 0' }, k.note))); }) : null;
   const rcs = [].concat(spec.reference_class || []).filter(rc => rc && (rc.rows || []).length);
   const refEl = rcs.length ? h('div', { class: 'grid two', style: 'margin-top:14px' }, rcs.map(rc => h('div', { class: 'card' }, h('h3', {}, rc.title || 'Past cases like this one'),
     rc.note ? h('p', { class: 'small muted', style: 'margin:0 0 8px' }, rc.note) : null,
@@ -2032,7 +2039,7 @@ function caseContext(c) {
     news: (c.news || []).slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 12).map(n => ({ title: n.title, source: n.source, when: n.ts ? new Date(n.ts * 1000).toISOString().slice(0, 16) : null })),
     rule_risks: risks, notes: (c.notes || []).slice(-3),
     where_it_stands: (spec.vehicle || spec.stands || spec.senate || spec.house || spec.white_house) ? { vehicle: spec.vehicle, stands: spec.stands, senate: spec.senate, house: spec.house, white_house: spec.white_house } : null,
-    count_ladder: (c.count_ladder || []).map(L => ({ event: L.event, settled: L.settled, chances: L.rows })),
+    count_ladder: (c.count_ladder || []).map(L => ({ event: L.event, kind: L.kind || 'count', settled: L.settled, chances: L.rows })),
     path: spec.path, alternate_paths: spec.alternate_paths, key_dates: spec.key_dates,
     past_cases: [].concat(spec.reference_class || []).map(rc => ({ title: rc.title, columns: rc.cols || ['When', 'Setup', 'Outcome'], note: rc.note, rows: (rc.rows || []).map(r => [r.when, r.setup, r.outcome]), read: rc.takeaway })),
     house_floor_schedule: c.floor ? { matching_items: c.floor.hits } : null,

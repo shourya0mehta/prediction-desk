@@ -399,3 +399,22 @@ def test_count_ladder_reads_exactly_n_from_at_least_rungs():
     assert rows["Exactly 3"]["p"] == 0.58 and rows["Exactly 3"]["low"] == 0.57
     assert rows["Exactly 4"]["p"] == 0.085 and rows["Exactly 4"]["low"] == 0.05 and rows["Exactly 4"]["high"] == 0.12
     assert abs(sum(r["p"] for r in out[0]["rows"]) - 1) < 1e-9
+
+
+def test_date_ladder_reads_when_from_before_rungs():
+    from foresight.analysis.build import date_ladder
+
+    ms = [{"event": "F", "subtitle": "Before Jul 1, 2027", "bid": 0.34, "ask": 0.42, "mid": 0.38},
+          {"event": "F", "subtitle": "Before Jan 1, 2027", "bid": 0.09, "ask": 0.10, "mid": 0.095},
+          {"event": "F", "subtitle": "Before Apr 1, 2027", "bid": 0.26, "ask": 0.34, "mid": 0.30},
+          {"event": "F", "subtitle": "Before Oct 1, 2026", "result": "no", "bid": 0, "ask": 0, "mid": 0.0},  # settled: left out
+          {"event": "G", "subtitle": "Before Jan 1, 2027", "bid": 0.2, "ask": 0.3, "mid": 0.25},  # one rung: skipped
+          {"event": "H", "subtitle": "At least 4", "bid": 0.41, "ask": 0.43, "mid": 0.42}]
+    out = date_ladder(ms)
+    assert len(out) == 1 and out[0]["kind"] == "date"
+    rows = {r["label"]: r for r in out[0]["rows"]}
+    assert list(rows) == ["Before Jan 1, 2027", "Jan 1 to Apr 1, 2027", "Apr 1 to Jul 1, 2027", "Not before Jul 1, 2027"]
+    assert rows["Jan 1 to Apr 1, 2027"]["p"] == 0.205
+    assert rows["Jan 1 to Apr 1, 2027"]["low"] == 0.16 and rows["Jan 1 to Apr 1, 2027"]["high"] == 0.25
+    assert rows["Not before Jul 1, 2027"]["p"] == 0.62 and rows["Not before Jul 1, 2027"]["low"] == 0.58
+    assert abs(sum(r["p"] for r in out[0]["rows"]) - 1) < 1e-9

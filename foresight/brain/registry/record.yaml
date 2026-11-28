@@ -2,6 +2,14 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-33
+    date: 2026-11-28
+    who: Claude
+    title: Date ladders are read as a "when" distribution
+    status: in-force
+    decision: "For any event with two or more live 'Before <date>' contracts, the build reads the chance it happens in each window as the later contract's mid minus the earlier one's (range across both spreads), plus the chance it has not happened by the last date, and the case page shows it as bars beside the count ladder."
+    why: "The farm bill on Nov 28: 'before Jan 1' at 9.5c, 'before Apr 1' at 30c and 'before Jul 1' at 38c say about 21% for Jan 1 to Apr 1 but only 8% for the next quarter, so traders see the new Congress's first three months as the likeliest window and give the next three far less. A single Jan 1 price hides that, and the case's reference class is about December, not the spring."
+    alternatives: "Show only the contract the case is about (loses the shape); fit a hazard curve (more than three points can carry)."
   - id: D-32
     date: 2026-11-28
     who: Claude

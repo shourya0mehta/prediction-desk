@@ -141,6 +141,24 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
   `thin` (D-28), not unexplained: one order in an empty book. Don't research
   or alert on thin moves; do look at them if several in a row point the same
   way.
+- Ladders (`count_ladder` in each case's JSON, D-32 and D-33): a `count`
+  ladder gives the chance of exactly N from the "at least N" contracts; a
+  `date` ladder gives the chance of each window from the "before <date>"
+  contracts, plus the chance it has not happened by the last date. A window
+  whose bracket runs from near 0 to well above its mid is spread, not signal.
+  A gap the case file argues against (the moratorium count's ~8% for exactly
+  four states) is worth a line.
+- The state data-center moratorium markets (`cases/dc-moratorium/`, curated
+  Nov 28): the New York Assembly page for A.11560 is watched for "delivered
+  to governor", "signed chap" and "vetoed memo"; any hit is material. So is
+  any Kalshi statement on which three states it counted (Texas decides
+  "at least 4").
+- The farm bill (`cases/farm-bill/`, curated Nov 28): read the Jan 1
+  contract's mid, never its last trade (a $95 market order printed 45c on
+  Nov 27 while the book stayed at 7-9c). Material: a House-Senate deal on
+  SNAP cost-sharing and Prop 12, farm text in the Dec 11 funding package, or
+  a Senate floor vote. Another extension of the 2018 law does not count for
+  this market.
 
 ## 3. Explain
 

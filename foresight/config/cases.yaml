@@ -87,7 +87,9 @@ cases:
     kind: legislation
     kalshi_series: [KXRATEPAYERLAW]
     polymarket_search: ["ratepayer"]
-    news_queries: ['"Ratepayer Protection Act"']
+    # The act's name alone found 12 stories; the live vehicle is the permitting
+    # bill's data-center section, so search for that too.
+    news_queries: ['"Ratepayer Protection Act"', 'data centers ratepayers permitting bill', 'data center electricity costs Congress']
     gdelt_query: '("Ratepayer Protection Act")'
     social_queries: ["Ratepayer Protection Act"]
     match_terms: [ratepayer, "electricity prices"]
@@ -99,10 +101,12 @@ cases:
     kind: legislation
     kalshi_series: [KXFARMBILL]
     polymarket_search: ["farm bill"]
-    news_queries: ['farm bill Congress lame duck']
+    # Widened Nov 28 with the case file: the lame-duck fight is over SNAP
+    # cost-sharing and Prop 12. Bare "snap" also matched "snap election".
+    news_queries: ['farm bill Congress lame duck', 'farm bill Boozman Thompson', 'farm bill SNAP cost-share', '"Save Our Bacon" farm bill']
     gdelt_query: '("farm bill")'
     social_queries: ["farm bill"]
-    match_terms: ["farm bill", snap, "commodity title"]
+    match_terms: ["farm bill", "snap cost-share", "snap cost share", "commodity title", "prop 12", "save our bacon"]
 
   - id: aca-subsidies
     depth: watch

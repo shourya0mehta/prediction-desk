@@ -514,8 +514,50 @@ def count_ladder(markets: list[dict]) -> list[dict]:
         last_n, (l_mid, l_bid, l_ask, _l) = lv[-1]
         rows.append({"label": f"{last_n} or more", "p": round(l_mid, 4), "low": round(l_bid, 4), "high": round(l_ask, 4)})
         settled = [f"at least {n}" for n, x in lv if x[3] and x[0] == 1.0]
-        out.append({"event": ev, "title": rungs[0][1].get("title"), "rows": rows,
+        out.append({"event": ev, "kind": "count", "title": rungs[0][1].get("title"), "rows": rows,
                     "settled": settled[-1] if settled else None})
+    return out
+
+
+def date_ladder(markets: list[dict]) -> list[dict]:
+    """'Before <date>' contracts in one event (a farm bill before Jan 1, Apr 1
+    and Jul 1) read as a 'when' distribution (D-33): the chance it happens in
+    a window is the later contract's mid minus the earlier one's, with a range
+    across both spreads, and the last row is the chance it has not happened by
+    the last date. Only live rungs with distinct dates count; events with
+    fewer than two are skipped."""
+    by_ev = defaultdict(list)
+    for m in markets or []:
+        if m.get("result") in ("yes", "no") or m.get("mid") is None:
+            continue
+        d = scout.strike_date(m)
+        if d:
+            by_ev[m.get("event")].append((d, m))
+
+    def fmt(d, year=True):
+        return f"{d:%b} {d.day}, {d.year}" if year else f"{d:%b} {d.day}"
+
+    def lv(m):
+        mid = m["mid"]
+        return mid, (m.get("bid") if m.get("bid") is not None else mid), (m.get("ask") if m.get("ask") else mid)
+    out = []
+    for ev, rungs in by_ev.items():
+        rungs.sort(key=lambda r: r[0])
+        if len(rungs) < 2 or len({d for d, _ in rungs}) < len(rungs):
+            continue
+        d0, m0 = rungs[0]
+        mid0, bid0, ask0 = lv(m0)
+        rows = [{"label": f"Before {fmt(d0)}", "p": round(mid0, 4), "low": round(bid0, 4), "high": round(ask0, 4)}]
+        for (d1, m1), (d2, m2) in zip(rungs, rungs[1:]):
+            mid1, bid1, ask1 = lv(m1)
+            mid2, bid2, ask2 = lv(m2)
+            rows.append({"label": f"{fmt(d1, d1.year != d2.year)} to {fmt(d2)}", "p": round(max(0.0, mid2 - mid1), 4),
+                         "low": round(max(0.0, bid2 - ask1), 4), "high": round(min(1.0, max(0.0, ask2 - bid1)), 4)})
+        dl, ml = rungs[-1]
+        midl, bidl, askl = lv(ml)
+        rows.append({"label": f"Not before {fmt(dl)}", "p": round(1 - midl, 4),
+                     "low": round(max(0.0, 1 - askl), 4), "high": round(min(1.0, 1 - bidl), 4)})
+        out.append({"event": ev, "kind": "date", "title": m0.get("title"), "rows": rows, "settled": None})
     return out
 
 
@@ -809,7 +851,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
                     | {"mid": mid, "days_left": dl, "calibrated": round(cal, 4) if cal is not None else None,
                        "calibration_source": how, "book": m.get("book")})
     out["markets"] = rows
-    out["count_ladder"] = count_ladder(rows)
+    out["count_ladder"] = count_ladder(rows) + date_ladder(rows)
 
     # ---------------------------------------------------------- annotations and flow
     ann, fl = {}, {}
