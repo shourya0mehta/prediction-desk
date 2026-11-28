@@ -33,6 +33,10 @@ Read-only. Pick the checks to run in CHECKS.
              replacements, with each account's permanent DID, follower count,
              Bluesky verification and latest post; then an actor search for
              Hill and energy reporters worth following
+  social_routes  keyless social reads: Arctic Shift (free public Reddit
+             archive) post and comment searches with and without a subreddit,
+             how fresh its newest rows are; Reddit's own RSS and JSON feeds;
+             FxTwitter single-post lookup; whether X's API host answers
 """
 import json
 import sys
@@ -42,7 +46,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["aca_bills"]
+CHECKS = ["social_routes"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -332,9 +336,61 @@ def bluesky():
             print(q, "->", show(full or a), flush=True)
 
 
+def social_routes():
+    import time as _t
+    now = _t.time()
+    AS = "https://arctic-shift.photon-reddit.com/api/"
+    week = int(now - 7 * 86400)
+    section("Arctic Shift: free Reddit archive, no key")
+    tries = [
+        ("posts/search", {"subreddit": "politics", "title": "permitting", "limit": 10, "sort": "desc"}),
+        ("posts/search", {"subreddit": "politics", "query": "NDAA", "after": week, "limit": 10, "sort": "desc"}),
+        ("posts/search", {"subreddit": "politics", "limit": 10, "sort": "desc"}),
+        ("posts/search", {"title": "Schumer", "after": week, "limit": 10, "sort": "desc"}),
+        ("posts/search", {"query": "government shutdown", "after": week, "limit": 10, "sort": "desc"}),
+        ("comments/search", {"subreddit": "politics", "body": "Van Hollen", "after": week, "limit": 10, "sort": "desc"}),
+        ("comments/search", {"body": "Kalshi", "after": week, "limit": 10, "sort": "desc"}),
+        ("posts/search", {"subreddit": "Kalshi", "limit": 10, "sort": "desc"}),
+        ("posts/search", {"subreddit": "PoliticalDiscussion", "query": "Schumer", "after": week, "limit": 10, "sort": "desc"}),
+    ]
+    for path, params in tries:
+        t0 = _t.time()
+        d = fx.get(AS + path, params, tries=2)
+        rows = d.get("data") if isinstance(d, dict) else None
+        newest = max([r.get("created_utc") or 0 for r in rows or []] or [0])
+        print(json.dumps({"path": path, "params": params, "ok": rows is not None, "n": len(rows or []),
+                          "secs": round(_t.time() - t0, 1),
+                          "error": d.get("error") if isinstance(d, dict) else None,
+                          "status": fx.log[-1].get("status"), "body": fx.log[-1].get("body"),
+                          "newest_age_hours": round((now - newest) / 3600, 1) if newest else None,
+                          "sample": [{"created": r.get("created_utc"), "sub": r.get("subreddit"),
+                                      "title": (r.get("title") or r.get("body") or "")[:110],
+                                      "score": r.get("score"), "comments": r.get("num_comments"),
+                                      "permalink": r.get("permalink")} for r in (rows or [])[:3]]}), flush=True)
+    section("Reddit's own feeds, no key")
+    for url, kind in [("https://www.reddit.com/r/politics/new/.rss", "text"),
+                      ("https://www.reddit.com/r/politics/search.rss?q=permitting&restrict_sr=1&sort=new", "text"),
+                      ("https://old.reddit.com/r/politics/new/.rss", "text"),
+                      ("https://www.reddit.com/r/politics/new.json?limit=5", "json"),
+                      ("https://www.reddit.com/api/v1/access_token", "text")]:
+        d = fx.get(url, tries=1, kind=kind)
+        print(json.dumps({"url": url, "ok": d is not None, "len": len(d) if isinstance(d, (str, bytes)) else None,
+                          "status": fx.log[-1].get("status"), "body": (fx.log[-1].get("body") or "")[:120]}), flush=True)
+    section("FxTwitter single-post lookup, and X API host")
+    for url in ["https://api.fxtwitter.com/jack/status/20", "https://api.fxtwitter.com/status/20",
+                "https://api.x.com/2/tweets/search/recent?query=NDAA"]:
+        d = fx.get(url, tries=1)
+        tw = (d or {}).get("tweet") if isinstance(d, dict) else None
+        print(json.dumps({"url": url, "ok": d is not None, "status": fx.log[-1].get("status"),
+                          "body": (fx.log[-1].get("body") or "")[:160],
+                          "text": (tw or {}).get("text"), "author": ((tw or {}).get("author") or {}).get("screen_name"),
+                          "likes": (tw or {}).get("likes"), "keys": sorted((tw or {}).keys())[:30]}), flush=True)
+
+
 for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
-     "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky}[name]()
+     "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky,
+     "social_routes": social_routes}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
