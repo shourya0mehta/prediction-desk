@@ -1585,6 +1585,7 @@ async function viewHistory(app) {
       h('div', { class: 'card' }, h('h3', {}, 'When the price says X, how often does it happen?'), h('p', { class: 'tiny muted' }, 'Seven days before the scheduled close, among markets still open then. On the diagonal = perfectly calibrated. Whiskers: 95% interval.'), relBox),
       h('div', { class: 'card' }, h('h3', {}, '"By date" markets: the average path to the deadline'), h('p', { class: 'tiny muted' }, 'Mean price over the final 21 days, split by how the market resolved.'), decayBox)),
     lookAhead(H, cal7),
+    bandLookup(H),
     h('h2', {}, 'Accuracy by horizon'),
     tableOf([{ label: 'Days before scheduled close', v: k => k.replace('T-', '').replace('d', ' days') }, { label: 'Markets', r: true, v: k => fmtNum(H.calibration[k].n) }, { label: 'Brier', r: true, v: k => H.calibration[k].brier?.toFixed(4) }, { label: 'Favorite right', r: true, v: k => pct(H.calibration[k].favorite_right, 1) }, { label: 'Reliability', r: true, v: k => H.calibration[k].murphy ? H.calibration[k].murphy.reliability.toFixed(4) : '–', title: 'Lower is better calibrated' }, { label: 'Resolution', r: true, v: k => H.calibration[k].murphy ? H.calibration[k].murphy.resolution.toFixed(4) : '–', title: 'Higher = prices separate winners from losers' }], hz),
     h('h2', {}, 'Upsets: how often long shots win and favorites lose'),
@@ -1609,6 +1610,42 @@ async function viewHistory(app) {
     { h: 260, xmin: 0, xmax: 21, ymin: 0, ymax: 1, reverseX: true, xticks: [21, 14, 7, 0], yticks: [0, .25, .5, .75, 1], xfmt: v => v + 'd', yfmt: v => pct(v), label: 'Deadline decay' });
 }
 
+// Look up any price and horizon: the band holding the price at the nearest
+// horizon, widened to 100 markets (same rule as the case pages' history band).
+function bandOf(H, price, days) {
+  const cal = H.calibration || {};
+  const keys = Object.keys(cal).filter(k => (cal[k].table || []).length);
+  if (!keys.length) return null;
+  const key = keys.reduce((a, b) => Math.abs(parseInt(b.replace(/\D/g, '')) - days) < Math.abs(parseInt(a.replace(/\D/g, '')) - days) ? b : a);
+  const t = cal[key].table.slice().sort((a, b) => a.lo - b.lo);
+  let i = t.findIndex(r => r.lo <= price && price < r.hi); if (i < 0) i = price >= 1 ? t.length - 1 : 0;
+  let lo = i, hi = i; const n = () => t.slice(lo, hi + 1).reduce((s, r) => s + r.n, 0);
+  while (n() < 100 && (lo > 0 || hi < t.length - 1)) {
+    const below = lo > 0 ? Math.abs(price - (t[lo - 1].lo + t[lo - 1].hi) / 2) : 9, above = hi < t.length - 1 ? Math.abs(price - (t[hi + 1].lo + t[hi + 1].hi) / 2) : 9;
+    if (below <= above) lo--; else hi++;
+  }
+  const g = t.slice(lo, hi + 1), N = n(), f = g.reduce((s, r) => s + r.n * r.freq, 0) / N, mp = g.reduce((s, r) => s + r.n * r.mean_price, 0) / N;
+  const z = 1.96, den = 1 + z * z / N, mid = (f + z * z / (2 * N)) / den, half = z * Math.sqrt(f * (1 - f) / N + z * z / (4 * N * N)) / den;
+  return { days: parseInt(key.replace(/\D/g, '')), lo: g[0].lo, hi: g[g.length - 1].hi, n: N, freq: f, mean_price: mp, ci: [mid - half, mid + half] };
+}
+function bandLookup(H) {
+  if (!H.calibration) return null;
+  let price = lsGet('cr-band-p', 0.57), days = lsGet('cr-band-d', 7);
+  price = clamp(Number(price) || 0.57, 0.01, 0.99); days = [1, 3, 7, 14, 30].includes(Number(days)) ? Number(days) : 7;
+  const out = h('p', { class: 'small', style: 'margin:8px 0 0', 'aria-live': 'polite' }), pOut = h('output', {});
+  const draw = () => {
+    pOut.textContent = Math.round(price * 100) + '¢';
+    const b = bandOf(H, price, days);
+    out.textContent = b ? `Of ${fmtNum(b.n)} settled policy markets priced ${pct(b.lo)} to ${pct(b.hi)} about ${b.days} day${b.days === 1 ? '' : 's'} before their scheduled close, ${pct(b.freq)} came true against an average price of ${pct(b.mean_price)} (95% range ${pct(b.ci[0])} to ${pct(b.ci[1])}).` : 'Not enough settled markets yet.';
+  };
+  const inp = h('input', { type: 'range', min: 1, max: 99, step: 1, value: Math.round(price * 100), 'aria-label': 'Price in cents' });
+  inp.addEventListener('input', () => { price = Number(inp.value) / 100; lsSet('cr-band-p', price); draw(); });
+  const sel = h('select', { 'aria-label': 'Days before close' }, [1, 3, 7, 14, 30].map(d => h('option', { value: d, selected: d === days ? '' : null }, d + (d === 1 ? ' day' : ' days') + ' left')));
+  sel.addEventListener('change', () => { days = Number(sel.value); lsSet('cr-band-d', days); draw(); });
+  draw();
+  return h('div', { class: 'card', style: 'margin-top:14px' }, h('h3', {}, 'Look up a price'),
+    h('div', { class: 'grid two', style: 'gap:14px;align-items:end' }, h('div', { class: 'ctl' }, h('label', {}, 'Price ', pOut), inp), h('div', { class: 'ctl' }, h('label', {}, 'Time left'), sel)), out);
+}
 // Why days are counted from the scheduled close: the same week-out table
 // measured from the actual close looks ahead (a market that resolved YES on a
 // surprise closes early, so "a week before close" lands a week before the

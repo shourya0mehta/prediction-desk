@@ -21,7 +21,9 @@ roadmap:
     status: next
     items:
       - Watch the permitting bill's Rules Committee meeting and floor vote; the analyst re-runs on every procedural step
-      - Fold the Kalshi history pull into the history lab and switch on the calibrated market price if the test passes
+      - Fold the Kalshi history pull into the history lab and switch on the calibrated market price if the test passes (pull at 50% on Nov 28, 09:00 UTC; horizons from the scheduled close, D-20)
+      - Find the right Bluesky handles for the seven followed accounts that do not verify (Punchbowl, E&E News, Latitude Media, Utility Dive, The Dispatch, Bouie, Jenkins)
+      - Pundit scorecard pass 3 with a fresh search budget (Washington research shops on bills, 2023 to 2026)
       - Leak and whip-count tagging of headlines; statements tracker for pivotal members
       - First post-mortem as soon as the permitting markets resolve
   - phase: December
