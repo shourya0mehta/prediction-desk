@@ -6,6 +6,11 @@ The PVI is the standard one-number summary (how much more Republican or
 Democratic a district voted than the nation in the last two presidential
 elections).
 
+Caveat: the table follows the district lines as now drawn. After the
+2025-26 mid-decade redistricting, a re-elected member's next race is on these
+lines, which is the pressure that matters going forward; a lame duck faces
+no voters at all.
+
 Source: Wikipedia's "Cook Partisan Voting Index" article, read through the
 REST HTML endpoint and parsed tolerantly: any table row with a recognizable
 district and a PVI value counts, whatever the column layout. The run report

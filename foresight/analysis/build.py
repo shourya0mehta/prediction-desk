@@ -307,9 +307,9 @@ def sways(m: Member) -> list[str]:
         out.append("Jeffries' position (against current text) and any promise of 2027 fixes")
     if m.pvi is not None and not m.lame_duck:
         if party == "D" and m.pvi > 0:
-            out.append(f"Holds an {pvi_txt(m.pvi)} seat (Cook PVI), a Republican-leaning district")
+            out.append(f"District leans Republican: {pvi_txt(m.pvi)} (Cook PVI, lines as now drawn)")
         elif party == "R" and m.pvi < 0:
-            out.append(f"Holds a {pvi_txt(m.pvi)} seat (Cook PVI), a Democratic-leaning district")
+            out.append(f"District leans Democratic: {pvi_txt(m.pvi)} (Cook PVI, lines as now drawn)")
     if m.analog.get("speed_act") == "Y":
         out.append("Voted YES on the SPEED Act (Dec 2025)")
     elif m.analog.get("speed_act") == "N":
@@ -709,7 +709,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
                     stat = f"{cell['yes']} of {cell['yes'] + cell['no']} {who} in {b} seats voted yes on the {title}"
                     r["district_note"] = stat
                     for i, line in enumerate(r["what_sways"]):
-                        if line.startswith("Holds a"):
+                        if line.startswith("District leans"):
                             r["what_sways"][i] = line + f"; {stat}"
         except Exception as e:  # noqa: BLE001
             out["errors"].append(f"member model: {e!r}")
