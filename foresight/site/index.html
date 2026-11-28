@@ -1387,7 +1387,12 @@ function tabSignals(c, body) {
   const momBox = h('div', { class: 'svgbox' }), gdBox = h('div', { class: 'svgbox' });
   const mom = c.momentum || [];
   const gv = ((c.gdelt || {}).volume || []).map(p => { const d = String(p.date || ''); const iso = d.length >= 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : null; return iso ? { x: new Date(iso + 'T12:00:00Z').getTime() / 1000, y: p.value } : null; }).filter(Boolean);
-  const statusChips = Object.entries(c.social_status || {}).map(([k, v]) => h('span', { class: 'chip ' + (v === 'ok' ? 'good' : 'warn') }, `${k.replace(':', ' · ')}: ${v}`));
+  const SOC_KEY = { bluesky_accounts: 'Followed accounts', bluesky: 'Bluesky search' };
+  const statusChips = Object.entries(c.social_status || {}).map(([k, v]) => {
+    const [src, term] = k.split(':');
+    const ok = v === 'ok' || /verified/.test(String(v));
+    return h('span', { class: 'chip ' + (ok ? 'good' : 'warn') }, `${SOC_KEY[src] || src}${term ? ' · ' + term : ''}: ${v}`);
+  });
   put(body, 
     h('div', { class: 'grid two' },
       h('div', { class: 'card' }, h('h3', {}, 'Headline tone, last three weeks'), h('p', { class: 'tiny muted' }, 'Counts of headlines with progress words (passes, deal, scheduled) against trouble words (stalls, delay, opposes). A rough gauge; the analyst reads the stories.'), momBox),
@@ -1560,7 +1565,8 @@ async function viewHistory(app) {
   const cov = (H && H.coverage) || {};
   const head = h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'History lab'), h('p', { class: 'sub' }, 'Every settled Kalshi politics and policy market: how often a price actually came true, when the crowd was wrong, how shocks behave and how "by date" markets decay into their deadline. The fair value uses this table to correct the market price.')),
     H ? h('div', { class: 'chips' }, H.span ? h('span', { class: 'chip' }, `${fmtDayY(H.span.first)} to ${fmtDayY(H.span.last)}`) : null,
-      cov.eligible_by_volume && cov.with_price_history < cov.eligible_by_volume ? h('span', { class: 'chip warn', title: cov.note || '', style: 'white-space:normal;max-width:100%' }, `${fmtNum(cov.with_price_history)} of ${fmtNum(cov.eligible_by_volume)} price histories so far`) : null) : null);
+      cov.eligible_by_volume && cov.with_price_history < 0.99 * cov.eligible_by_volume ? h('span', { class: 'chip warn', title: cov.note || '', style: 'white-space:normal;max-width:100%' }, `${fmtNum(cov.with_price_history)} of ${fmtNum(cov.eligible_by_volume)} price histories so far`)
+        : cov.eligible_by_volume ? h('span', { class: 'chip good', title: cov.note || '' }, `${cov.with_price_history.toLocaleString('en-US')} price histories: complete`) : null) : null);
   if (!H) {
     setKids(app, head, h('div', { class: 'card' }, h('h3', {}, 'The full pull is still running'),
       h('p', { class: 'small' }, 'The collector is reading every settled market in Kalshi\'s politics, economics-policy and world categories (about 2,900 series), then their daily price histories. This page fills in automatically when it finishes.'),
