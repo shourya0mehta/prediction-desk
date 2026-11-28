@@ -125,7 +125,8 @@ def gates(case: dict) -> list[dict]:
     fv = case.get("fair") or {}
     div = abs((fv.get("model") or 0) - (fv.get("market_calibrated") or 0)) if fv.get("model") is not None and fv.get("market_calibrated") is not None else None
     g.append({"gate": "Model vs market explained", "pass": div is not None and (div <= 0.12 or bool(case.get("divergence_explained"))),
-              "detail": f"gap {round(div*100) if div is not None else '?'} pts" + (" (explained in ledger)" if case.get("divergence_explained") else "")})
+              "detail": (f"gap {round(div*100)} pts" if div is not None else "no model for this market yet (watch case)")
+              + (" (explained in ledger)" if case.get("divergence_explained") else "")})
     g.append({"gate": "Time to resolution", "pass": (case.get("days_left") or 999) <= 45,
               "detail": f"{case.get('days_left')} days left" if case.get("days_left") is not None else "unknown"})
     return g

@@ -624,9 +624,10 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
     news_items = news.get("items") or []
     out = {"id": cid, "title": c.get("title"), "short": c.get("short"), "kind": c.get("kind"), "depth": c.get("depth"),
            "question": spec.get("question"), "rules_reviewed": spec.get("rules_reviewed", False),
-           "rules_note": spec.get("rules_note"), "spec": {k: spec.get(k) for k in ("vehicle", "senate", "house", "path",
+           "rules_note": spec.get("rules_note"), "spec": {k: spec.get(k) for k in ("vehicle", "senate", "house", "path", "path_title",
                                                                                       "alternate_paths", "key_dates",
-                                                                                      "sources", "analog_rolls")},
+                                                                                      "sources", "analog_rolls",
+                                                                                      "reference_class")},
            "as_of": _now().isoformat(timespec="seconds"), "errors": []}
     out["data_age_hours"] = min([a for a in (_age_hours(kal.get("as_of")), _age_hours(news.get("as_of"))) if a is not None] or [None]) \
         if (kal.get("as_of") or news.get("as_of")) else None

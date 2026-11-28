@@ -956,18 +956,28 @@ function tabOverview(c, body) {
     h('div', { class: 'ic ' + (g.pass ? 'ok' : 'no'), 'aria-label': g.pass ? 'pass' : 'fail' }, g.pass ? '✓' : '✕'),
     h('div', {}, h('div', { class: 't' }, g.gate), h('div', { class: 'd' }, g.gate === 'Rule clarity' ? (g.pass ? 'Rules read and written down (see below).' : g.detail) : g.detail)))));
   const spec = c.spec || {};
-  const pathEl = (spec.path || []).length ? h('div', { class: 'card' }, h('h3', {}, 'Path to law'), h('div', { class: 'path' }, spec.path.map((s, i) => h('div', { class: 'st ' + (s.status || '') },
+  const pathEl = (spec.path || []).length ? h('div', { class: 'card' }, h('h3', {}, spec.path_title || 'Path to law'), h('div', { class: 'path' }, spec.path.map((s, i) => h('div', { class: 'st ' + (s.status || '') },
     h('div', { class: 'dot' }, s.status === 'done' ? '✓' : String(i + 1)),
     h('div', {}, h('div', { style: 'font-weight:600;font-size:14px' }, s.stage, s.date ? h('span', { class: 'muted small' }, ' · ' + fmtDayY(s.date)) : null), s.note ? h('div', { class: 'small muted' }, s.note) : null)))),
     (spec.alternate_paths || []).length ? h('div', { style: 'margin-top:6px' }, h('div', { class: 'small', style: 'font-weight:600' }, 'Other routes'), h('ul', { class: 'small', style: 'margin:4px 0 0;padding-left:18px' }, spec.alternate_paths.map(x => h('li', {}, x)))) : null) : null;
   const up = (c.upcoming || []).length ? h('div', { class: 'card' }, h('h3', {}, 'Coming up'), h('ul', { class: 'list small' }, c.upcoming.map(u => h('li', {}, h('b', {}, fmtDay(u.date)), ' · ', u.what, (u.src || []).length ? h('span', { class: 'muted' }, ' (' + u.src.map(s => (c.sources[s] && c.sources[s].outlet) || s).join(', ') + ')') : null)))) : null;
   const why = c.model ? h('div', { class: 'card' }, h('h3', {}, 'Why the model and the market differ'), whyEl(c)) : null;
+  const rcs = [].concat(spec.reference_class || []).filter(rc => rc && (rc.rows || []).length);
+  const refEl = rcs.length ? h('div', { class: 'grid two', style: 'margin-top:14px' }, rcs.map(rc => h('div', { class: 'card' }, h('h3', {}, rc.title || 'Past cases like this one'),
+    rc.note ? h('p', { class: 'small muted', style: 'margin:0 0 8px' }, rc.note) : null,
+    tableOf([
+      { label: 'When', v: r => h('b', { style: 'white-space:nowrap' }, r.when) },
+      { label: 'Setup', v: r => r.setup },
+      { label: 'Outcome', v: r => r.lapse ? h('span', { class: 'badge bad', style: 'white-space:normal' }, r.outcome) : r.outcome }
+    ], rc.rows),
+    rc.takeaway ? h('p', { class: 'small', style: 'margin:8px 0 0' }, h('b', {}, 'Read: '), rc.takeaway) : null))) : null;
   put(body, 
     charts,
     h('h2', {}, 'Every contract on the ladder'), tblBox,
     h('div', { class: 'grid side', style: 'margin-top:14px' }, h('div', { class: 'card' }, h('h3', {}, 'How the fair value was built', h('span', { class: 'tiny muted' }, 'click a row above')), wfBox), gates),
     why ? h('div', { style: 'margin-top:14px' }, why) : null,
     h('div', { class: 'grid two', style: 'margin-top:14px' }, pathEl, up),
+    refEl,
     h('details', { class: 'card', style: 'margin-top:14px' }, h('summary', {}, 'How this market resolves (rules as read)'), h('p', { class: 'small', style: 'white-space:pre-line' }, c.rules_note || 'Not yet reviewed.'),
       (c.markets || [])[0] && c.markets[0].rules ? h('p', { class: 'small muted' }, 'Kalshi: ', c.markets[0].rules) : null));
 }

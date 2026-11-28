@@ -166,6 +166,34 @@ def test_registry_has_no_comma_split_values():
                 walk(v, f"{path}[{i}]", out)
 
     out = []
-    for f in sorted(glob.glob("foresight/brain/registry/*.yaml")) + sorted(glob.glob("foresight/config/*.yaml")):
+    for f in (sorted(glob.glob("foresight/brain/registry/*.yaml")) + sorted(glob.glob("foresight/config/*.yaml"))
+              + sorted(glob.glob("foresight/cases/*/*.yaml"))):
         walk(yaml.safe_load(open(f)), f, out)
     assert out == []
+
+
+def test_case_files_are_consistent():
+    # Hand-curated case files: every timeline source id resolves, dates parse,
+    # directions and links use the annotator's words, a reviewed rule has its
+    # note, and past-case tables have the columns the app shows.
+    from datetime import date
+    bad = []
+    for d in sorted((ROOT / "cases").iterdir()):
+        tl = yaml.safe_load(open(d / "timeline.yaml")) if (d / "timeline.yaml").exists() else {}
+        ids = set((tl or {}).get("sources") or {})
+        for e in (tl or {}).get("events", []) + (tl or {}).get("upcoming", []):
+            date.fromisoformat(str(e["date"]))
+            bad += [f"{d.name}: unknown source {s} on {e['date']}" for s in e.get("src", []) if s not in ids]
+            if e.get("dir") not in (None, "up", "down", "mixed", "neutral"):
+                bad.append(f"{d.name}: dir {e.get('dir')!r}")
+            if e.get("link") not in (None, "reported", "inferred", "unverified"):
+                bad.append(f"{d.name}: link {e.get('link')!r}")
+        spec = yaml.safe_load(open(d / "case.yaml")) if (d / "case.yaml").exists() else {}
+        if (spec or {}).get("rules_reviewed") and not spec.get("rules_note"):
+            bad.append(f"{d.name}: rules_reviewed without a rules_note")
+        for rc in [] if not spec else ([spec["reference_class"]] if isinstance(spec.get("reference_class"), dict)
+                                       else spec.get("reference_class") or []):
+            for r in rc.get("rows") or []:
+                if not all(isinstance(r.get(k), str) and r.get(k) for k in ("when", "setup", "outcome")):
+                    bad.append(f"{d.name}: reference row {r}")
+    assert bad == []

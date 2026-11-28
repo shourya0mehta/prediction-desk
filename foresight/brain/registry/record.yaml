@@ -2,6 +2,14 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-24
+    date: 2026-11-28
+    who: Claude
+    title: The Dec 11 shutdown market gets a curated case file, not a model
+    status: in-force
+    decision: "KXGOVTSHUTDOWN-26DEC12 (26c, about 620,000 contracts traded, the deepest book we track) now has cases/shutdown-dec12/case.yaml and timeline.yaml: rules read (YES needs a shutdown in effect at 10:00 AM ET Saturday; a bill signed hours late or a technical lapse is NO; a partial lapse is YES), the path to a stopgap by 11:59 PM Dec 11, the White House's asks and the Iran war-funding fight, 18 dated events, and two past-case tables (11 lame ducks since 2000, one lapse; Kalshi's last six shutdown deadlines). The app shows past-case tables for any case that lists them (spec.reference_class). Its fair value is still the calibrated price: there is no shutdown model."
+    why: "Five big moves were flagged unexplained (three on the Dec 12 contract, two on the 2026 count ladder in August) and the Rule clarity gate failed for want of a reading; two of the three Dec 12 moves are now explained, and the Nov 7 jump and the August pair stay flagged. A lapse model would rest on 11 lame ducks and six Kalshi deadlines, too few to fit; the edge here is reading the politics, which the case file now lays out. Kalshi's own record says two-week-out prices carry little: January 2026 sat at 36% a week out and lapsed; December 2024 hit 58% the day before and didn't."
+    alternatives: "A reference-class lapse model (too few cases to test out of sample); leaving it as a watch case (no rules reading, unexplained moves)."
   - id: D-23
     date: 2026-11-28
     who: Claude

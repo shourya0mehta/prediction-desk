@@ -1,0 +1,137 @@
+# Case file: the Dec 11, 2026 funding deadline. Hand-curated facts live here;
+# collected data lives on the foresight-data branch; the build joins them.
+# Researched Nov 28, 2026 from the sources listed below (and in timeline.yaml).
+id: shutdown-dec12
+title: Government shutdown after the Dec 11 funding deadline
+vehicle: "None yet. The current stopgap, H.R. 6500 (P.L. 119-103), runs out at 11:59 PM ET on Friday, Dec 11"
+question: >
+  Will the federal government be at least partly shut down for lack of
+  appropriations at 10:00 AM ET on Saturday, Dec 12, 2026? Companion ladders
+  count shutdowns in 2026 (two so far) and before 2028.
+rules_reviewed: true
+rules_note: >
+  YES only if a shutdown is in effect at 10:00 AM ET on Saturday, Dec 12: OMB
+  has ordered agencies to "execute plans for an orderly shutdown", or OPM's
+  status page says operations vary because of a lapse in appropriations.
+  Funding runs out at 11:59 PM ET Friday, Dec 11 (P.L. 119-103). So:
+  (1) a law signed before midnight is NO;
+  (2) a law signed after midnight but before 10 AM, or a technical lapse in
+  which OMB tells agencies to keep operating (Dec 21, 2024: signed hours late,
+  shutdown procedures never started), is NO;
+  (3) a partial lapse is YES: a deal that funds some agencies and leaves others
+  out still resolves YES.
+  No FY2027 full-year bill has been enacted, so a lapse would hit nearly every
+  agency (mandatory programs, and the ICE and CBP money in the June 2026
+  reconciliation law, keep flowing).
+  The count ladders (KXNUMSHUTDOWNS) check status at 10:00 AM ET each day and
+  count distinct shutdowns; 2026 already has two (Jan 31 to Feb 3, and the
+  DHS-only lapse Feb 14 to Apr 30). A third in 2026 can come from Dec 12 or
+  from a short stopgap that runs out later in December, so "3 in 2026" should
+  trade at or above the Dec 12 contract.
+primary_market: KXGOVTSHUTDOWN-26DEC12
+
+senate:
+  control: "Republicans 53-47 until Jan 3; Democrats take control in the 120th Congress"
+  threshold: "60 votes to end debate: 53 Republicans need at least 7 Democrats"
+  notes: >
+    Thune: open to "anything that keeps the government funded" (Washington
+    Post, Nov 23) and calls a shutdown a "colossal mistake" (Al Jazeera, Nov 26).
+    Collins, the Appropriations chair (lost her re-election), is drafting
+    language to fund munitions while denying money for Iran operations.
+    Senate Democrats (Kaine's draft, confirmed by Murray) want offensive action
+    in Iran unfunded without authorization, with exceptions to defend troops
+    and evacuate civilians. Bennet, Duckworth, Van Hollen and Sanders said on
+    Nov 12 they would oppose any stopgap without it. Ron Johnson rejects tying
+    funding to the war.
+house:
+  control: "Republican majority in a lame duck with thin attendance; Democrats take control Jan 3"
+  notes: >
+    Cole (Appropriations chair): "a Republican Congress is not going to send
+    bills to a Republican president that he's going to veto" (Roll Call, Nov
+    12). DeLauro (next chair) opposes using the stopgap as leverage and favors
+    a short CR into February. House Democrats are split: Himes hopes for no
+    shutdown; Ansari and Khanna will oppose any package that doesn't bar
+    offensive operations. Ralph Norman opposes any CR.
+white_house:
+  asks: >
+    The Center Square (Nov 24): a CR to March 31 freezing most spending at
+    current levels, plus $5B more for Golden Dome construction, faster spending
+    for air traffic control, missiles and battleships, $21.3B more for
+    submarines over time, and a delay of the December ban on hemp-derived
+    cannabinoids (Cotton, Budd and more than a dozen Republicans object to the
+    hemp delay). No public position on Iran language; Trump calls himself
+    "Mr. Veto".
+
+path_title: "What has to happen by 11:59 PM ET on Friday, Dec 11"
+path:
+  - {stage: "Leaders agree on a vehicle", status: next, note: "Length (White House: to Mar 31; Democrats: into early 2027), the White House's add-ons, and any Iran war-funding language"}
+  - {stage: "House passes it", status: pending, note: "Simple majority, or two-thirds under suspension with Democratic help; lame-duck attendance is thin"}
+  - {stage: "Senate ends debate (60 votes)", status: pending, note: "7+ Democrats needed; finishing by Friday night needs unanimous consent to skip debate time"}
+  - {stage: "Senate passes the House text unchanged", status: pending, note: "Any change sends it back to the House"}
+  - {stage: "President signs before midnight", status: pending, note: "The 2018 lapse began when the President refused a stopgap the Senate had passed"}
+alternate_paths:
+  - "A stopgap of a few days or a week to finish a package (the 2010, 2014, 2020 and 2022 lame ducks all used them). NO if signed in time, but a later December lapse would still count on the 2026 shutdown ladder."
+  - "Full-year bills or a package: Senate appropriators released drafts in November and Republican appropriators want some full-year bills first."
+  - "A stopgap that leaves some agencies out (for example a fight over Pentagon money and the war): a partial lapse resolves YES."
+  - "A miss by hours: signed before 10:00 AM ET Saturday, or OMB tells agencies to keep working, resolves NO (Dec 21, 2024)."
+
+key_dates:
+  - {date: "2026-11-30", what: "Congress returns from Thanksgiving (permitting bill on the House floor this week)"}
+  - {date: "2026-12-11", what: "Stopgap (P.L. 119-103) runs out at 11:59 PM ET"}
+  - {date: "2026-12-12", what: "Kalshi checks for a shutdown at 10:00 AM ET (a Saturday)"}
+  - {date: "2027-01-03", what: "120th Congress convenes; Democrats control both chambers"}
+
+reference_class:
+  - title: "Lame-duck funding deadlines since 2000"
+    note: "Every lame-duck session with a funding deadline inside it (1994, 1998, 2008 and 2012 had none). CRS report R46574 (Aug 31, 2026) and Wikipedia's list of funding gaps."
+    rows:
+      - {when: "2000", setup: "Clinton and a Republican Congress; Bush wins", outcome: "21 short CRs, package Dec 21. No lapse"}
+      - {when: "2002", setup: "Republicans win the Senate back", outcome: "CR to Jan 11, finished by the new Congress. No lapse"}
+      - {when: "2004", setup: "Bush re-elected, Congress stays Republican", outcome: "Package Dec 8. No lapse"}
+      - {when: "2006", setup: "Bush; Democrats win both chambers (like 2026)", outcome: "CRs into the new Congress, full-year CR Feb 15. No lapse"}
+      - {when: "2010", setup: "Obama; Republicans win the House", outcome: "CR to Mar 4. No lapse"}
+      - {when: "2014", setup: "Obama; Republicans win the Senate", outcome: "Short CRs, package Dec 16. No lapse"}
+      - {when: "2016", setup: "Republican Congress; Trump wins", outcome: "CR to Apr 28. No lapse"}
+      - {when: "2018", setup: "Trump; Democrats win the House; $5B-plus wall demand", outcome: "Shutdown Dec 22, 35 days (partial)", lapse: true}
+      - {when: "2020", setup: "Trump; Biden wins", outcome: "Short CRs, package Dec 27. Technical gap Dec 22, no shutdown"}
+      - {when: "2022", setup: "Biden; Republicans win the House", outcome: "Short CRs, package Dec 29. No lapse"}
+      - {when: "2024", setup: "Biden; Trump wins; Trump and Musk sink the first deal", outcome: "Signed Dec 21, hours late; no shutdown"}
+    takeaway: >
+      One lapse in 11. The usual exit is a short CR and then a package or a
+      longer CR into the next Congress. The one lapse, 2018, came when the
+      President refused a stopgap over a dollar demand the incoming majority
+      would not meet. This December has a dollar demand from the White House
+      (Golden Dome, a CR to March 31) and, new, a policy demand from the
+      incoming majority (Iran war limits) that the President may veto.
+  - title: "Kalshi's last six shutdown deadlines"
+    note: "Mid price on Kalshi before each funding deadline, from the history pull. Most of the information arrives in the last 72 hours."
+    rows:
+      - {when: "Dec 20, 2024", setup: "2.5% two weeks and one week out, 58% the day before (after the first deal collapsed)", outcome: "No shutdown"}
+      - {when: "Mar 14, 2025", setup: "30% a week out, 10% the day before", outcome: "No shutdown"}
+      - {when: "Sep 30, 2025", setup: "59% two weeks out, 75% a week out, 82% the day before", outcome: "Shutdown, 43 days", lapse: true}
+      - {when: "Jan 30, 2026", setup: "60% two weeks out, 36% a week out, 78% the day before", outcome: "Shutdown, Jan 31 to Feb 3", lapse: true}
+      - {when: "Feb 13, 2026", setup: "65% a week out, 97% the day before (DHS only)", outcome: "DHS shutdown, 76 days", lapse: true}
+      - {when: "Sep 30, 2026", setup: "Under 3% from a month out (stopgap signed Sep 2)", outcome: "No shutdown"}
+    takeaway: >
+      Prices swing late: January 2026 sat at 36% a week out and still lapsed,
+      and December 2024 hit 58% the day before and did not. Two weeks out
+      (26% on Nov 27) is early. Every lapse traded above 75% the day before.
+
+sources:
+  - {name: "FedTools: Government shutdown December 2026, funding runs out Dec 11 (updated Oct 28)", url: "https://www.fedtools.com/blog/government-shutdown-october-2026"}
+  - {name: "CRFB: Appropriations Watch FY2027", url: "https://www.crfb.org/blogs/appropriations-watch-fy-2027"}
+  - {name: "FFIS: FY2027 CR enacted, shutdown averted (Sep 3)", url: "https://ffis.org/budget-brief/house-approves-senate-cr-averts-shutdown/"}
+  - {name: "Roll Call: Democrats mulling Iran war funding cutoff strategy (Nov 12)", url: "https://www.rollcall.com/2026/11/12/democrats-mulling-iran-war-funding-cutoff-strategy"}
+  - {name: "States Newsroom: Senators demand end to Iran war funding in bill averting shutdown (Nov 12)", url: "https://penncapital-star.com/2026/11/12/repub/us-senators-demand-end-to-iran-war-funding-in-bill-averting-shutdown/"}
+  - {name: "CBS News: Democrats want to force Trump to end the Iran war (Nov 20)", url: "https://www.cbsnews.com/news/iran-war-democrats-congress-trump/"}
+  - {name: "Washington Post via Yahoo: GOP leaders signal openness to cutting off Iran war funding (Nov 23)", url: "https://www.yahoo.com/news/politics/articles/gop-leaders-signal-openness-cutting-140100010.html"}
+  - {name: "The Center Square via Yahoo: White House wants Golden Dome, air traffic control funds in stopgap (Nov 24)", url: "https://www.yahoo.com/news/politics/articles/white-house-wants-golden-dome-214600136.html"}
+  - {name: "The Hill: 3 choke points threatening a shutdown deal (Nov 25)", url: "https://thehill.com/homenews/senate/6241266-congress-december-funding-deadline/"}
+  - {name: "Al Jazeera: Can Trump continue with Iran war despite funding restrictions? (Nov 26)", url: "https://www.aljazeera.com/news/2026/11/26/can-trump-continue-with-iran-war-despite-funding-restrictions"}
+  - {name: "CRS R46574: Appropriations in lame-duck sessions, 103rd-118th Congress (Aug 31, 2026)", url: "https://www.everycrsreport.com/files/2026-08-31_R46574_789ade400eab7145fb4491527d3f205875452739.html"}
+  - {name: "Wikipedia: List of United States federal funding gaps", url: "https://en.wikipedia.org/wiki/List_of_United_States_federal_funding_gaps"}
+
+# Pages the runner re-reads every run; a change is flagged to the analyst.
+# (The House floor schedule is already read every run: congress/floor_schedule.json.)
+watch_urls:
+  - {name: "OPM operating status (a Kalshi resolution source)", url: "https://www.opm.gov/policy-data-oversight/snow-dismissal-procedures/current-status/", look_for: ["lapse in appropriations", "shutdown", "operations vary"]}

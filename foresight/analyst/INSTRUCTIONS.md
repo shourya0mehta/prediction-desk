@@ -88,6 +88,16 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
   campaign that names a pivotal member, or a sudden swing in tone, is worth a
   line. Public posts reach few people; weigh them by likes and by whether a
   member's office answers.
+- The Dec 11 shutdown case (`cases/shutdown-dec12/`, curated Nov 28): watch
+  for a named vehicle (a "Continuing Appropriations" or "Further Continuing"
+  bill in `index.json floor` or the news), the length fight (White House: to
+  March 31; Democrats: into early 2027), Iran war-funding language and any
+  veto threat, and the OPM status page's `hits` in `index.json watch` (a
+  Kalshi resolution source; its text changes daily, so read `hits`, not
+  `changed_at`). Keep the 2026 count ladder consistent: "3 in 2026" should
+  trade at or above the Dec 12 contract. Prices on past deadlines swung late
+  (the case's past-deadlines table): don't read much into a two-week-out
+  price, and post on any move of 8c or more in the final 72 hours.
 
 ## 3. Explain
 
