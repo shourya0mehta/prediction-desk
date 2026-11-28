@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from foresight.analysis.build import PVI_BUCKETS, district_effect, pvi_txt, seat_key
+from foresight.analysis.build import district_effect, pvi_txt, seat_key
 from foresight.collect.district import district_key, parse_pvi, pvi_value
 from foresight.model.members import Member
 
@@ -46,17 +46,15 @@ def test_seat_key_and_text():
     assert pvi_txt(5) == "R+5" and pvi_txt(-12) == "D+12" and pvi_txt(0) == "EVEN" and pvi_txt(None) == ""
 
 
-def test_district_effect_counts_by_party_and_lean():
-    def mem(b, party, pvi, vote):
+def test_crossover_list_carries_each_members_own_record():
+    def mem(b, party, pvi, vote, lame=""):
         m = Member(bioguide=b, name=b, party=party, state="XX", district=1)
-        m.pvi, m.analog = pvi, {"speed_act": vote}
+        m.pvi, m.analog, m.lame_duck = pvi, {"speed_act": vote}, lame
         return m
-    ms = [mem("a", "D", 3, "Y"), mem("b", "D", 2, "N"), mem("c", "D", -20, "N"), mem("d", "R", -2, "Y"),
+    ms = [mem("a", "D", 3, "Y"), mem("b", "D", 9, "N", "lost"), mem("c", "D", -20, "N"), mem("d", "R", -2, "Y"),
           mem("e", "R", 15, "Y"), mem("f", "D", None, "Y")]
-    de = district_effect(ms, {"speed_act": {}})
-    cells = {(x["party"], x["bucket"]): x for x in de["by_roll"]["speed_act"]}
-    assert de["n_with_pvi"] == 5 and [b[0] for b in PVI_BUCKETS] == de["buckets"]
-    assert cells[("D", "R+1 to R+9")] == {"party": "D", "bucket": "R+1 to R+9", "members": 2, "yes": 1, "no": 1,
-                                          "share_yes": 0.5}
-    assert cells[("D", "D+10 or more")]["no"] == 1 and cells[("R", "EVEN to D+9")]["yes"] == 1
-    assert de["crossover_seats"] == {"D_in_R_seats": 2, "R_in_D_seats": 1}
+    de = district_effect(ms, {"speed_act": {"title": "SPEED Act (H.R. 4776) passage, Dec 18 2025"}})
+    assert de["n_with_pvi"] == 5 and de["roll_title"] == "SPEED Act"
+    assert [x["bioguide"] for x in de["crossover"]] == ["b", "a", "d"]          # biggest lean first
+    assert de["crossover"][0]["vote"] == "N" and de["crossover"][0]["lame_duck"] == "lost"
+    assert de["crossover_seats"] == {"D_in_R_seats": 2, "R_in_D_seats": 1, "lame_ducks": 1}

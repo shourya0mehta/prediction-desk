@@ -1088,23 +1088,21 @@ function tabWhip(c, body) {
 
 function districtEffect(c) {
   const de = c.district_effect || {};
-  const rolls = Object.keys(de.by_roll || {});
-  if (!de.n_with_pvi || !rolls.length) return null;
-  const meta = ((c.model || {}).analog_meta) || {};
-  const main = rolls.includes('speed_act') ? 'speed_act' : rolls[0];
-  const title = ((meta[main] || {}).title || main).split(/\s*[(,:]/)[0];
-  const rows = de.by_roll[main] || [];
-  const cell = (party, b) => rows.find(x => x.party === party && x.bucket === b) || {};
-  const show = x => x.yes + x.no ? `${x.yes} of ${x.yes + x.no}` : (x.members ? 'no vote' : '–');
+  const rows = de.crossover || [];
+  if (!de.n_with_pvi || !rows.length) return null;
   const cs = de.crossover_seats || {};
+  const byId = Object.fromEntries((c.members || []).map(m => [m.bioguide, m]));
+  const vote = v => v === 'Y' ? 'Yes' : v === 'N' ? 'No' : v === 'A' || v === '0' ? 'Did not vote' : '–';
   return h('div', {},
-    h('h2', {}, 'Does the district matter?'),
-    h('p', { class: 'small muted' }, `Yes votes on the ${title} by how each member's seat leans (Cook PVI). ${cs.D_in_R_seats ?? 0} Democrats sit in Republican-leaning seats and ${cs.R_in_D_seats ?? 0} Republicans in Democratic-leaning ones; the "Crossover seats" filter below lists them.`),
+    h('h2', {}, 'Members whose district now leans the other way'),
+    h('p', { class: 'small muted' }, `${cs.D_in_R_seats ?? 0} Democrats hold seats that now lean Republican and ${cs.R_in_D_seats ?? 0} Republicans hold seats that now lean Democratic (Cook PVI, district lines as now drawn after the 2025-26 redistricting). Re-elected members face these voters in 2028; the ${cs.lame_ducks ?? 0} lame ducks among them face no voters at all.`),
     tableOf([
-      { label: 'Seat lean', v: r => r.bucket },
-      { label: 'Democrats yes', r: true, v: r => show(cell('D', r.bucket)) },
-      { label: 'Republicans yes', r: true, v: r => show(cell('R', r.bucket)) }
-    ], (de.buckets || []).map(b => ({ bucket: b }))));
+      { label: 'Member', v: r => h('b', {}, r.label) },
+      { label: 'Lines now', r: true, v: r => r.pvi_txt },
+      { label: `${de.roll_title || 'Related'} vote`, v: r => vote(r.vote) },
+      { label: 'Lame duck', v: r => r.lame_duck ? r.lame_duck.replace('_', ' ') : '' },
+      { label: 'Yes on bill', r: true, v: r => pct(r.p_pass, 0) }
+    ], rows, { onClick: r => byId[r.bioguide] && openDrawer(memberDetail(byId[r.bioguide], c)), maxH: 420 }));
 }
 
 /* ---------------------------------------------------------------- simulator */

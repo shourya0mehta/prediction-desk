@@ -61,7 +61,7 @@ nodes:
   - id: legislators
     name: Members, committees, caucuses
     status: live
-    what: Seated members (congress-legislators), committee seats, nine caucus rosters read from Wikipedia (Freedom, Problem Solvers, New Dems, Blue Dogs, Progressives and others) and each seat's Cook PVI (district lean), shown in the drawer, the crossover-seat filter and the SPEED Act votes by seat lean.
+    what: Seated members (congress-legislators), committee seats, nine caucus rosters read from Wikipedia (Freedom, Problem Solvers, New Dems, Blue Dogs, Progressives and others) and each seat's Cook PVI (district lean on the lines as now drawn), shown in the drawer, the crossover-seat filter and the list of members whose district now leans to the other party.
     internal: collect/congress.py, collect/district.py, analysis/build.py load_members, district_effect
     where: GitHub runner
     page: pages/member-model.md

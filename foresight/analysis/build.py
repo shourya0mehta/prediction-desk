@@ -230,33 +230,32 @@ def pvi_txt(v) -> str:
     return "EVEN" if v == 0 else (f"R+{v}" if v > 0 else f"D+{-v}")
 
 
-PVI_BUCKETS = [("R+10 or more", 10, 99), ("R+1 to R+9", 1, 9), ("EVEN to D+9", -9, 0), ("D+10 or more", -99, -10)]
-
-
 def district_effect(members: list[Member], analog_meta: dict) -> dict:
-    """How each party voted on the related roll calls, by how their seat leans.
+    """Members whose district now leans to the other party.
 
-    Descriptive, not a model term: the analog votes already sit in each
-    member's odds, so this table shows whether seat lean explains crossovers
-    beyond what the member's own record says (and which members are the
-    crossover candidates)."""
+    The Cook PVI table follows the lines as now drawn. Several states redrew
+    in 2025-26, so a vote cast in 2025 (the SPEED Act) was cast under other
+    lines: a cross-tab of old votes by new lean would mislead. Instead this
+    lists the crossover members with their own record, so the reader sees who
+    faces a hostile district in 2028 (re-elected members) and who faces no
+    voters at all (lame ducks)."""
     with_pvi = [m for m in members if m.pvi is not None]
-    out = {"n_with_pvi": len(with_pvi), "buckets": [b[0] for b in PVI_BUCKETS], "by_roll": {}}
+    out = {"n_with_pvi": len(with_pvi), "lines": "as now drawn (after 2025-26 redistricting)", "crossover": []}
     if not with_pvi:
         return out
-    for label in analog_meta or {}:
-        rows = []
-        for party in ("D", "R"):
-            for name, lo, hi in PVI_BUCKETS:
-                ms = [m for m in with_pvi if conf(m) == party and lo <= m.pvi <= hi]
-                y = sum(1 for m in ms if m.analog.get(label) == "Y")
-                n = sum(1 for m in ms if m.analog.get(label) == "N")
-                rows.append({"party": party, "bucket": name, "members": len(ms), "yes": y, "no": n,
-                             "share_yes": round(y / (y + n), 3) if (y + n) else None})
-        out["by_roll"][label] = rows
+    main = "speed_act" if "speed_act" in (analog_meta or {}) else next(iter(analog_meta or {}), None)
+    out["roll"] = main
+    out["roll_title"] = re.split(r"\s*[(,:]", ((analog_meta or {}).get(main) or {}).get("title") or (main or ""))[0]
     cross = [m for m in with_pvi if (conf(m) == "D" and m.pvi > 0) or (conf(m) == "R" and m.pvi < 0)]
+    cross.sort(key=lambda m: -abs(m.pvi))
+    for m in cross:
+        out["crossover"].append({"bioguide": m.bioguide, "label": m.label(), "party": conf(m), "pvi": m.pvi,
+                                 "pvi_txt": pvi_txt(m.pvi), "lame_duck": m.lame_duck,
+                                 "vote": m.analog.get(main) if main else None,
+                                 "p_pass": round(m.p_pass, 4), "p_rule": round(m.p_rule, 4)})
     out["crossover_seats"] = {"D_in_R_seats": sum(1 for m in cross if conf(m) == "D"),
-                              "R_in_D_seats": sum(1 for m in cross if conf(m) == "R")}
+                              "R_in_D_seats": sum(1 for m in cross if conf(m) == "R"),
+                              "lame_ducks": sum(1 for m in cross if m.lame_duck)}
     return out
 
 
@@ -307,9 +306,9 @@ def sways(m: Member) -> list[str]:
         out.append("Jeffries' position (against current text) and any promise of 2027 fixes")
     if m.pvi is not None and not m.lame_duck:
         if party == "D" and m.pvi > 0:
-            out.append(f"District leans Republican: {pvi_txt(m.pvi)} (Cook PVI, lines as now drawn)")
+            out.append(f"District now leans Republican ({pvi_txt(m.pvi)}, Cook PVI): the lines they face in 2028")
         elif party == "R" and m.pvi < 0:
-            out.append(f"District leans Democratic: {pvi_txt(m.pvi)} (Cook PVI, lines as now drawn)")
+            out.append(f"District now leans Democratic ({pvi_txt(m.pvi)}, Cook PVI): the lines they face in 2028")
     if m.analog.get("speed_act") == "Y":
         out.append("Voted YES on the SPEED Act (Dec 2025)")
     elif m.analog.get("speed_act") == "N":
@@ -690,27 +689,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
             }
             out["members"] = mrows
             out["whip"] = whip_groups(mrows)
-            out["district_effect"] = de = district_effect(members, analog_meta)
-            # Put numbers on the seat-lean line: how members of the same party in
-            # the same kind of seat voted on the main related roll call.
-            main = "speed_act" if "speed_act" in de["by_roll"] else next(iter(de["by_roll"]), None)
-            if main:
-                title = re.split(r"\s*[(,:]", (analog_meta.get(main) or {}).get("title") or main.replace("_", " "))[0]
-                cells = {(x["party"], x["bucket"]): x for x in de["by_roll"][main]}
-                for r in mrows:
-                    if r.get("pvi") is None:
-                        continue
-                    party = r["conference"]
-                    b = next((nm for nm, lo, hi in PVI_BUCKETS if lo <= r["pvi"] <= hi), None)
-                    cell = cells.get((party, b)) or {}
-                    if not (cell.get("yes", 0) + cell.get("no", 0)):
-                        continue
-                    who = "Democrats" if party == "D" else "Republicans"
-                    stat = f"{cell['yes']} of {cell['yes'] + cell['no']} {who} in {b} seats voted yes on the {title}"
-                    r["district_note"] = stat
-                    for i, line in enumerate(r["what_sways"]):
-                        if line.startswith("District leans"):
-                            r["what_sways"][i] = line + f"; {stat}"
+            out["district_effect"] = district_effect(members, analog_meta)
         except Exception as e:  # noqa: BLE001
             out["errors"].append(f"member model: {e!r}")
             out["errors_trace"] = traceback.format_exc()[-3000:]
