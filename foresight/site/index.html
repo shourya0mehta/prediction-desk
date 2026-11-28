@@ -449,7 +449,7 @@ function priceChart(box, pts, moves, events, opts = {}) {
     }
     (moves || []).forEach((mv, i) => {
       const cx = x(mv.ts), cy = y(mv.to);
-      const u = mv.status === 'UNEXPLAINED', thin = mv.status === 'thin';
+      const u = mv.status === 'UNEXPLAINED', thin = mv.status === 'thin' || mv.status === 'opening';
       const mk = u ? sv('path', { d: `M${cx},${cy - 7} l6.5,11 l-13,0 z`, fill: 'var(--warn)', stroke: 'var(--surface)', 'stroke-width': 2 })
         : thin ? sv('circle', { cx, cy, r: 4.5, fill: 'var(--surface)', stroke: 'var(--muted)', 'stroke-width': 2, 'stroke-dasharray': '2 2' })
         : sv('circle', { cx, cy, r: 5.5, fill: mv.status === 'possible' ? 'var(--surface)' : 'var(--ink)', stroke: mv.status === 'possible' ? 'var(--ink)' : 'var(--surface)', 'stroke-width': 2 });
@@ -928,7 +928,15 @@ function watchCard(ws) {
     h('ul', { class: 'list small' }, ws.map(w => h('li', {},
       h('div', {}, ext(w.url, w.name)),
       h('div', { class: 'tiny muted', style: 'margin-top:2px' }, w.seen ? `Checked ${ago(w.checked_at)} · text last changed ${ago(w.changed_at)}` : 'Not read yet: the runner reads it on its next pass'),
-      h('div', { class: 'tiny', style: 'margin-top:4px' }, (w.hits || []).length ? h('span', { class: 'badge accent' }, 'Now shows: ' + w.hits.join(', ')) : h('span', { class: 'muted' }, 'Waiting for: ' + (w.look_for || []).join(', ')))))));
+      watchState(w)))));
+}
+function watchState(w) {
+  const hits = w.hits || [], old = w.already || [];
+  const waiting = (w.look_for || []).filter(t => !hits.includes(t) && !old.includes(t));
+  return h('div', { class: 'tiny', style: 'margin-top:4px;display:grid;gap:3px' },
+    hits.length ? h('div', {}, h('span', { class: 'badge accent' }, 'Now shows: ' + hits.join(', '))) : null,
+    waiting.length ? h('div', { class: 'muted' }, 'Waiting for: ' + waiting.join(', ')) : null,
+    old.length ? h('div', { class: 'muted', title: 'These words were on the page when watching began (an older item), so they are not news' }, 'Already on the page before watching began: ' + old.join(', ')) : null);
 }
 function floorChip(fl) {
   fl = fl || {};
@@ -1019,6 +1027,13 @@ function tabOverview(c, body) {
     (spec.alternate_paths || []).length ? h('div', { style: 'margin-top:6px' }, h('div', { class: 'small', style: 'font-weight:600' }, 'Other routes'), h('ul', { class: 'small', style: 'margin:4px 0 0;padding-left:18px' }, spec.alternate_paths.map(x => h('li', {}, x)))) : null) : null;
   const up = (c.upcoming || []).length ? h('div', { class: 'card' }, h('h3', {}, 'Coming up'), h('ul', { class: 'list small' }, c.upcoming.map(u => h('li', {}, h('b', {}, fmtDay(u.date)), ' · ', u.what, (u.src || []).length ? h('span', { class: 'muted' }, ' (' + u.src.map(s => (c.sources[s] && c.sources[s].outlet) || s).join(', ') + ')') : null)))) : null;
   const why = c.model ? h('div', { class: 'card' }, h('h3', {}, 'Why the model and the market differ'), whyEl(c)) : null;
+  const linkEl = (c.links || []).length ? h('div', { class: 'card', style: 'margin-top:14px' }, h('h3', {}, 'What the prices imply', h('span', { class: 'tiny muted' }, 'this market rides on another')),
+    c.links.map(l => h('div', { style: 'margin-top:8px' },
+      h('div', { class: 'row', style: 'align-items:baseline;gap:10px;flex-wrap:wrap' }, h('span', { style: 'font-size:22px;font-weight:700' }, isNum(l.implied) ? pct(Math.min(l.implied, 1)) : '–'), h('span', { style: 'font-weight:600' }, l.label || ''),
+        l.above ? h('span', { class: 'badge warn', style: 'white-space:normal' }, 'This contract trades above the one it needs') : null),
+      l.mine && l.theirs ? h('div', { class: 'small', style: 'margin-top:4px' }, `This market's "${l.mine.subtitle}" contract at ${cents(l.mine.mid)}, divided by `, h('a', { href: '#case-' + l.case }, (l.case_title || l.case) + ': ' + l.theirs.subtitle), ` at ${cents(l.theirs.mid)}.`, isNum(l.low) && isNum(l.high) ? ` Across both spreads: ${pct(Math.min(l.low, 1))} to ${pct(Math.min(l.high, 1))}.` : '')
+        : h('div', { class: 'small muted', style: 'margin-top:4px' }, 'One of the two contracts has no live price right now.'),
+      l.note ? h('div', { class: 'small muted', style: 'margin-top:4px' }, l.note) : null))) : null;
   const sideEl = (label, o) => {
     if (!o) return null;
     const seats = o.seats && typeof o.seats === 'object' ? ['R', 'D', 'I'].filter(k => o.seats[k]).map(k => `${o.seats[k]} ${k}`).join(', ') + ' seated' : null;
@@ -1046,6 +1061,7 @@ function tabOverview(c, body) {
     h('h2', {}, 'Every contract on the ladder'), tblBox,
     h('div', { class: 'grid side', style: 'margin-top:14px' }, h('div', { class: 'card' }, h('h3', {}, 'How the fair value was built', h('span', { class: 'tiny muted' }, 'click a row above')), wfBox), gates),
     why ? h('div', { style: 'margin-top:14px' }, why) : null,
+    linkEl,
     standEl,
     h('div', { class: 'grid two', style: 'margin-top:14px' }, pathEl, up),
     refEl,
@@ -1419,7 +1435,7 @@ function tabMarket(c, body) {
   put(body, h('div', { class: 'row spread' }, picker, gran),
     h('div', { class: 'card', style: 'margin-top:12px' }, chartBox),
     h('div', { class: 'grid side', style: 'margin-top:14px' },
-      h('div', { class: 'card' }, h('h3', {}, 'Every big move, explained'), h('p', { class: 'tiny muted' }, 'Explained: a timeline event that day or the day before. Possible: matching headlines within 24 hours before. Unexplained: nothing found, so either noise or somebody knew first.'), movesBox),
+      h('div', { class: 'card' }, h('h3', {}, 'Every big move, explained'), h('p', { class: 'tiny muted' }, 'Explained: a timeline event that day or the day before. Possible: matching headlines within 24 hours before. Thin trading: under 20 contracts. First trades: the market finding its first price. Unexplained: nothing found, so either noise or somebody knew first.'), movesBox),
       h('div', { class: 'grid', style: 'align-content:start' }, h('div', { class: 'card' }, h('h3', {}, 'Order book now'), bookBox), h('div', { class: 'card' }, h('h3', {}, 'Money flow'), flowBox))),
     venuesEl(c));
   draw();
@@ -1434,7 +1450,7 @@ function moveEl(m, i, c, hourly) {
   const u = m.status === 'UNEXPLAINED';
   return h('div', { class: 'move' }, h('div', { class: 'n' + (u ? ' u' : '') }, String(i + 1)),
     h('div', {}, h('div', { class: 'row' }, h('b', {}, `${cents(m.from)} → ${cents(m.to)}`), h('span', { class: m.delta > 0 ? 'dirup' : 'dirdown', style: 'font-weight:650' }, ptsTxt(m.delta)),
-      h('span', { class: 'badge ' + (u ? 'warn' : m.status === 'possible' || m.status === 'thin' ? '' : 'good'), title: m.status === 'thin' ? 'Fewer than 20 contracts traded: a quote moving in an empty book' : null }, u ? 'Unexplained' : m.status === 'possible' ? 'Possible cause' : m.status === 'thin' ? 'Thin trading' : 'Explained'),
+      h('span', { class: 'badge ' + (u ? 'warn' : m.status === 'possible' || m.status === 'thin' || m.status === 'opening' ? '' : 'good'), title: m.status === 'thin' ? 'Fewer than 20 contracts traded: a quote moving in an empty book' : m.status === 'opening' ? 'The starting price was a quote nobody had traded at: the first trades finding a price, not news' : null }, u ? 'Unexplained' : m.status === 'possible' ? 'Possible cause' : m.status === 'thin' ? 'Thin trading' : m.status === 'opening' ? 'First trades' : 'Explained'),
       h('span', { class: 'muted small' }, moveWhen(m, hourly) + ` · ${fmtNum(m.volume || 0)} contracts`)),
       (m.why || []).map(w => h('div', { class: 'why', style: 'margin-top:4px' },
         w.url ? ext(w.url, w.title || 'headline') : h('span', { style: 'font-weight:600' }, w.title || ''),
@@ -2003,7 +2019,8 @@ function caseContext(c) {
     path: spec.path, alternate_paths: spec.alternate_paths, key_dates: spec.key_dates,
     past_cases: [].concat(spec.reference_class || []).map(rc => ({ title: rc.title, columns: rc.cols || ['When', 'Setup', 'Outcome'], note: rc.note, rows: (rc.rows || []).map(r => [r.when, r.setup, r.outcome]), read: rc.takeaway })),
     house_floor_schedule: c.floor ? { matching_items: c.floor.hits } : null,
-    watched_pages: (c.watch || []).map(w => ({ name: w.name, checked_at: w.checked_at, changed_at: w.changed_at, now_shows: w.hits, waiting_for: w.look_for }))
+    watched_pages: (c.watch || []).map(w => ({ name: w.name, checked_at: w.checked_at, changed_at: w.changed_at, now_shows: w.hits, waiting_for: w.look_for })),
+    linked_markets: (c.links || []).map(l => ({ what: l.label, implied: l.implied, range: [l.low, l.high], this_contract: l.mine, other_case: l.case_title, other_contract: l.theirs, note: l.note }))
   };
 }
 function openAsk() {

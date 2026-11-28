@@ -207,4 +207,6 @@ sources:
 watch_urls:
   - {name: "House Rules Committee home page", url: "https://rules.house.gov/", look_for: ["National Defense Authorization", "NDAA"]}
   - {name: "House Rules Committee legislation list", url: "https://rules.house.gov/legislation", look_for: ["National Defense Authorization", "NDAA"]}
-  - {name: "House Armed Services press releases", url: "https://armedservices.house.gov/news/press-releases", look_for: ["FY27 NDAA agreement", "final FY27 NDAA", "text of the FY27", "FY27 NDAA conference"]}
+  # "text of the FY27" was dropped: the runner's first read (Nov 28) found it in
+  # an older release. Terms already on a page at first read never count as hits.
+  - {name: "House Armed Services press releases", url: "https://armedservices.house.gov/news/press-releases", look_for: ["FY27 NDAA agreement", "final FY27 NDAA", "compromise FY27 NDAA", "FY27 NDAA conference", "Joint Explanatory Statement"]}

@@ -309,15 +309,75 @@ def test_watched_pages_join_the_case_file_to_the_runner_and_drop_stale_terms():
     from foresight.analysis.build import watched_pages
 
     pages = {"https://rules.example/hr-1": {"case": "baaja", "hits": ["H. Res.", "Senate amendment"],
+                                            "present": ["H. Res.", "Senate amendment", "H. Rept."],
+                                            "baseline": {"H. Res.": False, "H. Rept.": True},
                                             "checked_at": "2026-11-28T11:31:06+00:00",
                                             "changed_at": "2026-11-28T06:35:35+00:00"}}
-    wanted = [{"name": "Rules page", "url": "https://rules.example/hr-1", "look_for": ["H. Res.", "closed rule"]},
+    wanted = [{"name": "Rules page", "url": "https://rules.example/hr-1", "look_for": ["H. Res.", "closed rule", "H. Rept."]},
               {"name": "Actions", "url": "https://api.example/hr-1", "view_url": "https://www.example/hr-1",
                "look_for": ["Became Public Law"]},
               {"name": "no url"}]
     out = watched_pages(pages, wanted)
     assert len(out) == 2
     assert out[0]["hits"] == ["H. Res."]  # a term dropped from case.yaml stops showing
+    assert out[0]["already"] == ["H. Rept."]  # on the page before watching began: not news
     assert out[0]["seen"] and out[0]["changed_at"].startswith("2026-11-28T06")
     assert out[1] == {"name": "Actions", "url": "https://www.example/hr-1", "look_for": ["Became Public Law"],
-                      "seen": False, "checked_at": None, "changed_at": None, "hits": []}
+                      "seen": False, "checked_at": None, "changed_at": None, "hits": [], "already": []}
+
+
+def test_watch_baseline_keeps_old_words_out_of_hits_until_they_leave_and_return():
+    from foresight.cli import watch_baseline, watch_wants
+
+    terms = ["text of the FY27", "final FY27 NDAA"]
+    b1 = watch_baseline(None, terms, ["text of the FY27"])  # first read: an old release has it
+    assert b1 == {"text of the FY27": True, "final FY27 NDAA": False}
+    b2 = watch_baseline(b1, terms, ["text of the FY27", "final FY27 NDAA"])
+    assert b2 == b1  # the new term is a hit because its baseline is False
+    b3 = watch_baseline(b2, terms, [])  # the old release scrolls off
+    assert b3["text of the FY27"] is False  # so its return would be news
+    assert watch_baseline(b3, ["final FY27 NDAA"], []) == {"final FY27 NDAA": False}  # dropped terms go
+    w = watch_wants([("baaja", {"watch_urls": [{"url": "u", "name": "Rules", "look_for": ["H. Res.", "closed rule"]}]}),
+                     ("ratepayer", {"watch_urls": [{"url": "u", "look_for": ["H. Res.", "with an amendment"]}, {"name": "no url"}]})])
+    assert list(w) == ["u"] and w["u"]["cases"] == ["baaja", "ratepayer"]
+    assert w["u"]["look_for"] == ["H. Res.", "closed rule", "with an amendment"]
+
+
+def test_link_math_reads_the_extra_step_from_two_prices():
+    from foresight.analysis.build import link_math
+
+    chip = {"bid": 0.57, "ask": 0.63, "mid": 0.60}
+    ndaa = {"bid": 0.71, "ask": 0.79, "mid": 0.75}
+    r = link_math(chip, ndaa)
+    assert r["implied"] == 0.8 and r["low"] == round(0.57 / 0.79, 4) and r["high"] == round(0.63 / 0.71, 4)
+    assert r["above"] is False
+    assert link_math({"bid": 0.8, "ask": 0.84, "mid": 0.82}, ndaa)["above"] is True
+    assert link_math({"bid": 0.1, "ask": 0.2, "mid": 0.15}, {"bid": 0.0, "ask": 0.02, "mid": 0.01})["high"] is None
+    assert link_math(None, ndaa) is None and link_math(chip, {"mid": None}) is None
+
+
+def test_case_links_match_contracts_by_subtitle_across_cases():
+    from foresight.analysis.build import case_links
+
+    chip = {"spec": {"links": [{"case": "ndaa", "mine": "Before Jan 1", "theirs": "Before Jan 1", "label": "x"}]},
+            "markets": [{"subtitle": "Before Jan 1", "status": "active", "bid": 0.57, "ask": 0.63, "mid": 0.6}]}
+    ndaa = {"title": "NDAA", "markets": [{"subtitle": "Before Jan 1", "status": "settled", "mid": 0.99},
+                                         {"subtitle": "Before Jan 1", "status": "active", "bid": 0.71, "ask": 0.79,
+                                          "mid": 0.75}]}
+    out = case_links(chip, {"chip": chip, "ndaa": ndaa})
+    assert out[0]["implied"] == 0.8 and out[0]["case_title"] == "NDAA" and out[0]["theirs"]["mid"] == 0.75
+    assert case_links({"spec": {}}, {}) is None
+    missing = case_links({"spec": {"links": [{"case": "gone", "mine": "a", "theirs": "b"}]}, "markets": []}, {})
+    assert missing[0]["implied"] is None and missing[0]["mine"] is None
+
+
+def test_a_move_off_an_untraded_opening_quote_is_first_trades_not_news():
+    from foresight.analysis.annotate import explain, moves
+
+    pts = [{"ts": 1789102800 + i * 86400, "date": f"2026-09-{11 + i}", "day": f"2026-09-{11 + i}", "p": p,
+            "vol": v, "oi": oi} for i, (p, v, oi) in enumerate([(0.35, 0, 0.0), (0.35, 0, 0.0), (0.12, 6733, 5743.6),
+                                                               (0.12, 61, 5773.2), (0.30, 900, 5800.0)])]
+    mv = moves(pts, 0.08, z=0.5)
+    assert [m.get("opening", False) for m in mv] == [True, False]
+    out = explain(mv, [], [], {})
+    assert [m["status"] for m in out] == ["opening", "UNEXPLAINED"]

@@ -1,0 +1,30 @@
+# Annotated timeline for the ratepayer protection law market
+# (KXRATEPAYERLAW). Each entry explains a price move or a structural event.
+# `dir` is the direction the event should push the YES price; `link` says how
+# sure we are that it caused a move: "reported" (a source ties them, or a
+# structural fact), "inferred" (our reading of timing), "unverified"
+# (secondhand). Dates are Eastern days (D-26). Researched Nov 28, 2026. Since
+# early November this market has moved with the permitting bill, which
+# carries an equivalent standard (case.yaml).
+events:
+  - {date: "2026-09-16", dir: neutral, title: "House passes the Ratepayer Protection Act, 417-3, under suspension", detail: "Kalshi had shown only an untraded 30-40c quote since Sep 11. The first heavy trading came the next day (about 6,700 contracts) and set the price near 12c: the House vote alone, with no Senate plan, was not priced as enough.", link: inferred, src: [HC1, K1]}
+  - {date: "2026-11-09", dir: up, title: "The permitting bill clears its first Senate vote after Trump's endorsement", detail: "Cloture to proceed 73-25; the permitting law contract jumped from 31c to 69c. Ratepayer rose from 27c to 35c, and to 44c the next day.", link: inferred, src: [SV0, SAP]}
+  - {date: "2026-11-11", dir: down, title: "Falls with the permitting bill's dip; trigger unverified", detail: "Ratepayer fell from 44c to 29c on about 1,000 contracts as the permitting law contract slid from 59c to 51c.", link: inferred, src: [K1]}
+  - {date: "2026-11-19", dir: up, title: "Senate passes the permitting bill, 62-33, with a data-center cost floor", detail: "New Federal Power Act section 229: other customers may not pay a data center's incremental cost, recovery continues after the data center exits a contract, and utilities must take financial assurances before building upgrades. It covers every data center that connects after enactment. Read from the Senate-passed text on Nov 28.", link: reported, src: [GI1, SV1]}
+  - {date: "2026-11-20", dir: up, title: "Scalise endorses the permitting bill; Johnson calls members back", detail: "Ratepayer traded up from 40c to 56c on about 1,350 contracts, its heaviest day since September.", link: inferred, src: [HK1]}
+  - {date: "2026-11-25", dir: up, title: "Heatmap: the permitting bill writes data-center ratepayer protections into federal law", detail: "Developers would pay for grid upgrades up front, so a failed project does not leave costs on everyone else.", link: reported, src: [HM1]}
+  - {date: "2026-11-28", dir: mixed, title: "House Democratic holdouts' list of changes includes data centers", detail: "Any House change sends the permitting bill back to the Senate, and section 229 could change with it (Washington Examiner).", link: reported, src: [WE1]}
+upcoming:
+  - {date: "2026-11-30", what: "House Rules Committee meets on the permitting bill, 4 PM", src: [HK1]}
+  - {date: "2026-12-02", what: "Possible final House vote on the permitting bill, Dec 2-3 (reported)"}
+  - {date: "2027-01-03", what: "119th Congress ends; unpassed bills die"}
+sources:
+  K1: {outlet: "Kalshi", title: "Ratepayer protection law (daily prices)", date: "2026-09-11", url: "https://kalshi.com/markets/kxratepayerlaw"}
+  HC1: {outlet: "House Clerk", title: "Roll call 312: Ratepayer Protection Act (H.R. 9340), 417-3", date: "2026-09-16", url: "https://clerk.house.gov/Votes/2026312"}
+  SV0: {outlet: "U.S. Senate", title: "Roll call votes, 119th Congress, 2nd session", date: "2026-11-20", url: "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm"}
+  SAP: {outlet: "White House / OMB", title: "Statement of Administration Policy, S. 5653", date: "2026-11-09", url: "https://www.whitehouse.gov/wp-content/uploads/2026/11/SAP-S5653.pdf"}
+  SV1: {outlet: "U.S. Senate", title: "Roll call vote 270, passage of H.R. 2347 as amended", date: "2026-11-19", url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00270.htm"}
+  GI1: {outlet: "GovInfo", title: "H.R. 2347, Senate amendment as engrossed (sections 2107 and 229)", date: "2026-11-19", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr2347eas/xml/BILLS-119hr2347eas.xml"}
+  HK1: {outlet: "Holland & Knight", title: "Senate Passes Bipartisan Permitting Reform Package; House Action Is Next", date: "2026-11-24", url: "https://www.hklaw.com/en/insights/publications/2026/11/senate-passes-bipartisan-permitting-reform-package"}
+  HM1: {outlet: "Heatmap", title: "What the Permitting Bill Says About Data Centers", date: "2026-11-25", url: "https://heatmap.news/politics/baaja-data-centers"}
+  WE1: {outlet: "Washington Examiner", title: "Here's what House Democratic holdouts want to change in the bipartisan permitting reform bill", date: "2026-11-28", url: "https://www.washingtonexaminer.com/policy/energy-and-environment/4815147/what-house-democrats-want-bipartisan-permitting-reform-bill/"}

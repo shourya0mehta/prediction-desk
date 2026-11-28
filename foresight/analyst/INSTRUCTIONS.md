@@ -73,8 +73,10 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
 - A gate flipped; the grade or the opportunity score changed band.
 - New unexplained moves (`unexplained`), new surges or big trades (`flow`).
 - Floor schedule (`index.json floor`) changed, or a watched page shows a new
-  term (`hits` in `index.json watch`, also on each case as `watch`). Act on
-  `hits`, not `changed_at`: the Rules Committee home and legislation pages
+  term (`hits` in `index.json watch`, also on each case as `watch`). `hits`
+  holds only terms that appeared after watching began; a term already on the
+  page at the first read (an older press release) sits in `baseline` and is
+  not news. Act on `hits`, not `changed_at`: the Rules Committee home and legislation pages
   change whenever any bill is scheduled, and OPM's page changes daily. The
   NDAA's terms on the Rules pages ("National Defense Authorization") were
   absent on Nov 28, so a hit there means the final text is headed to the floor.

@@ -37,6 +37,9 @@ roadmap:
       - "Moves on fewer than 20 contracts are labeled thin trading, not unexplained (D-28)"
       - "Watched pages shown on each case (Rules Committee pages for the permitting bill and the NDAA, OPM status); a page that starts showing a watched term puts a chip on the case header"
       - "News searches widened for the NDAA and ACA subsidies (13 and 10 stories, none in four days); permitting, shutdown and NDAA timelines brought up to Nov 28"
+      - "Chip export law and ratepayer law case files: rules read, positions, path, dated timelines; the Senate-passed permitting bill text read for its data-center section"
+      - "'What the prices imply' card for markets that ride on another: chip language 80% given the NDAA, ratepayer 93% given the permitting bill (D-30)"
+      - "Moves off an untraded opening quote labeled first trades (D-29); watched-page words already there at the first read kept out of alerts (D-31)"
   - phase: Week of Nov 30
     status: next
     items:

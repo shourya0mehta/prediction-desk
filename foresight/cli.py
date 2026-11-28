@@ -86,6 +86,38 @@ def strip_html(x: str) -> str:
     return _re.sub(r"\s+", " ", x).strip()
 
 
+def watch_baseline(prev: dict | None, terms: list, present: list) -> dict:
+    """Which look_for terms were already on a watched page when we began
+    asking for them: an old press release can carry the very words we wait
+    for. A term is recorded the first time it is checked; once it is gone from
+    the page it stops counting as old, so its return is news. Terms no longer
+    asked for are dropped, so asking again records a fresh baseline."""
+    base = {t: v for t, v in (prev or {}).items() if t in terms}
+    for t in terms:
+        if t not in base:
+            base[t] = t in present
+        elif base[t] and t not in present:
+            base[t] = False
+    return base
+
+
+def watch_wants(case_specs: list[tuple[str, dict]]) -> dict:
+    """case.yaml watch_urls from every case, merged by URL: one fetch per page
+    even when several cases watch it (the permitting bill's Rules page serves
+    two), with the union of their look_for terms. The build keeps each case's
+    own terms."""
+    wants: dict = {}
+    for cid, spec in case_specs:
+        for w in spec.get("watch_urls") or []:
+            if not isinstance(w, dict) or not w.get("url"):
+                continue
+            e = wants.setdefault(w["url"], {"cases": [], "name": w.get("name"), "look_for": []})
+            if cid not in e["cases"]:
+                e["cases"].append(cid)
+            e["look_for"] += [t for t in (w.get("look_for") or []) if t not in e["look_for"]]
+    return wants
+
+
 def parse_floor_xml(x: str) -> list[dict]:
     import xml.etree.ElementTree as ET
     out = []
@@ -414,20 +446,24 @@ def collect_web(args) -> int:
         write_json("congress/floor_schedule.json", {"as_of": stamp(), "weeks": floor})
         run["sections"]["floor_weeks"] = list(floor)
         watched = read_json("watch/pages.json", {}) or {}
+        specs = []
         for cid in [c["id"] for c in cases()]:
             cy = ROOT / "cases" / cid / "case.yaml"
-            spec = (load_yaml(cy) or {}) if cy.exists() else {}
-            for w in spec.get("watch_urls") or []:
-                txt = fx.get(w["url"], kind="text", tries=2)
-                if not txt:
-                    continue
-                body = strip_html(txt)
-                h = hashlib.sha256(body.encode()).hexdigest()[:16]
-                prev = watched.get(w["url"]) or {}
-                watched[w["url"]] = {"case": cid, "name": w.get("name"), "hash": h, "chars": len(body),
-                                     "changed_at": stamp()["utc"] if prev.get("hash") != h else prev.get("changed_at"),
-                                     "checked_at": stamp()["utc"], "excerpt": body[:1500],
-                                     "hits": [t for t in (w.get("look_for") or []) if t.lower() in body.lower()]}
+            specs.append((cid, (load_yaml(cy) or {}) if cy.exists() else {}))
+        for url, e in watch_wants(specs).items():
+            txt = fx.get(url, kind="text", tries=2)
+            if not txt:
+                continue
+            body = strip_html(txt)
+            h = hashlib.sha256(body.encode()).hexdigest()[:16]
+            prev = watched.get(url) or {}
+            present = [t for t in e["look_for"] if t.lower() in body.lower()]
+            base = watch_baseline(prev.get("baseline"), e["look_for"], present)
+            watched[url] = {"case": e["cases"][0], "cases": e["cases"], "name": e["name"], "hash": h, "chars": len(body),
+                            "changed_at": stamp()["utc"] if prev.get("hash") != h else prev.get("changed_at"),
+                            "checked_at": stamp()["utc"], "excerpt": body[:1500],
+                            # hits: terms that appeared after watching began, the ones to act on
+                            "present": present, "baseline": base, "hits": [t for t in present if not base.get(t)]}
         write_json("watch/pages.json", watched)
         run["sections"]["watched_pages"] = len(watched)
         bills = cg.find_bills(["Affordability and Jobs", "permitting"])

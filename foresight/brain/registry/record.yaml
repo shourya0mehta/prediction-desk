@@ -2,6 +2,30 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-31
+    date: 2026-11-28
+    who: Claude
+    title: Words already on a watched page when watching begins never count as news
+    status: in-force
+    decision: "The runner records, for each watched page, which look_for terms were present the first time it checked them (`baseline`). Only terms that appear later are `hits`; the app lists the old ones under 'Already on the page before watching began'. A baseline term that leaves the page stops counting as old, so its return is news. Pages watched by several cases are fetched once with the union of their terms, and each case keeps its own."
+    why: "The first runner read of the House Armed Services press page (Nov 28) found 'text of the FY27' in an older release, which would have put a false 'now shows' chip on the NDAA case. Checking every new term by hand before it ships does not scale to case files the analyst adds. The new ratepayer case also watches the permitting bill's Rules page, and keying results by URL let the second case overwrite the first one's terms."
+    alternatives: "Check each term by hand on the first read (kept as a habit, not the safeguard); compare against a diff of the page text (noisy: OPM and the Rules home page change daily)."
+  - id: D-30
+    date: 2026-11-28
+    who: Claude
+    title: Markets that ride on another market get a "what the prices imply" card
+    status: in-force
+    decision: "A case file can name a link to another case (case.yaml `links`: this contract, that contract, a label). The build divides this market's mid price by the other's to read the market's implied chance of the extra step, with a range across both spreads (my bid over their ask to my ask over their bid), and warns when this price sits above the other's ask. Chip export law by Dec 31 links to the NDAA by Dec 31; ratepayer law by Dec 31 links to the permitting bill by Dec 31."
+    why: "Writing the chip export and ratepayer case files showed both can pay before Jan 1 mostly through another bill. On Nov 28 the prices implied an 80% chance (72-89%) that binding chip language survives if the NDAA becomes law, against last year's precedent of the chip provision being stripped, and a 93% chance (85-103%) that the permitting bill's data-center section counts for the ratepayer market. Both are claims a person can argue with, which a raw price is not."
+    alternatives: "A joint model of both bills (needs more structure than two prices give); show the two prices side by side and let the reader divide."
+  - id: D-29
+    date: 2026-11-28
+    who: Claude
+    title: A move off a quote nobody had traded at is labeled first trades
+    status: in-force
+    decision: "When the candle before a big move had zero open interest and no volume, the annotator labels the move 'opening' (shown as 'First trades' with the thin-trading marker) instead of matching it to news or flagging it UNEXPLAINED. A timeline event on that day still wins."
+    why: "The ratepayer market showed an untraded 30-40c quote from Sep 11; the first heavy trading on Sep 17 (about 6,700 contracts) set the price near 12c, and the annotator flagged a 'move' that was really the market finding its first price."
+    alternatives: "Start each chart at the first trade (hides the quote people saw); treat the first traded price as the opening price (needs per-market special cases)."
   - id: D-28
     date: 2026-11-28
     who: Claude

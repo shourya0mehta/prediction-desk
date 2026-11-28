@@ -1,0 +1,121 @@
+# Case file: when a chip export restriction becomes U.S. law. Hand-curated
+# facts live here; collected data lives on the foresight-data branch; the
+# build joins them. Researched Nov 28, 2026. Kalshi's rules were read from the
+# market itself; most bill coverage is paywalled, so several facts are
+# secondhand and say so.
+id: chip-export
+title: Chip export restrictions become law
+vehicle: "Most likely the FY2027 NDAA's final text, not out as of Nov 28. Three House Foreign Affairs bills sit in a proposed manager's amendment to the Senate NDAA (S. 4784); the House-passed NDAA (H.R. 8800) has none of them"
+question: >
+  When will a federal law restrict exports of advanced AI chips or
+  chipmaking equipment? Kalshi's ladder asks before Jan 1, 2027, Jul 1, 2027
+  and Jan 1, 2028.
+rules_reviewed: true
+rules_note: >
+  Each contract is YES if federal legislation restricting exports of advanced
+  AI chips or semiconductor manufacturing equipment becomes law after the
+  market opened (Nov 9, 2026) and before that date, Eastern time. So:
+  (1) it must bind: export bans, license requirements or standards, location
+  verification or other end-use checks on exported chips, mandatory
+  congressional review of chip export licenses, or a directive making BIS
+  impose controls (writing existing controls into law counts). Studies,
+  reports, briefings, funding, sense-of-Congress language, controls only on
+  investment or on remote or cloud access, and sanctions on a whole country
+  or company without a chip-specific rule do not count;
+  (2) it may ride inside a bigger law, and Kalshi names the NDAA, so the Jan 1
+  contract is close to "the NDAA becomes law by Dec 31 with a binding chip
+  provision in it";
+  (3) a weakened provision still pays if it binds: a location-verification
+  mandate with a later start date counts, a study of location verification
+  does not. The Chip Security Act as passed by committee mixes both (Commerce
+  must work toward location verification, chipmakers must report diversion,
+  and Commerce studies more safeguards), so the final wording decides it;
+  (4) the Jan 1 contract closes at 11:59 PM ET on Dec 31, the same day the
+  NDAA's own "before Jan 1" contract asks for.
+primary_market: KXCHIPEXPORTLAW-26NOV-27JAN01
+
+senate:
+  control: "Republicans 53-47 until Jan 3; Democrats take control in the 120th Congress"
+  notes: >
+    The three bills below are in a proposed manager's amendment to the Senate
+    NDAA, never adopted because the Senate never took up S. 4784 (Export
+    Compliance Daily, Nov 13). Schumer has pressed to pass them before the
+    year ends (Puck). Thune told Semafor there is a "high probability" that
+    such limits are enacted (as reported by Puck; another summary says he had
+    not weighed in). The Senate version of the Chip Security Act is S. 1705
+    (Cotton); a Senate MATCH Act comes from Risch, Ricketts and Kim (Atlantic
+    Council).
+house:
+  control: "Republican majority in a lame duck; Democrats take control Jan 3"
+  notes: >
+    House Foreign Affairs passed all three: the Chip Security Act (Huizenga,
+    H.R. 3447, location verification) 42-0 on Mar 26, 2026; the AI OVERWATCH
+    Act (Mast, H.R. 6875, lets Congress review and block chip export licenses
+    to adversaries) 42-2; and the MATCH Act (Baumgartner, H.R. 8170,
+    chipmaking-equipment sales to companies in adversary countries) 36-8. None
+    has had a floor vote. Together they have about 120 cosponsors, 87
+    Republicans and 33 Democrats (Nov 17; FourWeekMBA from CNBC and
+    Congress.gov). Mast said on Nov 12 that export controls are "very likely"
+    to make the NDAA (Export Compliance Daily), Johnson that there is "a
+    developing consensus in Congress" (Puck), and Jeffries that he strongly
+    supports the Senate NDAA's chip provisions. The House-passed NDAA has no
+    chip export controls (The Hill, via ndaa.ai).
+white_house:
+  asks: >
+    No 2026 position on the three bills found. Trump defended Huang and called
+    into Nvidia's board meeting to urge his return (Atlantic Council). The
+    administration acts on its own instead: a Commerce rule on Nov 16 blocks
+    Chinese developers' remote access to U.S. AI chips (written at Treasury
+    and NSC direction, per Puck; remote-access controls do not count here),
+    and Megaspeed and six affiliates went on the Entity List on Nov 23. Last
+    year the White House, led by AI adviser David Sacks, lobbied to keep the
+    GAIN AI Act out of the FY2026 NDAA, and it was stripped (Axios; The Hill).
+
+path_title: "What has to happen for a chip export restriction to become law"
+path:
+  - {stage: "Binding chip language makes the final NDAA text", status: next, note: "Text expected around the Dec 4-5 Reagan forum. Beacon Policy Advisors expects some or all of the three bills 'likely in a weaker form', and among the last pieces settled (The Hill, via ndaa.ai). Last year's chip provision was in the Senate bill and left out of the final text"}
+  - {stage: "The NDAA passes both chambers", status: pending, note: "See the NDAA case: both chambers have finished 7 to 11 days after the final text in 14 of the last 16 years"}
+  - {stage: "The President signs it by Dec 31", status: pending, note: "The NDAA case's 'before Jan 1' contract prices this step and the one before it. A veto over chip language would push past the Jan 1 contract"}
+alternate_paths:
+  - "Standalone: one of the three bills passes both chambers on its own before Dec 31. None has had a floor vote, and lame-duck floor time is short."
+  - "Inside the Dec 11 funding package, if the NDAA rides in it (no NDAA has in 16 years) or the chip bills are added to it directly."
+  - "The next Congress: Democrats control both chambers from Jan 3, and Schumer and Jeffries back the bills. That is why the Jul 1, 2027 contract trades well above Jan 1."
+
+key_dates:
+  - {date: "2026-12-01", what: "Huang before three House panels: Foreign Affairs, Intelligence and China Select (reported; format and date not settled)"}
+  - {date: "2026-12-03", what: "Huang before Senate Banking (reported by The Hill)"}
+  - {date: "2026-12-04", what: "Reagan National Defense Forum; the NDAA's final text is expected around then"}
+  - {date: "2026-12-11", what: "Government funding runs out at 11:59 PM ET"}
+  - {date: "2026-12-31", what: "Kalshi's 'before Jan 1' contract closes at 11:59 PM ET"}
+  - {date: "2027-01-03", what: "119th Congress ends; Democrats take control of both chambers"}
+
+reference_class:
+  - title: "Chip and export-control language in past NDAAs"
+    cols: ["NDAA", "What was proposed", "What became law"]
+    note: "Only a binding export restriction would count for this market. Red: dropped."
+    rows:
+      - {when: "FY2019", setup: "Export Control Reform Act, the permanent law behind today's chip controls, written into the NDAA", outcome: "Became law Aug 13, 2018 inside the NDAA (would count)"}
+      - {when: "FY2026", setup: "GAIN AI Act (first call on advanced chips for U.S. buyers) in the Senate-passed NDAA, not the House's; the White House and Nvidia opposed it", outcome: "Stripped from the final text released Dec 7, 2025; outbound-investment rules went in instead (would not count)", flag: true}
+      - {when: "FY2027", setup: "Three committee-passed House bills in a proposed Senate manager's amendment, none in the House bill; Johnson, Schumer and Jeffries back them; no White House position found", outcome: "Open: final text expected in December"}
+    takeaway: "The one recent test went against the chip language: a Senate-only provision the White House opposed was left out of the final text. This year the backing is broader in both parties and a scandal is pushing it, so the swing factor is the White House. The 'What the prices imply' card shows how sure the market is that the language survives."
+
+# This market can pay before Jan 1 only if a law carrying chip language is
+# signed by Dec 31, and the NDAA is the likely carrier. The build divides the
+# two prices (analysis/build.py case_links).
+links:
+  - {case: ndaa-fy27, mine: "Before Jan 1, 2027", theirs: "Before Jan 1, 2027", label: "Chip language survives, given the NDAA becomes law by Dec 31", note: "The price of a chip law by Dec 31 divided by the price of the NDAA by Dec 31. It treats the NDAA as the only vehicle before then; a standalone bill or the funding package would carry part of the chip price, so the true figure is a little lower. Last year's chip provision did not survive the final text."}
+
+sources:
+  - {name: "Kalshi: When will chip export restrictions become U.S. law? (rules read Nov 28, 2026)", url: "https://kalshi.com/markets/kxchipexportlaw"}
+  - {name: "Export Compliance Daily: Lawmakers discuss possibly adding export control bills to final NDAA (Nov 13)", url: "https://exportcompliancedaily.com/article/2026/11/13/lawmakers-discuss-possibly-adding-export-control-bills-to-final-ndaa-2611120028"}
+  - {name: "Puck: How the Jensen Huang scandal is reshaping chip export policy (Nov 2026)", url: "https://puck.news/ai/2026/11/how-the-jensen-huang-scandal-is-reshaping-chip-export-policy"}
+  - {name: "Atlantic Council: Huang is back at Nvidia, but the fight over who controls chip exports is just beginning (Nov 24)", url: "https://www.atlanticcouncil.org/dispatches/huang-is-back-at-nvidia-but-the-fight-over-who-controls-chip-exports-is-just-beginning/"}
+  - {name: "FourWeekMBA: After Huang, 3 China chip bills with 120 cosponsors eye NDAA (from CNBC, Nov 17)", url: "https://fourweekmba.com/ai-after-huang-3-china-chip-bills-with-120-cosponsors-eye-ndaa/"}
+  - {name: "CNBC: Congress pushes bills to stymie chip sales to China amid Huang scandal (Nov 17; not read directly)", url: "https://www.cnbc.com/2026/11/17/congress-ai-china-jensen-huang-chips.html"}
+  - {name: "House China Select Committee: House committee passes Chip Security Act (Mar 26, 2026)", url: "https://chinaselectcommittee.house.gov/media/press-releases/house-committee-passes-chip-security-act"}
+  - {name: "The Hill: Jensen Huang's Nvidia comeback gives China export controls new momentum (Nov 25, via ndaa.ai)", url: "https://thehill.com/policy/technology/6241299-nvidia-huang-reinstatement-china-chips/"}
+  - {name: "ndaa.ai: Nov 25 update (Huang hearings Dec 1 and Dec 3; Beacon's read)", url: "https://ndaa.ai/updates/2026-11-25"}
+  - {name: "Axios: White House moves to block bill restricting AI chip exports (Nov 19, 2025)", url: "https://www.axios.com/2025/11/19/white-house-block-bill-restricting-ai-chip-exports"}
+  - {name: "Nextgov: GAIN AI not expected in final NDAA, sources say (Dec 3, 2025)", url: "https://www.nextgov.com/policy/2025/12/bill-prioritizing-american-customers-for-ai-chips-not-expected-make-it-final-ndaa-sources-say/409920/"}
+  - {name: "The Hill (via AOL): Key tech provisions the NDAA includes and excludes (Dec 9, 2025)", url: "https://www.aol.com/news/key-tech-provisions-ndaa-includes-110000673.html"}
+  - {name: "Congress.gov: H.R. 5515, the FY2019 NDAA, which carried the Export Control Reform Act of 2018", url: "https://www.congress.gov/bill/115th-congress/house-bill/5515"}

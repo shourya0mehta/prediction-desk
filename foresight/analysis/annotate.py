@@ -5,10 +5,13 @@ sources) and the collected news. For each daily (and recent hourly) move
 larger than the threshold we look for, in order:
 
   1. a timeline event on the move's day or the day before -> "explained"
-  2. fewer than THIN_CONTRACTS contracts traded in the candle -> "thin"
+  2. the move starts from a quote nobody had traded at (no open interest,
+     no volume)                                             -> "opening"
+     (the first trades finding a price, D-29)
+  3. fewer than THIN_CONTRACTS contracts traded in the candle -> "thin"
      (a quote moving in an empty book, not information)
-  3. a matching news headline within 24 h before the move   -> "possible"
-  4. nothing                                                 -> "UNEXPLAINED"
+  4. a matching news headline within 24 h before the move   -> "possible"
+  5. nothing                                                 -> "UNEXPLAINED"
 
 Days are Eastern, like the timeline's dates. Kalshi's daily candles end at
 midnight ET, so a candle stamped 05:00 UTC on Nov 8 covers Nov 7 (ET); each
@@ -82,9 +85,14 @@ def moves(pts: list[dict], min_move: float = 0.08, z: float = 2.5) -> list[dict]
     for i in range(1, len(pts)):
         d = pts[i]["p"] - pts[i - 1]["p"]
         if abs(d) >= thr:
-            out.append({"ts": pts[i]["ts"], "date": pts[i]["date"], "day": pts[i].get("day"),
-                        "from": pts[i - 1]["p"], "to": pts[i]["p"],
-                        "delta": round(d, 4), "volume": pts[i]["vol"], "threshold": round(thr, 4)})
+            rec = {"ts": pts[i]["ts"], "date": pts[i]["date"], "day": pts[i].get("day"),
+                   "from": pts[i - 1]["p"], "to": pts[i]["p"],
+                   "delta": round(d, 4), "volume": pts[i]["vol"], "threshold": round(thr, 4)}
+            # Starting from a quote nobody had traded at (no contracts open, none
+            # traded): the first trades finding a price, not news (D-29).
+            if pts[i - 1].get("oi") == 0 and not pts[i - 1].get("vol"):
+                rec["opening"] = True
+            out.append(rec)
     return out
 
 
@@ -108,6 +116,9 @@ def explain(mv: list[dict], timeline: list[dict], news: list[dict], sources: dic
             rec["status"] = "explained" if same_dir else "explained (direction unclear)"
             rec["why"] = [{"title": e["title"], "detail": e.get("detail"), "link": e.get("link"),
                            "sources": [{"id": s, **(sources.get(s) or {})} for s in e.get("src", [])]} for e in pick]
+        elif m.get("opening"):
+            rec["status"] = "opening"
+            rec["why"] = []
         elif (m.get("volume") or 0) < THIN_CONTRACTS:
             rec["status"] = "thin"
             rec["why"] = []

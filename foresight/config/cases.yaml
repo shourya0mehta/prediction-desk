@@ -52,16 +52,18 @@ cases:
 
   - id: chip-export
     depth: watch
-    title: Chip export control law (Chip Security Act)
+    title: Chip export restrictions become law
     short: Chip export law
     kind: legislation
     kalshi_series: [KXCHIPEXPORTLAW, KXCHIPSECURITY]
     polymarket_search: ["Chip Security Act", "chip export"]
-    news_queries: ['"Chip Security Act"']
+    # The market pays on any binding chip export restriction (the NDAA counts),
+    # so the searches cover the NDAA route and Huang's hearings, not one bill.
+    news_queries: ['"Chip Security Act"', 'chip export controls Congress', 'Nvidia China chips NDAA']
     gdelt_query: '("Chip Security Act" OR "chip export controls")'
-    social_queries: ["Chip Security Act"]
-    match_terms: ["chip security", "export control", nvidia]
-    floor_terms: ["Chip Security"]
+    social_queries: ["Chip Security Act", "chip export controls"]
+    match_terms: ["chip security", "export control", nvidia, "chip export"]
+    floor_terms: ["Chip Security", "AI OVERWATCH", "MATCH Act", "National Defense Authorization"]
 
   - id: dc-moratorium
     depth: watch

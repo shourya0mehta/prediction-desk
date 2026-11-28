@@ -1,0 +1,35 @@
+# Annotated timeline for the chip export law market (KXCHIPEXPORTLAW). Each
+# entry explains a price move or a structural event. `dir` is the direction
+# the event should push the YES price; `link` says how sure we are that it
+# caused a move: "reported" (a source ties them, or a structural fact),
+# "inferred" (our reading of timing), "unverified" (secondhand). Dates are
+# Eastern days (D-26). Researched Nov 28, 2026; most coverage is paywalled,
+# so several entries come through summaries and say so.
+events:
+  - {date: "2026-03-26", dir: up, title: "House Foreign Affairs passes the Chip Security Act, 42-0", detail: "Commerce must work toward location verification for advanced AI chips, chipmakers must report credible diversion, and Commerce studies more safeguards (House China Select Committee). Before this market opened.", link: reported, src: [SC1]}
+  - {date: "2026-11-08", dir: up, title: "NYT: Chinese intelligence suspected of targeting Huang", detail: "Secondhand, from the Atlantic Council's timeline of the scandal.", link: unverified, src: [AC1]}
+  - {date: "2026-11-09", dir: neutral, title: "Kalshi's chip export law market opens; Jan 1 quoted near 20c", link: reported, src: [K1]}
+  - {date: "2026-11-11", dir: up, title: "Reuters: Lutnick stalled a chip crackdown; Nvidia's board accepts Huang's resignation", detail: "The Jan 1 contract rose from 25c to 40c on about 3,100 contracts. Sources differ on whether the board acted Nov 11 or Nov 12.", link: inferred, src: [AC1, FW1]}
+  - {date: "2026-11-12", dir: up, title: "Huang resigns; Mast says export controls are 'very likely' in the NDAA", detail: "Johnson: 'a developing consensus in Congress.' Roll Call: calls for Nvidia probes and new chip export limits intensify. The Jan 1 contract rose from 40c to 59c and the Jul 1 from 40c to 64c, the latter on about 3,100 contracts.", link: reported, src: [EC1, PK1, RC1]}
+  - {date: "2026-11-13", dir: up, title: "Lawmakers negotiate adding the three chip bills to the final NDAA", detail: "They are in a proposed manager's amendment to the Senate NDAA. Bessent says Treasury pushed for months to list Megaspeed and Commerce delayed it.", link: reported, src: [EC1, AC1]}
+  - {date: "2026-11-16", dir: neutral, title: "Commerce rule blocks Chinese developers' remote access to U.S. AI chips", detail: "A rule, not a law, and remote-access controls do not count for this market. Schumer renews his call to pass the bills.", link: reported, src: [PK1, FW1]}
+  - {date: "2026-11-17", dir: up, title: "CNBC: three chip bills with about 120 cosponsors eye the NDAA", detail: "Jeffries says he strongly supports the Senate NDAA's chip provisions.", link: reported, src: [CN1, FW1]}
+  - {date: "2026-11-23", dir: mixed, title: "Huang reinstated with Trump's backing; Megaspeed added to the Entity List", detail: "Trump called into the board meeting to urge his return (Atlantic Council). His support for Huang hints the White House may resist binding limits, as it did with the GAIN AI Act last year.", link: reported, src: [AC1]}
+  - {date: "2026-11-25", dir: up, title: "The Hill: Huang's comeback gives chip export controls new momentum", detail: "Beacon Policy Advisors expects some or all of the bills in the final NDAA, 'likely in a weaker form', and among the last pieces settled. Huang is due before three House panels Dec 1 and Senate Banking Dec 3.", link: unverified, src: [TH1, NA1]}
+upcoming:
+  - {date: "2026-12-01", what: "Huang before three House panels (reported)", src: [FW1, NA1]}
+  - {date: "2026-12-03", what: "Huang before Senate Banking (reported)", src: [NA1]}
+  - {date: "2026-12-04", what: "Reagan forum; the NDAA's final text is expected around then", src: [NA1]}
+  - {date: "2026-12-11", what: "Government funding runs out at 11:59 PM ET"}
+  - {date: "2027-01-03", what: "119th Congress ends; unpassed bills die"}
+sources:
+  K1: {outlet: "Kalshi", title: "When will chip export restrictions become U.S. law?", date: "2026-11-09", url: "https://kalshi.com/markets/kxchipexportlaw"}
+  SC1: {outlet: "House Select Committee on the CCP", title: "House Committee Passes Chip Security Act", date: "2026-03-26", url: "https://chinaselectcommittee.house.gov/media/press-releases/house-committee-passes-chip-security-act"}
+  AC1: {outlet: "Atlantic Council", title: "Huang is back at Nvidia. But the fight over who controls chip exports is just beginning.", date: "2026-11-24", url: "https://www.atlanticcouncil.org/dispatches/huang-is-back-at-nvidia-but-the-fight-over-who-controls-chip-exports-is-just-beginning/"}
+  EC1: {outlet: "Export Compliance Daily", title: "Lawmakers Discuss Possibly Adding Export Control Bills to Final NDAA", date: "2026-11-13", url: "https://exportcompliancedaily.com/article/2026/11/13/lawmakers-discuss-possibly-adding-export-control-bills-to-final-ndaa-2611120028"}
+  PK1: {outlet: "Puck (undated; week of Nov 16)", title: "How the Jensen Huang Scandal Is Reshaping Chip Export Policy", date: "2026-11-17", url: "https://puck.news/ai/2026/11/how-the-jensen-huang-scandal-is-reshaping-chip-export-policy"}
+  RC1: {outlet: "Roll Call", title: "Calls for Nvidia probes, new chip export limits intensify", date: "2026-11-12", url: "https://rollcall.com/2026/11/12/calls-for-nvidia-probes-new-chip-export-limits-intensify"}
+  FW1: {outlet: "FourWeekMBA (from CNBC)", title: "After Huang, 3 China Chip Bills With 120 Cosponsors Eye NDAA", date: "2026-11-17", url: "https://fourweekmba.com/ai-after-huang-3-china-chip-bills-with-120-cosponsors-eye-ndaa/"}
+  CN1: {outlet: "CNBC", title: "Congress pushes bills to stymie chip sales to China amid Huang scandal", date: "2026-11-17", url: "https://www.cnbc.com/2026/11/17/congress-ai-china-jensen-huang-chips.html"}
+  TH1: {outlet: "The Hill (via ndaa.ai)", title: "Jensen Huang's Nvidia comeback gives China export controls new momentum in Congress", date: "2026-11-25", url: "https://thehill.com/policy/technology/6241299-nvidia-huang-reinstatement-china-chips/"}
+  NA1: {outlet: "ndaa.ai", title: "NDAA Update Nov 25, 2026", date: "2026-11-25", url: "https://ndaa.ai/updates/2026-11-25"}

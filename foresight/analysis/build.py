@@ -448,8 +448,9 @@ def floor_hits(weeks: dict, terms: list[str], today: date) -> dict:
 
 def watched_pages(pages: dict, wanted: list) -> list[dict]:
     """A case's watched pages (case.yaml watch_urls) joined to what the last
-    runner pass saw: when it checked, when the page text last changed, and
-    which look_for terms the page contains now. `view_url` is the page a
+    runner pass saw: when it checked, when the page text last changed, which
+    look_for terms appeared after watching began (`hits`) and which were on
+    the page from the start (`already`, not news). `view_url` is the page a
     person should open when the watched URL is an API."""
     out = []
     for w in wanted or []:
@@ -457,11 +458,52 @@ def watched_pages(pages: dict, wanted: list) -> list[dict]:
             continue
         seen = pages.get(w["url"]) or {}
         look = list(w.get("look_for") or [])
+        base = seen.get("baseline") or {}
         out.append({"name": w.get("name") or w["url"], "url": w.get("view_url") or w["url"],
                     "look_for": look, "seen": bool(seen),
                     "checked_at": seen.get("checked_at"), "changed_at": seen.get("changed_at"),
                     # only terms still asked for: a term dropped from case.yaml stops showing at once
-                    "hits": [t for t in seen.get("hits") or [] if t in look]})
+                    "hits": [t for t in seen.get("hits") or [] if t in look and not base.get(t)],
+                    "already": [t for t in seen.get("present") or [] if t in look and base.get(t)]})
+    return out
+
+
+def link_math(mine: dict | None, theirs: dict | None) -> dict | None:
+    """`mine` can pay only if `theirs` pays (chip language rides on the NDAA).
+    The price ratio is the market's implied chance of the extra step given
+    `theirs`; the two spreads bound it (my bid over their ask, my ask over
+    their bid). Above 100% means `mine` trades over the thing it needs, which
+    only another route of its own can justify."""
+    if not mine or not theirs or not mine.get("mid") or not theirs.get("mid"):
+        return None
+    mm, tm = mine["mid"], theirs["mid"]
+
+    def ratio(a, b):
+        return round(a / b, 4) if a is not None and b else None
+    return {"implied": ratio(mm, tm),
+            "low": ratio(mine.get("bid") if mine.get("bid") is not None else mm, theirs.get("ask") or tm),
+            "high": ratio(mine.get("ask") or mm, theirs.get("bid")),
+            "above": mm > (theirs.get("ask") or tm)}
+
+
+def case_links(b: dict, bundles: dict) -> list[dict] | None:
+    """case.yaml `links`: [{case, theirs, mine, label, note}] matched by contract
+    subtitle against the other case's bundle. None when the case has none."""
+    wanted = ((b or {}).get("spec") or {}).get("links") or []
+    if not wanted:
+        return None
+    live = (None, "active", "open")
+
+    def pick(ms, sub):
+        m = next((x for x in ms or [] if x.get("subtitle") == sub and x.get("status") in live), None)
+        return {k: m.get(k) for k in ("ticker", "subtitle", "bid", "ask", "mid")} if m else None
+    out = []
+    for w in wanted:
+        other = bundles.get(w.get("case")) or {}
+        mine, theirs = pick(b.get("markets"), w.get("mine")), pick(other.get("markets"), w.get("theirs"))
+        out.append({"label": w.get("label"), "note": w.get("note"), "case": w.get("case"),
+                    "case_title": other.get("title"), "mine": mine, "theirs": theirs,
+                    **(link_math(mine, theirs) or {"implied": None, "low": None, "high": None, "above": None})})
     return out
 
 
@@ -696,7 +738,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
            "rules_note": spec.get("rules_note"), "spec": {k: spec.get(k) for k in ("vehicle", "senate", "house", "white_house", "path", "path_title",
                                                                                       "alternate_paths", "key_dates",
                                                                                       "sources", "analog_rolls",
-                                                                                      "reference_class")},
+                                                                                      "reference_class", "links")},
            "as_of": _now().isoformat(timespec="seconds"), "errors": []}
     out["floor"] = floor_hits((cli.read_json("congress/floor_schedule.json", {}) or {}).get("weeks") or {},
                               c.get("floor_terms") or [], today_)
@@ -1132,6 +1174,16 @@ def run(cli) -> list[dict]:
         except Exception as e:  # noqa: BLE001
             steps.append({"step": f"case:{c['id']}", "ok": False, "error": repr(e)[:500],
                           "trace": traceback.format_exc()[-2000:]})
+    # Cross-case links need every bundle, so they are added after the loop.
+    try:
+        bundles = {s_["id"]: cli.read_json(f"site/cases/{s_['id']}.json") or {} for s_ in summaries}
+        for cid_, b_ in bundles.items():
+            ls = case_links(b_, bundles)
+            if ls is not None:
+                b_["links"] = ls
+                cli.write_json(f"site/cases/{cid_}.json", b_, compact=True)
+    except Exception as e:  # noqa: BLE001
+        steps.append({"step": "links", "ok": False, "error": repr(e)[:500], "trace": traceback.format_exc()[-2000:]})
     # Scout
     try:
         board = cli.read_json("kalshi/board.json", {}) or {}
