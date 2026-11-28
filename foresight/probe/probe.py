@@ -190,11 +190,18 @@ def baaja_text():
             continue
         t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", raw)))
         print(f"   {len(t)} chars", flush=True)
-        for term in BAAJA_TERMS:
+        for term in ["megawatt"]:
             hits = [m.start() for m in re.finditer(re.escape(term), t, re.I)]
             print(f"   {term!r}: {len(hits)}", flush=True)
-            for i in hits[:4]:
-                print("      ...", t[max(0, i - 220):i + 320], flush=True)
+            for i in hits:
+                print("      ...", t[max(0, i - 260):i + 200], flush=True)
+        for anchor in ["229. Ratepayer protection with respect to data centers (a)", "2107. Ratepayer protection (a)",
+                       "computational load site means", "computational load site The term"]:
+            i = t.find(anchor)
+            section(f"{anchor!r} at {i}")
+            if i >= 0:
+                for k in range(0, 9000, 1500):
+                    print("   ", t[i + k:i + k + 1500], flush=True)
 
 
 def bluesky():
