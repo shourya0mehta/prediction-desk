@@ -176,6 +176,18 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
   contracts; record each one. A timeline event about particular senators
   gets `who: [their names]`, so it explains only their contracts (D-35).
 
+- The path model (`paths` on the shutdown, NDAA, chip export, farm bill, ACA
+  and ratepayer cases; `index.json disagree`; D-37). Each run, read the news
+  against every playbook line (`paths.playbook[].if`). When one happens, post
+  it with the odds that line already gives for each contract: they were
+  decided in advance, so report them rather than re-deriving them. Then make
+  the event the base case in `cases/<id>/pathways.yaml` (for example
+  `force_insist: true`, or `p_deal: 1.0`) with the date and source, and drop
+  or rewrite the line. A contract whose gap after fees (`best_edge`) turns
+  positive, or whose `gap` changes sign, is material. Change a judgment
+  (`params`) only with a source, and keep it inside its stated range unless
+  the news is outside what the range imagined; say so when it is.
+
 ## 3. Explain
 
 For each material change, search the news (web search) for the cause. Then:
@@ -190,7 +202,9 @@ For each material change, search the news (web search) for the cause. Then:
   longer hold.
 - If a model parameter should change (attendance week scale, p_attempt after a
   schedule change), edit `config/model.yaml`, bump `version`, and add a decision
-  to `brain/registry/record.yaml`.
+  to `brain/registry/record.yaml`. A path judgment lives in
+  `cases/<id>/pathways.yaml`: change its `value` and `why`, cite the source,
+  and note it in the case's notes.
 
 ## 4. Write it down
 

@@ -1,0 +1,154 @@
+# First-principles model of when the FY2027 NDAA becomes law, run by
+# model/pathways.py. Every number is a judgment with its reason; facts come
+# from case.yaml and its sources.
+title: "What it takes for the NDAA to become law"
+summary: >
+  Four steps: final text, the House, 60 votes in the Senate, the signature.
+  Once text is out the chain is steady (both chambers in 7 to 11 days in 14 of
+  the last 16 years), so the date of the text sets the date of the law. The
+  Senate is scheduled to leave Dec 18, which makes a text after about Dec 9 a
+  race. The one shortcut is riding the funding bill, which would be a first in
+  16 years.
+primary: KXNDAA-26JUL-26DEC25
+needs: law
+
+contracts:
+  - {ticker: KXNDAA-26JUL-26DEC01, event: ndaa_law, before: "2026-12-01", label: "Before Dec 1", confidence: high, confidence_why: "No text exists and Congress is out until Nov 30"}
+  - {ticker: KXNDAA-26JUL-26DEC15, event: ndaa_law, before: "2026-12-15", label: "Before Dec 15", confidence: medium, confidence_why: "Mostly the calendar, plus whether it rides the funding package"}
+  - {ticker: KXNDAA-26JUL-26DEC25, event: ndaa_law, before: "2026-12-25", label: "Before Dec 25", confidence: medium, confidence_why: "Turns on the text date, which we can watch"}
+  - {ticker: KXNDAA-26JUL-27JAN01, event: ndaa_law, before: "2027-01-01", label: "Before Jan 1", confidence: medium, confidence_why: "Mostly the calendar: text, two floor votes and a signature in December"}
+  - {ticker: KXNDAA-26JUL-27FEB01, event: ndaa_law, before: "2027-02-01", label: "Before Feb 1", confidence: medium, confidence_why: "Turns on whether the bill dies when this Congress ends Jan 3"}
+  - {ticker: KXNDAA-26JUL-27MAY01, event: ndaa_law, before: "2027-05-01", label: "Before May 1", confidence: low, confidence_why: "Turns on what a new Congress would do"}
+
+routes:
+  - {id: alone, title: "Its own bill: text, House, Senate, signature"}
+  - {id: package, title: "Rides the funding bill that ends the December fight"}
+  - {id: veto_override, title: "Vetoed, then overridden before Jan 3"}
+  - {id: next_congress, title: "Dies Jan 3; the new Congress passes a new one"}
+
+steps:
+  - {step: "Armed Services leaders release the final text", blockers: "Iran war language (Duckworth), Israel provisions (47 members asked to drop them), Ukraine (Johnson and Mast want it out), right-to-repair, buyback limits, chip export bills"}
+  - {step: "House passes it", blockers: "H.R. 8800 passed by four votes in July; under suspension it needs two-thirds; lame-duck attendance is thin"}
+  - {step: "Senate passes it with 60 votes", blockers: "Floor time against the Dec 11 funding fight; the Senate is scheduled out from Dec 19; Duckworth vowed to vote it down without her Iran amendment"}
+  - {step: "The President signs it", blockers: "He vetoed the FY2021 NDAA; signing has taken him 1 to 26 days from final passage"}
+
+params:
+  p_package:
+    value: 0.10
+    label: "The NDAA rides the funding bill that ends the December fight"
+    crux: true
+    range: [0.03, 0.3]
+    step: "Armed Services leaders release the final text"
+    why: >
+      Rogers told Punchbowl that House Republicans are weighing one bill with
+      the NDAA, a stopgap, FISA and full-year spending bills (via Military.com,
+      Nov 24). It would be a first: all 16 final NDAAs since FY2011 moved on
+      their own, and it would tie the NDAA to the Iran fight over the funding
+      bill.
+    source: "Military.com (Nov 24); Congress.gov"
+  p_text:
+    value: 0.95
+    label: "A final text comes out before the Congress ends Jan 3"
+    crux: true
+    range: [0.85, 0.99]
+    step: "Armed Services leaders release the final text"
+    why: >
+      An NDAA has become law every year for six decades, and Rogers said on
+      Nov 19 the compromise should be ready when members return. Against: the
+      Senate never passed its own bill, and Iran, Israel and Ukraine language
+      is still open.
+    source: "ndaa.ai (Nov 19 and 25)"
+  text_date:
+    value: {p10: "2026-12-01", p50: "2026-12-05", p90: "2026-12-12", min: "2026-11-30"}
+    label: "When the final text comes out (p10, p50, p90)"
+    crux: true
+    range: [-4, 4]
+    step: "Armed Services leaders release the final text"
+    why: >
+      Lame-duck texts came out Dec 2, 2014; Nov 30, 2016; Dec 3, 2020; Dec 6,
+      2022 and Dec 7, 2024. This year's was not out on Nov 27, and last year's
+      came right after the Reagan forum, which runs Dec 4 to 5 this year.
+    source: "Congress.gov; committee releases (case file)"
+  p_house:
+    value: 0.985
+    label: "The House passes the final text"
+    step: "House passes it"
+    why: "Compromise NDAAs pass the House by wide margins, and a failed vote is retried; the July bill's four-vote margin was a partisan House version. No final NDAA text has failed outright in the 16 years."
+  house_lag:
+    value: [0, 2, 6]
+    label: "Days from text to the House vote (p10, p50, p90)"
+    why: "The House has voted 0 to 5 days after the final text."
+  p_senate:
+    value: 0.985
+    label: "The Senate reaches 60 votes"
+    step: "Senate passes it with 60 votes"
+    why: "Final NDAAs usually clear the Senate with 80 or more votes; a few Democrats over Iran and Israel language don't threaten 60."
+  senate_lag:
+    value: [3, 6, 9]
+    label: "Days from the House vote to the Senate's (p10, p50, p90)"
+    why: "Both chambers finished 7 to 11 days after the text in 14 of the last 16 years; cloture needs two days to ripen."
+  stay:
+    value: 0.85
+    label: "If the Senate isn't done by Dec 18, it stays on to finish"
+    why: "The Senate finished lame-duck NDAAs on Dec 22, 2010 and Dec 21, 2012, past its usual mid-December exit; with agreed text, the bill is treated as must-pass."
+  come_back:
+    value: 0.50
+    label: "If not done by Dec 23, Congress comes back between Dec 28 and Jan 2"
+    why: "It did to override the FY2021 NDAA veto (Dec 28 and Jan 1)."
+  sign_lag:
+    value: [1, 3, 12]
+    label: "Days from final passage to signature (p10, p50, p90)"
+    step: "The President signs it"
+    why: >
+      Under this President: 26 days (FY2018, no holiday near), 12 (FY2019),
+      then 3 (Dec 2019) and 1 (Dec 2025) when Christmas was close. Of the ten
+      NDAAs passed Dec 14 to 22 since 2010, the five since 2019 were all
+      signed before Christmas; the five before that were not.
+  sign_cap: 16
+  p_veto:
+    value: 0.04
+    label: "The President vetoes it"
+    crux: true
+    range: [0.01, 0.2]
+    step: "The President signs it"
+    why: "He vetoed the FY2021 NDAA over Section 230 and base names. No veto threat so far this year; binding Iran limits in the text would raise it."
+  p_override:
+    value: 0.6
+    label: "A veto is overridden before Jan 3"
+    why: "The FY2021 override took Dec 28 in the House and Jan 1 in the Senate; this time the Congress ends two days later."
+  override_lag:
+    value: [3, 5, 9]
+    label: "Days from veto to the House override vote"
+  p_next_by_feb:
+    value: 0.02
+    label: "If it dies Jan 3, a new NDAA is law by Feb 1"
+  p_next_by_may:
+    value: 0.25
+    label: "If it dies Jan 3, a new NDAA is law by May 1"
+    why: >
+      If it dies only for lack of floor time, the new Congress can pass the
+      agreed text again quickly; if it dies over substance (Iran, a veto), a
+      new Democratic majority rewrites it, which takes months.
+
+playbook:
+  - if: "Final text comes out by Tuesday Dec 1"
+    set: {p_text: 1.0, text_date: {p10: "2026-12-01", p50: "2026-12-01", p90: "2026-12-01"}}
+    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "Final text comes out Friday Dec 4, around the Reagan forum"
+    set: {p_text: 1.0, text_date: {p10: "2026-12-04", p50: "2026-12-04", p90: "2026-12-04"}}
+    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "Final text comes out Monday Dec 7"
+    set: {p_text: 1.0, text_date: {p10: "2026-12-07", p50: "2026-12-07", p90: "2026-12-07"}}
+    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "Final text slips to Thursday Dec 10"
+    set: {p_text: 1.0, text_date: {p10: "2026-12-10", p50: "2026-12-10", p90: "2026-12-10"}}
+    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "No final text by Monday Dec 14"
+    set: {text_date: {p10: "2026-12-14", p50: "2026-12-16", p90: "2026-12-21"}, p_package: 0.02, p_text: 0.85}
+    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "House leaders put the NDAA in the funding bill"
+    set: {p_package: 1.0}
+    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "The White House threatens a veto"
+    set: {p_veto: 0.4}
+    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]

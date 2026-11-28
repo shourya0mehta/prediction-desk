@@ -1,0 +1,204 @@
+# First-principles model of the Dec 11 funding deadline, run by model/pathways.py.
+# Every number below is a judgment written down with its reason so it can be
+# argued with and tested. Facts come from case.yaml and its sources.
+title: "What it takes to shut the government on Dec 12"
+summary: >
+  A shutdown at 10 AM Saturday needs one blocker to hold past Friday midnight.
+  Three can: Senate Democrats (Republicans need 7 of them), the President (his
+  signature), and the clock (one senator can drag out debate). What decides it
+  is whether Senate Democrats as a group make binding Iran war limits the price
+  of their votes, and if they do, whether the President signs those limits or
+  vetoes them.
+primary: KXGOVTSHUTDOWN-26DEC12
+needs: vote
+
+contracts:
+  - {ticker: KXGOVTSHUTDOWN-26DEC12, event: funding_lapse_dec12, label: "Shutdown on Dec 12", confidence: medium, confidence_why: "Three behavioral cruxes, each sourced; the price moves late"}
+  - {ticker: KXNUMSHUTDOWNS-27JAN01-T2, group: "Shutdown count", event: shutdowns_2026, base: 2, exactly: 2, label: "Exactly 2 shutdowns in 2026", confidence: medium, confidence_why: "Turns on the same three cruxes as the Dec 12 deadline"}
+  - {ticker: KXNUMSHUTDOWNS-27JAN01-T3, group: "Shutdown count", event: shutdowns_2026, base: 2, exactly: 3, label: "Exactly 3 in 2026", confidence: medium, confidence_why: "Turns on the same three cruxes as the Dec 12 deadline"}
+  - {ticker: KXNUMSHUTDOWNS-27JAN01-T4, group: "Shutdown count", event: shutdowns_2026, base: 2, exactly: 4, label: "Exactly 4 in 2026", confidence: high, confidence_why: "Needs two more lapses in three weeks"}
+  - {ticker: KXNUMSHUTDOWNS-27JAN01-T5, group: "Shutdown count", event: shutdowns_2026, base: 2, exactly: 5, label: "Exactly 5 in 2026", confidence: high, confidence_why: "Needs three more lapses in three weeks"}
+  - {ticker: KXNUMSHUTDOWNS-27DEC31-AL1, group: "Shutdown count", event: shutdowns_before_2028, at_least: 1, label: "At least 1 from Nov 7 through 2027", confidence: low, confidence_why: "Rides on how 2027 goes, a year away"}
+  - {ticker: KXNUMSHUTDOWNS-27DEC31-AL2, group: "Shutdown count", event: shutdowns_before_2028, at_least: 2, label: "At least 2 through 2027", confidence: low, confidence_why: "Rides on how 2027 goes, a year away"}
+  - {ticker: KXNUMSHUTDOWNS-27DEC31-AL3, group: "Shutdown count", event: shutdowns_before_2028, at_least: 3, label: "At least 3 through 2027", confidence: low, confidence_why: "Rides on how 2027 goes, a year away"}
+  - {ticker: KXNUMSHUTDOWNS-27DEC31-AL4, group: "Shutdown count", event: shutdowns_before_2028, at_least: 4, label: "At least 4 through 2027", confidence: low, confidence_why: "Rides on how 2027 goes, a year away"}
+
+routes:
+  - {id: veto, title: "Congress adds Iran limits and the President vetoes"}
+  - {id: deadlock, title: "Democrats hold out for Iran limits that Republicans won't add"}
+  - {id: refused, title: "The President refuses a bill without the limits"}
+  - {id: late, title: "The Senate runs out of time and OMB starts a shutdown"}
+  - {id: forced, title: "Set by a playbook line"}
+  - {id: second_deadline, title: "A short December stopgap runs out with no deal"}
+  - {id: on_time, title: "A long stopgap or package is signed by Dec 11"}
+  - {id: short, title: "A short stopgap, then a package before Christmas"}
+  - {id: dec_2026, title: "Includes a December 2026 shutdown"}
+  - {id: "2027", title: "Only 2027 shutdowns"}
+
+steps:
+  - {step: "Leaders agree on a bill", blockers: "Length (White House: Mar 31; DeLauro: into February), the White House's add-ons (Golden Dome, hemp delay), and whether binding Iran war limits go in"}
+  - {step: "House passes it", blockers: "A simple majority under a rule, or two-thirds under suspension with Democratic votes; Ralph Norman opposes any stopgap; Ansari and Khanna oppose one without Iran limits"}
+  - {step: "Senate ends debate with 60 votes", blockers: "53 Republicans need at least 7 Democrats. Bennet, Duckworth, Van Hollen and Sanders vowed to oppose any stopgap without Iran limits (Nov 12)"}
+  - {step: "Senate finishes by Friday night", blockers: "Needs unanimous consent to skip debate time; any one senator can push it past midnight"}
+  - {step: "President signs before midnight", blockers: "He refused a stopgap in December 2018 over wall money; he vetoed war-powers limits on Yemen (2019) and Iran (2020)"}
+
+params:
+  deadline: "2026-12-11"
+  p_insist:
+    value: 0.30
+    label: "Senate Democrats as a group refuse any stopgap without binding Iran limits"
+    crux: true
+    range: [0.15, 0.6]
+    step: "Senate ends debate with 60 votes"
+    blocker: "Senate Democrats"
+    why: >
+      For: Murray, the top Democratic appropriator, confirmed Kaine's draft
+      cutting off offensive operations, and four senators vowed on Nov 12 to
+      oppose any stopgap without it. Against: DeLauro, the incoming House
+      Appropriations chair, opposes using the stopgap as leverage and wants a
+      short one into February; Democrats take both chambers on Jan 3 and can
+      fight then from a stronger position. Holding needs 41 of 47 together:
+      ten Democrats crossed in March 2025, while in October 2025 they held for
+      43 days.
+    source: "Roll Call and States Newsroom (Nov 12); case file"
+  p_include:
+    value: 0.55
+    label: "If they insist, Republican leaders put binding limits in the bill"
+    crux: true
+    range: [0.3, 0.8]
+    step: "Leaders agree on a bill"
+    blocker: "Republican leaders"
+    why: >
+      For: Thune is open to "anything that keeps the government funded" and
+      GOP leaders signaled openness to cutting off Iran war funding (Washington
+      Post, Nov 23); Collins is drafting language that funds munitions but
+      denies money for Iran operations. Against: Ron Johnson rejects tying
+      funding to the war, and Cole says a Republican Congress won't send a bill
+      the President will veto.
+    source: "Washington Post via Yahoo (Nov 23); Roll Call (Nov 12)"
+  p_sign_limits:
+    value: 0.45
+    label: "The President signs a stopgap with binding Iran limits"
+    crux: true
+    range: [0.2, 0.8]
+    step: "President signs before midnight"
+    blocker: "The President"
+    why: >
+      Against: he vetoed the war-powers resolutions on Yemen (2019) and Iran
+      (2020), calls himself "Mr. Veto", and took a 35-day shutdown in December
+      2018 rather than drop a demand. For: Collins's draft keeps munitions money
+      and exceptions to defend troops and evacuate civilians, so he could sign
+      and call his operations defensive; the White House has taken no public
+      position on the Iran language.
+    source: "Al Jazeera (Nov 26); The Center Square (Nov 24); case file"
+  p_lapse_deadlock:
+    value: 0.75
+    label: "If Democrats insist and the limits stay out, the standoff lasts past Friday midnight"
+    why: >
+      With 41 Democrats holding, no bill clears the Senate. The way out before
+      midnight is a few-days stopgap both sides accept or one side folding;
+      Democrats folded in March 2025 and held in October 2025.
+  p_refuse_clean:
+    value: 0.04
+    label: "The President refuses a stopgap without the limits"
+    why: >
+      The White House wants a stopgap to Mar 31 plus Golden Dome money, and a
+      Republican Congress is likely to give him most of it; nothing he has
+      asked for is something Democrats must block. In 2018 he refused over a
+      wall demand the bill left out.
+  p_slip:
+    value: 0.05
+    label: "Senate time runs out: one senator forces the full debate clock past Friday"
+    why: >
+      Finishing by Friday night needs unanimous consent to skip debate time.
+      In December 2024 the bill was signed hours late.
+  p_technical:
+    value: 0.6
+    label: "A late finish is only a technical lapse (resolves NO)"
+    why: "Signed before 10 AM Saturday, or OMB tells agencies to keep working, resolves NO, as on Dec 21, 2024."
+  p_short:
+    value: 0.25
+    label: "The on-time law is a short stopgap of days, to finish a bigger bill"
+    why: "The 2010, 2014, 2020 and 2022 lame ducks used short stopgaps; 2016 and 2024 went straight to a long one."
+  short_until:
+    value: [["2026-12-18", 0.5], ["2026-12-19", 0.2], ["2026-12-22", 0.15], ["2026-12-23", 0.15]]
+    label: "Where a short stopgap would end"
+  p_lapse2:
+    value: 0.10
+    label: "A short stopgap runs out with no package"
+    why: "The 2020 and 2022 short stopgaps ended in packages; the Dec 21, 2018 deadline ended in a shutdown."
+  reopen_days:
+    value: [2, 8, 35]
+    label: "Length of a December shutdown, days (p10, p50, p90)"
+    why: "Jan 31 to Feb 3, 2026 lasted 3 days; October 2025 lasted 43; December 2018 lasted 35."
+  p_relapse:
+    value: 0.03
+    label: "A reopened government shuts again before Dec 31"
+  p_vehicle_on_time:
+    value: 0.40
+    label: "An on-time long stopgap carries other bills"
+    why: >
+      Lame-duck funding laws often carry other bills: the 2014, 2020 and 2022
+      packages; the 2024 stopgap carried disaster aid and a farm bill extension.
+      2010 and 2016 were mostly clean.
+  p_vehicle_after_short:
+    value: 0.75
+    label: "The bill that follows a short stopgap carries other bills"
+    why: "A short stopgap usually buys days to finish exactly such a package."
+  p_vehicle_after_lapse:
+    value: 0.40
+    label: "The bill that ends a shutdown carries other bills"
+  next_deadline:
+    value: [["2027-01-29", 0.3], ["2027-02-26", 0.2], ["2027-03-31", 0.35], ["full_year", 0.15]]
+    label: "When the bill that ends December runs out"
+    why: "The White House asks for Mar 31 (The Center Square, Nov 24); DeLauro wants a short stopgap into February; full-year bills would end the fight until Oct 1."
+  p_fight:
+    value: 0.45
+    label: "2027 is a year of open war between the President and a Democratic Congress"
+    crux: true
+    range: [0.2, 0.65]
+    why: >
+      Shutdowns cluster: two in 1995-96, three in 2018, three from October 2025
+      to February 2026, then long quiet stretches (none after January 2019, none
+      in 2023-24). Democrats will write the 2027 bills with Iran limits and ACA
+      credits in reach, and the President vetoed both war-powers limits he got
+      in his first term; but a new majority also has reasons to show it can
+      govern before 2028.
+  p_fight_after_lapse:
+    value: 0.70
+    label: "The same, if the government shuts in December"
+  q_by_regime:
+    value:
+      fight: {first_deadline: 0.6, oct1: 0.55, late: 0.4, extra: 0.3}
+      calm: {first_deadline: 0.15, oct1: 0.15, late: 0.1, extra: 0.05}
+    label: "Chance each 2027 deadline lapses, in a war year and in a calm year"
+    why: >
+      War-year odds sit near the 2025-26 record (three of five deadlines
+      lapsed); calm-year odds near Trump's first term after January 2019 and
+      the 2023-24 divided Congress (none of about ten lapsed).
+  p_late_2027_deadline:
+    value: 0.70
+    label: "A stopgap starting FY2028 runs out in Nov or Dec 2027 (one more deadline)"
+    why: "Most fiscal years since 2010 began with a stopgap into November or December."
+  extra_deadlines_2027:
+    value: [[0, 0.35], [1, 0.4], [2, 0.25]]
+    label: "Extra short-stopgap deadlines in 2027"
+
+playbook:
+  - if: "Senate Democrats say as a caucus they won't give votes without binding Iran limits"
+    watch: "Schumer or the caucus after a lunch; a whip notice"
+    set: {force_insist: true}
+  - if: "Schumer backs a stopgap without binding limits"
+    set: {force_insist: false}
+  - if: "Van Hollen wins the leader vote (one of the four who vowed)"
+    when: "Dec 1"
+    set: {p_insist: 0.45}
+  - if: "Schumer keeps the leader job"
+    when: "Dec 1"
+    set: {p_insist: 0.27}
+  - if: "The White House says the President would sign Collins's Iran language"
+    set: {p_sign_limits: 0.9}
+  - if: "The White House threatens a veto over any Iran limits"
+    set: {p_sign_limits: 0.15}
+  - if: "A short stopgap to Dec 18 is signed before Dec 11"
+    set: {force_stage1: short, force_d2: "2026-12-18"}

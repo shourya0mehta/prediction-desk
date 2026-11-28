@@ -1,0 +1,68 @@
+# First-principles model of when the enhanced ACA credits come back, run by
+# model/pathways.py. It shares the funding draws: the bill that ends the
+# December fight sets when a Democratic Congress next has leverage.
+title: "What it takes for the ACA credits to come back"
+summary: >
+  From Jan 3 Democrats can pass an extension in both chambers, so the question
+  is the President's signature: an override is out of reach. He signs only in
+  a trade, and the trades come at must-pass deadlines. The first one is
+  whenever the December funding bill runs out (late January to March, or not
+  until Oct 1 if Congress passes full-year bills), then the FY2028 fight.
+primary: KXACAEXT-26JAN-28
+needs: law
+
+contracts:
+  - {ticker: KXACAEXT-26JAN-27, event: aca_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: high, confidence_why: "No vehicle and Republicans run Congress until Jan 3"}
+  - {ticker: KXACAEXT-26JAN-27JUL, event: aca_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: low, confidence_why: "Turns on one person: whether the President trades for a scaled-back extension"}
+  - {ticker: KXACAEXT-26JAN-28, event: aca_law, before: "2028-01-01", label: "Before Jan 1, 2028", confidence: low, confidence_why: "Turns on whether the President trades for a scaled-back extension, a year out"}
+
+routes:
+  - {id: lame_duck, title: "Rides the December funding package"}
+  - {id: next_funding_law, title: "A trade in the next funding law, early 2027"}
+  - {id: alone, title: "A standalone or budget bill the President signs"}
+  - {id: fy2028_funding, title: "A trade in the FY2028 funding fight, from Oct 2027"}
+
+steps:
+  - {step: "Democrats take both chambers", blockers: "None: Jan 3, 2027"}
+  - {step: "The House passes an extension", blockers: "None expected: Jeffries promises it first"}
+  - {step: "The Senate passes it", blockers: "60 votes for a standalone bill (six Republicans), or a simple majority through budget reconciliation"}
+  - {step: "The President signs it", blockers: "The crux. He threatened a veto in January 2026 but floated a two-year extension with income limits in November 2025; a scaled-back version counts"}
+
+params:
+  p_lame_duck_if_vehicle:
+    value: 0.03
+    label: "The credits ride a December funding package"
+    why: "Nobody expects them in the Dec 11 bill (CBS); Republicans run both chambers until Jan 3."
+  p_in_next_funding_law:
+    value: 0.22
+    label: "The credits ride the next funding law in early 2027, with his signature"
+    crux: true
+    range: [0.1, 0.4]
+    step: "The President signs it"
+    blocker: "The President"
+    why: >
+      Democrats write that bill and it has to be signed to keep the government
+      open. He floated a two-year extension with income limits in November
+      2025 and said after the election he doesn't want to spend two years
+      vetoing; he also threatened a veto in January 2026, and his spokesperson
+      calls Democrats' health plans "socialist". Kalshi counts a scaled-back
+      extension.
+    source: "Reuters (Jan 11, 2026); CBS (Nov 4); Boston Globe (Nov 27)"
+  p_alone_2027:
+    value: 0.10
+    label: "A standalone or budget-reconciliation bill he signs in 2027"
+    why: "Reconciliation skips the filibuster but not the veto, and no opposition-party health bill since 2007 has survived a veto."
+  p_in_fy2028_funding:
+    value: 0.15
+    label: "Otherwise, a trade in the FY2028 funding fight (from Oct 2027)"
+    why: "Health changes in divided government have ridden year-end packages (surprise billing, December 2020)."
+
+playbook:
+  - if: "The December bill runs only to late January"
+    set: {"shutdown-dec12:next_deadline": [["2027-01-29", 1]]}
+  - if: "Congress passes full-year bills in December (no early-2027 deadline)"
+    set: {"shutdown-dec12:next_deadline": [["full_year", 1]]}
+  - if: "The President says he would sign a scaled-back extension"
+    set: {p_in_next_funding_law: 0.5, p_alone_2027: 0.25}
+  - if: "The President promises to veto any extension"
+    set: {p_in_next_funding_law: 0.08, p_alone_2027: 0.03, p_in_fy2028_funding: 0.08}

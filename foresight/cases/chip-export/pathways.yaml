@@ -1,0 +1,79 @@
+# First-principles model of when a chip export restriction becomes law, run by
+# model/pathways.py. It rides the NDAA draws, so the two ladders stay consistent.
+title: "What it takes for a chip export limit to become law"
+summary: >
+  The chip limits have no vehicle of their own this year: they become law by
+  Dec 31 only if binding language survives into the final NDAA and the NDAA is
+  signed in time. So the Jan 1 price is the NDAA's Jan 1 odds times the chance
+  binding chip language makes the final text. Last year the White House got a
+  chip provision stripped from the final NDAA.
+primary: KXCHIPEXPORTLAW-26NOV-27JAN01
+needs: law
+
+contracts:
+  - {ticker: KXCHIPEXPORTLAW-26NOV-27JAN01, event: chip_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "One crux: whether binding chip language survives the final NDAA text"}
+  - {ticker: KXCHIPEXPORTLAW-26NOV-27JUL01, event: chip_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: medium, confidence_why: "Turns on whether binding chip limits survive the final NDAA, plus what a new Congress does"}
+  - {ticker: KXCHIPEXPORTLAW-26NOV-28JAN01, event: chip_law, before: "2028-01-01", label: "Before Jan 1, 2028", confidence: low, confidence_why: "A year out; mostly the FY2028 NDAA"}
+
+routes:
+  - {id: ndaa, title: "Binding language rides the FY2027 NDAA"}
+  - {id: funding, title: "The chip bills ride the December funding law"}
+  - {id: next_congress, title: "The new Congress passes them in 2027"}
+  - {id: fy2028_ndaa, title: "They ride the FY2028 NDAA in December 2027"}
+
+steps:
+  - {step: "Binding chip limits make the final NDAA text", blockers: "The White House (it got the GAIN AI Act stripped last year; the President defended Nvidia's Huang); negotiators may weaken the bills into studies, which don't count"}
+  - {step: "The NDAA passes both chambers", blockers: "See the NDAA paths"}
+  - {step: "The President signs the NDAA by Dec 31", blockers: "A veto over chip language would push past the Jan 1 contract"}
+
+params:
+  p_in_ndaa:
+    value: 0.65
+    label: "Binding chip limits make the final NDAA text"
+    crux: true
+    range: [0.4, 0.9]
+    step: "Binding chip limits make the final NDAA text"
+    blocker: "The White House; negotiators"
+    why: >
+      For: House Foreign Affairs passed the three bills 42-0, 42-2 and 36-8;
+      they have about 120 cosponsors from both parties; Mast called export
+      controls "very likely" to make the NDAA (Nov 12), Johnson sees "a
+      developing consensus", and Jeffries and Schumer back them. Against: last
+      year the White House, led by David Sacks, got the GAIN AI Act stripped
+      from the final text; the President defended Huang this fall; Beacon
+      Policy expects the bills "likely in a weaker form" and among the last
+      pieces settled, and a weakened version that only orders studies would
+      not count.
+    source: "Export Compliance Daily (Nov 13); Puck; The Hill via ndaa.ai; Axios (2025)"
+  p_funding_vehicle:
+    value: 0.04
+    label: "The chip bills ride a December funding package directly"
+  p_new_congress_by_jul:
+    value: 0.18
+    label: "If not law by Dec 31, a chip law by Jul 1, 2027"
+    crux: true
+    range: [0.08, 0.35]
+    why: >
+      Wide bipartisan support lets a Democratic Congress move the bills early,
+      but the President has to sign, and his White House fought binding chip
+      rules last year. There is no must-pass bill in the first half of 2027
+      besides the funding law.
+  p_rest_of_2027:
+    value: 0.45
+    label: "Otherwise, a chip law by Dec 31, 2027 (mostly the FY2028 NDAA)"
+    why: "All eight off-year NDAAs since FY2012 became law by Dec 31 of their year; chip language would have to survive again."
+
+playbook:
+  - if: "The final NDAA text includes binding chip limits"
+    watch: "Location verification (Chip Security Act), license review (AI OVERWATCH) or equipment limits (MATCH) in the text, not only studies"
+    set: {p_in_ndaa: 0.98}
+    also: [KXNDAA-26JUL-27JAN01]
+  - if: "The final text has chip studies or reports only"
+    set: {p_in_ndaa: 0.03}
+    also: [KXNDAA-26JUL-27JAN01]
+  - if: "The White House comes out against the chip bills"
+    set: {p_in_ndaa: 0.3}
+    also: [KXNDAA-26JUL-27JAN01]
+  - if: "The NDAA's final text slips past Dec 14"
+    set: {"ndaa-fy27:text_date": {p10: "2026-12-14", p50: "2026-12-16", p90: "2026-12-21"}, "ndaa-fy27:p_package": 0.02}
+    also: [KXNDAA-26JUL-27JAN01]

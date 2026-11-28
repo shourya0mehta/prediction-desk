@@ -1,7 +1,7 @@
 # Foresight model parameters, version 1.0 (Nov 28, 2026).
 # Every number here is a judgment call written down so it can be tested.
 # Change a value -> bump `version` and log why in foresight/brain/registry/decisions.yaml.
-version: "1.4"
+version: "1.5"
 
 passage:
   # Party base log-odds of a YES on final passage for a member with no other
@@ -138,6 +138,10 @@ blend:
   # literature; a new structural model earns weight only with a track record.
   w_market: 0.6
   w_model: 0.4
+  # Pathway models (model/pathways.py) earn weight by how much of the answer
+  # is structure (the calendar, a vehicle, a fixed rule) rather than a guess
+  # about one person's choice. Each contract's label is in its pathways.yaml.
+  w_model_by_confidence: {high: 0.4, medium: 0.3, low: 0.2}
   ledger_cap: 1.0             # max total |log-odds| shift from qualitative adjustments
   calibrate_market: true      # map price -> probability with the Kalshi history lab table
   history_min_markets: 3000   # ...but only once the history pull covers this many settled markets
@@ -153,3 +157,8 @@ blend:
 fees:
   kalshi_taker: 0.07          # fee = ceil(0.07 * C * P * (1-P)) dollars per order
   kalshi_maker_share: 0.25
+
+pathways:
+  # Joint first-principles simulation of the lame duck (model/pathways.py).
+  draws: 20000        # base run
+  side_draws: 8000    # each playbook line and sensitivity run, on shared random numbers

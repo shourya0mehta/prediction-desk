@@ -20,7 +20,7 @@ from pathlib import Path
 
 import yaml
 
-from ..model import blend, simulate as sim, timing
+from ..model import blend, pathways, simulate as sim, timing
 from ..model.members import Member, conf, read_overrides, score_members, swing_score, tier
 from . import annotate, consensus, flow, pundits as pundit_mod, scout, tags as tag_mod
 
@@ -869,7 +869,8 @@ def still_followed(cli):
     return keep
 
 
-def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | None) -> dict:
+def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | None,
+               paths: dict | None = None) -> dict:
     cid = c["id"]
     case_dir = cli.ROOT / "cases" / cid
     spec = _yaml(case_dir / "case.yaml", {}) or {}
@@ -1049,6 +1050,20 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
     else:
         fair_ledger = [e for e in ledger if e.get("scope") == "fair"]
 
+    # ---------------------------------------------------------- pathway model (first principles)
+    # Cases without a member-level model get their model odds from the joint
+    # pathway simulation (model/pathways.py, cases/<id>/pathways.yaml).
+    pconf: dict[str, str | None] = {}
+    if paths:
+        if not model_p:
+            model_p = dict(paths.get("model_p") or {})
+        pconf = {x["ticker"]: x.get("confidence") for x in paths.get("contracts") or []}
+        out["paths"] = paths
+    try:
+        out["calendar_screen"] = calendar_screen_for(cli, spec, rows, paths)
+    except Exception as e:  # noqa: BLE001
+        out["errors"].append(f"calendar screen: {e!r}")
+
     # ---------------------------------------------------------- headline tags and member coverage
     pats = tag_mod.member_patterns(members) if members else None
     tag_mod.apply(out["news"], pats)
@@ -1092,8 +1107,11 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
         table = calib_table_for(hist, r.get("days_left"))
         mid = r.get("mid")
         cal_for_blend = r.get("calibrated")
-        fv = blend.fair_value(cal_for_blend, mp, led, {**cfg, "blend": {**cfg["blend"], "calibrate_market": False}},
-                              None)
+        wm = cfg["blend"]["w_model"]
+        if r["ticker"] in pconf:
+            wm = (cfg["blend"].get("w_model_by_confidence") or {}).get(pconf[r["ticker"]] or "medium", wm)
+        bcfg = {**cfg, "blend": {**cfg["blend"], "calibrate_market": False, "w_model": wm}}
+        fv = blend.fair_value(cal_for_blend, mp, led, bcfg, None)
         if not fv:
             continue
         fv["market_mid"] = mid
@@ -1104,15 +1122,25 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
         ed = blend.edges(fv["fair"], r.get("bid"), r.get("ask"), cfg["fees"]["kalshi_taker"])
         row = {"ticker": r["ticker"], "subtitle": r.get("subtitle"), "title": r.get("title"),
                "bid": r.get("bid"), "ask": r.get("ask"), "days_left": r.get("days_left"), **fv, **ed,
-               "waterfall": waterfall(mid, cal_for_blend, mp, fv, cfg)}
-        g_ = grade(fv, bool(model_p) and (out.get("model") or {}).get("diag", {}).get("with_ideology", 0) > 400,
-                   bool(fair_ledger))
+               "waterfall": waterfall(mid, cal_for_blend, mp, fv, bcfg), "w_model": wm}
+        reasoned = pconf.get(r["ticker"]) in ("high", "medium")
+        g_ = grade(fv, (bool(model_p) and (out.get("model") or {}).get("diag", {}).get("with_ideology", 0) > 400)
+                   or reasoned, bool(fair_ledger) or reasoned)
         catalyst = any(str(k.get("date", "")) <= str(r.get("close_time") or "9999")[:10] for k in (out.get("upcoming") or [])
                        if str(k.get("date", "")) >= _now().date().isoformat())
         row["grade"] = g_
         row["opportunity"] = opportunity(row, g_, r.get("book"), r.get("days_left"), catalyst)
         fv_rows.append(row)
     out["fair"] = fv_rows
+    if out.get("paths"):
+        fvm = {x["ticker"]: x for x in fv_rows}
+        mk = {x["ticker"]: x for x in rows}
+        for x in out["paths"]["contracts"]:
+            m_, f_ = mk.get(x["ticker"]) or {}, fvm.get(x["ticker"]) or {}
+            x.update({k: m_.get(k) for k in ("mid", "bid", "ask", "days_left", "open_interest", "volume_24h", "status")})
+            x.update({k: f_.get(k) for k in ("fair", "yes_edge", "no_edge", "w_model", "market_calibrated", "ledger_shift")})
+            if f_.get("w_model") is not None:
+                x["w_share"] = round(f_["w_model"] / (cfg["blend"]["w_market"] + f_["w_model"]), 3)
     prim = spec.get("primary_market")
     live = {x["ticker"] for x in fv_rows}
     pm_row = next((x for x in rows if x["ticker"] == prim and x["ticker"] in live), None)
@@ -1126,7 +1154,8 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
     pm_fair = next((x for x in fv_rows if pm_row and x["ticker"] == pm_row["ticker"]), {})
     gate_in = {"primary_market": pm_row or {}, "rules_reviewed": spec.get("rules_reviewed", False),
                "rules_note": spec.get("rules_note"), "data_age_hours": out.get("data_age_hours"),
-               "fair": pm_fair, "divergence_explained": bool(fair_ledger), "days_left": (pm_row or {}).get("days_left")}
+               "fair": pm_fair, "days_left": (pm_row or {}).get("days_left"),
+               "divergence_explained": bool(fair_ledger) or pconf.get((pm_row or {}).get("ticker")) in ("high", "medium")}
     out["gates"] = blend.gates(gate_in)
     out["primary"] = pm_row["ticker"] if pm_row else None
     out["headline"] = headline(out, pm_row, pm_fair)
@@ -1140,6 +1169,95 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
     labels = {m["ticker"]: f"{m.get('subtitle')} backs {ev_cand[m.get('event')]}" for m in rows
               if m.get("event") in ev_cand and m.get("subtitle")}
     out["changes"] = diff_vs_prev(out, prev_bundle, labels)
+    return out
+
+
+_CAL = None
+
+
+def _calendar(cli):
+    global _CAL
+    if _CAL is None:
+        _CAL = pathways.Cal(yaml.safe_load((cli.ROOT / "config" / "calendar.yaml").read_text()))
+    return _CAL
+
+
+def calendar_screen_for(cli, spec: dict, rows: list[dict], paths: dict | None) -> list[dict]:
+    """Days each chamber sits between a ladder's deadlines, against what the
+    market adds there (model/pathways.calendar_screen). Votes ladders only:
+    a law can still be signed while Congress is home."""
+    mids = {r["ticker"]: r.get("mid") for r in rows}
+    lad = (spec.get("ladder") or {}).get("passes_congress") or []
+    if lad:
+        cs = [{"ticker": x["ticker"], "before": x["deadline"]} for x in lad]
+        return pathways.calendar_screen(_calendar(cli), cs, mids, "vote")
+    if paths and paths.get("calendar"):
+        return paths["calendar"]
+    return []
+
+
+def build_world(cli, cfg: dict) -> dict:
+    """One joint pathway simulation for every case that has a pathways.yaml.
+    The data-center floor rides the permitting bill, so it reads that case's
+    fair odds (built first) for the permitting bill becoming law."""
+    ctx = {}
+    b = cli.read_json("site/cases/baaja.json", {}) or {}
+    fv = {x["ticker"]: x for x in b.get("fair") or []}
+    tm = ((b.get("model") or {}).get("timing") or {}).get("law_before") or {}
+    for key, tk, dl in (("permitting_law_jan1", "KXPERMITBILL-26SEP", "2027-01-01"),
+                        ("permitting_law_mar1", "KXPERMITBILL-26SEP-27MAR01", "2027-03-01")):
+        v = (fv.get(tk) or {}).get("fair")
+        if v is None:
+            v = tm.get(dl)
+        if v is not None:
+            ctx[key] = float(v)
+    mids = {}
+    for cid in pathways.CASES:
+        for m in (cli.read_json(f"kalshi/cases/{cid}.json", {}) or {}).get("markets") or []:
+            mids[m["ticker"]] = _mid(m)
+    pc = cfg.get("pathways") or {}
+    today = _now().astimezone(annotate.ET).date()
+    world = pathways.run_all(cli.ROOT, ctx, today, n=int(pc.get("draws", 20000)), n_side=int(pc.get("side_draws", 8000)),
+                             mids=mids)
+    for w in world.values():
+        w["inputs"] = {"permitting_law_odds": ctx, "as_of": _now().isoformat(timespec="seconds")}
+    return world
+
+
+def paths_summary(b: dict) -> dict | None:
+    """The slice of a case's pathway model the desk needs (index.json)."""
+    pth = b.get("paths")
+    if not pth:
+        return None
+    top = (pth.get("sensitivity") or [{}])[0]
+    return {"title": pth.get("title"), "primary": pth.get("primary"), "top_crux": top.get("label"),
+            "contracts": [{k: x.get(k) for k in ("ticker", "label", "group", "p", "mid", "bid", "ask", "fair", "yes_edge",
+                                                  "no_edge", "confidence", "confidence_why", "days_left",
+                                                  "open_interest", "status")} for x in pth.get("contracts") or []],
+            "n_playbook": len(pth.get("playbook") or [])}
+
+
+def disagreements(summaries: list[dict]) -> list[dict]:
+    """Every pathway contract, ranked by how far our odds sit from the price
+    and whether that survives the spread and fees. Never a buy or sell call."""
+    out = []
+    for sm in summaries:
+        ps = sm.get("paths")
+        if not ps:
+            continue
+        for x in ps["contracts"]:
+            if x.get("p") is None or x.get("mid") is None or x.get("status") == "settled":
+                continue
+            ye, ne = x.get("yes_edge"), x.get("no_edge")
+            best = max([v for v in (ye, ne) if v is not None] or [None]) if (ye is not None or ne is not None) else None
+            side = None if best is None else ("YES" if ye is not None and best == ye else "NO")
+            out.append({"case": sm["id"], "case_title": sm.get("short") or sm.get("title"), "ticker": x["ticker"],
+                        "label": x.get("label"), "group": x.get("group"), "ours": x["p"], "market": x["mid"], "fair": x.get("fair"),
+                        "gap": round(x["p"] - x["mid"], 4), "best_edge": best, "side": side,
+                        "confidence": x.get("confidence"), "why": x.get("confidence_why"),
+                        "top_crux": ps.get("top_crux"), "days_left": x.get("days_left"),
+                        "open_interest": x.get("open_interest")})
+    out.sort(key=lambda r: (-(r["best_edge"] if r["best_edge"] is not None else -1), -abs(r["gap"])))
     return out
 
 
@@ -1325,10 +1443,22 @@ def run(cli) -> list[dict]:
     steps: list[dict] = []
     summaries = []
     all_cases = cli.cases()
+    world = None
     for c in all_cases:
         prev = cli.read_json(f"site/cases/{c['id']}.json")
+        paths = None
+        if c["id"] in pathways.CASES:
+            if world is None:
+                try:
+                    world = build_world(cli, cfg)
+                    steps.append({"step": "pathways", "ok": True, "cases": sorted(world)})
+                except Exception as e:  # noqa: BLE001
+                    world = {}
+                    steps.append({"step": "pathways", "ok": False, "error": repr(e)[:500],
+                                  "trace": traceback.format_exc()[-2000:]})
+            paths = world.get(c["id"])
         try:
-            b = build_case(c, cli, cfg, hist, prev)
+            b = build_case(c, cli, cfg, hist, prev, paths)
             cli.write_json(f"site/cases/{c['id']}.json", b, compact=True)
             summaries.append({"id": c["id"], "title": c.get("title"), "short": c.get("short"), "depth": c.get("depth"),
                               "kind": c.get("kind"), "headline": b.get("headline"), "changes": b.get("changes"),
@@ -1337,7 +1467,8 @@ def run(cli) -> list[dict]:
                               "errors": b.get("errors"),
                               "upcoming": coming_up(b.get("upcoming"), _now().astimezone(annotate.ET).date(),
                                                     markets=b.get("markets")),
-                              "floor_hits": len((b.get("floor") or {}).get("hits") or [])})
+                              "floor_hits": len((b.get("floor") or {}).get("hits") or []),
+                              "paths": paths_summary(b)})
             steps.append({"step": f"case:{c['id']}", "ok": not b.get("errors"), "errors": b.get("errors")})
         except Exception as e:  # noqa: BLE001
             steps.append({"step": f"case:{c['id']}", "ok": False, "error": repr(e)[:500],
@@ -1441,6 +1572,7 @@ def run(cli) -> list[dict]:
     idx = {
         "as_of": _now().isoformat(timespec="seconds"), "model_version": cfg.get("version"),
         "cases": summaries,
+        "disagree": disagreements(summaries),
         "scout_counts": (cli.read_json("site/scout.json", {}) or {}).get("counts"),
         "consensus": {k: (cli.read_json("site/consensus.json", {}) or {}).get(k) for k in ("n_rows", "pool", "matched")},
         "track": (cli.read_json("site/track.json", {}) or {}).get("summary"),

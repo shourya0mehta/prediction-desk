@@ -1,0 +1,110 @@
+# First-principles model of when a new farm bill becomes law, run by
+# model/pathways.py. It shares the funding draws: the likeliest December
+# vehicle is the funding package.
+title: "What it takes for a new farm bill to become law"
+summary: >
+  December needs a House-Senate deal on SNAP cost-sharing and California's
+  Prop 12, then either a ride on the funding package or 60 Senate votes and
+  floor time before the House leaves Dec 18. If that fails, the new Democratic
+  Congress starts over, and no new Congress has enacted a farm bill within
+  six months of starting: the fastest of the ten since 1973 took seven.
+primary: KXFARMBILL-26MAY-JAN01
+needs: law
+
+contracts:
+  - {ticker: KXFARMBILL-26MAY-JAN01, event: farm_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "Needs a deal that two red lines block, then floor time"}
+  - {ticker: KXFARMBILL-26MAY-27APR01, event: farm_law, before: "2027-04-01", label: "Before Apr 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill within six months; only a December deal carried over gets there"}
+  - {ticker: KXFARMBILL-26MAY-27JUL01, event: farm_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill inside six months; the fastest took seven"}
+
+routes:
+  - {id: funding, title: "Rides the December funding package"}
+  - {id: alone, title: "Its own bill in December"}
+  - {id: next_congress, title: "The new Congress passes one in the first half of 2027"}
+
+steps:
+  - {step: "Agriculture leaders agree on SNAP cost-sharing and Prop 12", blockers: "Thompson calls the Prop 12 override a red line; the Senate bill leaves it out and Rick Scott and Collins oppose it; Democrats want a two-year SNAP delay, Boozman one"}
+  - {step: "Both chambers pass it, alone or in the funding package", blockers: "60 Senate votes means Democrats must agree, and they take both chambers Jan 3; the House plans to leave Dec 18"}
+  - {step: "The President signs it", blockers: "None: he posted that Congress 'MUST PASS A NEW FARM BILL'"}
+
+params:
+  p_deal:
+    value: 0.25
+    label: "Agriculture leaders strike a House-Senate deal in December"
+    crux: true
+    range: [0.1, 0.45]
+    step: "Agriculture leaders agree on SNAP cost-sharing and Prop 12"
+    blocker: "Thompson over Prop 12; Senate Democrats over SNAP"
+    why: >
+      For: Boozman says talks are "close" (Beef, Nov 13); the President posted
+      on Nov 19 that Congress "MUST PASS A NEW FARM BILL"; more than 400 farm
+      groups pushed. Against: Thompson calls overriding Prop 12 a red line
+      while the Senate bill leaves it out; the Senate committee bill drew no
+      Democratic votes; Democrats can write their own bill from Jan 3.
+    source: "Beef (Nov 13); DTN (Nov 20); Agri-Pulse (Nov 20)"
+  deal_date:
+    value: {p10: "2026-12-04", p50: "2026-12-10", p90: "2026-12-17"}
+    label: "When a deal would come (p10, p50, p90)"
+  p_ride_funding:
+    value: 0.55
+    label: "A deal rides the December funding law, when that law is a package"
+    why: "DTN (Nov 9) lists the funding package as a vehicle; the 2024 farm bill extension rode the year-end stopgap."
+  p_counts_in_package:
+    value: 0.75
+    label: "What rides the package counts for Kalshi as a new multiyear farm bill"
+    why: "A full title-by-title bill counts; a 'skinny' bill of a few titles is a judgment call; an extension does not."
+  p_alone:
+    value: 0.30
+    label: "Otherwise it moves as its own bill (60 Senate votes and floor time)"
+    why: "The Senate needs 60 votes, so Democrats must sign on, and the funding fight has first claim on floor time."
+  senate_lag:
+    value: [3, 6, 10]
+    label: "Days from deal to the Senate vote"
+  house_lag:
+    value: [1, 2, 5]
+    label: "Days from the Senate vote to the House vote"
+  sign_lag:
+    value: [1, 4, 10]
+    label: "Days from final passage to signature"
+  stay:
+    value: 0.30
+    label: "Congress stays past its schedule to finish a farm bill"
+  p_carryover_by_apr:
+    value: 0.25
+    label: "A December deal that ran out of floor time is law by Apr 1"
+    why: >
+      The new Democratic majorities would reopen SNAP terms, but a deal that
+      Boozman and Bennet, the likely next Senate chair, already signed could
+      ride the next funding law. The fiscal-cliff law did this kind of thing
+      on Jan 2, 2013, with an extension.
+  p_carryover_by_jul:
+    value: 0.40
+    label: "A December deal that ran out of floor time is law by Jul 1"
+  p_new_bill_by_apr:
+    value: 0.02
+    label: "With no December deal, a new farm bill is law by Apr 1"
+    crux: true
+    range: [0.0, 0.08]
+    why: >
+      None of the ten farm bills since 1973 became law within six months of a
+      new Congress starting; the fastest, 1973, took seven (CRS R45210). New
+      Agriculture leaders (Craig and Klobuchar are leaving) would start with
+      hearings, and the 2025 reconciliation law already renewed commodity
+      programs through 2031, which removes the usual deadline.
+    source: "CRS R45210, Farm Bills: Major Legislative Actions, 1965-2018"
+  p_new_bill_by_jul:
+    value: 0.06
+    label: "With no December deal, a new farm bill is law by Jul 1"
+    crux: true
+    range: [0.02, 0.15]
+    why: "Same record: no new Congress has enacted a farm bill inside six months."
+    source: "CRS R45210"
+
+playbook:
+  - if: "Agriculture leaders announce a deal"
+    set: {p_deal: 1.0}
+  - if: "Thompson drops the Prop 12 override"
+    set: {p_deal: 0.5}
+  - if: "The December funding law is a clean stopgap that carries nothing"
+    set: {"shutdown-dec12:p_vehicle_on_time": 0.0, "shutdown-dec12:p_vehicle_after_short": 0.0, "shutdown-dec12:p_vehicle_after_lapse": 0.0}
+  - if: "Congress extends the 2018 law again instead"
+    set: {p_deal: 0.02}

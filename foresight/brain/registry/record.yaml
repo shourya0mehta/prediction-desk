@@ -2,6 +2,14 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-37
+    date: 2026-11-28
+    who: Claude
+    title: Six markets get a first-principles path model, ranked by where it disagrees with the price
+    status: in-force
+    decision: "The NDAA, Dec 12 shutdown and shutdown counts, chip export, farm bill, ACA credits and ratepayer ladders are each written as steps, the people who can stop each step, and the real House and Senate calendar (config/calendar.yaml), with every judgment stated once, with its reason, source and a range (cases/<id>/pathways.yaml). model/pathways.py simulates all six together, 20,000 runs on shared random draws, so linked markets stay consistent: the NDAA can ride the funding bill, chip limits ride the NDAA, the cost floor rides the permitting bill, and the funding law's end date sets when the ACA and 2027 shutdown fights come back. Each case gets odds per contract, the share of each path, a sensitivity run of every crux at both ends of its range, a playbook of odds decided in advance for named events, and a calendar check. Pathway contracts blend with the price at a model weight set by confidence (0.4 high, 0.3 medium, 0.2 low against the market's 0.6) until a scored record exists. The desk opens with the contracts where our odds and the price disagree most."
+    why: "Shourya: we have no edge on most markets and are not winning on speed, so the engine has to call odds better ahead of time. Calibration of the price alone moved fair value by a point or two; a mechanism model can disagree with the price for stated reasons. The first run agrees with the price within 4 points on 13 of 26 contracts (NDAA, Dec 12 shutdown, ACA, cost floor), which is itself a finding, and disagrees most on the farm bill in 2027 (no new Congress has enacted a farm bill within six months, CRS R45210), chip limits (whether binding language survives the final NDAA) and shutdown counts through 2027 (low confidence)."
+    alternatives: "More case studies and analogs (the approach that found no edge); a separate model per market (cannot keep linked markets consistent); a fixed 40% model weight (overstates low-confidence contracts a year out)."
   - id: D-36
     date: 2026-11-28
     who: Claude

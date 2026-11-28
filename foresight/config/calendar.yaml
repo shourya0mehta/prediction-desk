@@ -1,0 +1,39 @@
+# When the House and Senate actually sit, from Nov 30, 2026 to the end of the
+# 119th Congress. The pathway engine (model/pathways.py) moves every floor
+# step to the next day the chamber sits, so a step can't land on a day the
+# chamber is home. Researched Nov 28, 2026.
+#
+# Both calendars are tentative. Lame ducks often run past them: since 2010,
+# the 2010, 2012, 2018, 2020, 2022 and 2024 sessions sat later than planned
+# when funding or a must-pass bill was unfinished. The engine models that
+# per bill (cases/<id>/pathways.yaml: stay, come_back) and forces both
+# chambers to sit while a funding fight is open.
+congress_ends: "2027-01-03"     # noon; a bill not through both chambers by then dies
+last_sitting_day: "2027-01-02"
+
+house:
+  # Majority Leader's 2026 calendar (Sep 16 version): votes Nov 30 to Dec 3,
+  # Dec 8 to 11 and Dec 14 to 17; no votes Dec 4, Dec 7 or Dec 18 to 31.
+  scheduled: ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03",
+              "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11",
+              "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"]
+senate:
+  # Senate 2026 schedule: in session Nov 30 to Dec 4, Dec 7 to 11 and Dec 14
+  # to 18; state work period Dec 21 to 31; Jan 1 and 2 are holidays.
+  scheduled: ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04",
+              "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11",
+              "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"]
+
+overtime:
+  # Days past the schedule that a chamber can still sit when it has to.
+  # Christmas Eve and Day are out; weekends and New Year's Day are not (the
+  # Senate overrode the FY2021 NDAA veto on Jan 1, 2021, and the House passed
+  # the fiscal-cliff law on Jan 1, 2013).
+  never: ["2026-12-24", "2026-12-25"]
+  stay_until: "2026-12-23"       # a chamber that stays on usually finishes by Dec 23
+  come_back: ["2026-12-28", "2027-01-02"]   # the window for coming back after Christmas
+
+sources:
+  - {name: "House Majority Leader: 2026 House calendar (Sep 16 version)", url: "https://www.majorityleader.gov/uploadedfiles/2026calendar_sept16.pdf"}
+  - {name: "U.S. Senate: 2026 legislative schedule", url: "https://www.senate.gov/legislative/2026_schedule.htm"}
+  - {name: "Congress Countdown: congressional calendar", url: "https://www.congresscountdown.com/info/congressional-calendar"}

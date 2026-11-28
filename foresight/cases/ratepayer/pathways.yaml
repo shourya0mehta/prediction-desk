@@ -1,0 +1,47 @@
+# First-principles model of the data-center cost floor, run by
+# model/pathways.py. It rides the permitting bill: the build passes in the
+# permitting bill's own law odds from its member-level model.
+title: "What it takes for the data-center cost floor to become law"
+summary: >
+  The floor is section 229 of the Senate-passed permitting bill. If the House
+  concurs in that text unchanged, the floor becomes law with it, so this
+  market is the permitting bill's law odds times the small chance the floor
+  is cut, plus a standalone route in 2027.
+primary: KXRATEPAYERLAW-26SEP-YES
+needs: law
+
+contracts:
+  - {ticker: KXRATEPAYERLAW-26SEP-YES, event: ratepayer_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: high, confidence_why: "Rides the permitting bill unchanged if the House concurs"}
+  - {ticker: KXRATEPAYERLAW-26SEP-27JUL01, event: ratepayer_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: medium, confidence_why: "Rides the permitting bill, plus what a new Congress does"}
+
+routes:
+  - {id: permitting, title: "Rides the permitting bill (section 229)"}
+  - {id: alone, title: "The House-passed Ratepayer Protection Act clears the Senate"}
+  - {id: next_congress, title: "The new Congress passes it in 2027"}
+
+steps:
+  - {step: "The House concurs in the Senate's permitting bill unchanged", blockers: "See the permitting bill's whip board"}
+  - {step: "The President signs it", blockers: "He endorsed the permitting bill on Nov 8"}
+
+params:
+  p_floor_survives:
+    value: 0.95
+    label: "Section 229 stays in the permitting bill that becomes law"
+    crux: true
+    range: [0.8, 1.0]
+    why: "If the House concurs unchanged, section 229 goes with it; only a House change, which sends the bill back to the Senate, reopens it."
+  permitting_law_jan1_fallback: 0.72
+  permitting_law_mar1_fallback: 0.78
+  p_alone_lame_duck:
+    value: 0.02
+    label: "The Senate passes the House's standalone bill in December"
+  p_new_congress_by_jul:
+    value: 0.15
+    label: "If not law by Dec 31, a ratepayer law by Jul 1, 2027"
+    why: "The House passed H.R. 9340 417-3 on Sep 16, so a new Congress could move it fast, but it starts over and the President has to sign."
+
+playbook:
+  - if: "The House concurs in the permitting bill unchanged"
+    set: {force_perm_jan1: 0.97, force_perm_mar1: 0.98}
+  - if: "The House changes the permitting bill and sends it back"
+    set: {force_perm_jan1: 0.45, force_perm_mar1: 0.55, p_floor_survives: 0.85}
