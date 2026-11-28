@@ -17,6 +17,10 @@ Read-only. Pick the checks to run in CHECKS.
   baaja_text  the Senate-passed permitting bill's text, linked from the Rules
              Committee page: does it carry the Ratepayer Protection Act's
              data-center cost standard (100 MW, full upgrade costs, PURPA)?
+  ny_bill    New York's data-center pause bill (S.10642/A.11560) on the Senate
+             and Assembly sites: can the runner read them, which status words
+             (delivered to governor, signed, vetoed) already appear, and the
+             bill's action list
   bluesky    every followed Bluesky account in feeds.yaml plus candidate
              replacements, with each account's permanent DID, follower count,
              Bluesky verification and latest post; then an actor search for
@@ -30,7 +34,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["baaja_text"]
+CHECKS = ["ny_bill"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -204,6 +208,36 @@ def baaja_text():
                     print("   ", t[i + k:i + k + 1500], flush=True)
 
 
+NY_PAGES = ["https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A11560&term=2025&Summary=Y&Actions=Y",
+            "https://www.nysenate.gov/legislation/bills/2025/S10642",
+            "https://legislation.nysenate.gov/pdf/bills/2025/S10642"]
+NY_TERMS = ["delivered to governor", "signed chap", "vetoed memo", "signed by governor", "vetoed", "2026 delivered",
+            "passed assembly", "returned to senate", "substituted"]
+
+
+def ny_bill():
+    import re
+    import html as _html
+    for url in NY_PAGES:
+        section(url)
+        raw = fx.get(url, kind="text", tries=2)
+        if not raw:
+            print("   no text (refused or failed)", flush=True)
+            continue
+        t = re.sub(r"(?is)<(script|style|noscript).*?</\1>", " ", raw)
+        t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+        low = t.lower()
+        print(f"   {len(t)} chars of text", flush=True)
+        for term in NY_TERMS:
+            hits = [m.start() for m in re.finditer(re.escape(term), low)]
+            print(f"   {term!r}: {len(hits)}", flush=True)
+            for i in hits[:3]:
+                print("      ...", t[max(0, i - 140):i + 140], flush=True)
+        i = low.find("actions")
+        print("   around 'actions':", t[max(0, i - 100):i + 1500] if i >= 0 else "(none)", flush=True)
+        print("   start:", t[:500], flush=True)
+
+
 def bluesky():
     cfg = yaml.safe_load(open("foresight/config/feeds.yaml"))
     handles = [a["handle"] for a in cfg.get("bluesky_accounts") or []]
@@ -248,7 +282,7 @@ def bluesky():
 
 for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
-     "baaja_text": baaja_text, "bluesky": bluesky}[name]()
+     "baaja_text": baaja_text, "ny_bill": ny_bill, "bluesky": bluesky}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
