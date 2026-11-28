@@ -788,7 +788,7 @@ function calendarCard(cases) {
   return h('section', { class: 'card', style: 'margin-top:18px' }, h('h3', {}, 'Coming up across markets', h('span', { class: 'tiny muted' }, 'next three weeks')),
     h('div', { class: 'cal' }, days.map(d => h('div', { class: 'cal-day' },
       h('div', { class: 'cal-date' }, h('b', {}, fmtDay(d.date)), h('span', { class: 'muted tiny' }, ' ' + dow(d.date))),
-      h('ul', { class: 'list small', style: 'margin:0' }, d.items.map(r => h('li', {}, h('a', { href: '#case-' + encodeURIComponent(r.id) }, r.short), ' · ', r.what || '')))))));
+      h('ul', { class: 'list small', style: 'margin:0' }, d.items.map(r => h('li', {}, h('a', { href: '#case-' + encodeURIComponent(r.id) }, r.short), ' · ', r.kind === 'deadline' ? h('span', { class: 'muted' }, r.what || '') : (r.what || ''))))))));
 }
 async function viewBoard(app) {
   const I = STATE.index;

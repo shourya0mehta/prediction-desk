@@ -396,9 +396,11 @@ def bill_on_floor_schedule(cli, vehicle: str, week_ends: str) -> bool:
     return False
 
 
-def coming_up(items: list | None, today: date, days: int = 21) -> list[dict]:
+def coming_up(items: list | None, today: date, days: int = 21, markets: list | None = None) -> list[dict]:
     """A case's dated items from today through the next `days` days, for the
-    board's cross-case calendar."""
+    board's cross-case calendar, plus the Kalshi contracts that close in that
+    window (by Eastern date) unless a curated item that day already names
+    Kalshi."""
     out = []
     for u in items or []:
         try:
@@ -407,7 +409,21 @@ def coming_up(items: list | None, today: date, days: int = 21) -> list[dict]:
             continue
         if today <= d <= today + timedelta(days=days):
             out.append({"date": d.isoformat(), "what": u.get("what")})
-    return sorted(out, key=lambda x: x["date"])
+    named = {x["date"] for x in out if "kalshi" in str(x.get("what") or "").lower()}
+    for m in markets or []:
+        if m.get("status") not in (None, "active", "open"):
+            continue
+        try:
+            t = datetime.fromisoformat(str(m.get("close_time")).replace("Z", "+00:00")).astimezone(annotate.ET)
+        except (TypeError, ValueError):
+            continue
+        d = t.date()
+        if not (today <= d <= today + timedelta(days=days)) or d.isoformat() in named:
+            continue
+        label = m.get("subtitle") if len(str(m.get("subtitle") or "")) > 3 else (m.get("title") or m.get("ticker"))
+        clock = t.strftime("%I:%M %p").lstrip("0")
+        out.append({"date": d.isoformat(), "what": f"Kalshi contract closes: {label} ({clock} ET)", "kind": "deadline"})
+    return sorted(out, key=lambda x: (x["date"], x.get("kind") == "deadline"))
 
 
 def floor_hits(weeks: dict, terms: list[str], today: date) -> dict:
@@ -1088,7 +1104,9 @@ def run(cli) -> list[dict]:
                               "kind": c.get("kind"), "headline": b.get("headline"), "changes": b.get("changes"),
                               "markets": [{k: m.get(k) for k in ("ticker", "subtitle", "bid", "ask", "mid", "volume",
                                                                 "volume_24h", "days_left", "prev")} for m in b.get("markets") or []],
-                              "errors": b.get("errors"), "upcoming": coming_up(b.get("upcoming"), _now().date()),
+                              "errors": b.get("errors"),
+                              "upcoming": coming_up(b.get("upcoming"), _now().astimezone(annotate.ET).date(),
+                                                    markets=b.get("markets")),
                               "floor_hits": len((b.get("floor") or {}).get("hits") or [])})
             steps.append({"step": f"case:{c['id']}", "ok": not b.get("errors"), "errors": b.get("errors")})
         except Exception as e:  # noqa: BLE001

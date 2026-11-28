@@ -274,3 +274,20 @@ def test_coming_up_keeps_the_next_three_weeks_in_order():
              {"date": "not a date", "what": "skip"}]
     assert [x["what"] for x in coming_up(items, date(2026, 11, 28))] == ["returns", "deadline"]
     assert coming_up(None, date(2026, 11, 28)) == []
+
+
+def test_coming_up_adds_kalshi_closes_by_eastern_date_without_duplicates():
+    from datetime import date
+
+    from foresight.analysis.build import coming_up
+
+    markets = [{"status": "active", "close_time": "2026-12-05T04:59:00Z", "subtitle": "Before Dec 5, 2026"},
+               {"status": "active", "close_time": "2026-12-12T15:00:00Z", "subtitle": "Yes", "title": "Shutdown on Dec 12?"},
+               {"status": "settled", "close_time": "2026-12-01T15:00:00Z", "subtitle": "Before Dec 1"},
+               {"status": "active", "close_time": "2027-03-01T15:00:00Z", "subtitle": "Before Mar 1"}]
+    items = [{"date": "2026-12-12", "what": "Kalshi checks for a shutdown at 10:00 AM ET"}]
+    out = coming_up(items, date(2026, 11, 28), markets=markets)
+    assert [(x["date"], x["what"]) for x in out] == [
+        ("2026-12-04", "Kalshi contract closes: Before Dec 5, 2026 (11:59 PM ET)"),
+        ("2026-12-12", "Kalshi checks for a shutdown at 10:00 AM ET"),
+    ]
