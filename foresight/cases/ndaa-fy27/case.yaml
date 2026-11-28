@@ -68,9 +68,9 @@ white_house:
 path_title: "What has to happen for the NDAA to become law"
 path:
   - {stage: "Armed Services leaders release the final text", status: next, note: "Not out as of Nov 27; ndaa.ai lists it as expected in December. Last year's was released Dec 8, 2025 (HASC), just after the Reagan forum; this year's forum is Dec 4 to 5"}
-  - {stage: "House passes it", status: pending, note: "Under a rule, or by two-thirds under suspension. H.R. 8800 passed by four votes in July; Israel, Ukraine and Iran language can cost votes on both sides"}
-  - {stage: "Senate passes it (60 votes to end debate)", status: pending, note: "Floor time competes with the Dec 11 funding fight, and the Senate is scheduled out Dec 21 to 31 (ndaa.ai)"}
-  - {stage: "President signs it", status: pending, note: "Enrolling a bill this size takes days: the last seven lame-duck NDAAs became law between Dec 19 and Jan 7"}
+  - {stage: "House passes it", status: pending, note: "Under a rule, or by two-thirds under suspension. H.R. 8800 passed by four votes in July; Israel, Ukraine and Iran language can cost votes on both sides. The House has usually voted 0 to 5 days after the text came out"}
+  - {stage: "Senate passes it (60 votes to end debate)", status: pending, note: "Floor time competes with the Dec 11 funding fight, and the Senate is scheduled out Dec 21 to 31 (ndaa.ai). Both chambers have finished 7 to 11 days after the text in 14 of the last 16 years"}
+  - {stage: "President signs it", status: pending, note: "From final passage to law has taken 1 to 26 days (median 10; last year 1). The last seven lame-duck NDAAs became law between Dec 19 and Jan 7"}
 alternate_paths:
   - "One package before Dec 11: the NDAA, a stopgap, FISA and full-year bills in a single bill (Rogers to Punchbowl, Nov 24, via ndaa.ai). This is the main route to law before Dec 15, and it ties the NDAA to the shutdown fight and the Iran language."
   - "A veto: Trump vetoed the FY2021 NDAA, which became law only when the Senate overrode it on Jan 1, 2021. A veto now would push the date past Christmas."
