@@ -19,7 +19,21 @@ FORESIGHT_DATA=$S/fd python -m foresight.cli build
 ```
 
 Web sources (Polymarket, news, votes, wallets) come only from the GitHub
-runner; note their age from `index.json runs.web`.
+runner; note their age from `index.json runs.web`. Check `run-web.json`
+failures too: a source that failed twice in a row is an incident for
+`brain/registry/record.yaml`.
+
+If the Kalshi price-history pull is still running in this container
+(`$S/kh/candles.jsonl` growing; started Nov 28, most-traded markets first),
+refresh the history lab from it before building, and commit the summary:
+
+```bash
+python -m foresight.analysis.history $S/kh foresight/history/summary.json
+```
+
+The history table only replaces the literature prior in fair values once it
+covers `blend.history_min_markets` settled markets (3,000); when it crosses
+that line, say so in the next note, because fair values will shift.
 
 ## 2. Find what changed (compare with the previous read)
 
@@ -31,7 +45,16 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
 - Floor schedule (`index.json floor`) or the Rules Committee page (`index.json watch`, `changed_at`) changed.
 - New headlines in the case's signals since the last run.
 - Whale changes (`site/whales.json deltas`) on a tracked market.
-- A market resolved: run the post-mortem (protocol step 12) and record it.
+- Headlines tagged `leak` or `whip` (`news[].tags`) and headlines that name a
+  pivotal member (`news[].members`, and `members[].coverage` for the 30 most
+  pivotal): these are the stories prices tend to miss at first.
+- `rules_changes` on a case: Kalshi edited a market's rules text. Read the new
+  text and say whether it changes what counts as YES.
+- Cross-venue gaps on a tracked question (`site/consensus.json`, rows whose
+  Kalshi ticker is a case market): a gap of 5 points or more between venues is
+  worth one line on why (rules, fees, staleness or a real disagreement).
+- A market resolved: run the post-mortem (protocol step 12) and record it; the
+  track record (`site/track.json`) scores market, model and fair value.
 
 ## 3. Explain
 
@@ -73,8 +96,9 @@ would change your mind. Keep each note under 150 words.
    repo's commit trailer, and push (this also starts a runner pass for fresh web data).
 3. Republish the app: Artifact publish of `foresight/site/index.html` with the
    files map `data/index.json`, `data/scout.json`, `data/pundits.json`,
-   `data/whales.json`, `data/history.json` (if present) and `data/cases/<id>.json`
-   for every case, all from `$S/fd/site/`.
+   `data/whales.json`, `data/consensus.json`, `data/track.json`,
+   `data/history.json` (if present) and `data/cases/<id>.json` for every case,
+   all from `$S/fd/site/`.
 4. Rebuild and republish the brain map when the registry changed:
    `FORESIGHT_DATA=$S/fd python -m foresight.brain.build_brain --out $S/brain/brain.json`.
 
