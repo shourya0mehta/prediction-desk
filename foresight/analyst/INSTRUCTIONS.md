@@ -21,7 +21,14 @@ FORESIGHT_DATA=$S/fd python -m foresight.cli build
 Web sources (Polymarket, news, votes, wallets) come only from the GitHub
 runner; note their age from `index.json runs.web`. Check `run-web.json`
 failures too: a source that failed twice in a row is an incident for
-`brain/registry/record.yaml`.
+`brain/registry/record.yaml`. Until the pull request is merged, the runner's
+2-hour schedule does not run, so if `runs.web` is over 2 hours old, start a
+pass yourself (read-only collection, lands in about 10 minutes; the next run
+uses it):
+
+```bash
+gh api -X POST repos/shourya0mehta/prediction-desk/actions/workflows/foresight.yml/dispatches -f ref=foresight
+```
 
 The Kalshi price-history pull runs from two machines (started Nov 28): this
 container works down from the most-traded market (`$S/kh/candles.jsonl`,
