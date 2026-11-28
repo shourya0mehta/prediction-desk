@@ -17,6 +17,7 @@ import json
 import os
 import sys
 import time
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -448,6 +449,19 @@ def collect_web(args) -> int:
                 it["weight"] = o.get("weight", 1.0)
                 outlet_items.append(it)
         run["sections"]["feeds"] = feed_status
+        # Reporter and outlet posts from Bluesky, read once per run, filtered per case.
+        from .collect.bluesky import Bluesky
+        bs, bsky_posts, bsky_status = Bluesky(fx), [], []
+        for acct in feeds.get("bluesky_accounts") or []:
+            a = acct if isinstance(acct, dict) else {"handle": acct}
+            posts, st = bs.account(a["handle"], a.get("name"))
+            st["posts"] = len(posts)
+            bsky_status.append(st)
+            bsky_posts += posts
+        write_json("social/bluesky_accounts.json", {"as_of": stamp(), "accounts": bsky_status}, compact=True)
+        run["sections"]["bluesky"] = {"accounts": len(bsky_status), "verified": sum(1 for x in bsky_status if x["verified"]),
+                                      "posts": len(bsky_posts),
+                                      "routes": dict(Counter(x["route"] or "none" for x in bsky_status))}
         for c in cases():
             items = {}
             for q in c.get("news_queries", []):
@@ -469,10 +483,10 @@ def collect_web(args) -> int:
                 for p in posts:
                     social[p["id"]] = p
                 # Reddit refuses GitHub's runner IPs (JSON 403, RSS 404), so it is skipped.
-            for h in feeds.get("bluesky_handles") or []:
-                for p in nw.bluesky_author(h if isinstance(h, str) else h.get("handle")):
-                    if matches(p, c.get("match_terms", [])):
-                        social[p["id"]] = p
+            for p in bsky_posts:
+                if matches(p, c.get("match_terms", [])):
+                    social[p["id"]] = p
+            sstat["bluesky_accounts"] = f"{sum(1 for x in bsky_status if x['verified'])} verified accounts"
             news_sorted = sorted(items.values(), key=lambda x: -(x.get("ts") or 0))[:250]
             write_json(f"news/{c['id']}.json", {"as_of": stamp(), "items": news_sorted, "gdelt": gd}, compact=True)
             write_json(f"social/{c['id']}.json", {"as_of": stamp(), "items": sorted(social.values(),

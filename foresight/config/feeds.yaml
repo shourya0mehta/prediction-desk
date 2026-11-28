@@ -20,6 +20,41 @@ outlets:
   - {name: House Rules Committee, url: "https://rules.house.gov/rss.xml", weight: 1.2}
   - {name: Majority Leader, url: "https://www.majorityleader.gov/news/rss.aspx", weight: 1.2}
 
-# Bluesky accounts read with the public getAuthorFeed endpoint (no login).
-# Filled from the pundit scorecard research; handles must be verified, never guessed.
-bluesky_handles: []
+# Bluesky accounts, read without login (collect/bluesky.py). Each is verified
+# on the runner before any post is used: a domain handle (politico.com) by its
+# own resolution, since only the domain owner can point it at an account; a
+# *.bsky.social handle only when its display name contains `name`. Accounts
+# that fail verification are listed in social/bluesky_accounts.json, never used.
+bluesky_accounts:
+  # Outlets that cover Congress, energy and permitting (domain handles).
+  - {handle: politico.com}
+  - {handle: punchbowl.news}
+  - {handle: axios.com}
+  - {handle: rollcall.com}
+  - {handle: thehill.com}
+  - {handle: notus.org}
+  - {handle: semafor.com}
+  - {handle: eenews.net}
+  - {handle: heatmap.news}
+  - {handle: latitudemedia.com}
+  - {handle: utilitydive.com}
+  - {handle: canarymedia.com}
+  - {handle: nytimes.com}
+  - {handle: washingtonpost.com}
+  - {handle: apnews.com}
+  - {handle: reuters.com}
+  - {handle: npr.org}
+  - {handle: bloomberg.com}
+  - {handle: cnn.com}
+  - {handle: nbcnews.com}
+  - {handle: talkingpointsmemo.com}
+  - {handle: thedispatch.com}
+  - {handle: cookpolitical.com}
+  # People: energy and politics analysts (name-checked).
+  - {handle: volts.wtf, name: David Roberts}
+  - {handle: jessejenkins.bsky.social, name: Jesse Jenkins}
+  - {handle: gelliottmorris.com, name: Morris}
+  - {handle: redistrict.bsky.social, name: Wasserman}
+  - {handle: joshtpm.bsky.social, name: Josh Marshall}
+  - {handle: kylegriffin1.bsky.social, name: Kyle Griffin}
+  - {handle: jbouie.bsky.social, name: Bouie}
