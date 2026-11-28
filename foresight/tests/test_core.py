@@ -1,0 +1,147 @@
+"""Core invariants of the foresight engine: fees, timing, member terms,
+schedule matching, market categories, whale baselines, the brain registry."""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import pytest
+import yaml
+
+from foresight.analysis import annotate, flow, pundits
+from foresight.analysis.build import bill_on_floor_schedule
+from foresight.collect.polymarket import POLICY_CATS, category
+from foresight.model import blend, timing
+from foresight.model.members import analog_term
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+# ------------------------------------------------------------------ fees and edges
+def test_fee_matches_kalshi_formula():
+    # 100 contracts at 50c: ceil(0.07 * 100 * 0.25 * 100) / 100 = $1.75 -> 1.75c each
+    assert blend.fee(0.5, 0.07, 100) == pytest.approx(0.0175)
+    # one contract at 50c rounds up to a full cent
+    assert blend.fee(0.5, 0.07, 1) == pytest.approx(0.02)
+    assert blend.fee(0.0) == 0.0 and blend.fee(1.0) == 0.0
+
+
+def test_edges_are_symmetric_around_fair():
+    e = blend.edges(0.60, bid=0.50, ask=0.52)
+    assert e["yes_edge"] == pytest.approx(0.60 - 0.52 - blend.fee(0.52), abs=1e-4)
+    assert e["no_edge"] == pytest.approx(0.40 - 0.50 - blend.fee(0.50), abs=1e-4)
+
+
+def test_logit_sigm_roundtrip():
+    for p in (0.01, 0.2, 0.5, 0.8, 0.99):
+        assert blend.sigm(blend.logit(p)) == pytest.approx(p, abs=1e-9)
+
+
+# ------------------------------------------------------------------ timing
+WEEKS = [{"label": f"w{i}", "ends": f"2026-12-{4 + 7 * i:02d}", "p_attempt": 1.0} for i in range(3)]
+
+
+def test_certain_vote_passes_in_week_one():
+    s = timing.passage_schedule(1.0, WEEKS, 0.85, p_bring=1.0)
+    assert s[0]["p_cum"] == pytest.approx(1.0)
+
+
+def test_cumulative_is_monotone_and_bounded():
+    s = timing.passage_schedule(0.6, WEEKS, 0.85, p_bring=[0.9, 0.7, 0.5])
+    cums = [r["p_cum"] for r in s]
+    assert cums == sorted(cums) and 0 <= cums[-1] <= 1
+
+
+def test_retry_penalty_lowers_later_success():
+    no_pen = timing.passage_schedule(0.5, WEEKS, 1.0)[-1]["p_cum"]
+    pen = timing.passage_schedule(0.5, WEEKS, 0.5)[-1]["p_cum"]
+    assert pen < no_pen
+
+
+def test_bring_posterior_moves_toward_scheduled():
+    assert timing.bring_posterior(0.5, 3.0) == pytest.approx(0.75)
+    assert timing.bring_posterior(0.5, 1.0) == pytest.approx(0.5)
+
+
+# ------------------------------------------------------------------ member terms
+def test_analog_term_accepts_yaml_booleans_and_party_dicts():
+    assert analog_term({True: 1.4, False: -1.4}, "Y", "R") == 1.4      # PyYAML bare yes/no
+    assert analog_term({"yes": {"R": 0.3, "D": 1.4}, "no": -0.3}, "Y", "D") == 1.4
+    assert analog_term({"yes": {"R": 0.3, "D": 1.4}, "no": -0.3}, "N", "R") == -0.3
+    assert analog_term({"no": -0.5}, "Y", "R") == 0.0
+
+
+def test_model_config_analog_keys_are_strings():
+    cfg = yaml.safe_load((ROOT / "config" / "model.yaml").read_text())
+    for label, spec in cfg["passage"]["analogs"].items():
+        assert set(spec) <= {"yes", "no"}, f"{label}: quote yes/no keys in model.yaml"
+
+
+# ------------------------------------------------------------------ floor schedule
+class _Cli:
+    def __init__(self, weeks):
+        self._w = weeks
+
+    def read_json(self, rel, default=None):
+        return {"weeks": self._w} if rel == "congress/floor_schedule.json" else default
+
+
+def test_floor_schedule_matches_senate_amendment_entry():
+    cli = _Cli({"20261130": [{"legis_num": "Senate amendment to H.R. 2347"}, {"legis_num": "H.R. 2332"}]})
+    assert bill_on_floor_schedule(cli, "H.R. 2347 (Senate amendment)", "2026-12-04")
+    assert not bill_on_floor_schedule(cli, "H.R. 2348", "2026-12-04")
+    assert not bill_on_floor_schedule(cli, "H.R. 2347", "2026-12-11")
+
+
+# ------------------------------------------------------------------ categories
+@pytest.mark.parametrize("title,cat", [
+    ("Will Matt Damon win Best Actor at the 99th Academy Awards?", None),
+    ("Clarity Act (H.R.3633) signed into law in 2026?", "legislation"),
+    ("Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?", "fed"),
+    ("Will Heidi Overton be confirmed as FDA Commissioner by December 31?", "nominations"),
+    ("Will it be confirmed that a software error caused the outage?", None),
+    ("Israel x Iran ceasefire continues through December 31?", "geopolitics"),
+    ("Will the Buffalo Bills win Super Bowl 2026?", None),
+])
+def test_policy_categories(title, cat):
+    assert category(title) == cat
+    assert ("elections" not in POLICY_CATS)
+
+
+def test_first_wallet_pass_is_a_baseline():
+    prev = {"wallets": [{"wallet": "0xa", "alias": "a", "policy_positions": []}]}
+    cur = {"wallets": [{"wallet": "0xa", "alias": "a", "policy_positions": [{"condition_id": "c", "outcome": "Yes", "size": 5000}]}]}
+    assert flow.whale_deltas(prev, cur) == []
+    prev2 = {"wallets": [{"wallet": "0xa", "alias": "a", "policy_positions": [{"condition_id": "d", "outcome": "No", "size": 900}]}]}
+    changes = {d["change"] for d in flow.whale_deltas(prev2, cur)}
+    assert changes == {"new", "exited"}
+
+
+# ------------------------------------------------------------------ annotations
+def test_moves_flag_only_big_jumps():
+    rows = [[86400 * i, 0.50, 0.49, 0.51, 10, 0, None, None] for i in range(10)]
+    rows.append([86400 * 10, 0.70, 0.69, 0.71, 500, 0, None, None])
+    mv = annotate.moves(annotate.series(rows), 0.08)
+    assert len(mv) == 1 and mv[0]["delta"] == pytest.approx(0.20, abs=1e-6)
+
+
+# ------------------------------------------------------------------ pundits
+def test_pundit_file_parses_and_scores():
+    rows = pundits.load(ROOT / "pundits" / "predictions.csv")
+    assert len(rows) >= 30
+    for r in rows:
+        assert 0 <= r["brier"] <= 1 and r["source_url"].startswith("https://")
+    card = pundits.scorecard(rows)
+    assert all(p["weight"] == 0 for p in card["pundits"] if p["n"] < 50)
+
+
+# ------------------------------------------------------------------ brain registry
+def test_brain_registry_is_consistent():
+    from foresight.brain.build_brain import build
+    b = build(None)
+    ids = {n["id"] for n in b["nodes"]}
+    assert all(e[0] in ids and e[1] in ids for e in b["edges"])
+    assert {a["status"] for a in b["asks"]} <= {"done", "partial", "building", "blocked"}
+    assert len({i["id"] for i in b["ideas"]}) == len(b["ideas"])

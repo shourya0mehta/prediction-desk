@@ -17,6 +17,8 @@ on:
       - "foresight/**"
       - "!foresight/probe/**"
       - "!foresight/site/**"
+      - "!foresight/brain/**"
+      - "!foresight/analyst/INSTRUCTIONS.md"
       - ".github/workflows/foresight.yml"
   workflow_dispatch:
     inputs:

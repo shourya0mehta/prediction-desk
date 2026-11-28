@@ -19,6 +19,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest tests/ -v
+      - name: Foresight engine tests
+        if: hashFiles('foresight/tests/test_core.py') != ''
+        run: |
+          pip install -r foresight/requirements.txt
+          python -m pytest foresight/tests -q
       # Guard the single most important invariant in the repo: this system holds
       # no trading credential of any kind. This file is excluded from its own
       # scan, since it necessarily contains the patterns it searches for.
