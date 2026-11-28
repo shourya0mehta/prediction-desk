@@ -79,6 +79,9 @@ def _t(el, *names):
     return None
 
 
+NOSUM_TAGS: dict[str, list[str]] = {}  # per Congress: what an enacted bill without summaries looked like
+
+
 def parse_billstatus(raw: bytes) -> dict | None:
     try:
         root = ET.fromstring(raw)
@@ -106,18 +109,29 @@ def parse_billstatus(raw: bytes) -> dict | None:
                      _t(it, "type") or "", (_t(it, "sourceSystem/name") or ""), (_t(it, "text") or "")[:400]])
     acts.sort(key=lambda a: (a[0], a[1]))
     laws = [[_t(it, "type") or "", _t(it, "number") or ""] for it in b.findall("laws/item")]
-    summ = []
-    sroot = b.find("summaries")
-    for s in (sroot.iter() if sroot is not None else []):
-        if s.tag in ("summary", "item") and s.find("text") is not None and s.find("actionDate") is not None:
+    summ, seen = [], set()
+    # Summaries sit under <summaries> in most years; look anywhere in the file so a schema change
+    # (as in the 118th Congress files) does not drop them.
+    for sroot in list(root.iter("summaries")) + list(root.iter("billSummaries")):
+        for s in sroot.iter():
+            if s.tag not in ("summary", "item", "billSummary") or s.find("text") is None:
+                continue
+            d = _t(s, "actionDate") or ""
+            desc = _t(s, "actionDesc") or ""
+            if not d or (d, desc) in seen:
+                continue
+            seen.add((d, desc))
             tx = re.sub(r"<[^>]+>", " ", s.find("text").text or "")
-            summ.append([_t(s, "actionDate") or "", _t(s, "actionDesc") or "", re.sub(r"\s+", " ", tx).strip()[:2500]])
+            summ.append([d, desc, re.sub(r"\s+", " ", tx).strip()[:2000]])
+    summ.sort(key=lambda x: x[0])
+    if not summ and b.find("laws/item") is not None and congress not in NOSUM_TAGS:
+        NOSUM_TAGS[congress] = sorted({ch.tag for ch in root.iter()})[:80]
     spons = b.find("sponsors/item")
     title = _t(b, "title") or (titles[0][1] if titles else "")
     rec = {"id": f"{congress}-{typ}-{num}", "congress": int(congress), "type": typ, "number": int(num),
-           "title": title[:500], "titles": titles[:12], "introduced": _t(b, "introducedDate"),
+           "title": title[:500], "titles": titles[:40], "introduced": _t(b, "introducedDate"),
            "policy_area": _t(b, "policyArea/name"), "sponsor_party": _t(spons, "party") if spons is not None else None,
-           "cosponsors": len(b.findall("cosponsors/item")), "laws": laws, "actions": acts, "summaries": summ[:4]}
+           "cosponsors": len(b.findall("cosponsors/item")), "laws": laws, "actions": acts, "summaries": summ[-12:]}
     return rec
 
 
@@ -196,6 +210,7 @@ def pull_billstatus(out: Path, voted: dict[int, set[str]]) -> None:
                 MAN["notes"].append(f"BILLSTATUS {c} {t}: {mode}, {len(recs)} parsed, {k} kept, {time.time() - t0:.0f}s")
                 print(MAN["notes"][-1], flush=True)
     MAN["bills"] = {"parsed": n_all, "kept": n_keep}
+    MAN["enacted_without_summaries_tags"] = NOSUM_TAGS
 
 
 # ---------------------------------------------------------------------------- Voteview
@@ -224,11 +239,17 @@ def pull_voteview(out: Path) -> dict[int, set[str]]:
             vot = get(f"{VV}/votes/{code}{c}_votes.csv", timeout=600)
             if not (mem and vot):
                 continue
+            def _id(x):  # Voteview writes ids as "20301" in some years and "20301.0" in others
+                try:
+                    return str(int(float(x)))
+                except (TypeError, ValueError):
+                    return None
+
             party = {}
             for m in csv.DictReader(io.StringIO(mem.decode("utf-8", "replace"))):
-                party[m.get("icpsr")] = m.get("party_code")
+                party[_id(m.get("icpsr"))] = _id(m.get("party_code"))
             for v in csv.DictReader(io.StringIO(vot.decode("utf-8", "replace"))):
-                pc = party.get(v.get("icpsr"))
+                pc = party.get(_id(v.get("icpsr")))
                 try:
                     cc = int(float(v.get("cast_code") or 0))
                 except ValueError:
@@ -242,7 +263,13 @@ def pull_voteview(out: Path) -> dict[int, set[str]]:
                     s[0 if yea else 1] += 1
                 elif pc == "200":
                     s[2 if yea else 3] += 1
-            print(f"voteview splits {code}{c}: {sum(1 for k in split if k[0] == str(c) and k[1] == ch)} roll calls", flush=True)
+            n = sum(1 for k in split if k[0] == str(c) and k[1] == ch)
+            nz = sum(1 for k, v in split.items() if k[0] == str(c) and k[1] == ch and sum(v) > 0)
+            note = f"voteview splits {code}{c}: {n} roll calls, {nz} with party counts"
+            if n and not nz:  # say what the files looked like, so a format change is visible in the manifest
+                note += f"; members header {mem[:160]!r}; votes header {vot[:120]!r}"
+            MAN["notes"].append(note)
+            print(note, flush=True)
     cols = ["congress", "chamber", "rollnumber", "date", "bill_number", "vote_result", "vote_question",
             "vote_desc", "dtl_desc", "yea_count", "nay_count"]
     with gzip.open(out / "rollcalls.csv.gz", "wt", newline="") as fh:
