@@ -6,6 +6,10 @@
 * Retries 429/5xx with backoff, returns None on 404 or a final failure, and
   records every request in ``self.log`` so a run can say exactly what failed.
   Fail loud: callers put ``self.failures()`` into their output files.
+* A 429 that asks for a long wait (Congress.gov's shared DEMO_KEY can answer
+  "retry in an hour") blocks that host for the rest of the run instead of
+  sleeping: one rate-limited source must not stall every other collector
+  until the job's timeout (seen in the Nov 28 probe run).
 """
 
 from __future__ import annotations
@@ -44,12 +48,17 @@ HOST_GAP = {
 }
 
 
+# Longest wait a single retry may sleep; anything longer blocks the host instead.
+MAX_WAIT = 90.0
+
+
 class Fetcher:
     def __init__(self, timeout: float = 45.0, ua: str = UA):
         self.client = httpx.Client(timeout=timeout, follow_redirects=True,
                                    headers={"User-Agent": ua, "Accept": "*/*"})
         self.last: dict[str, float] = {}
         self.log: list[dict[str, Any]] = []
+        self.blocked: dict[str, float] = {}  # host -> time.time() it may be tried again
 
     def _pace(self, host: str) -> None:
         gap = HOST_GAP.get(host, 0.5)
@@ -62,6 +71,9 @@ class Fetcher:
             kind: str = "json", headers: dict | None = None):
         """kind: 'json' | 'text' | 'bytes'. Returns None on 404 or final failure."""
         host = httpx.URL(url).host
+        if self.blocked.get(host, 0.0) > time.time():
+            self.log.append({"url": url[:300], "status": "skipped:rate-limited", "ms": 0})
+            return None
         status = None
         for attempt in range(tries):
             self._pace(host)
@@ -80,6 +92,11 @@ class Fetcher:
                 except (TypeError, ValueError):
                     ra = r.headers.get("retry-after")
                     pause = float(ra) if ra and ra.isdigit() else min(40, 3 * 2 ** attempt)
+                if pause > MAX_WAIT:
+                    self.blocked[host] = time.time() + pause
+                    self.log.append({"url": str(r.url)[:300], "status": f"rate-limited:{status}",
+                                     "ms": int((time.time() - t0) * 1000), "retry_after_s": int(pause)})
+                    return None
                 time.sleep(pause + random.random())
                 continue
             # Kalshi: stop short of the bucket floor rather than hitting it.

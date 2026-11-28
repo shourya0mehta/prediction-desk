@@ -25,13 +25,16 @@ APPVIEW = "https://public.api.bsky.app/xrpc/"
 CONGRESS = "https://api.congress.gov/v3/"
 KEY = {"api_key": "DEMO_KEY", "format": "json"}
 
-# NDAA public laws, FY2011-FY2026 (numbers from Wikipedia and the House Armed
-# Services Committee's NDAA history page, which agree except FY2020).
-NDAA_LAWS = {2011: "111-383", 2012: "112-81", 2013: "112-239", 2014: "113-66", 2015: "113-291",
-             2016: "114-92", 2017: "114-328", 2018: "115-91", 2019: "115-232", 2020: "116-92",
-             2021: "116-283", 2022: "117-81", 2023: "117-263", 2024: "118-31", 2025: "118-159",
+# NDAA public laws. FY2011-FY2020 were read from the Congress.gov law endpoint
+# in the Nov 28 run (it then hit the shared DEMO_KEY's hourly limit); this run
+# reads the last six, with GovTrack (no key) as a second source.
+NDAA_LAWS = {2021: "116-283", 2022: "117-81", 2023: "117-263", 2024: "118-31", 2025: "118-159",
              2026: "119-60"}
 FY27_BILLS = [("hr", "8800"), ("s", "4784")]
+GOVTRACK = "https://www.govtrack.us/api/v2/bill"
+GT_BILLS = [(2021, 116, "house_bill", 6395), (2022, 117, "senate_bill", 1605), (2023, 117, "house_bill", 7776),
+            (2024, 118, "house_bill", 2670), (2025, 118, "house_bill", 5009), (2026, 119, "senate_bill", 1071),
+            ("FY27 House", 119, "house_bill", 8800), ("FY27 Senate", 119, "senate_bill", 4784)]
 
 
 def section(t):
@@ -39,7 +42,20 @@ def section(t):
 
 
 def law_dates():
-    section("NDAA laws: date each became law")
+    section("GovTrack: NDAA bills, status and major actions")
+    for fy, cong, btype, num in GT_BILLS:
+        d = fx.get(GOVTRACK, {"congress": cong, "bill_type": btype, "number": num}, tries=2) or {}
+        objs = d.get("objects") or []
+        if not objs:
+            print(json.dumps({"fy": fy, "bill": f"{btype} {num} ({cong})", "found": False}), flush=True)
+            continue
+        b = objs[0]
+        acts = [[str(a[0])[:10], (a[-1] if isinstance(a[-1], str) else "")[:160]] for a in (b.get("major_actions") or [])]
+        print(json.dumps({"fy": fy, "bill": b.get("display_number"), "congress": cong,
+                          "title": (b.get("title_without_number") or b.get("title") or "")[:90],
+                          "status": b.get("current_status"), "status_date": b.get("current_status_date"),
+                          "major_actions": acts[-8:]}), flush=True)
+    section("NDAA laws: date each became law (Congress.gov)")
     for fy, pl in NDAA_LAWS.items():
         cong, num = pl.split("-")
         d = fx.get(f"{CONGRESS}law/{cong}/pub/{num}", KEY, tries=2) or {}
@@ -48,7 +64,7 @@ def law_dates():
         print(json.dumps({"fy": fy, "law": pl, "bill": f"{b.get('type')} {b.get('number')}", "title": (b.get("title") or "")[:90],
                           "latest_action_date": la.get("actionDate"), "latest_action": (la.get("text") or "")[:120]}),
               flush=True)
-    section("FY2027 NDAA bills: latest action")
+    section("FY2027 NDAA bills: latest action (Congress.gov)")
     for t, n in FY27_BILLS:
         d = fx.get(f"{CONGRESS}bill/119/{t}/{n}", KEY, tries=2) or {}
         b = d.get("bill") or {}

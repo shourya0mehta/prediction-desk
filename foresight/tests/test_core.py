@@ -197,3 +197,30 @@ def test_case_files_are_consistent():
                 if not all(isinstance(r.get(k), str) and r.get(k) for k in ("when", "setup", "outcome")):
                     bad.append(f"{d.name}: reference row {r}")
     assert bad == []
+
+
+# ------------------------------------------------------------------ http client
+def test_long_retry_after_blocks_host_instead_of_sleeping(monkeypatch):
+    import httpx
+
+    from foresight.collect import http
+
+    slept = []
+    monkeypatch.setattr(http.time, "sleep", lambda s: slept.append(s))
+    calls = []
+
+    def handler(request):
+        calls.append(str(request.url))
+        if request.url.host == "slow.example":
+            return httpx.Response(429, headers={"retry-after": "3600"})
+        return httpx.Response(200, json={"ok": True})
+
+    fx = http.Fetcher()
+    fx.client = httpx.Client(transport=httpx.MockTransport(handler))
+    assert fx.get("https://slow.example/a") is None
+    assert fx.get("https://slow.example/b") is None   # skipped: host blocked for the run
+    assert fx.get("https://fast.example/c") == {"ok": True}
+    assert len([c for c in calls if "slow.example" in c]) == 1
+    assert all(s < http.MAX_WAIT for s in slept)      # never slept for the hour
+    statuses = [x["status"] for x in fx.failures()]
+    assert statuses == ["rate-limited:429", "skipped:rate-limited"]
