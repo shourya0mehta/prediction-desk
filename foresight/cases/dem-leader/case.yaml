@@ -133,6 +133,7 @@ sources:
   - {name: "tl;dr daily news: Schumer and Van Hollen rally support ahead of the December vote (Nov 26, 2026; aggregator citing the Washington Post)", url: "https://tldrdailynews.com/news/nation/politics/schumer-and-van-hollen-rally-support-ahead-of-december-senate-leadership-vote-k28mqlihsv"}
   - {name: "Newsweek: Chuck Schumer's approval rating amid the Van Hollen challenge (Nov 22-24, 2026)", url: "https://www.newsweek.com/chuck-schumers-approval-rating-compared-to-trump-amid-van-hollen-challenge-12774897"}
   - {name: "WSET: Mark Warner shares thoughts on Democratic Senate leadership (Nov 10, 2026)", url: "https://wset.com/news/local/mark-warner-shares-thoughts-on-future-of-democratic-senate-leadership-novembr-2026"}
+  - {name: "CBS Baltimore: Alsobrooks backs Schumer over Van Hollen (updated Nov 19, 2026)", url: "https://www.cbsnews.com/baltimore/news/maryland-sen-angela-alsobrooks-backs-schumer-van-hollen-leadership-race/"}
   - {name: "Washington Examiner: Schumer and Van Hollen court the freshman vote (Nov 26, 2026, 7 AM ET; paywalled)", url: "https://www.washingtonexaminer.com/news/senate/4815647/schumer-van-hollen-court-freshmen-vote-senate-leader/"}
   - {name: "Denver Gazette: the same Washington Examiner story, reprinted in full (Nov 27, 2026)", url: "https://www.denvergazette.com/2026/11/27/schumer-and-van-hollen-court-senators-in-feud-for-senate-leader-post/"}
   - {name: "SC Daily Gazette: After calling for a 'new generation' of leadership, Andrews is undecided (Nov 17, 2026)", url: "https://scdailygazette.com/2026/11/17/after-calling-for-a-new-generation-of-leadership-sc-sen-elect-andrews-is-undecided-on-her-vote/"}
@@ -166,7 +167,7 @@ whip:
   members:
     # On record for Schumer
     - {name: Chuck Schumer, stance: Schumer, role: "Candidate · New York", said: "I have the votes to continue serving as Democratic Leader.", date: "2026-11-12", source: "AP via the Philadelphia Inquirer", url: "https://www.inquirer.com/politics/nation/chris-van-hollen-senate-schumer-challenge-20261113.html"}
-    - {name: Angela Alsobrooks, stance: Schumer, role: "Maryland", date: "2026-11-12", source: "NPR, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Angela Alsobrooks, stance: Schumer, role: "Maryland", said: "I am definitely a person of my word", date: "2026-11-19", source: "CBS Baltimore: she committed to Schumer before her Maryland colleague Van Hollen entered; NPR first reported her backing on Nov 12, per Drop Site", url: "https://www.cbsnews.com/baltimore/news/maryland-sen-angela-alsobrooks-backs-schumer-van-hollen-leadership-race/"}
     - {name: Tammy Baldwin, stance: Schumer, role: "Wisconsin", date: "2026-11-12", source: "Statement, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Richard Blumenthal, stance: Schumer, role: "Connecticut", date: "2026-11-11", source: "CT Public, per Drop Site (first said Nov 9)", url: "https://whipcount.dropsitenews.com/"}
     - {name: Sherrod Brown, stance: Schumer, role: "Ohio · senator-elect", date: "2026-11-09", source: "Punchbowl, per Drop Site; AP", url: "https://whipcount.dropsitenews.com/"}
