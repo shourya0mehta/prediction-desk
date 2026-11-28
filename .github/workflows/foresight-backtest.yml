@@ -1,0 +1,39 @@
+name: foresight-backtest
+# Raw history for the path model's backtest: GovInfo bill status (2003 on),
+# Voteview roll calls (1977 on), Wikipedia tables and CRS reports.
+# Read-only GETs to public sources. Writes only the foresight-backtest-data
+# branch (one force-pushed commit).
+on:
+  workflow_dispatch:
+  push:
+    branches: [foresight]
+    paths: ["foresight/backtest/pull.py", ".github/workflows/foresight-backtest.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: foresight-backtest
+  cancel-in-progress: true
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: foresight}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Pull
+        run: python foresight/backtest/pull.py _bt
+      - name: Push to foresight-backtest-data
+        if: always()
+        run: |
+          set -eu
+          [ -f _bt/MANIFEST.json ] || echo '{"note": "pull did not finish"}' > _bt/MANIFEST.json
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          cd _bt
+          git init -q -b foresight-backtest-data
+          git add -A
+          git -c user.name="foresight-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "backtest raw history $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "$URL" HEAD:foresight-backtest-data
+          du -sh . && ls -la
