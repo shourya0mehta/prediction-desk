@@ -20,8 +20,11 @@ Complete since Nov 28, 2026, 09:50 UTC: 14,446 of 14,447 traded markets
 (D-21 switched the table on at 90.9%). A week before the scheduled close, 22.1%
 came true at an average price of 23.7% (5,581 markets); mid-range prices
 (50-70c, 1 to 14 days out) resolved 55.1% against 59.7% priced; long shots at
-5-15c won 7.5% of the time. Out of sample the table beats the raw price and the
-literature prior from 1 to 14 days and ties the raw price at 30 (T-02).
+5-15c won 7.5% of the time. Out of sample the table beats the literature prior
+and edges the raw price; the edge over the raw price is clear only a day out
+(T-02, with a forward check on 2026 markets). A separate table per market type
+did not hold up out of sample (T-07): legislation's scary 43% against 58% a
+week out (44 markets) pools to 57.9% against 60.0% over 1 to 14 days.
 
 ## How the pull ran
 
