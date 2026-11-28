@@ -1,0 +1,201 @@
+"""Polymarket (international exchange) public data: search, price history,
+trades, top holders, wallet positions and P&L. No keys, read-only.
+
+Runs on GitHub's runners: Polymarket's hosts are blocked from the cloud
+sandbox. Every price here is a *reference* (the owner trades Kalshi and
+Polymarket US, whose books differ; see desk/pollers/polymarket.py).
+
+Wallet data is the point: Kalshi publishes no trader identities, Polymarket
+does, so "who is betting and are they any good" can only be answered here.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+
+from .http import Fetcher
+
+GAMMA = "https://gamma-api.polymarket.com"
+CLOB = "https://clob.polymarket.com"
+DATA = "https://data-api.polymarket.com"
+LB = "https://lb-api.polymarket.com"
+
+DECOY_WALLET = "0x9c2dfba5885f5602b9339f8e4ee862ea8537350b"  # never poll (see v1)
+
+# Political wallets admitted by the v1 desk (tools/screen_whales.py). Policy
+# markets are a subset of what they trade; we re-screen them on policy alone.
+V1_ROSTER = {
+    "Domer": "0x9d84ce0306f8551e02efef1680475fc0f1dc1344",
+    "aenews2": "0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1",
+    "qwrasdz": "0xd43cf929909540b714c054b97d7c53d9f31004e8",
+    "chachakk": "0x88be0553c9de90db290d925c51a8f1062be2652d",
+    "wan123": "0xde7be6d489bce070a959e0cb813128ae659b5f4b",
+    "Noble-Factory": "0xdf17f4a8dd01a4cfa6fc3da323a2baee5f8697d1",
+    "debased": "0x24c8cf69a0e0a17eee21f69d29752bfa32e823e1",
+    "gloriafoster": "0x5d189e816b4149be00977c1a3c8840374aec4972",
+    "risk-manager": "0xa61ef8773ec2e821962306ca87d4b57e39ff0abd",
+    "cigarettes": "0xd218e474776403a330142299f7796e8ba32eb5c9",
+}
+
+POLICY_WORDS = re.compile(
+    r"\b(bill|act|law|congress|senate|house|shutdown|ndaa|tariff|executive order|"
+    r"confirm|nominee|impeach|veto|supreme court|ruling|fed |rate cut|debt ceiling|"
+    r"reconciliation|appropriation|sanction|ceasefire|treaty|permitting|subsid)", re.I)
+
+
+def fnum(x, default=None):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return default
+
+
+def jlist(x):
+    if isinstance(x, list):
+        return x
+    if isinstance(x, str):
+        try:
+            return json.loads(x)
+        except json.JSONDecodeError:
+            return []
+    return []
+
+
+class Polymarket:
+    def __init__(self, fx: Fetcher | None = None):
+        self.fx = fx or Fetcher()
+
+    # ---------------------------------------------------------------- search
+    def search(self, q: str, include_closed: bool = True) -> list[dict]:
+        """Markets matching q. Tries public-search, falls back to a title scan."""
+        out: dict[str, dict] = {}
+        d = self.fx.get(f"{GAMMA}/public-search", {"q": q, "limit_per_type": 25,
+                                                   "events_status": "all" if include_closed else "active"})
+        for ev in (d or {}).get("events", []) or []:
+            for m in ev.get("markets", []) or []:
+                m["_event_title"] = ev.get("title")
+                m["_event_slug"] = ev.get("slug")
+                out[m.get("conditionId") or m.get("id")] = m
+        if not out:
+            words = [w.lower() for w in re.findall(r"\w+", q) if len(w) > 2]
+            for off in range(0, 1500, 100):
+                rows = self.fx.get(f"{GAMMA}/markets", {"closed": "false", "limit": 100, "offset": off,
+                                                        "order": "volume24hr", "ascending": "false"})
+                if not rows:
+                    break
+                for m in rows:
+                    t = (m.get("question") or "").lower()
+                    if all(w in t for w in words):
+                        out[m.get("conditionId") or m.get("id")] = m
+        return list(out.values())
+
+    # --------------------------------------------------------------- history
+    def price_history(self, token_id: str, start_ts: int | None = None, fidelity: int = 60) -> list[list]:
+        """[[ts, price], ...] for the YES token. Tries interval=max then a start/end window."""
+        for params in ({"market": token_id, "interval": "max", "fidelity": fidelity},
+                       {"market": token_id, "startTs": start_ts or int(time.time()) - 86400 * 120,
+                        "endTs": int(time.time()), "fidelity": fidelity},
+                       {"market": token_id, "interval": "1m", "fidelity": 60}):
+            d = self.fx.get(f"{CLOB}/prices-history", params)
+            hist = (d or {}).get("history") or []
+            if hist:
+                return [[int(h["t"]), fnum(h["p"])] for h in hist if "t" in h]
+        return []
+
+    def trades(self, condition_id: str, limit: int = 500, pages: int = 6) -> list[dict]:
+        out = []
+        for i in range(pages):
+            rows = self.fx.get(f"{DATA}/trades", {"market": condition_id, "limit": limit,
+                                                  "offset": i * limit, "takerOnly": "false"})
+            if not rows:
+                break
+            for t in rows:
+                out.append({
+                    "ts": int(t.get("timestamp") or 0),
+                    "wallet": (t.get("proxyWallet") or "").lower(),
+                    "name": t.get("name") or t.get("pseudonym") or "",
+                    "side": t.get("side"), "outcome": t.get("outcome"),
+                    "size": fnum(t.get("size"), 0.0), "price": fnum(t.get("price")),
+                    "usd": round(fnum(t.get("size"), 0.0) * (fnum(t.get("price"), 0.0) or 0.0), 2),
+                })
+            if len(rows) < limit:
+                break
+        return out
+
+    def holders(self, condition_id: str, limit: int = 25) -> list[dict]:
+        d = self.fx.get(f"{DATA}/holders", {"market": condition_id, "limit": limit})
+        out = []
+        for block in d or []:
+            for h in block.get("holders", []) or []:
+                out.append({
+                    "wallet": (h.get("proxyWallet") or "").lower(),
+                    "name": h.get("name") or h.get("pseudonym") or "",
+                    "amount": fnum(h.get("amount"), 0.0),
+                    "outcome_index": h.get("outcomeIndex"),
+                    "token": block.get("token"),
+                })
+        return out
+
+    # --------------------------------------------------------------- wallets
+    def positions(self, wallet: str) -> list[dict]:
+        if wallet.lower() == DECOY_WALLET:
+            raise ValueError("refusing to poll the decoy wallet")
+        rows = self.fx.get(f"{DATA}/positions", {"user": wallet, "limit": 500, "sizeThreshold": 1})
+        return rows or []
+
+    def profit(self, wallet: str, window: str = "all") -> float | None:
+        rows = self.fx.get(f"{LB}/profit", {"window": window, "limit": 1, "address": wallet})
+        if isinstance(rows, list) and rows:
+            return fnum(rows[0].get("amount"))
+        return None
+
+    def politics_leaderboard(self, limit: int = 50) -> list[dict]:
+        """Top wallets by politics P&L. Endpoint shapes have changed over time,
+        so try the category leaderboard first, then the all-market profit board."""
+        attempts = [
+            (f"{DATA}/v1/leaderboard", {"category": "POLITICS", "timePeriod": "ALL", "orderBy": "PNL", "limit": limit}),
+            (f"{DATA}/v1/leaderboard", {"category": "politics", "timePeriod": "all", "orderBy": "PNL", "limit": limit}),
+            (f"{LB}/profit", {"window": "all", "limit": limit}),
+        ]
+        for url, p in attempts:
+            rows = self.fx.get(url, p)
+            if isinstance(rows, dict):
+                rows = rows.get("data") or rows.get("leaderboard") or []
+            if rows:
+                out = []
+                for r in rows:
+                    out.append({
+                        "wallet": (r.get("proxyWallet") or r.get("address") or r.get("user") or "").lower(),
+                        "name": r.get("userName") or r.get("name") or r.get("pseudonym") or "",
+                        "pnl": fnum(r.get("pnl", r.get("amount"))),
+                        "volume": fnum(r.get("vol", r.get("volume"))),
+                        "source": url.rsplit("/", 1)[-1] + ("" if "category" not in p else f":{p['category']}"),
+                    })
+                return out
+        return []
+
+
+def market_view(m: dict) -> dict:
+    outcomes, prices, tokens = jlist(m.get("outcomes")), jlist(m.get("outcomePrices")), jlist(m.get("clobTokenIds"))
+    yes = fnum(prices[0]) if prices else None
+    return {
+        "condition_id": m.get("conditionId"),
+        "question": m.get("question"),
+        "event_title": m.get("_event_title"),
+        "slug": m.get("slug"),
+        "url": f"https://polymarket.com/event/{m.get('_event_slug') or m.get('slug')}",
+        "outcomes": outcomes, "yes_price": yes,
+        "yes_token": tokens[0] if tokens else None,
+        "best_bid": fnum(m.get("bestBid")), "best_ask": fnum(m.get("bestAsk")),
+        "volume": fnum(m.get("volume") or m.get("volumeNum"), 0.0),
+        "volume_24h": fnum(m.get("volume24hr"), 0.0),
+        "liquidity": fnum(m.get("liquidity") or m.get("liquidityNum"), 0.0),
+        "end_date": m.get("endDate"), "closed": bool(m.get("closed")),
+        "description": (m.get("description") or "")[:1500],
+    }
+
+
+def is_policy(title: str) -> bool:
+    return bool(POLICY_WORDS.search(title or ""))

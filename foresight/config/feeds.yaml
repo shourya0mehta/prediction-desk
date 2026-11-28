@@ -1,0 +1,26 @@
+# Outlet feeds polled every run. Items are kept only if they match a case's
+# match_terms. A feed that fails three runs in a row is reported, not silently
+# dropped (fail loud).
+outlets:
+  - {name: Roll Call, url: "https://rollcall.com/feed/", weight: 1.0}
+  - {name: Politico Congress, url: "https://rss.politico.com/congress.xml", weight: 1.0}
+  - {name: Politico Energy, url: "https://rss.politico.com/energy.xml", weight: 1.0}
+  - {name: The Hill House, url: "https://thehill.com/homenews/house/feed/", weight: 0.8}
+  - {name: The Hill Senate, url: "https://thehill.com/homenews/senate/feed/", weight: 0.8}
+  - {name: The Hill Energy, url: "https://thehill.com/policy/energy-environment/feed/", weight: 0.8}
+  - {name: Axios, url: "https://api.axios.com/feed/", weight: 0.9}
+  - {name: Punchbowl, url: "https://punchbowl.news/feed/", weight: 1.0}
+  - {name: Utility Dive, url: "https://www.utilitydive.com/feeds/news/", weight: 0.8}
+  - {name: Canary Media, url: "https://www.canarymedia.com/rss", weight: 0.6}
+  - {name: Heatmap, url: "https://heatmap.news/rss", weight: 0.7}
+  - {name: Latitude Media, url: "https://www.latitudemedia.com/feed", weight: 0.6}
+  - {name: Semafor, url: "https://www.semafor.com/rss.xml", weight: 0.8}
+  - {name: NOTUS, url: "https://www.notus.org/feed", weight: 0.8}
+  - {name: Washington Examiner, url: "https://www.washingtonexaminer.com/feed/", weight: 0.6}
+  - {name: Deseret News Politics, url: "https://www.deseret.com/arc/outboundfeeds/rss/category/politics/", weight: 0.6}
+  - {name: House Rules Committee, url: "https://rules.house.gov/rss.xml", weight: 1.2}
+  - {name: Majority Leader floor, url: "https://www.majorityleader.gov/rss.xml", weight: 1.2}
+
+# Bluesky accounts read with the public getAuthorFeed endpoint (no login).
+# Filled from the pundit scorecard research; handles must be verified, never guessed.
+bluesky_handles: []

@@ -1,0 +1,156 @@
+"""News and social collectors. Everything public, nothing behind a login.
+
+* Google News RSS: one search per case (spaced >= 4.5 s; bursts get 503s).
+* Outlet RSS feeds from config/feeds.yaml, filtered by a case's match_terms.
+* GDELT DOC 2.0: daily article volume and average tone per case (3 months),
+  plus the latest article list. Free, keyless, ~1 request per 5 s.
+* Bluesky: post search (may need login; logged if refused) and public author
+  feeds for verified reporter handles.
+* Reddit search JSON (often blocked for datacenter IPs; logged if refused).
+
+X/Twitter is not read (no public access without a paid API, and the desk's
+standing rule). Items carry their source and timestamp; scoring happens in
+analysis/signals.py, and judgment happens in the analyst brief.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from urllib.parse import quote_plus
+
+import feedparser
+
+from .http import Fetcher
+
+
+def _ts(entry) -> int | None:
+    for key in ("published", "updated"):
+        v = entry.get(key)
+        if v:
+            try:
+                return int(parsedate_to_datetime(v).timestamp())
+            except (TypeError, ValueError):
+                pass
+    for key in ("published_parsed", "updated_parsed"):
+        v = entry.get(key)
+        if v:
+            return int(time.mktime(v))
+    return None
+
+
+def _id(*parts) -> str:
+    return hashlib.sha1("|".join(p or "" for p in parts).encode()).hexdigest()[:12]
+
+
+def clean(html: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html or "")).strip()
+
+
+class News:
+    def __init__(self, fx: Fetcher | None = None):
+        self.fx = fx or Fetcher()
+
+    def google_news(self, query: str, days: int = 14) -> list[dict]:
+        url = ("https://news.google.com/rss/search?q=" + quote_plus(f"{query} when:{days}d")
+               + "&hl=en-US&gl=US&ceid=US:en")
+        txt = self.fx.get(url, kind="text", tries=4)
+        if not txt:
+            return []
+        out = []
+        for e in feedparser.parse(txt).entries:
+            src = (e.get("source") or {}).get("title") if isinstance(e.get("source"), dict) else None
+            title = e.get("title", "")
+            if src and title.endswith(" - " + src):
+                title = title[: -len(src) - 3]
+            out.append({"id": _id(e.get("link"), title), "ts": _ts(e), "title": title,
+                        "source": src or "Google News", "url": e.get("link"), "via": "google_news",
+                        "summary": clean(e.get("summary", ""))[:400]})
+        return out
+
+    def feed(self, url: str, name: str) -> list[dict] | None:
+        txt = self.fx.get(url, kind="text", tries=3)
+        if not txt:
+            return None
+        out = []
+        for e in feedparser.parse(txt).entries[:80]:
+            out.append({"id": _id(e.get("link"), e.get("title")), "ts": _ts(e), "title": e.get("title", ""),
+                        "source": name, "url": e.get("link"), "via": "rss",
+                        "summary": clean(e.get("summary", ""))[:600]})
+        return out
+
+    def gdelt_timeline(self, query: str, mode: str = "timelinevolraw", span: str = "3m") -> list[dict]:
+        d = self.fx.get("https://api.gdeltproject.org/api/v2/doc/doc",
+                        {"query": query, "mode": mode, "timespan": span, "format": "json"}, tries=3)
+        out = []
+        for series in (d or {}).get("timeline", []) or []:
+            for p in series.get("data", []) or []:
+                out.append({"date": p.get("date"), "value": p.get("value"), "norm": p.get("norm")})
+            break
+        return out
+
+    def gdelt_articles(self, query: str, n: int = 75) -> list[dict]:
+        d = self.fx.get("https://api.gdeltproject.org/api/v2/doc/doc",
+                        {"query": query + " sourcelang:english", "mode": "artlist", "maxrecords": n,
+                         "sort": "datedesc", "timespan": "14d", "format": "json"}, tries=3)
+        out = []
+        for a in (d or {}).get("articles", []) or []:
+            ts = None
+            try:
+                ts = int(datetime.strptime(a.get("seendate", ""), "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc).timestamp())
+            except ValueError:
+                pass
+            out.append({"id": _id(a.get("url"), a.get("title")), "ts": ts, "title": a.get("title"),
+                        "source": a.get("domain"), "url": a.get("url"), "via": "gdelt", "summary": ""})
+        return out
+
+    # ---------------------------------------------------------------- social
+    def bluesky_search(self, q: str, limit: int = 60) -> tuple[list[dict], str]:
+        for host in ("https://public.api.bsky.app", "https://api.bsky.app"):
+            d = self.fx.get(f"{host}/xrpc/app.bsky.feed.searchPosts", {"q": q, "limit": limit, "sort": "latest"}, tries=2)
+            if d and "posts" in d:
+                return [self._bsky_post(p) for p in d["posts"]], "ok"
+        return [], "refused (search needs login)"
+
+    def bluesky_author(self, handle: str, limit: int = 40) -> list[dict]:
+        d = self.fx.get("https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed",
+                        {"actor": handle, "limit": limit, "filter": "posts_no_replies"}, tries=2)
+        return [self._bsky_post(x.get("post", {})) for x in (d or {}).get("feed", []) or []]
+
+    @staticmethod
+    def _bsky_post(p: dict) -> dict:
+        rec = p.get("record") or {}
+        a = p.get("author") or {}
+        uri = p.get("uri", "")
+        rkey = uri.rsplit("/", 1)[-1] if uri else ""
+        ts = None
+        try:
+            ts = int(datetime.fromisoformat((rec.get("createdAt") or "").replace("Z", "+00:00")).timestamp())
+        except ValueError:
+            pass
+        return {"id": _id(uri), "ts": ts, "title": (rec.get("text") or "")[:500],
+                "source": "@" + a.get("handle", ""), "author_name": a.get("displayName"),
+                "url": f"https://bsky.app/profile/{a.get('handle','')}/post/{rkey}", "via": "bluesky",
+                "likes": p.get("likeCount", 0), "reposts": p.get("repostCount", 0)}
+
+    def reddit_search(self, q: str, limit: int = 50) -> tuple[list[dict], str]:
+        d = self.fx.get("https://www.reddit.com/search.json", {"q": q, "sort": "new", "t": "month", "limit": limit},
+                        tries=2)
+        if not d:
+            return [], "refused"
+        out = []
+        for c in (d.get("data") or {}).get("children", []) or []:
+            x = c.get("data") or {}
+            out.append({"id": _id(x.get("permalink")), "ts": int(x.get("created_utc") or 0),
+                        "title": x.get("title"), "source": "r/" + (x.get("subreddit") or ""),
+                        "url": "https://www.reddit.com" + (x.get("permalink") or ""), "via": "reddit",
+                        "score": x.get("score", 0), "comments": x.get("num_comments", 0)})
+        return out, "ok"
+
+
+def matches(item: dict, terms: list[str]) -> bool:
+    t = ((item.get("title") or "") + " " + (item.get("summary") or "")).lower()
+    return any(term.lower() in t for term in terms)

@@ -1,0 +1,104 @@
+# Cases the foresight engine tracks. One block per question we might bet on.
+# depth: full  -> member-level model, simulation, case file, annotations
+#        watch -> prices, flow, news and scout only
+version: 1
+cases:
+  - id: baaja
+    depth: full
+    title: Permitting bill (American Affordability and Jobs Act)
+    short: Permitting bill
+    kind: legislation
+    stage: senate_passed          # next: house_rule -> house_passage -> president
+    kalshi_series: [KXPERMITBILL]
+    polymarket_search: ["permitting", "Affordability and Jobs", "NEPA"]
+    news_queries:
+      - '"American Affordability and Jobs Act"'
+      - 'permitting bill House vote'
+      - 'permitting reform House rule vote'
+    gdelt_query: '("permitting reform" OR "permitting bill" OR "Affordability and Jobs Act")'
+    social_queries: ["permitting bill", "permitting reform"]
+    match_terms: [permitting, "affordability and jobs", nepa, "judicial review", transmission, interconnection]
+
+  - id: shutdown-dec12
+    depth: watch
+    title: Government shutdown after the Dec 11 funding deadline
+    short: Shutdown Dec 12
+    kind: deadline
+    kalshi_series: [KXGOVTSHUTDOWN, KXNUMSHUTDOWNS]
+    polymarket_search: ["government shutdown"]
+    news_queries: ['government shutdown December continuing resolution']
+    gdelt_query: '("government shutdown" OR "continuing resolution") Congress'
+    social_queries: ["government shutdown"]
+    match_terms: [shutdown, "continuing resolution", appropriations, "stopgap"]
+
+  - id: ndaa-fy27
+    depth: watch
+    title: FY2027 NDAA becomes law
+    short: NDAA
+    kind: legislation
+    kalshi_series: [KXNDAA]
+    polymarket_search: ["NDAA", "defense authorization"]
+    news_queries: ['NDAA conference House Senate December']
+    gdelt_query: '("National Defense Authorization Act" OR NDAA)'
+    social_queries: ["NDAA"]
+    match_terms: [ndaa, "defense authorization"]
+
+  - id: chip-export
+    depth: watch
+    title: Chip export control law (Chip Security Act)
+    short: Chip export law
+    kind: legislation
+    kalshi_series: [KXCHIPEXPORTLAW, KXCHIPSECURITY]
+    polymarket_search: ["Chip Security Act", "chip export"]
+    news_queries: ['"Chip Security Act"']
+    gdelt_query: '("Chip Security Act" OR "chip export controls")'
+    social_queries: ["Chip Security Act"]
+    match_terms: ["chip security", "export control", nvidia]
+
+  - id: dc-moratorium
+    depth: watch
+    title: State data center moratorium laws
+    short: Data center pauses
+    kind: legislation
+    kalshi_series: [KXDCMORATORIUMLAW, KXMORATORIUMCOUNT]
+    polymarket_search: ["data center moratorium"]
+    news_queries: ['data center moratorium bill governor']
+    gdelt_query: '("data center moratorium")'
+    social_queries: ["data center moratorium"]
+    match_terms: ["data center", moratorium]
+
+  - id: ratepayer
+    depth: watch
+    title: Ratepayer protection law
+    short: Ratepayer law
+    kind: legislation
+    kalshi_series: [KXRATEPAYERLAW]
+    polymarket_search: ["ratepayer"]
+    news_queries: ['"Ratepayer Protection Act"']
+    gdelt_query: '("Ratepayer Protection Act")'
+    social_queries: ["Ratepayer Protection Act"]
+    match_terms: [ratepayer, "electricity prices"]
+
+  - id: farm-bill
+    depth: watch
+    title: Farm bill becomes law
+    short: Farm bill
+    kind: legislation
+    kalshi_series: [KXFARMBILL]
+    polymarket_search: ["farm bill"]
+    news_queries: ['farm bill Congress lame duck']
+    gdelt_query: '("farm bill")'
+    social_queries: ["farm bill"]
+    match_terms: ["farm bill", snap, "commodity title"]
+
+  - id: aca-subsidies
+    depth: watch
+    title: ACA enhanced subsidies extended
+    short: ACA subsidies
+    kind: legislation
+    kalshi_series: [KXACAEXT]
+    polymarket_search: ["ACA subsidies", "Obamacare subsidies"]
+    news_queries: ['ACA subsidies extension Congress']
+    gdelt_query: '("ACA subsidies" OR "premium tax credits")'
+    social_queries: ["ACA subsidies"]
+    match_terms: ["premium tax credit", "aca", "obamacare"]
