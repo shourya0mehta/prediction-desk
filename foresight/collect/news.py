@@ -124,11 +124,12 @@ class News:
     bsky_search_refused = False
 
     def bluesky_search(self, q: str, limit: int = 60) -> tuple[list[dict], str]:
-        # Bluesky's public search began refusing logged-out callers (403) in
-        # 2026; author feeds still work, so pundit accounts are read directly.
+        # public.api.bsky.app refuses logged-out search (403) since 2026, but
+        # api.bsky.app still serves it (Nov 28 runs: about 100 posts a case),
+        # so it goes first. Author feeds are read separately either way.
         if self.bsky_search_refused:
             return [], "refused (search needs login)"
-        for host in ("https://public.api.bsky.app", "https://api.bsky.app"):
+        for host in ("https://api.bsky.app", "https://public.api.bsky.app"):
             d = self.fx.get(f"{host}/xrpc/app.bsky.feed.searchPosts", {"q": q, "limit": limit, "sort": "latest"}, tries=1)
             if d and "posts" in d:
                 return [self._bsky_post(p) for p in d["posts"]], "ok"

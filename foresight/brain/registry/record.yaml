@@ -283,9 +283,9 @@ incidents:
     date: 2026-11-28
     title: GDELT and Bluesky refuse the runner
     cost: Web collection took about 20 minutes of back-off per pass.
-    cause: "GDELT throttles shared GitHub IPs (429); Bluesky search now needs a login (403)."
-    done: Both stop after their first refusals in a run.
-    checked: Next pass should take minutes less.
+    cause: "GDELT throttles shared GitHub IPs (429); Bluesky's public.api.bsky.app refuses logged-out search (403)."
+    done: "Both stop after their first refusals in a run. Later the same night: api.bsky.app still serves search (about 100 posts a case), so it is now tried first and the ten 403s a run are gone."
+    checked: "Next pass should take minutes less; run-web.json failures should drop from 15 to about 5 (GDELT and the empty Thanksgiving floor week)."
   - id: X-01
     date: 2026-11-28
     title: Research budgets ran out during the pundit seed
