@@ -1564,7 +1564,7 @@ async function viewHistory(app) {
   if (!H) {
     setKids(app, head, h('div', { class: 'card' }, h('h3', {}, 'The full pull is still running'),
       h('p', { class: 'small' }, 'The collector is reading every settled market in Kalshi\'s politics, economics-policy and world categories (about 2,900 series), then their daily price histories. This page fills in automatically when it finishes.'),
-      h('p', { class: 'small muted' }, 'Until then, the fair value uses the market price as it is. The literature\'s rule for political markets (push prices away from 50%) scored worse than the raw price on settled Kalshi policy markets, so it is not used.'))));
+      h('p', { class: 'small muted' }, 'Until then, the fair value uses the market price as it is. The literature\'s rule for political markets (push prices away from 50%) scored worse than the raw price on settled Kalshi policy markets, so it is not used.')));
     return;
   }
   const hz = ['T-30d', 'T-14d', 'T-7d', 'T-3d', 'T-1d'].filter(k => H.calibration && H.calibration[k]);
