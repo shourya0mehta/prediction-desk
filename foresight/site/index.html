@@ -1970,6 +1970,7 @@ document.body.append(askPanel);
 function closeAsk() { askPanel.classList.remove('open'); askPanel.setAttribute('aria-hidden', 'true'); if (askCtl) { askCtl.abort(); askCtl = null; } }
 function caseContext(c) {
   const md = c.model || {};
+  const spec = c.spec || {};
   const risks = ((c.whip || {}).rule_risks || []).slice(0, 15).map(id => (c.members || []).find(m => m.bioguide === id)).filter(Boolean).map(m => ({ name: m.label, p_rule: m.p_rule, p_vote: m.p_vote, lame_duck: m.lame_duck }));
   return {
     title: c.title, question: c.question, rules: c.rules_note, data_as_of: c.as_of, headline: c.headline,
@@ -1978,7 +1979,11 @@ function caseContext(c) {
     ledger: (c.ledger || []).map(e => ({ id: e.id, scope: e.scope, target: e.target, logodds: e.logodds, why: e.why, active: e.active })),
     timeline: (c.timeline || []).slice(-14).map(e => ({ date: e.date, dir: e.dir, title: e.title })), upcoming: c.upcoming,
     news: (c.news || []).slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 12).map(n => ({ title: n.title, source: n.source, when: n.ts ? new Date(n.ts * 1000).toISOString().slice(0, 16) : null })),
-    rule_risks: risks, notes: (c.notes || []).slice(-3)
+    rule_risks: risks, notes: (c.notes || []).slice(-3),
+    where_it_stands: (spec.vehicle || spec.senate || spec.house || spec.white_house) ? { vehicle: spec.vehicle, senate: spec.senate, house: spec.house, white_house: spec.white_house } : null,
+    path: spec.path, alternate_paths: spec.alternate_paths, key_dates: spec.key_dates,
+    past_cases: [].concat(spec.reference_class || []).map(rc => ({ title: rc.title, columns: rc.cols || ['When', 'Setup', 'Outcome'], note: rc.note, rows: (rc.rows || []).map(r => [r.when, r.setup, r.outcome]), read: rc.takeaway })),
+    house_floor_schedule: c.floor ? { matching_items: c.floor.hits } : null
   };
 }
 function openAsk() {
