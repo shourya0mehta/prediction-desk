@@ -20,6 +20,7 @@ cases:
     match_terms: [permitting, "affordability and jobs", nepa, "judicial review", transmission, interconnection]
     manifold_slugs: [will-baaja-become-law]
     manifold_search: ["permitting reform", "BAAJA"]
+    floor_terms: ["Affordability and Jobs", "H.R. 2347"]   # House floor schedule matches (title or bill number)
 
   - id: shutdown-dec12
     depth: watch
@@ -32,6 +33,7 @@ cases:
     gdelt_query: '("government shutdown" OR "continuing resolution") Congress'
     social_queries: ["government shutdown"]
     match_terms: [shutdown, "continuing resolution", appropriations, "stopgap"]
+    floor_terms: ["Continuing Appropriations", "Further Continuing", "Consolidated Appropriations", "Full-Year Continuing"]
 
   - id: ndaa-fy27
     depth: watch
@@ -44,6 +46,7 @@ cases:
     gdelt_query: '("National Defense Authorization Act" OR NDAA)'
     social_queries: ["NDAA"]
     match_terms: [ndaa, "defense authorization"]
+    floor_terms: ["National Defense Authorization"]
 
   - id: chip-export
     depth: watch
@@ -56,6 +59,7 @@ cases:
     gdelt_query: '("Chip Security Act" OR "chip export controls")'
     social_queries: ["Chip Security Act"]
     match_terms: ["chip security", "export control", nvidia]
+    floor_terms: ["Chip Security"]
 
   - id: dc-moratorium
     depth: watch

@@ -3,6 +3,7 @@ ahead:
   - {date: 2026-11-30, what: "Rules Committee meets at 4 PM ET on the Senate amendment to H.R. 2347 (the permitting bill).", needs: "Check whether a rule is reported and which amendments it allows."}
   - {date: 2026-12-01, what: "Week of Nov 30: the permitting bill is on the House floor schedule. Rule vote, then passage, likely midweek."}
   - {date: 2026-12-04, what: "Last House day before Kalshi's 'Before Dec 5' deadline for the permitting bill."}
+  - {date: 2026-12-04, what: "Reagan National Defense Forum (Dec 4-5). Last year's final NDAA text came out just after it.", needs: "Check whether the final FY2027 NDAA text is out; it moves the Dec 15 and Dec 25 NDAA contracts."}
   - {date: 2026-12-11, what: "Government funding runs out at midnight (Kalshi shutdown market). Must-pass week: attendance high, floor time scarce."}
   - {date: 2026-12-12, what: "Kalshi deadline: permitting bill passes Congress before Dec 12."}
   - {date: 2026-12-20, what: "Kalshi deadline: permitting bill passes Congress before Dec 20."}
@@ -23,10 +24,15 @@ roadmap:
       - "History table limited to contracts within 45 days of close; months-out contracts keep their price (D-23)"
       - "Dec 11 shutdown market: full case file with rules read, path to a stopgap, dated timeline and two past-case tables (D-24)"
       - "Pundit scorecard pass 3: 74 more calls read from source, 147 in all from 44 people"
+      - "NDAA timing ladder: case file with rules read, the 16 past signing dates from Congress.gov and this year's ladder against them (D-25)"
+      - "Big moves matched to news by Eastern day; permitting timeline re-dated (D-26)"
+      - "Case pages show each chamber's position and whether the bill is on the House floor schedule"
+      - "Collector no longer stalls when Congress.gov's shared key asks for an hour's wait"
   - phase: Week of Nov 30
     status: next
     items:
       - Watch the permitting bill's Rules Committee meeting and floor vote; the analyst re-runs on every procedural step
+      - "NDAA: watch for the final text (expected around the Dec 4-5 Reagan forum) and any package with the Dec 11 stopgap"
       - First post-mortem as soon as the permitting markets resolve
   - phase: December
     status: planned

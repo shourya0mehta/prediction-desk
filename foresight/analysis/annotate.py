@@ -8,6 +8,14 @@ larger than the threshold we look for, in order:
   2. a matching news headline within 24 h before the move   -> "possible"
   3. nothing                                                 -> "UNEXPLAINED"
 
+Days are Eastern, like the timeline's dates. Kalshi's daily candles end at
+midnight ET, so a candle stamped 05:00 UTC on Nov 8 covers Nov 7 (ET); each
+point and move carries that ET ``day``. A daily move is matched to events on
+its day or the day before (never the day after: until Nov 28 the UTC stamp
+was used, which let an event a day late "explain" a move). An hourly move is
+matched to its own ET day, and also the day before when it came before 9 AM
+ET, since overnight trading reacts to the previous evening's news.
+
 Unexplained moves are the interesting ones: either the move was noise, or
 somebody knew something first. The analyst gets a list of them every run.
 """
@@ -17,9 +25,21 @@ from __future__ import annotations
 import statistics
 from datetime import date, datetime, timedelta, timezone
 
+try:
+    from zoneinfo import ZoneInfo
+    ET = ZoneInfo("America/New_York")
+except Exception:  # pragma: no cover - no tz database: fall back to standard time
+    ET = timezone(timedelta(hours=-5))
+
 
 def _day(ts: int) -> date:
     return datetime.fromtimestamp(ts, timezone.utc).date()
+
+
+def _et_end(ts: int) -> datetime:
+    """Eastern time of the instant before a candle's end, so a candle ending
+    at midnight ET belongs to the day it covered."""
+    return datetime.fromtimestamp(int(ts) - 1, ET)
 
 
 def series(candles: list[list], max_spread: float = 0.20) -> list[dict]:
@@ -37,7 +57,8 @@ def series(candles: list[list], max_spread: float = 0.20) -> list[dict]:
             price = close
         if price is None:
             continue
-        pts.append({"ts": int(ts), "date": _day(int(ts)).isoformat(), "p": round(float(price), 4),
+        pts.append({"ts": int(ts), "date": _day(int(ts)).isoformat(), "day": _et_end(int(ts)).date().isoformat(),
+                    "p": round(float(price), 4),
                     "bid": bid, "ask": ask, "close": close, "vol": vol or 0, "oi": oi})
     pts.sort(key=lambda x: x["ts"])
     return pts
@@ -53,7 +74,8 @@ def moves(pts: list[dict], min_move: float = 0.08, z: float = 2.5) -> list[dict]
     for i in range(1, len(pts)):
         d = pts[i]["p"] - pts[i - 1]["p"]
         if abs(d) >= thr:
-            out.append({"ts": pts[i]["ts"], "date": pts[i]["date"], "from": pts[i - 1]["p"], "to": pts[i]["p"],
+            out.append({"ts": pts[i]["ts"], "date": pts[i]["date"], "day": pts[i].get("day"),
+                        "from": pts[i - 1]["p"], "to": pts[i]["p"],
                         "delta": round(d, 4), "volume": pts[i]["vol"], "threshold": round(thr, 4)})
     return out
 
@@ -64,10 +86,12 @@ def explain(mv: list[dict], timeline: list[dict], news: list[dict], sources: dic
         ev_by_day.setdefault(str(e["date"]), []).append(e)
     out = []
     for m in mv:
-        d = date.fromisoformat(m["date"])
+        end = _et_end(m["ts"])
+        d = end.date()
         cands = []
-        # Daily candles end at the close of `d`; an event on d or d-1 can explain it.
-        for back in (0, 1) if not hourly else (0,):
+        # Eastern day of the move; the day before too for daily moves, and for
+        # hourly moves before 9 AM ET.
+        for back in (0, 1) if (not hourly or end.hour < 9) else (0,):
             cands += ev_by_day.get((d - timedelta(days=back)).isoformat(), [])
         rec = dict(m)
         if cands:

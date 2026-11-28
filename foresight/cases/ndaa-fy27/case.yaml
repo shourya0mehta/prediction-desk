@@ -1,0 +1,144 @@
+# Case file: when the FY2027 NDAA becomes law. Hand-curated facts live here;
+# collected data lives on the foresight-data branch; the build joins them.
+# Researched Nov 28, 2026. Bill actions and every past NDAA's enactment date
+# come from Congress.gov (read through its API from the probe workflow);
+# negotiation news is mostly secondhand through ndaa.ai's summaries.
+id: ndaa-fy27
+title: FY2027 NDAA becomes law
+vehicle: "None agreed yet. The House passed H.R. 8800 (216-212, July 22); the Senate never took up S. 4784. The final compromise text, expected in December, was not out as of Nov 27 (ndaa.ai)"
+question: >
+  When will the FY2027 National Defense Authorization Act become law? Kalshi's
+  ladder asks before Dec 15, Dec 25, Jan 1, Feb 1 and May 1.
+rules_reviewed: true
+rules_note: >
+  Each contract is YES if legislation designated as the FY2027 NDAA, or
+  "substantively serving as" it by authorizing national defense programs or
+  defense policy for FY2027, becomes law before that date (Eastern time). So:
+  (1) what counts is the day it becomes law (signed, or enacted over a veto),
+  not the day Congress passes it;
+  (2) the NDAA riding inside a bigger bill, such as a package with the Dec 11
+  stopgap, still counts on the day that bill becomes law (our reading of
+  "substantively serving as"); a stopgap that only extends expiring defense
+  authorities would not;
+  (3) the dates are a ladder (Dec 15, Dec 25, Jan 1, Feb 1, May 1), so each
+  later contract should trade at or above the one before it.
+  Two outside dates matter. The 119th Congress ends on Jan 3, 2027: a bill it
+  has not passed by then dies and the new Congress starts over, while a bill
+  it has passed can still be signed in early January (the FY2011 and FY2013
+  NDAAs were). And a veto pushes the date out: the FY2021 NDAA became law only
+  when the Senate overrode on Jan 1, 2021.
+primary_market: KXNDAA-26JUL-26DEC25
+
+senate:
+  control: "Republicans 53-47 until Jan 3; Democrats take control in the 120th Congress"
+  threshold: "60 votes to end debate on the final bill"
+  notes: >
+    The Senate never debated its own bill: cloture on proceeding to S. 4784
+    failed 50-46 on July 14 (roll call 195), and Thune's motions to proceed
+    stopped after July 27 (Congress.gov). The final text would arrive as a
+    House-passed measure, so S. 4784 itself never has to pass (ndaa.ai).
+    Wicker chairs Armed Services; Reed is the ranking Democrat. Duckworth has
+    vowed to vote down the NDAA without her amendment to end the Iran war
+    (ndaa.ai). On Nov 10, 11 Democrats led by Van Hollen asked leaders to drop
+    the U.S.-Israel defense technology initiative (Sec. 1217 of the Senate
+    bill, Sec. 219 of the House bill) and an Israel intelligence-sharing
+    mandate from the intelligence bill that usually rides along.
+house:
+  control: "Republican majority in a lame duck with thin attendance; Democrats take control Jan 3"
+  notes: >
+    H.R. 8800 passed 216-212 on July 22 (roll call 278) after a motion to
+    recommit failed 213-216; the committee vote was 44-12 on June 4
+    (Congress.gov). Rogers (chair) said on Nov 19 the compromise should be ready
+    for the floor when members return after Thanksgiving, and on Nov 24
+    signaled right-to-repair will likely be dropped; Smith (ranking) lists
+    right-to-repair and limits on defense-industry stock buybacks as open.
+    Johnson and Mast reportedly want Ukraine provisions out (NBC, Nov 17), and
+    47 House and Senate members asked on Nov 24 to drop the Israel provisions
+    (Khanna). Rogers told Punchbowl that House Republicans are weighing one bill
+    combining the NDAA, a stopgap, a FISA renewal and full-year spending bills
+    before Dec 11 (Military.com, Nov 24, via ndaa.ai). The floor schedule for
+    the week of Nov 30 (posted Nov 23) lists 23 measures and not the NDAA.
+white_house:
+  asks: >
+    Hegseth is pressing to keep $1B for the battleship program (Bloomberg
+    Government, Nov 24, via ndaa.ai). Trump keynotes the Reagan National
+    Defense Forum on Dec 4. Trump vetoed the FY2021 NDAA; it became law only
+    through an override on Jan 1, 2021.
+
+path_title: "What has to happen for the NDAA to become law"
+path:
+  - {stage: "Armed Services leaders release the final text", status: next, note: "Not out as of Nov 27; ndaa.ai lists it as expected in December. Last year's was released Dec 8, 2025 (HASC), just after the Reagan forum; this year's forum is Dec 4 to 5"}
+  - {stage: "House passes it", status: pending, note: "Under a rule, or by two-thirds under suspension. H.R. 8800 passed by four votes in July; Israel, Ukraine and Iran language can cost votes on both sides"}
+  - {stage: "Senate passes it (60 votes to end debate)", status: pending, note: "Floor time competes with the Dec 11 funding fight, and the Senate is scheduled out Dec 21 to 31 (ndaa.ai)"}
+  - {stage: "President signs it", status: pending, note: "Enrolling a bill this size takes days: the last seven lame-duck NDAAs became law between Dec 19 and Jan 7"}
+alternate_paths:
+  - "One package before Dec 11: the NDAA, a stopgap, FISA and full-year bills in a single bill (Rogers to Punchbowl, Nov 24, via ndaa.ai). This is the main route to law before Dec 15, and it ties the NDAA to the shutdown fight and the Iran language."
+  - "A veto: Trump vetoed the FY2021 NDAA, which became law only when the Senate overrode it on Jan 1, 2021. A veto now would push the date past Christmas."
+  - "Passed in late December and signed in early January, as three of the last seven lame-duck NDAAs were: NO on the Jan 1 contract, YES on Feb 1."
+  - "Not passed by Jan 3: the bill dies with the 119th Congress and Democratic majorities start over in the 120th, which makes law before Feb 1 or even May 1 unlikely."
+
+key_dates:
+  - {date: "2026-11-30", what: "Congress returns from Thanksgiving (the NDAA is not on the House schedule for that week)"}
+  - {date: "2026-12-04", what: "Reagan National Defense Forum, Trump keynote (last year's final text came out just after it)"}
+  - {date: "2026-12-11", what: "Stopgap runs out at 11:59 PM ET (a possible package vehicle)"}
+  - {date: "2026-12-15", what: "Kalshi's 'before Dec 15' contract closes"}
+  - {date: "2026-12-21", what: "Senate scheduled out through Dec 31 (ndaa.ai)"}
+  - {date: "2026-12-25", what: "Kalshi's 'before Dec 25' contract closes"}
+  - {date: "2027-01-01", what: "Kalshi's 'before Jan 1' contract closes"}
+  - {date: "2027-01-03", what: "119th Congress ends: a bill it has not passed dies"}
+
+reference_class:
+  - title: "When each NDAA became law, FY2011 to FY2026"
+    note: "Enactment dates from Congress.gov's law records (read through its API on Nov 28, 2026). A lame duck is an election-year bill finished after the November election. Red: signed after Jan 1."
+    rows:
+      - {when: "FY2011", setup: "Lame duck (2010 midterms)", outcome: "Jan 7, 2011", flag: true}
+      - {when: "FY2012", setup: "Off year", outcome: "Dec 31, 2011"}
+      - {when: "FY2013", setup: "Lame duck (2012 election)", outcome: "Jan 2, 2013", flag: true}
+      - {when: "FY2014", setup: "Off year", outcome: "Dec 26, 2013"}
+      - {when: "FY2015", setup: "Lame duck (2014 midterms)", outcome: "Dec 19, 2014"}
+      - {when: "FY2016", setup: "Off year; a second bill after an Oct 22 veto", outcome: "Nov 25, 2015"}
+      - {when: "FY2017", setup: "Lame duck (2016 election)", outcome: "Dec 23, 2016"}
+      - {when: "FY2018", setup: "Off year", outcome: "Dec 12, 2017"}
+      - {when: "FY2019", setup: "Election year, finished before the election", outcome: "Aug 13, 2018"}
+      - {when: "FY2020", setup: "Off year", outcome: "Dec 20, 2019"}
+      - {when: "FY2021", setup: "Lame duck (2020 election); vetoed", outcome: "Jan 1, 2021, by override", flag: true}
+      - {when: "FY2022", setup: "Off year", outcome: "Dec 27, 2021"}
+      - {when: "FY2023", setup: "Lame duck (2022 midterms)", outcome: "Dec 23, 2022"}
+      - {when: "FY2024", setup: "Off year", outcome: "Dec 22, 2023"}
+      - {when: "FY2025", setup: "Lame duck (2024 election)", outcome: "Dec 23, 2024"}
+      - {when: "FY2026", setup: "Off year; final text released Dec 8", outcome: "Dec 18, 2025"}
+    takeaway: >
+      No lame-duck NDAA in this span became law before Dec 19: four landed Dec
+      19 to 23 and three slipped to Jan 1 to 7. Only three of the 16 became law
+      before Dec 15, none of them in a lame duck. Last year's run from final
+      text to law took 10 days (Dec 8 to Dec 18).
+  - title: "This year's ladder against that history"
+    note: "Kalshi mid prices on Nov 28, 2026. These markets are thin: fewer than 1,000 contracts are open on each date, so a few hundred contracts can move a price 7 to 10 cents."
+    rows:
+      - {when: "Before Dec 15", setup: "About 21c", outcome: "3 of 16 years; 0 of 7 lame ducks"}
+      - {when: "Before Dec 25", setup: "About 66c", outcome: "10 of 16; 4 of 7 lame ducks"}
+      - {when: "Before Jan 1", setup: "About 75c", outcome: "13 of 16; 4 of 7 lame ducks"}
+      - {when: "Before Feb 1", setup: "About 83c", outcome: "16 of 16; 7 of 7 lame ducks"}
+      - {when: "Before May 1", setup: "About 92c (no trades yet)", outcome: "16 of 16"}
+    takeaway: >
+      The near date is where price and history disagree most. Law before Dec 15
+      needs something new: final text within days and a faster run than last
+      year's 10 days, or the NDAA riding on the Dec 11 funding bill, which
+      Rogers says House Republicans are weighing. Further out the history is
+      reassuring, but this year is not typical: the Senate never passed its own
+      bill, the House bill passed by four votes, and the 119th Congress ends
+      Jan 3, so the Feb 1 and May 1 contracts mostly ride on the lame duck.
+
+sources:
+  - {name: "Congress.gov: H.R. 8800 actions (committee 44-12 on June 4; passed 216-212 on July 22; received in the Senate Sep 14)", url: "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"}
+  - {name: "Congress.gov: S. 4784 actions (cloture on proceeding failed 50-46 on July 14; last motion to proceed July 27)", url: "https://www.congress.gov/bill/119th-congress/senate-bill/4784/all-actions"}
+  - {name: "Congress.gov: law records for the 16 NDAAs, P.L. 111-383 to P.L. 119-60 (read Nov 28, 2026)", url: "https://www.congress.gov/public-laws/119th-congress"}
+  - {name: "ndaa.ai: tracker home page, updates through Nov 25 (read Nov 28)", url: "https://ndaa.ai/"}
+  - {name: "ndaa.ai: Nov 19 update, Rogers on floor timing (POLITICO Pro, secondhand)", url: "https://ndaa.ai/updates/2026-11-19"}
+  - {name: "Van Hollen and 10 senators: letter on the NDAA conference (Nov 10)", url: "https://www.vanhollen.senate.gov/imo/media/doc/ndaa_conference_letter.pdf"}
+  - {name: "House Armed Services: final FY2026 NDAA text released (Dec 8, 2025)", url: "https://armedservices.house.gov/news/documentsingle.aspx?DocumentID=6359"}
+  - {name: "Bloomberg Government: Renewed Iran strikes risk muddling fate of defense policy bill (Oct 28)", url: "https://news.bgov.com/bloomberg-government-news/renewed-iran-strikes-risk-muddling-fate-of-defense-policy-bill"}
+  - {name: "Military.com: Top Republican opposes right-to-repair in FY27 NDAA (Nov 24)", url: "https://www.military.com/top-republican-opposes-right-to-repair-in-fy27-ndaa-critics-blame-defense-contractors-power"}
+  - {name: "POLITICO National Security Daily: Nvidia scandal heats up NDAA talks (Nov 24)", url: "https://www.politico.com/newsletters/national-security-daily/2026/11/24/nvidia-scandal-heats-up-ndaa-talks-01182223"}
+  - {name: "Rep. Khanna: 47 House and Senate members on the Israel provisions (Nov 24)", url: "https://khanna.house.gov/media/press-releases/release-representative-ro-khanna-leads-47-house-and-senate-colleagues-calling"}
+  - {name: "Roll Call: Senators still see NDAA as chance for online safety legislation (Nov 17)", url: "https://rollcall.com/2026/11/17/senators-still-see-ndaa-as-chance-for-online-safety-legislation"}

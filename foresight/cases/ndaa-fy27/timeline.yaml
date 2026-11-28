@@ -1,0 +1,58 @@
+# Annotated timeline for the FY2027 NDAA. Each entry explains a price move on
+# the KXNDAA ladder or is a structural event. `dir` is the direction the event
+# should push the YES prices (sooner law = up); `link` says how sure we are
+# that it caused a move: "reported" (a source ties them, or a structural
+# fact), "inferred" (our reading of timing), "unverified" (secondhand: most
+# negotiation news here comes through ndaa.ai's summaries of paywalled
+# outlets). Dates are Eastern time. The build matches entries to candles and
+# flags any big move with no entry as UNEXPLAINED for the analyst.
+# Researched Nov 28, 2026. Moves still flagged on purpose: the Dec 1 contract's
+# +10c on Sep 23 (85 contracts) and -9c on Sep 29 (the day before the Senate
+# left), the Dec 15 contract's Oct 21-22 swing (15 contracts in all), and a
+# 3 AM Sunday sweep up the whole ladder on Nov 22 (about 280 contracts on
+# Dec 15) with no news found.
+events:
+  - {date: "2026-06-04", dir: neutral, title: "House Armed Services approves H.R. 8800, 44-12", link: reported, src: [CG1]}
+  - {date: "2026-06-15", dir: neutral, title: "Senate Armed Services reports S. 4784", detail: "S. Rept. 119-127; the House committee report (H. Rept. 119-698) was filed the same day.", link: reported, src: [CG2, CG1]}
+  - {date: "2026-07-09", dir: neutral, title: "Kalshi opens the NDAA timing ladder", detail: "The Dec 15 contract opened near 42c.", link: reported, src: [K1]}
+  - {date: "2026-07-14", dir: down, title: "Senate won't take up its NDAA: cloture on proceeding fails 50-46", detail: "Roll call 195. Thune entered a motion to reconsider and kept re-making the motion to proceed through July 27; the Senate never debated the bill.", link: reported, src: [CG2]}
+  - {date: "2026-07-22", dir: up, title: "House passes H.R. 8800, 216-212", detail: "A motion to recommit failed 213-216 just before (roll calls 277 and 278).", link: reported, src: [CG1]}
+  - {date: "2026-09-14", dir: neutral, title: "H.R. 8800 received in the Senate", link: reported, src: [CG1]}
+  - {date: "2026-09-30", dir: down, title: "Senate leaves until the week of Nov 9 without taking up the NDAA", detail: "That left about three weeks for law before Dec 1. The Dec 1 contract had already fallen from 20c to 11c the day before (Sep 29), so that move stays flagged.", link: inferred, src: [NA2]}
+  - {date: "2026-10-28", dir: down, title: "Bloomberg Government: renewed Iran strikes risk muddling the bill's fate", detail: "Reed says the war is entering its ninth month with no plan he knows of to end it.", link: reported, src: [BG1]}
+  - {date: "2026-11-03", dir: mixed, title: "Midterms: Democrats win both chambers, taking control Jan 3", detail: "Republicans gain a reason to finish in the lame duck: anything unfinished on Jan 3 goes to Democratic chairs.", link: reported, src: [CBS1]}
+  - {date: "2026-11-10", dir: neutral, title: "11 Senate Democrats ask conferees to drop the Israel technology and intelligence-sharing provisions", link: reported, src: [VH1]}
+  - {date: "2026-11-17", dir: down, title: "Fights over add-ons: Ukraine provisions and online safety", detail: "NBC: House Republicans threaten to strip the bill's Ukraine provisions to block stronger Pentagon oversight. Roll Call: senators still see the NDAA as a vehicle for online safety legislation. The Dec 25 contract fell 8c late that evening.", link: inferred, src: [NBC1, RC1]}
+  - {date: "2026-11-19", dir: up, title: "Rogers: 'we should be ready to put it on the floor' after Thanksgiving", detail: "The four Armed Services leaders met for the second time that week on 'a couple dozen' open issues; Smith named right-to-repair and stock buybacks (POLITICO Pro, via ndaa.ai). The Jan 1 contract rose 7c that afternoon.", link: unverified, src: [NA1]}
+  - {date: "2026-11-20", dir: mixed, title: "Topline agreed, Pentagon buying rules split; Rogers doubts right-to-repair survives", detail: "Bloomberg Government and Defense Daily, via ndaa.ai summaries.", link: unverified, src: [BG2, DD1]}
+  - {date: "2026-11-24", dir: mixed, title: "Package talk, and issues still open", detail: "Rogers tells Punchbowl that House Republicans are weighing one bill with the NDAA, a stopgap, FISA and full-year spending bills before Dec 11, and signals right-to-repair will be dropped (Military.com). POLITICO: export controls, Ukraine and Iran war language unresolved. Bloomberg Government: Hegseth presses to keep $1B for the battleship program. 47 members ask to drop the Israel provisions (Khanna). The Jan 1 contract fell 7.5c that night.", link: unverified, src: [MIL1, PO1, BG3, KH1]}
+  - {date: "2026-11-25", dir: neutral, title: "The Hill: Huang's return to Nvidia gives chip export-control bills momentum for the NDAA", link: unverified, src: [TH1]}
+
+upcoming:
+  - {date: "2026-11-30", what: "Congress returns; the NDAA is not on that week's House floor schedule", src: [FS1]}
+  - {date: "2026-12-04", what: "Reagan National Defense Forum, Trump keynote (last year's final text came out just after it)", src: [NA2, HASC25]}
+  - {date: "2026-12-11", what: "Stopgap runs out at 11:59 PM ET (a possible package vehicle)", src: [FT]}
+  - {date: "2026-12-21", what: "Senate scheduled out through Dec 31", src: [NA2]}
+  - {date: "2027-01-03", what: "119th Congress ends: a bill it has not passed dies"}
+
+sources:
+  CG1: {outlet: "Congress.gov", title: "H.R. 8800, National Defense Authorization Act for Fiscal Year 2027: all actions", date: "2026-11-28", url: "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"}
+  CG2: {outlet: "Congress.gov", title: "S. 4784, National Defense Authorization Act for Fiscal Year 2027: all actions", date: "2026-11-28", url: "https://www.congress.gov/bill/119th-congress/senate-bill/4784/all-actions"}
+  K1: {outlet: "Kalshi", title: "When will the FY2027 NDAA become law?", date: "2026-07-09", url: "https://kalshi.com/markets/kxndaa"}
+  NA1: {outlet: "ndaa.ai (POLITICO Pro summary)", title: "NDAA Update Nov 19: Rogers: NDAA nearly complete", date: "2026-11-19", url: "https://ndaa.ai/updates/2026-11-19"}
+  NA2: {outlet: "ndaa.ai", title: "Tracking the National Defense Authorization Act (status page, updated Nov 25)", date: "2026-11-27", url: "https://ndaa.ai/"}
+  BG1: {outlet: "Bloomberg Government", title: "Renewed Iran strikes risk muddling fate of defense policy bill", date: "2026-10-28", url: "https://news.bgov.com/bloomberg-government-news/renewed-iran-strikes-risk-muddling-fate-of-defense-policy-bill"}
+  CBS1: {outlet: "CBS News", title: "Democrats want to force Trump to end the Iran war when they take Congress. Can they?", date: "2026-11-20", url: "https://www.cbsnews.com/news/iran-war-democrats-congress-trump/"}
+  VH1: {outlet: "Sen. Van Hollen", title: "Letter from 11 senators on the FY2027 NDAA conference", date: "2026-11-10", url: "https://www.vanhollen.senate.gov/imo/media/doc/ndaa_conference_letter.pdf"}
+  NBC1: {outlet: "NBC News", title: "House Republicans threaten to ax defense bill's Ukraine provisions in effort to block stronger Pentagon oversight", date: "2026-11-17", url: "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNY3JsbnQ0ZWE4aTA3VDRjTFgtT2daZjNBSFZVZTBZU1NXRG5ZeGp0c2o1UUlwaldLQWpqQTNFSUxOeFhJUTNpZFluWGkxUE50LUhpMzZ4anVMOVJPUDdVOHduSC1JNy1OYjBtWWFQNmVSQmxZcmV"}
+  RC1: {outlet: "Roll Call", title: "Senators still see NDAA as chance for online safety legislation", date: "2026-11-17", url: "https://rollcall.com/2026/11/17/senators-still-see-ndaa-as-chance-for-online-safety-legislation"}
+  BG2: {outlet: "Bloomberg Government (via ndaa.ai)", title: "House, Senate NDAA split on speed, scrutiny in Pentagon buying", date: "2026-11-20", url: "https://news.bgov.com/bloomberg-government-news/house-senate-ndaa-split-on-speed-scrutiny-in-pentagon-buying"}
+  DD1: {outlet: "Defense Daily (via ndaa.ai)", title: "HASC chair Rogers casts doubt on right-to-repair reform making it into final FY27 NDAA", date: "2026-11-20", url: "https://www.defensedaily.com/hasc-chair-rogers-casts-doubt-on-right-to-repair-reform-making-it-into-final-fy-27-ndaa/congress/"}
+  MIL1: {outlet: "Military.com (via ndaa.ai)", title: "Top Republican opposes right-to-repair in FY27 NDAA", date: "2026-11-24", url: "https://www.military.com/top-republican-opposes-right-to-repair-in-fy27-ndaa-critics-blame-defense-contractors-power"}
+  PO1: {outlet: "POLITICO (via ndaa.ai)", title: "National Security Daily: Nvidia scandal heats up NDAA talks", date: "2026-11-24", url: "https://www.politico.com/newsletters/national-security-daily/2026/11/24/nvidia-scandal-heats-up-ndaa-talks-01182223"}
+  BG3: {outlet: "Bloomberg Government (via ndaa.ai)", title: "Hegseth presses Congress to keep Trump battleship program afloat", date: "2026-11-24", url: "https://news.bgov.com/bloomberg-government-news/hegseth-presses-congress-to-keep-trump-battleship-program-afloat"}
+  KH1: {outlet: "Rep. Ro Khanna (via ndaa.ai)", title: "Khanna leads 47 House and Senate colleagues calling for removal of the Israel provisions", date: "2026-11-24", url: "https://khanna.house.gov/media/press-releases/release-representative-ro-khanna-leads-47-house-and-senate-colleagues-calling"}
+  TH1: {outlet: "The Hill (via ndaa.ai)", title: "Huang's reinstatement at Nvidia and China chip export bills", date: "2026-11-25", url: "https://thehill.com/policy/technology/6241299-nvidia-huang-reinstatement-china-chips/"}
+  FS1: {outlet: "House floor schedule (docs.house.gov)", title: "Bills for the week of Nov 30, 2026 (posted Nov 23)", date: "2026-11-23", url: "https://docs.house.gov/billsthisweek/20261130/20261130.xml"}
+  HASC25: {outlet: "House Armed Services Committee", title: "House and Senate Armed Services Committees release final NDAA text (FY2026)", date: "2025-12-08", url: "https://armedservices.house.gov/news/documentsingle.aspx?DocumentID=6359"}
+  FT: {outlet: "FedTools", title: "Government shutdown December 2026: funding runs out Dec 11", date: "2026-10-28", url: "https://www.fedtools.com/blog/government-shutdown-october-2026"}

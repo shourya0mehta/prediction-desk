@@ -3,6 +3,8 @@
 # move: "reported" (a source ties them), "inferred" (our reading of timing),
 # "unverified" (secondhand). The build matches entries to daily candles and
 # flags any big move with no entry as UNEXPLAINED for the analyst.
+# Dates and the prices quoted in details are Eastern days (D-26: until Nov 28
+# the details used the UTC stamp of Kalshi's daily candles, one day late).
 # Source ids refer to `sources` at the bottom (from research/baaja/case-research.md).
 events:
   - {date: "2026-09-16", dir: neutral, title: "Project-certainty cutoff date set", detail: "Authorizations in effect on or after Sept 16 are protected.", link: reported, src: [S1, S18]}
@@ -13,32 +15,32 @@ events:
   - {date: "2026-10-01", dir: neutral, title: "Text released", link: reported, src: [H9, H10]}
   - {date: "2026-10-02", dir: neutral, title: "Kalshi 'law before Jan 1' opens at 56-64c", link: reported, src: [H11]}
   - {date: "2026-10-09", dir: down, title: "Axios: 'How the permitting bill could collapse'", link: reported, src: [H12]}
-  - {date: "2026-10-13", dir: down, title: "Justice Dept. moves to remand three offshore wind approvals", detail: "Asks judges to send Maryland Offshore Wind, New England Wind and Revolution Wind approvals back to Interior. Likely driver of the Oct 14 fall to ~44-48c.", link: inferred, src: [S18]}
+  - {date: "2026-10-13", dir: down, title: "Justice Dept. moves to remand three offshore wind approvals", detail: "Asks judges to send Maryland Offshore Wind, New England Wind and Revolution Wind approvals back to Interior. Likely driver of the same day's fall to ~44-48c.", link: inferred, src: [S18]}
   - {date: "2026-10-16", dir: down, title: "BGov: Trump and attendance issues threaten lame-duck win", link: reported, src: [S19]}
   - {date: "2026-10-19", dir: down, title: "Whitehouse conditions Democratic votes on ending 'regulatory misbehavior'", link: reported, src: [S18]}
   - {date: "2026-10-21", dir: down, title: "Whitehouse: 'This is how you blow up a permitting deal'", link: reported, src: [S18]}
   - {date: "2026-10-22", dir: up, title: "Sponsors seek industry help; Pentagon clears wind farms", link: reported, src: [H13, H14]}
-  - {date: "2026-10-24", dir: down, title: "Lead Democrat warns Trump's offshore-wind fight could blow up the deal", detail: "Likely driver of the drop to ~34-38c.", link: inferred, src: [S18]}
+  - {date: "2026-10-24", dir: down, title: "Lead Democrat warns Trump's offshore-wind fight could blow up the deal", detail: "The drop to ~34-38c came the day before, on Oct 23, on light volume (30 contracts).", link: inferred, src: [S18]}
   - {date: "2026-10-29", dir: down, title: "Four Senate Democrats reportedly threaten to block the Nov 9 vote", detail: "Over canceled clean-energy grants. Secondhand via a Manifold comment.", link: unverified, src: [S21]}
   - {date: "2026-11-03", dir: down, title: "Midterms: Democrats win both chambers", detail: "Raises the incentive for Democrats to wait for 2027.", link: reported, src: [S15, S16]}
   - {date: "2026-11-04", dir: mixed, title: "Heinrich: 'I'm not going to wait.' TD Cowen cuts odds to ~25%", link: reported, src: [S16, H17]}
-  - {date: "2026-11-05", dir: down, title: "Analysts cut odds; Jeffries says the bill 'falls short'", detail: "Rapidan 20-25%; Capstone, Jefferies and ClearView negative; Huffman demands fixes.", link: reported, src: [S15, S17, H18]}
-  - {date: "2026-11-06", dir: down, title: "Crash to ~12-13c on heavy volume", detail: "No single trigger verified. Same day: Sierra Club 'cannot support', BGov says opposition has grown, Davids breaks with Jeffries. Offsetting: Thune keeps the Nov 9 procedural vote.", link: inferred, src: [S22, S17, H19]}
-  - {date: "2026-11-07", dir: up, title: "Sponsors unveil a revised version", detail: "Likely driver of the rebound to ~39-40c.", link: inferred, src: [S13, S14, S22]}
+  - {date: "2026-11-05", dir: down, title: "Analysts cut odds; Jeffries says the bill 'falls short'", detail: "Rapidan 20-25%; Capstone, Jefferies and ClearView negative; Huffman demands fixes. The price crashed from 37c to 13c that day on about 1,260 contracts, the heaviest volume to that point.", link: reported, src: [S15, S17, H18]}
+  - {date: "2026-11-06", dir: mixed, title: "Thune keeps Monday's vote as opposition grows", detail: "BGov: the Nov 9 procedural vote stays on schedule even as pushback grows. Same day: Sierra Club 'cannot support', Davids breaks with Jeffries. The price rebounded from 13c to 39c on about 1,280 contracts; which of these drove it is not verified.", link: inferred, src: [S22, S17, H19]}
+  - {date: "2026-11-07", dir: up, title: "Sponsors unveil a revised version", detail: "The price held near 39c over the weekend; the rebound itself came on Friday, Nov 6.", link: inferred, src: [S13, S14, S22]}
   - {date: "2026-11-08", dir: up, title: "Trump endorses on social media", link: reported, src: [S13]}
-  - {date: "2026-11-09", dir: mixed, title: "SAP 'strongly supports'; cloture to proceed 73-25", detail: "Trump also says 'I will not approve wind turbines' and the bill 'hasn't been fully negotiated'. Kalshi ~31-34c.", link: reported, src: [S5, S14, S2, H23]}
-  - {date: "2026-11-10", dir: up, title: "Motion to proceed agreed 62-21; price jumps to ~68c", detail: "Heaviest volume day.", link: reported, src: [S2, S11, H24, H39]}
-  - {date: "2026-11-12", dir: down, title: "Falls to ~48-51c; trigger unverified", detail: "AFL-CIO endorses; Jeffries 'falls short' remarks; Senate floor on judges.", link: unverified, src: [S12, S11, S2]}
+  - {date: "2026-11-09", dir: mixed, title: "SAP 'strongly supports'; cloture to proceed 73-25", detail: "Trump also says 'I will not approve wind turbines' and the bill 'hasn't been fully negotiated'. The price jumped from 34c to 69c that day on about 2,630 contracts, the heaviest volume so far.", link: reported, src: [S5, S14, S2, H23]}
+  - {date: "2026-11-10", dir: up, title: "Motion to proceed agreed 62-21", detail: "The price eased to ~57-60c on light volume after the Nov 9 jump.", link: reported, src: [S2, S11, H24, H39]}
+  - {date: "2026-11-11", dir: down, title: "Falls to ~48-52c; trigger unverified", detail: "Around then: AFL-CIO endorses; Jeffries 'falls short' remarks; Senate floor on judges.", link: unverified, src: [S12, S11, S2]}
   - {date: "2026-11-13", dir: up, title: "CBO: deficit increase under $1B over ten years", link: reported, src: [S4]}
-  - {date: "2026-11-14", dir: up, title: "Bipartisan substitute filed to address tribal opposition", detail: "S.Amdt. 6883. Likely driver of the Nov 15 move to ~65c.", link: inferred, src: [S12, S6]}
+  - {date: "2026-11-14", dir: up, title: "Bipartisan substitute filed to address tribal opposition", detail: "S.Amdt. 6883. Likely driver of the same day's move from 56c to 65c.", link: inferred, src: [S12, S6]}
   - {date: "2026-11-16", dir: up, title: "Cloture on the substitute 70-27", link: reported, src: [S2, S12, S11, H27]}
   - {date: "2026-11-17", dir: mixed, title: "Hageman and V. Gonzalez back it; Stansbury and Pueblo governors urge no", link: reported, src: [S10, S12]}
   - {date: "2026-11-18", dir: up, title: "Substitute adopted 69-27; cloture on the bill 65-31", link: reported, src: [S2, S10]}
-  - {date: "2026-11-19", dir: up, title: "Senate passes it 62-33", detail: "Kalshi 74 -> 82c over Nov 17-19.", link: reported, src: [S3, S2, S7, S10]}
-  - {date: "2026-11-20", dir: mixed, title: "Scalise endorses; five House Democrats come out against", detail: "Johnson asks members to return. New Dem leaders want 'House action this year'. Kalshi dips to ~70c.", link: reported, src: [S6, S8, S10]}
+  - {date: "2026-11-19", dir: up, title: "Senate passes it 62-33", detail: "Kalshi rose from 74c to 82c over Nov 16-18, then fell to ~71c on passage day.", link: reported, src: [S3, S2, S7, S10]}
+  - {date: "2026-11-20", dir: mixed, title: "Scalise endorses; five House Democrats come out against", detail: "Johnson asks members to return. New Dem leaders want 'House action this year'. Kalshi back to ~75c.", link: reported, src: [S6, S8, S10]}
   - {date: "2026-11-22", dir: down, title: "AOC, Levin, Casten, Grijalva, Beyer, Doggett, Tonko oppose", detail: "Bommarito simulator 55.3%.", link: reported, src: [S10, S8]}
-  - {date: "2026-11-24", dir: mixed, title: "House to take up the Senate bill under a rule next week", detail: "Democratic letter urges colleagues to oppose the current text.", link: reported, src: [S8, S6, S10]}
-  - {date: "2026-11-25", dir: up, title: "Rules Committee noticed for Nov 30; TD Cowen 75%", detail: "'Passes Congress by Dec 5' jumps from 9c to 46c.", link: reported, src: [S8, S9, S10]}
+  - {date: "2026-11-24", dir: mixed, title: "House to take up the Senate bill under a rule next week", detail: "Democratic letter urges colleagues to oppose the current text. 'Passes Congress by Dec 5' jumped from 9c to 43c that day on about 2,600 contracts.", link: reported, src: [S8, S6, S10]}
+  - {date: "2026-11-25", dir: up, title: "Rules Committee noticed for Nov 30; TD Cowen 75%", detail: "'Passes Congress by Dec 5' rose further, to ~52-56c.", link: reported, src: [S8, S9, S10]}
   - {date: "2026-11-26", dir: neutral, title: "NPR: critics want to stop it in the House", link: reported, src: [H30]}
 upcoming:
   - {date: "2026-11-30", what: "House Rules Committee meets, 4 p.m.", src: [S10]}

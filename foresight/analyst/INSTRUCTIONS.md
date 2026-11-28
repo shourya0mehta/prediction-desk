@@ -98,6 +98,20 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
   trade at or above the Dec 12 contract. Prices on past deadlines swung late
   (the case's past-deadlines table): don't read much into a two-week-out
   price, and post on any move of 8c or more in the final 72 hours.
+- The NDAA timing ladder (`cases/ndaa-fy27/`, curated Nov 28): the news that
+  moves it is the final compromise text (expected around the Dec 4-5 Reagan
+  forum; last year's came Dec 8 and the bill became law Dec 18), a floor date,
+  and any package with the Dec 11 stopgap (the main route to law before Dec
+  15). Each case's `floor.hits` lists House floor-schedule items matching its
+  title terms; a final NDAA often moves on an unrelated bill number, so check
+  the titles. Keep the ladder in order (each later date at or above the one
+  before). These books are thin (under 1,000 contracts open per date): a
+  7-10c move on a few hundred contracts is often one trader, so weigh volume
+  before calling a move news.
+- Timeline dates and move days are Eastern (D-26). A daily move belongs to the
+  Eastern day its candle covered (`day`), and an event on that day or the
+  evening before can explain it; date new timeline events by when the news
+  broke in Eastern time, never by a candle's UTC stamp.
 
 ## 3. Explain
 

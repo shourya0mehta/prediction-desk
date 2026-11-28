@@ -2,6 +2,22 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-26
+    date: 2026-11-28
+    who: Claude
+    title: Big moves are matched to news by Eastern day, not by the candle's UTC stamp
+    status: in-force
+    decision: "Kalshi's daily candles end at midnight ET, so the candle stamped 05:00 UTC on Nov 6 covers Nov 5 (ET). The annotator now gives every point and move its Eastern day and matches a daily move to timeline events on that day or the day before; an hourly move to its own Eastern day, plus the day before when it came before 9 AM ET. The app shows daily moves by that day and hourly moves by the hour. The permitting timeline's price notes were re-dated to Eastern days (the Nov 5 crash to 13c, the Nov 6 rebound, the Nov 9 jump to 69c, the Nov 24 jump in the Dec 5 contract)."
+    why: "The old code used the UTC date of the candle's end as 'the move's day', which let a story from the day after explain a move, and it had led the permitting timeline to put the crash on Nov 6 and Nov 9's jump on Nov 10. Rebuilt on the Nov 28 data, six moves gain a match from that day or the evening before (the permitting bill's two unexplained moves on Nov 14 now match the substitute filed that day; the shutdown market's Nov 7 jump matches Kaine's Nov 6 interview) and six lose one that came from later (they become 'direction unclear', 'possible' or unexplained, such as the NDAA Dec 1 contract's Sep 29 drop, a day before the Senate left)."
+    alternatives: "Keep UTC stamps and re-date the timelines to match them (every curator would have to remember the offset); match a window of hours around each event (needs event times, which most sources don't give)."
+  - id: D-25
+    date: 2026-11-28
+    who: Claude
+    title: The NDAA timing ladder gets a curated case file, not a model
+    status: in-force
+    decision: "cases/ndaa-fy27 now has a case file and timeline: rules read (what counts is the day it becomes law; the NDAA inside a bigger package counts; a bill not passed by Jan 3 dies with the 119th Congress), where each chamber stands, the path, 15 dated events, and two tables: when each of the 16 NDAAs since FY2011 became law (from Congress.gov's law records, read through the probe) and this year's Kalshi ladder against those base rates. Case pages now show the vehicle and each chamber's notes, and say whether the bill is on the House floor schedule (cases.yaml floor_terms, matched on title because a final NDAA or stopgap often moves on an unrelated bill number)."
+    why: "The ladder had five unexplained moves, no rules reading and no history. The history is sharp: no lame-duck NDAA became law before Dec 19 (four landed Dec 19 to 23, three Jan 1 to 7), and only three of 16 became law before Dec 15, against about 21c for 'before Dec 15'. The one new route is a package with the Dec 11 stopgap, which Rogers says House Republicans are weighing. A timing model would rest on 16 dates; the case file shows the evidence and leaves the price as fair value."
+    alternatives: "A hazard model of days from final text to law (needs text-release dates we have not verified for most years); leaving it as a watch case."
   - id: D-24
     date: 2026-11-28
     who: Claude

@@ -396,6 +396,26 @@ def bill_on_floor_schedule(cli, vehicle: str, week_ends: str) -> bool:
     return False
 
 
+def floor_hits(weeks: dict, terms: list[str], today: date) -> dict:
+    """House floor schedule entries for this week and later whose bill number
+    or title contains one of a case's floor_terms (cases.yaml). A final NDAA or
+    a stopgap often moves on an unrelated bill number, so the title is what
+    identifies it."""
+    live = []
+    for wk in sorted(weeks or {}):
+        try:
+            monday = date(int(wk[:4]), int(wk[4:6]), int(wk[6:8]))
+        except ValueError:
+            continue
+        if monday + timedelta(days=6) >= today:
+            live.append(wk)
+    low = [t.lower() for t in terms or [] if t]
+    hits = [{"week": wk, "legis_num": it.get("legis_num"), "text": it.get("text")}
+            for wk in live for it in weeks.get(wk) or []
+            if low and any(t in f"{it.get('legis_num') or ''} {it.get('text') or ''}".lower() for t in low)]
+    return {"terms": list(terms or []), "weeks": live, "hits": hits}
+
+
 def _logit(p: float) -> float:
     p = min(max(p, 1e-4), 1 - 1e-4)
     return math.log(p / (1 - p))
@@ -624,11 +644,13 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
     news_items = news.get("items") or []
     out = {"id": cid, "title": c.get("title"), "short": c.get("short"), "kind": c.get("kind"), "depth": c.get("depth"),
            "question": spec.get("question"), "rules_reviewed": spec.get("rules_reviewed", False),
-           "rules_note": spec.get("rules_note"), "spec": {k: spec.get(k) for k in ("vehicle", "senate", "house", "path", "path_title",
+           "rules_note": spec.get("rules_note"), "spec": {k: spec.get(k) for k in ("vehicle", "senate", "house", "white_house", "path", "path_title",
                                                                                       "alternate_paths", "key_dates",
                                                                                       "sources", "analog_rolls",
                                                                                       "reference_class")},
            "as_of": _now().isoformat(timespec="seconds"), "errors": []}
+    out["floor"] = floor_hits((cli.read_json("congress/floor_schedule.json", {}) or {}).get("weeks") or {},
+                              c.get("floor_terms") or [], today_)
     out["data_age_hours"] = min([a for a in (_age_hours(kal.get("as_of")), _age_hours(news.get("as_of"))) if a is not None] or [None]) \
         if (kal.get("as_of") or news.get("as_of")) else None
 

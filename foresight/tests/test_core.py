@@ -224,3 +224,41 @@ def test_long_retry_after_blocks_host_instead_of_sleeping(monkeypatch):
     assert all(s < http.MAX_WAIT for s in slept)      # never slept for the hour
     statuses = [x["status"] for x in fx.failures()]
     assert statuses == ["rate-limited:429", "skipped:rate-limited"]
+
+
+def test_floor_hits_match_titles_and_skip_past_weeks():
+    from datetime import date
+
+    from foresight.analysis.build import floor_hits
+
+    weeks = {
+        "20261123": [{"legis_num": "H.R. 1", "text": "National Defense Authorization Act for Fiscal Year 2027"}],
+        "20261130": [{"legis_num": "Senate amendment to H.R. 2347", "text": "Bipartisan American Affordability and Jobs Act of 2026"},
+                     {"legis_num": "S. 1071", "text": "National Defense Authorization Act for Fiscal Year 2027"}],
+        "bad": [{"legis_num": "H.R. 9", "text": "National Defense Authorization"}],
+    }
+    out = floor_hits(weeks, ["National Defense Authorization"], date(2026, 11, 30))
+    assert out["weeks"] == ["20261130"]                      # last week's schedule no longer counts
+    assert [x["legis_num"] for x in out["hits"]] == ["S. 1071"]
+    assert floor_hits(weeks, [], date(2026, 11, 30))["hits"] == []
+    assert floor_hits(weeks, ["H.R. 2347"], date(2026, 11, 30))["hits"][0]["week"] == "20261130"
+
+
+def test_moves_match_events_by_eastern_day():
+    # Daily candle ending at midnight ET on Nov 8 (05:00 UTC) covers Nov 7, ET.
+    end = 1794114000  # 2026-11-08T05:00:00Z
+    mv = [{"ts": end, "date": "2026-11-08", "from": 0.31, "to": 0.41, "delta": 0.10, "volume": 22000}]
+
+    def status(events, hourly=False, m=mv):
+        return annotate.explain(m, events, [], {}, hourly=hourly)[0]["status"]
+
+    assert annotate.series([[end, 0.4, 0.4, 0.42, 1, 0, None, None]])[0]["day"] == "2026-11-07"
+    assert status([{"date": "2026-11-07", "dir": "up", "title": "same day"}]) == "explained"
+    assert status([{"date": "2026-11-06", "dir": "up", "title": "evening before"}]) == "explained"
+    assert status([{"date": "2026-11-08", "dir": "up", "title": "a day late"}]) == "UNEXPLAINED"
+    # Hourly: 3 AM ET reacts to the evening before; 3 PM ET only to its own day.
+    three_am = [{**mv[0], "ts": 1795334400}]   # 2026-11-22T08:00Z = 3 AM ET
+    three_pm = [{**mv[0], "ts": 1795377600}]   # 2026-11-22T20:00Z = 3 PM ET
+    ev_before = [{"date": "2026-11-21", "dir": "up", "title": "Saturday evening"}]
+    assert status(ev_before, hourly=True, m=three_am) == "explained"
+    assert status(ev_before, hourly=True, m=three_pm) == "UNEXPLAINED"
