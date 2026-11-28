@@ -34,14 +34,23 @@ def week_mid(ends: date) -> date:
     return ends - timedelta(days=2)
 
 
-def passage_schedule(p_success: float, weeks: list[dict], retry_penalty: float = 0.85, p_bring: float = 1.0) -> list[dict]:
-    """Returns per-week probability of passing that week and cumulative."""
+def bring_posterior(p: float, lr: float) -> float:
+    """Bayes update of 'the whip count looks safe' after a scheduling signal."""
+    p = min(max(p, 1e-6), 1 - 1e-6)
+    return p * lr / (p * lr + 1 - p)
+
+
+def passage_schedule(p_success: float, weeks: list[dict], retry_penalty: float = 0.85,
+                     p_bring: float | list[float] = 1.0) -> list[dict]:
+    """Returns per-week probability of passing that week and cumulative.
+    p_bring: one value for every week, or one per week."""
     # state: failed attempts -> probability mass (not yet passed)
     state = {0: 1.0}
     cum = 0.0
     out = []
-    for w in weeks:
-        a = w["p_attempt"] * p_bring   # on the calendar AND the whip count looks safe
+    for i, w in enumerate(weeks):
+        pb = p_bring[i] if isinstance(p_bring, (list, tuple)) else p_bring
+        a = w["p_attempt"] * pb   # on the calendar AND the whip count looks safe
         new_state: dict[int, float] = {}
         passed_now = 0.0
         for fails, mass in state.items():
@@ -51,7 +60,8 @@ def passage_schedule(p_success: float, weeks: list[dict], retry_penalty: float =
             new_state[fails] = new_state.get(fails, 0.0) + mass * (1 - a)
         state = new_state
         cum += passed_now
-        out.append({"label": w["label"], "ends": w["ends"], "p_pass_this_week": round(passed_now, 4),
+        out.append({"label": w["label"], "ends": w["ends"], "p_attempt": w["p_attempt"], "p_bring": round(pb, 4),
+                    "p_floor_vote": round(a, 4), "p_pass_this_week": round(passed_now, 4),
                     "p_cum": round(cum, 4), "p_attempted_by_now_never_passed": round(sum(m for f, m in state.items() if f > 0), 4)})
     return out
 
@@ -111,13 +121,14 @@ def with_fallback(sched: list[dict], fb: dict | None) -> list[dict]:
     return out
 
 
-def run(p_success: float, cfg: dict, deadlines: list[str], law_deadlines: list[str], p_bring: float = 1.0) -> dict:
+def run(p_success: float, cfg: dict, deadlines: list[str], law_deadlines: list[str],
+        p_bring: float | list[float] = 1.0) -> dict:
     T = cfg["timing"]
     sched = passage_schedule(p_success, T["weeks"], T.get("retry_penalty", 0.85), p_bring)
     sched = with_fallback(sched, (cfg.get("path") or {}).get("fallback"))
     return {
         "p_success_if_brought_up": round(p_success, 4),
-        "p_bring_each_week": round(p_bring, 4),
+        "p_bring_each_week": [round(x, 4) for x in p_bring] if isinstance(p_bring, (list, tuple)) else round(p_bring, 4),
         "schedule": sched,
         "passes_congress_before": by_dates(sched, deadlines),
         "law_before": {d: law_by(sched, d, T["sign_delay_days"], T["p_sign_if_passed"]) for d in law_deadlines},

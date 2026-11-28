@@ -34,10 +34,12 @@ passage:
 
 rule:
   # Rules are party-line votes. Democrats almost never vote for a GOP rule.
-  # Calibrated to this Congress's leadership rules (58 votes through Nov 19:
-  # mean 1.6 Republican no votes, 0.16 Democratic yes votes, 5 failed) with an
-  # uplift for a lame-duck, high-salience rule: expected Republican no ~2.5.
-  base: {R: 4.5, D: -4.6}
+  # Back-tested against this Congress's 58 leadership rules (through Nov 19:
+  # mean 1.6 Republican no votes, 0.16 Democratic yes votes, 5 failed). A grid
+  # search over the bases and the whip-count error picked R 4.8 / D -7.5 /
+  # sd 2.5: generic rule -> 1.2 R no, 0.24 D yes, 10.6% fail when brought.
+  # The build re-runs this back-test every time (model.calibration_check).
+  base: {R: 4.8, D: -7.5}
   shrink_prior_n: 40          # pseudo-votes pulling a member's rebel rate to the party mean
   rebel_slope: 1.0            # how strongly past rule rebellion predicts this one
   bill_heat: -0.2             # extra rule risk for members right of 0.4 on a bipartisan Senate bill (Freedom Caucus is "generally on board with permitting", S8)
@@ -80,6 +82,13 @@ simulation:
   # Jul 2026 (lit review), so counts are imperfect but mostly right.
   whip_count_sd: 2.5
   bring_threshold: 1
+  # The whip-count step alone says leadership finds a safe count for a generic
+  # rule only ~30% of weeks, yet in practice leadership brings planned rules
+  # almost every week and whips the stragglers. So the weekly chance of a
+  # floor vote is set relative to a generic rule: logit(generic_real) +
+  # logit(case) - logit(generic in the model). generic_real is the share of
+  # planned rules that reach the floor in their planned week (judgment: 0.85).
+  bring_generic_real: 0.85
 
 path:
   p_try_suspension_if_rule_fails: 0.45   # leadership pulls the bill to suspension instead of re-doing the rule
@@ -94,11 +103,20 @@ timing:
   # Probability leadership brings the bill to the floor in each House week,
   # given it has not passed yet. From the announced schedule; updated by the
   # analyst when the Majority Leader's weekly schedule posts.
+  # attendance_scale multiplies every member's chance of missing the vote that
+  # week: members fly back for must-pass votes (the Dec 11 funding deadline)
+  # and drift home at the holidays. signal: what we know about the schedule
+  # (none / reported / official); the build upgrades a week to "official" when
+  # the House floor schedule (docs.house.gov) lists the bill.
   weeks:
-    - {label: "Nov 30 - Dec 4", ends: "2026-12-04", p_attempt: 0.80}   # Rules Committee noticed for Nov 30, 4 p.m.
-    - {label: "Dec 7 - Dec 11", ends: "2026-12-11", p_attempt: 0.55}
-    - {label: "Dec 14 - Dec 18", ends: "2026-12-18", p_attempt: 0.45}
-    - {label: "Dec 21 - Jan 2", ends: "2027-01-02", p_attempt: 0.15}
+    - {label: "Nov 30 - Dec 4", ends: "2026-12-04", p_attempt: 0.80, attendance_scale: 1.0, signal: reported}   # Rules Committee noticed for Nov 30, 4 p.m.
+    - {label: "Dec 7 - Dec 11", ends: "2026-12-11", p_attempt: 0.55, attendance_scale: 0.7, signal: none}       # funding deadline week: everyone returns
+    - {label: "Dec 14 - Dec 18", ends: "2026-12-18", p_attempt: 0.45, attendance_scale: 0.9, signal: none}
+    - {label: "Dec 21 - Jan 2", ends: "2027-01-02", p_attempt: 0.15, attendance_scale: 1.4, signal: none}       # holidays
+  # Leadership scheduling a vote is evidence that its whip count looks safe.
+  # Likelihood ratio P(scheduled | count safe) / P(scheduled | count short),
+  # applied to the model's chance the count looks safe that week.
+  schedule_signal_lr: {none: 1.0, reported: 1.5, official: 3.0}
   retry_penalty: 0.85         # each failed attempt lowers the next attempt's odds of success
   # Days from final congressional passage to the President's signature:
   # enrollment + presentment + up to 10 days (Sundays excepted).

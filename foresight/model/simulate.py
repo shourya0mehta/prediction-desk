@@ -91,15 +91,18 @@ def simulate(members: list[Member], which: str, cfg: dict, n: int = 20000, seed:
         changed = flip != passed[sel]
         piv.append(float(changed.sum()) / n)
 
-    by_party = {}
-    for party in ("R", "D", "I"):
-        idx = [i for i, m in enumerate(members) if m.party == party]
+    by_party, by_party_brought = {}, {}
+    nb = max(1, int(brought.sum()))
+    for party in ("R", "D"):
+        idx = [i for i, m in enumerate(members) if conf(m) == party]
         if idx:
-            by_party[party] = {
-                "yes_mean": float((yes_draw[:, idx] & present[:, idx]).sum(axis=1).mean()),
-                "no_mean": float((~yes_draw[:, idx] & present[:, idx]).sum(axis=1).mean()),
-                "absent_mean": float((~present[:, idx]).sum(axis=1).mean()),
-            }
+            y_ = (yes_draw[:, idx] & present[:, idx]).sum(axis=1)
+            n_ = (~yes_draw[:, idx] & present[:, idx]).sum(axis=1)
+            a_ = (~present[:, idx]).sum(axis=1)
+            by_party[party] = {"yes_mean": float(y_.mean()), "no_mean": float(n_.mean()), "absent_mean": float(a_.mean())}
+            by_party_brought[party] = {"yes_mean": round(float(y_[brought].sum() / nb), 3),
+                                       "no_mean": round(float(n_[brought].sum() / nb), 3),
+                                       "absent_mean": round(float(a_[brought].sum() / nb), 3)}
     hist_margin = np.histogram(margin, bins=range(int(margin.min()) - 1, int(margin.max()) + 2))
     return {
         "which": which, "threshold": threshold, "n": n,
@@ -111,7 +114,7 @@ def simulate(members: list[Member], which: str, cfg: dict, n: int = 20000, seed:
         "no_p10_p50_p90": [int(np.percentile(no, q)) for q in (10, 50, 90)],
         "margin_p10_p50_p90": [int(np.percentile(margin, q)) for q in (10, 50, 90)],
         "margin_hist": {"counts": hist_margin[0].tolist(), "edges": hist_margin[1].tolist()},
-        "by_party": by_party,
+        "by_party": by_party, "by_party_brought": by_party_brought,
         "pivot": {members[i].bioguide: round(piv[i], 5) for i in range(k) if piv[i] > 0},
     }
 

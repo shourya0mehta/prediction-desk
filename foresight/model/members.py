@@ -110,12 +110,15 @@ def assign_bloc(m: Member) -> str:
     c = {x.lower() for x in m.caucuses}
     party = conf(m)
     if party == "R":
-        if "freedom caucus" in c:
+        d = m.dim1
+        if "freedom caucus" in c or (d is not None and d >= 0.62):
             return "R-hardliner"
-        if (m.dim1 or 0) >= 0.62 or (m.rule_votes and m.rule_no / max(m.rule_votes, 1) >= 0.06):
-            return "R-hardliner"
-        if c & {"problem solvers caucus", "main street caucus", "republican governance group"} or (m.dim1 if m.dim1 is not None else 1) < 0.35:
+        if c & {"problem solvers caucus", "main street caucus", "republican governance group"} or (d is not None and d < 0.35):
             return "R-moderate"
+        # Frequent rule rebels split by ideology: a moderate who bucks rules
+        # (SALT, district fights) moves with the moderates, not the hardliners.
+        if m.rule_votes and m.rule_no / max(m.rule_votes, 1) >= 0.06:
+            return "R-hardliner" if (d is None or d >= 0.5) else "R-moderate"
         return "R-mainstream"
     if party == "D":
         if "progressive caucus" in c or (m.dim1 if m.dim1 is not None else 0) <= -0.52:

@@ -253,8 +253,104 @@ def sways(m: Member) -> list[str]:
     return out[:5]
 
 
+def _scaled_attendance(members: list[Member], scale: float, cap: float) -> list[Member]:
+    ms = copy.deepcopy(members)
+    for m in ms:
+        miss = 1.0 - m.p_vote
+        m.p_vote = 1.0 - min(cap, miss * scale)
+    return ms
+
+
+def bill_on_floor_schedule(cli, vehicle: str, week_ends: str) -> bool:
+    """True when the House floor schedule for that week lists the vehicle bill."""
+    num = re.search(r"(H\.?\s*R\.?|S\.)\s*(\d+)", vehicle or "")
+    if not num:
+        return False
+    want = ("HR" if num.group(1).upper().startswith("H") else "S") + num.group(2)
+    fs = (cli.read_json("congress/floor_schedule.json", {}) or {}).get("weeks") or {}
+    monday = (date.fromisoformat(week_ends) - timedelta(days=4)).strftime("%Y%m%d")
+    for it in fs.get(monday) or []:
+        got = re.sub(r"[^A-Z0-9]", "", (it.get("legis_num") or "").upper())
+        if got == want:
+            return True
+    return False
+
+
+def _logit(p: float) -> float:
+    p = min(max(p, 1e-4), 1 - 1e-4)
+    return math.log(p / (1 - p))
+
+
+def weekly_bring(members: list[Member], cfg: dict, ch: dict, rshift: dict, spec: dict, cli,
+                 generic_model: float | None) -> tuple[list[float], list[dict]]:
+    """Chance of a floor vote on the rule, week by week. Three parts:
+    the model's chance the count looks safe (attendance differs by week),
+    scaled relative to a generic rule (leadership brings most planned rules),
+    then a Bayes update when the vote is reported or officially scheduled."""
+    T = cfg["timing"]
+    S = cfg["simulation"]
+    lrs = T.get("schedule_signal_lr") or {}
+    cap = cfg["attendance"]["cap"]
+    g_real = S.get("bring_generic_real")
+    cache: dict[float, float] = {1.0: ch["p_bring"]}
+    out, meta = [], []
+    for w in T["weeks"]:
+        sc = float(w.get("attendance_scale", 1.0))
+        if sc not in cache:
+            r = sim.simulate(_scaled_attendance(members, sc, cap), "rule", cfg, n=8000, seed=11, shift=rshift or None)
+            cache[sc] = r["p_brought"]
+        raw = cache[sc]
+        rel = raw
+        if g_real and generic_model:
+            rel = 1 / (1 + math.exp(-(_logit(g_real) + _logit(raw) - _logit(generic_model))))
+        sig = w.get("signal") or "none"
+        if bill_on_floor_schedule(cli, spec.get("vehicle", ""), w["ends"]):
+            sig = "official"
+        lr = float(lrs.get(sig, 1.0))
+        post = timing.bring_posterior(rel, lr)
+        out.append(post)
+        meta.append({"label": w["label"], "attendance_scale": sc, "p_count_safe_model": round(raw, 4),
+                     "p_count_safe_generic_model": round(generic_model, 4) if generic_model else None,
+                     "p_bring_relative": round(rel, 4), "signal": sig, "lr": lr, "p_bring": round(post, 4)})
+    return out, meta
+
+
+def calibration_check(members: list[Member], cfg: dict, record: dict, n: int = 8000) -> dict:
+    """Back-test: run the model on a generic leadership rule (no bill-specific
+    terms, no ledger, each member's normal attendance) and compare what it
+    predicts for rules leadership actually brings with this Congress's record."""
+    ms = copy.deepcopy(members)
+    A = cfg["attendance"]
+    for m in ms:
+        t = {k: v for k, v in (m.terms_rule or {}).items() if k not in ("bill_heat", "lame_duck") and not k.startswith("stance")}
+        m.p_rule = 1 / (1 + math.exp(-sum(t.values())))
+        miss = m.miss_rate if m.miss_rate is not None else A["default_miss"]
+        # rules are scheduled votes: the same key-vote factor as the case
+        m.p_vote = 1.0 - min(miss * A.get("key_vote_factor", 1.0), A["cap"])
+    r = sim.simulate(ms, "rule", cfg, n=n, seed=23)
+    bb = r.get("by_party_brought") or {}
+    model = {"fail_rate_if_brought": round(1 - r["p_pass_given_brought"], 3), "p_brought": r["p_brought"],
+             "mean_r_no": bb.get("R", {}).get("no_mean"), "mean_d_yes": bb.get("D", {}).get("yes_mean"),
+             "mean_r_abs": bb.get("R", {}).get("absent_mean"), "mean_d_abs": bb.get("D", {}).get("absent_mean")}
+    actual = {"fail_rate_if_brought": record.get("fail_rate"), "mean_r_no": record.get("mean_r_no"),
+              "mean_d_yes": record.get("mean_d_yes"), "mean_r_abs": record.get("mean_r_abs"),
+              "mean_d_abs": record.get("mean_d_abs"), "n": record.get("n")}
+    return {"model": model, "actual": actual,
+            "note": "Generic leadership rule: bill-specific terms, lame-duck terms and the ledger switched off; "
+                    "each member's own 119th-Congress miss rate. Leadership calls the vote only when its count looks safe."}
+
+
 # ------------------------------------------------------------------ scenarios
-def scenarios(members: list[Member], cfg: dict, n: int = 8000) -> list[dict]:
+def scenarios(members: list[Member], cfg: dict, n: int = 8000, base_weeks: list[float] | None = None,
+              generic_model: float | None = None, deadlines: list[str] | None = None) -> list[dict]:
+    g_real = cfg["simulation"].get("bring_generic_real")
+    base_ref: dict = {}
+
+    def rel(pb: float) -> float:
+        if g_real and generic_model:
+            return 1 / (1 + math.exp(-(_logit(g_real) + _logit(pb) - _logit(generic_model))))
+        return pb
+
     def run(name, desc, rule_shift=None, pass_shift=None, absent=None):
         ms = members
         if absent:
@@ -264,10 +360,19 @@ def scenarios(members: list[Member], cfg: dict, n: int = 8000) -> list[dict]:
                     if (key == "lame" and m.lame_duck) or (key == "lost" and m.lame_duck == "lost") or key == conf(m):
                         m.p_vote = max(0.0, min(1.0, m.p_vote + dv))
         ch = sim.chain(ms, cfg, n=n, shift_rule=rule_shift, shift_pass=pass_shift)
-        return {"name": name, "desc": desc, "p_rule": round(ch["p_rule"], 4),
-                "p_rule_any_day": round(ch["p_rule_any_day"], 4), "p_bring": round(ch["p_bring"], 4),
-                "p_house": round(ch["p_house_passes_if_brought_up"], 4),
-                "rule_margin_p50": ch["rule"]["margin_p10_p50_p90"][1]}
+        out = {"name": name, "desc": desc, "p_rule": round(ch["p_rule"], 4),
+               "p_rule_any_day": round(ch["p_rule_any_day"], 4), "p_bring": round(ch["p_bring"], 4),
+               "p_bring_relative": round(rel(ch["p_bring"]), 4),
+               "p_house": round(ch["p_house_passes_if_brought_up"], 4),
+               "rule_margin_p50": ch["rule"]["margin_p10_p50_p90"][1]}
+        if base_weeks and deadlines:
+            if not base_ref:
+                base_ref["rel"] = rel(ch["p_bring"])   # first call is the base case
+            d = _logit(rel(ch["p_bring"])) - _logit(base_ref["rel"])
+            weeks = [1 / (1 + math.exp(-(_logit(b) + d))) for b in base_weeks]
+            tm = timing.run(ch["p_house_passes_if_brought_up"], cfg, deadlines, [], p_bring=weeks)
+            out["passes_before"] = tm["passes_congress_before"]
+        return out
     return [
         run("Base case", "Model as configured"),
         run("Freedom Caucus revolt", "Hardliners turn on the rule (bloc -1.5 log-odds)", rule_shift={"R-hardliner": -1.5}),
@@ -468,7 +573,11 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
             ladder = spec.get("ladder") or {}
             pdl = [x["deadline"] for x in ladder.get("passes_congress", [])]
             ldl = [x["deadline"] for x in ladder.get("becomes_law", [])]
-            tm = timing.run(ch["p_house_passes_if_brought_up"], cfg, pdl, ldl, p_bring=ch["p_bring"])
+            rr = rule_record(cli)
+            cc = calibration_check(members, cfg, rr)
+            week_bring, week_meta = weekly_bring(members, cfg, ch, rshift, spec, cli, cc["model"].get("p_brought"))
+            tm = timing.run(ch["p_house_passes_if_brought_up"], cfg, pdl, ldl, p_bring=week_bring)
+            tm["weeks_meta"] = week_meta
             for x in ladder.get("passes_congress", []):
                 model_p[x["ticker"]] = tm["passes_congress_before"].get(x["deadline"])
             for x in ladder.get("becomes_law", []):
@@ -489,8 +598,11 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
                                                           "margin_p10_p50_p90", "margin_hist", "by_party")},
                 "suspension": {k: ch["suspension"][k] for k in ("yes_mean", "no_mean", "margin_p10_p50_p90")},
                 "timing": tm, "ledger_shifts": {"rule": rshift, "pass": pshift},
-                "vote_math": vote_math(members), "scenarios": scenarios(members, cfg),
-                "rule_record": rule_record(cli),
+                "vote_math": vote_math(members),
+                "scenarios": scenarios(members, cfg, base_weeks=week_bring, generic_model=cc["model"].get("p_brought"),
+                                       deadlines=pdl),
+                "rule_record": rr,
+                "calibration_check": cc,
                 "analog_meta": analog_meta,
                 "sim_params": {"bloc_sd": cfg["simulation"]["bloc_sd"], "news_sd": cfg["simulation"]["news_sd"],
                                "idio_sd": cfg["simulation"]["idio_sd"],
