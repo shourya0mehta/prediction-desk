@@ -72,4 +72,9 @@ def test_bsky_social_handle_needs_the_expected_name():
 def test_domain_handles_and_post_shape():
     assert is_domain_handle("politico.com") and not is_domain_handle("someone.bsky.social")
     it = post_item("axios.com", "Axios", "3k1", {"text": "x", "createdAt": "2026-11-28T01:00:00Z"})
-    assert it["ts"] == 1795827600 and it["source"] == "@axios.com" and it["via"] == "bluesky"
+    assert it["ts"] == 1795827600 and it["source"] == "@axios.com" and it["via"] == "bluesky_account"
+    # A post that is only a shortened link shows its link card's title.
+    rec = {"text": "heatmap.news/politics/baa...", "createdAt": "2026-11-28T01:00:00Z",
+           "embed": {"external": {"uri": "https://heatmap.news/x", "title": "The permitting bill's House math"}}}
+    assert post_item("heatmap.news", "Heatmap", "3k2", rec)["title"] == "The permitting bill's House math"
+    assert post_item("heatmap.news", "Heatmap", "3k3", {"text": "Vote no on the bill"})["title"] == "Vote no on the bill"

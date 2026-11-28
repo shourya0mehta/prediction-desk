@@ -27,6 +27,9 @@ import feedparser
 from .http import Fetcher
 
 
+# A post that is only a (shortened) link: show its link card title instead.
+LINK_ONLY = re.compile(r"^(https?://)?[\w.-]+\.[a-z]{2,}(/\S*)?(\.\.\.|…)?$", re.I)
+
 def _ts(entry) -> int | None:
     for key in ("published", "updated"):
         v = entry.get(key)
@@ -148,9 +151,13 @@ class News:
             ts = int(datetime.fromisoformat((rec.get("createdAt") or "").replace("Z", "+00:00")).timestamp())
         except ValueError:
             pass
-        return {"id": _id(uri), "ts": ts, "title": (rec.get("text") or "")[:500],
+        text = (rec.get("text") or "").strip()
+        if not text or LINK_ONLY.match(text):
+            ext = ((p.get("embed") or {}).get("external") or (rec.get("embed") or {}).get("external") or {})
+            text = ext.get("title") or text
+        return {"id": _id(uri), "ts": ts, "title": text[:500],
                 "source": "@" + a.get("handle", ""), "author_name": a.get("displayName"),
-                "url": f"https://bsky.app/profile/{a.get('handle','')}/post/{rkey}", "via": "bluesky",
+                "url": f"https://bsky.app/profile/{a.get('handle','')}/post/{rkey}", "via": "bluesky_search",
                 "likes": p.get("likeCount", 0), "reposts": p.get("repostCount", 0)}
 
     def reddit_search(self, q: str, limit: int = 50) -> tuple[list[dict], str]:

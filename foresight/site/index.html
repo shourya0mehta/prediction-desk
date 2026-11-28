@@ -1384,13 +1384,32 @@ function tabSignals(c, body) {
       h('div', { class: 'card' }, h('h3', {}, 'News volume (GDELT)'), gdBox)),
     h('div', { class: 'grid two', style: 'margin-top:14px' },
       h('div', { class: 'card' }, h('h3', {}, 'Latest news', h('span', { class: 'tiny muted' }, (c.news || []).length + ' items')), newsList(c.news || [], 30, c, true)),
-      h('div', { class: 'card' }, h('h3', {}, 'Social posts (Bluesky)'), h('div', { class: 'chips', style: 'margin-bottom:8px' }, statusChips), newsList(c.social || [], 25, c, false),
+      h('div', { class: 'card' }, h('h3', {}, 'Social posts (Bluesky)'), h('div', { class: 'chips', style: 'margin-bottom:8px' }, statusChips), socialSplit(c),
         h('p', { class: 'tiny muted', style: 'margin-top:8px' }, 'X and Reddit refuse automated readers from the runner, so posts from X arrive through news coverage and the timeline sources.'))));
   barChart(momBox, mom.map(d => ({ label: fmtDay(d.date), up: d.pos, down: d.neg, color: 'var(--yes2)', colorDown: 'var(--no2)', title: fmtDayY(d.date), tip: [{ color: 'var(--yes2)', value: String(d.pos), label: 'progress headlines' }, { color: 'var(--no2)', value: String(d.neg), label: 'trouble headlines' }, { value: String(d.n), label: 'headlines that day' }] })), { h: 200, legend: [['Progress words', 'var(--yes2)'], ['Trouble words', 'var(--no2)']], emptyText: 'No headlines in the window' });
   lineChart(gdBox, [{ name: 'Articles mentioning the bill', color: 'var(--s1)', pts: gv, area: true }], { h: 200, xfmt: v => fmtDay(v), yfmt: v => fmtNum(v), emptyText: 'GDELT returned no volume this run' });
 }
 const TAG_TXT = { leak: 'Leak or sourcing', whip: 'Whip count', schedule: 'Floor schedule', leadership: 'Leadership', white_house: 'White House', result: 'Vote result', opinion: 'Opinion' };
 const TAG_CLS = { leak: 'accent', whip: 'warn', schedule: 'good' };
+// Posts from the reporters and outlets we follow (verified handles) apart from
+// public posts found by search, which carry the grassroots mood but also noise.
+function socialSplit(c) {
+  const all = c.social || [];
+  const tracked = all.filter(x => x.via === 'bluesky_account'), pub = all.filter(x => x.via !== 'bluesky_account');
+  if (!tracked.length || !pub.length) return newsList(all, 25, c, false);
+  let mode = 'tracked';
+  const seg = h('div', { class: 'seg wrap', role: 'group', 'aria-label': 'Which posts' }), box = h('div');
+  const draw = () => {
+    seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
+    const rows = mode === 'tracked' ? tracked : mode === 'liked' ? pub.slice().sort((a, b) => (b.likes || 0) - (a.likes || 0)).slice(0, 25) : pub;
+    setKids(box, mode === 'liked' ? h('ul', { class: 'list small' }, rows.map(x => h('li', {}, ext(x.url, x.title || '(untitled)'), h('div', { class: 'tiny muted' }, [x.source, `${fmtNum(x.likes || 0)} like${x.likes === 1 ? '' : 's'}`].join(' · '))))) : newsList(rows, 25, c, false));
+  };
+  [['tracked', `Reporters and outlets ${tracked.length}`], ['public', `Public, newest ${pub.length}`], ['liked', 'Public, most liked']].forEach(([m, label]) => {
+    const b = h('button', { type: 'button', 'data-m': m }, label); b.addEventListener('click', () => { mode = m; draw(); }); seg.append(b);
+  });
+  draw();
+  return h('div', {}, seg, box);
+}
 function newsList(items, n, c, withFilter) {
   if (!items.length) return h('div', { class: 'muted small' }, 'Nothing collected this run');
   const byId = {}; ((c && c.members) || []).forEach(m => { byId[m.bioguide] = m; });
@@ -1403,7 +1422,7 @@ function newsList(items, n, c, withFilter) {
       .slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, n);
     if (!rows.length) { setKids(list, h('div', { class: 'muted small' }, 'No headlines with this tag')); return; }
     setKids(list, h('ul', { class: 'list small' }, rows.map(x => h('li', {}, ext(x.url, x.title || '(untitled)'),
-      h('div', { class: 'tiny muted' }, [x.source, x.ts ? ago(x.ts) : null].filter(Boolean).join(' · ')),
+      h('div', { class: 'tiny muted' }, [x.source, x.ts ? ago(x.ts) : null, x.likes ? `${fmtNum(x.likes)} like${x.likes === 1 ? '' : 's'}` : null].filter(Boolean).join(' · ')),
       ((x.tags || []).length || (x.members || []).length) ? h('div', { class: 'chips', style: 'margin-top:4px' },
         (x.tags || []).filter(t => t !== 'result').map(t => h('span', { class: 'chip ' + (TAG_CLS[t] || '') }, TAG_TXT[t] || t)),
         (x.members || []).map(b => byId[b] ? h('button', { type: 'button', class: 'chip linkish', onclick: () => openDrawer(memberDetail(byId[b], c)) }, byId[b].name) : null)) : null))));

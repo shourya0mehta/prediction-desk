@@ -526,7 +526,8 @@ def compact_news(items: list[dict], k: int = 60) -> list[dict]:
         t = it.get("title") or ""
         out.append({"title": t[:300], "source": it.get("source"), "url": it.get("url") or it.get("link"),
                     "ts": it.get("ts"), "tone": len(POS_WORDS.findall(t)) - len(NEG_WORDS.findall(t)),
-                    "kind": it.get("kind") or it.get("platform")})
+                    "kind": it.get("kind") or it.get("platform"), "via": it.get("via"),
+                    "likes": it.get("likes"), "reposts": it.get("reposts")})
     return out
 
 

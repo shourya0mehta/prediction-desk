@@ -42,6 +42,17 @@ def is_domain_handle(handle: str) -> bool:
     return "." in handle and not handle.endswith(".bsky.social")
 
 
+from .news import LINK_ONLY  # noqa: E402
+
+
+def _post_title(text: str | None, card_title: str | None, card: str) -> str:
+    """The post's words; a post that is only a link shows its link card title."""
+    t = (text or "").strip()
+    if not t or LINK_ONLY.match(t):
+        return card_title or t or card or ""
+    return t
+
+
 def post_item(handle: str, display: str | None, rkey: str, rec: dict, likes=None, reposts=None) -> dict:
     """One post in the shape the news pipeline uses (title = text, summary = link card)."""
     emb = rec.get("embed") or {}
@@ -49,10 +60,11 @@ def post_item(handle: str, display: str | None, rkey: str, rec: dict, likes=None
     card = " ".join(x for x in (ext.get("title"), ext.get("description")) if x)
     uri = f"at://{handle}/app.bsky.feed.post/{rkey}"
     return {"id": hashlib.sha1(uri.encode()).hexdigest()[:16], "ts": _ts(rec.get("createdAt")),
-            "title": (rec.get("text") or card or "")[:500], "summary": card[:500],
+            "title": _post_title(rec.get("text"), ext.get("title"), card)[:500],
+            "summary": card[:500],
             "link": ext.get("uri") if str(ext.get("uri") or "").startswith("https://") else None,
             "source": "@" + handle, "author_name": display,
-            "url": f"https://bsky.app/profile/{handle}/post/{rkey}", "via": "bluesky",
+            "url": f"https://bsky.app/profile/{handle}/post/{rkey}", "via": "bluesky_account",
             "likes": likes, "reposts": reposts}
 
 
