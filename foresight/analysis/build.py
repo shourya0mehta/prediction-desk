@@ -1130,7 +1130,16 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
     out["gates"] = blend.gates(gate_in)
     out["primary"] = pm_row["ticker"] if pm_row else None
     out["headline"] = headline(out, pm_row, pm_fair)
-    out["changes"] = diff_vs_prev(out, prev_bundle)
+    if out.get("whip") and pm_row and out["headline"].get("market"):
+        # A "backs" contract's subtitle is only the member's name; say whom.
+        cand = next((c["name"] for c in (spec.get("whip") or {}).get("candidates") or []
+                     if c.get("event") == pm_row.get("event")), None)
+        if cand:
+            out["headline"]["market"] = f"{out['headline']['market']} backs {cand}"
+    ev_cand = {c.get("event"): c.get("name") for c in (spec.get("whip") or {}).get("candidates") or []}
+    labels = {m["ticker"]: f"{m.get('subtitle')} backs {ev_cand[m.get('event')]}" for m in rows
+              if m.get("event") in ev_cand and m.get("subtitle")}
+    out["changes"] = diff_vs_prev(out, prev_bundle, labels)
     return out
 
 
@@ -1210,15 +1219,18 @@ def headline(out: dict, pm_row: dict | None, pm_fair: dict) -> dict:
     return h
 
 
-def diff_vs_prev(cur: dict, prev: dict | None) -> list[str]:
+def diff_vs_prev(cur: dict, prev: dict | None, labels: dict | None = None) -> list[str]:
+    """`labels` names a contract where its subtitle alone is ambiguous (a whip
+    case's "backs" contracts are subtitled only with the member's name)."""
     if not prev:
         return []
     ch = []
+    labels = labels or {}
     pm = {m["ticker"]: m for m in prev.get("markets") or []}
     for m in cur.get("markets") or []:
         o = pm.get(m["ticker"])
         if o and o.get("mid") is not None and m.get("mid") is not None and abs(m["mid"] - o["mid"]) >= 0.03:
-            ch.append(f"{m.get('subtitle') or m['ticker']}: {round(o['mid'] * 100)} -> {round(m['mid'] * 100)}c")
+            ch.append(f"{labels.get(m['ticker']) or m.get('subtitle') or m['ticker']}: {round(o['mid'] * 100)} -> {round(m['mid'] * 100)}c")
     a, b = (prev.get("model") or {}).get("p_rule"), (cur.get("model") or {}).get("p_rule")
     if a is not None and b is not None and abs(a - b) >= 0.02:
         ch.append(f"Model rule odds {round(a * 100)}% -> {round(b * 100)}%")

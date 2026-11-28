@@ -454,3 +454,12 @@ def test_case_thin_threshold_overrides_default():
     mv = [{"ts": 1764300000, "delta": 0.12, "volume": 200, "from": 0.40, "to": 0.52}]
     assert annotate.explain(mv, [], [], {})[0]["status"] == "UNEXPLAINED"
     assert annotate.explain(mv, [], [], {}, thin=250)[0]["status"] == "thin"
+
+
+def test_diff_vs_prev_names_whip_contracts():
+    from foresight.analysis.build import diff_vs_prev
+
+    prev = {"markets": [{"ticker": "S-AND", "subtitle": "Annie Andrews", "mid": 0.41}]}
+    cur = {"markets": [{"ticker": "S-AND", "subtitle": "Annie Andrews", "mid": 0.47}]}
+    assert diff_vs_prev(cur, prev) == ["Annie Andrews: 41 -> 47c"]
+    assert diff_vs_prev(cur, prev, {"S-AND": "Annie Andrews backs Schumer"}) == ["Annie Andrews backs Schumer: 41 -> 47c"]
