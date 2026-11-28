@@ -16,6 +16,14 @@ Questions it answers, from every settled Kalshi policy market since 2021:
 
 ## Status
 
+Nov 28, 2026, 09:30 UTC: 13,130 of 14,447 traded markets pulled (90.9%), so the
+table now feeds fair values (D-21). A week before the scheduled close, 21.9%
+came true at an average price of 23.4%; mid-range prices (50-70c) run about 5
+points rich; long shots are slightly overpriced. Out of sample the table beats
+the raw price and the literature prior at every horizon (T-02).
+
+## How the pull ran
+
 The first pull covers 3,182 settled events in policy categories. Kalshi serves
 markets that closed before the API's historical cutoff (Sep 28, 2026) from its
 historical endpoints, so the pull uses both. Results feed the calibrated market

@@ -144,7 +144,7 @@ def prior_extremize(p: float | None, days_left: int | None, cfg: dict) -> float 
 
 def calibrated(p: float | None, days_left: int | None, hist: dict | None, cfg: dict) -> tuple[float | None, str]:
     # A partial history pull (most-traded markets first) is not allowed to move
-    # fair values: the table takes over from the literature prior only once
+    # fair values: the table takes over from the fallback only once
     # the pull covers enough markets (experiment T-02 decides the rest).
     cov = (hist or {}).get("coverage") or {}
     share = (cov.get("with_price_history") or 0) / max(cov.get("eligible_by_volume") or 0, 1)
@@ -153,7 +153,9 @@ def calibrated(p: float | None, days_left: int | None, hist: dict | None, cfg: d
     table = calib_table_for(hist, days_left) if enough else None
     if table and sum(1 for r in table if r.get("n", 0) >= 20) >= 4:
         return blend.calibrate(p, table), "history lab"
-    return prior_extremize(p, days_left, cfg), "literature prior (extremize)"
+    if cfg["blend"].get("extremize_prior"):
+        return prior_extremize(p, days_left, cfg), "literature prior (extremize)"
+    return p, "market price (history table too thin)"
 
 
 # --------------------------------------------------------------------- members

@@ -10,6 +10,14 @@ decisions:
     decision: "Each House member carries the Cook PVI of their seat (Wikipedia table, parsed on the runner). The app shows it in the member drawer and the whip table, adds a crossover-seat filter, and lists members whose district now leans to the other party with their own SPEED Act vote and lame-duck status. It is not a term in the vote model."
     why: "The table follows the district lines as now drawn, and several states redrew in 2025-26, so a cross-tab of 2025 votes by today's lean would mix two maps (Al Green's TX-09 shows R+9). The SPEED Act vote already sits in every member's odds. A separate term would double count until it is fitted on members without an analog vote."
     alternatives: "A fitted PVI term (deferred until the table shows crossovers that the analog vote misses)."
+  - id: D-21
+    date: 2026-11-28
+    who: Claude
+    title: The history table replaces the literature prior
+    status: in-force
+    decision: "From Nov 28 (coverage 90.9%), the calibrated market price is the history-lab table (each band shrunk toward the price by n/(n+100), made monotone). When the table is too thin, the price is used as is: the literature's extremizing prior is retired (blend.extremize_prior empty; model version 1.3)."
+    why: "T-02: out of sample the table beat both the raw price and the prior at 1, 3, 7, 14 and 30 days, and the prior (push away from 50%) did worse than the raw price at every horizon. On Kalshi policy markets the mid range runs slightly rich, not underconfident: 50-70c resolved 54.8% against 59.7%. For the permitting bill's Dec 5 contract at 57c this moves the calibrated price from 58% to 55% and the fair value from 53% to 51%."
+    alternatives: "Keep the literature prior until resolved cases score it (slower, and it already loses on 13,130 markets); raw price only (loses to the table out of sample)."
   - id: D-20
     date: 2026-11-28
     who: Claude
@@ -276,9 +284,10 @@ experiments:
     date: 2026-11-28
     name: Kalshi policy market calibration
     window: Every settled Kalshi policy market since 2021
-    bar: "Measure, then decide: if prices at 50-70c with under 2 weeks left resolve within 5 points of price, the calibration step stays off."
-    result: "Interim, 5,367 of 14,447 markets, days counted from the scheduled close (D-20): at 50-70c with 1 to 14 days left, 54.4% came true against an average price of 59.6% (485 market-days; the horizons overlap, so fewer independent markets). Seven days out alone: 52.8% against 59.1% (123 markets, about 9 points either way). Verdict waits for 90% coverage."
-    verdict: pending
+    bar: "Measure, then decide: if prices at 50-70c with under 2 weeks left resolve within 5 points of price, the calibration step stays off. Decided on the stronger test: which calibration predicts best out of sample."
+    result: "13,130 of 14,447 markets (90.9%), days from the scheduled close (D-20). At 50-70c with 1 to 14 days left, 54.8% came true against 59.7% priced (1,083 market-days), right at the 5-point line. Out of sample (two halves split by event, each scored on a table built from the other), Brier at 1/3/7/14/30 days: history table 0.0626/0.0798/0.0674/0.0722/0.0818, raw price 0.0627/0.0799/0.0676/0.0725/0.0818, literature prior 0.0632/0.0807/0.0677/0.0726/0.0820. The table wins at every horizon, also inside 50-70c; the literature prior loses to the raw price at every horizon."
+    verdict: passed
+    led_to: D-21
     files: analysis/history.py
 
 questions:

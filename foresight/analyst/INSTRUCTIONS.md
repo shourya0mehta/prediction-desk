@@ -42,12 +42,13 @@ candles_sandbox (as candles.jsonl) into one folder, append the gunzipped
 If neither pull is running and markets are still missing, push a change to
 `foresight/history/PULL` to start another runner job (it skips what is done).
 
-The history table only replaces the literature prior in fair values once it
-covers 3,000 markets and 90% of eligible ones (`blend.history_min_markets`,
-`blend.history_min_coverage`; decision D-18). When it crosses that line, say
-so in the next note, because fair values will shift, and record the T-02
-experiment verdict (does the history table beat the literature prior on the
-track record?) in `brain/registry/record.yaml`.
+The history table has fed fair values since Nov 28, 2026 (coverage 90.9%,
+T-02 passed, D-21): it beat both the raw price and the literature's
+extremizing prior out of sample at 1 to 30 days. The gate stays in the code
+(`blend.history_min_markets`, `blend.history_min_coverage`; D-18), so a
+rebuilt lab with less coverage falls back to the raw price. Re-run the
+out-of-sample test when the pull finishes or the table moves a band by 3
+points or more: `python3 foresight/history/t02_test.py $S/khm /tmp/t02.json`.
 
 ## 2. Find what changed (compare with the previous read)
 

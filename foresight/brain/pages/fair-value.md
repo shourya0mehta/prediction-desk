@@ -5,10 +5,11 @@
 `fair = logistic(0.6 x logit(calibrated market) + 0.4 x logit(model) + ledger)`
 
 - Calibrated market: the mid price mapped through the history lab's table of
-  how Kalshi policy markets at that price and horizon resolved. Until the table
-  is thick enough, a prior extremizes log-odds (x1.2 under 30 days, x1.3 under
-  100, x1.4 beyond), because political markets have run underconfident in the
-  literature.
+  how Kalshi policy markets at that price and distance from the scheduled
+  close resolved (each band shrunk toward the price by n/(n+100), then made
+  monotone). In use since Nov 28, 2026, when the pull passed 90% coverage and
+  the table beat both the raw price and the literature's extremizing prior out
+  of sample (T-02, D-21). When the table is too thin, the price is used as is.
 - Ledger: the sum of live ledger lines (unexpired), capped at +/-1.0 log-odds.
 
 ## Gap after fees
