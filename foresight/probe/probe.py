@@ -5,6 +5,7 @@ Read-only. Pick the checks to run in CHECKS.
   law_dates  when each NDAA from FY2011 to FY2026 became law, from the
              Congress.gov law endpoint (primary source for the NDAA case's
              past-years table), plus the FY2027 bills' latest actions
+  bill_actions  every recorded action on the two FY2027 NDAA bills
   bluesky    every followed Bluesky account in feeds.yaml plus candidate
              replacements, with each account's permanent DID, follower count,
              Bluesky verification and latest post; then an actor search for
@@ -18,7 +19,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["law_dates"]
+CHECKS = ["bill_actions"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -74,6 +75,18 @@ def law_dates():
               flush=True)
 
 
+
+def bill_actions():
+    """Every recorded action on the two FY2027 NDAA bills (votes, cloture,
+    motions), for the NDAA case's timeline."""
+    for t, n in FY27_BILLS:
+        section(f"{t.upper()} {n}: actions (Congress.gov)")
+        d = fx.get(f"{CONGRESS}bill/119/{t}/{n}/actions", {**KEY, "limit": 250}, tries=2) or {}
+        for a in reversed(d.get("actions") or []):
+            rv = [f"{v.get('chamber')} roll {v.get('rollNumber')}" for v in (a.get("recordedVotes") or [])]
+            print(json.dumps({"date": a.get("actionDate"), "text": (a.get("text") or "")[:240], "votes": rv}), flush=True)
+
+
 def bluesky():
     cfg = yaml.safe_load(open("foresight/config/feeds.yaml"))
     handles = [a["handle"] for a in cfg.get("bluesky_accounts") or []]
@@ -117,7 +130,7 @@ def bluesky():
 
 
 for name in CHECKS:
-    {"law_dates": law_dates, "bluesky": bluesky}[name]()
+    {"law_dates": law_dates, "bill_actions": bill_actions, "bluesky": bluesky}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
