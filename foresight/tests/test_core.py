@@ -262,3 +262,15 @@ def test_moves_match_events_by_eastern_day():
     ev_before = [{"date": "2026-11-21", "dir": "up", "title": "Saturday evening"}]
     assert status(ev_before, hourly=True, m=three_am) == "explained"
     assert status(ev_before, hourly=True, m=three_pm) == "UNEXPLAINED"
+
+
+def test_coming_up_keeps_the_next_three_weeks_in_order():
+    from datetime import date
+
+    from foresight.analysis.build import coming_up
+
+    items = [{"date": "2026-12-11", "what": "deadline"}, {"date": "2026-11-27", "what": "past"},
+             {"date": "2026-11-30", "what": "returns"}, {"date": "2027-01-03", "what": "too far"},
+             {"date": "not a date", "what": "skip"}]
+    assert [x["what"] for x in coming_up(items, date(2026, 11, 28))] == ["returns", "deadline"]
+    assert coming_up(None, date(2026, 11, 28)) == []

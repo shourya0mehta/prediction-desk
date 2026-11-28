@@ -93,6 +93,10 @@ p { margin: 0 0 10px; }
 .side { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 @media (max-width: 900px) { .two, .three, .side { grid-template-columns: minmax(0, 1fr); } }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cal { display: grid; gap: 10px; }
+.cal-day { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.cal-date { white-space: nowrap; }
+@media (max-width: 640px) { .cal-day { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--raise); color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
 .chip.good { background: var(--good-bg); color: var(--good); }
 .chip.warn { background: var(--warn-bg); color: var(--warn); }
@@ -772,6 +776,20 @@ function caseCard(c) {
       hd.unexplained_moves ? h('span', { class: 'chip warn' }, `${hd.unexplained_moves} unexplained moves`) : null),
     (c.changes || []).length ? h('div', { class: 'tiny muted' }, 'Since last run: ' + c.changes.slice(0, 2).join('; ')) : null);
 }
+function calendarCard(cases) {
+  // Every tracked case's dated items for the next three weeks, in one list.
+  const rows = [];
+  (cases || []).forEach(c => (c.upcoming || []).forEach(u => rows.push({ ...u, id: c.id, short: c.short || c.title })));
+  if (!rows.length) return null;
+  rows.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : String(a.short).localeCompare(String(b.short)));
+  const days = [];
+  rows.forEach(r => { const last = days[days.length - 1]; if (last && last.date === r.date) last.items.push(r); else days.push({ date: r.date, items: [r] }); });
+  const dow = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' });
+  return h('section', { class: 'card', style: 'margin-top:18px' }, h('h3', {}, 'Coming up across markets', h('span', { class: 'tiny muted' }, 'next three weeks')),
+    h('div', { class: 'cal' }, days.map(d => h('div', { class: 'cal-day' },
+      h('div', { class: 'cal-date' }, h('b', {}, fmtDay(d.date)), h('span', { class: 'muted tiny' }, ' ' + dow(d.date))),
+      h('ul', { class: 'list small', style: 'margin:0' }, d.items.map(r => h('li', {}, h('a', { href: '#case-' + encodeURIComponent(r.id) }, r.short), ' · ', r.what || '')))))));
+}
 async function viewBoard(app) {
   const I = STATE.index;
   if (!I) { setKids(app, empty('No data published yet', 'The collector has not produced a bundle.')); return; }
@@ -782,6 +800,8 @@ async function viewBoard(app) {
     freshness(I));
   const parts = [head];
   if (pc) parts.push(primaryPanel(pc, prim));
+  const cal = calendarCard(I.cases);
+  if (cal) parts.push(cal);
   const others = I.cases.filter(c => c !== prim);
   parts.push(h('h2', {}, 'Other tracked markets'), h('div', { class: 'grid cards' }, others.map(caseCard)));
   if (STATE.scout === undefined) STATE.scout = await getJSON('data/scout.json');

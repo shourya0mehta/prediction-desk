@@ -396,6 +396,20 @@ def bill_on_floor_schedule(cli, vehicle: str, week_ends: str) -> bool:
     return False
 
 
+def coming_up(items: list | None, today: date, days: int = 21) -> list[dict]:
+    """A case's dated items from today through the next `days` days, for the
+    board's cross-case calendar."""
+    out = []
+    for u in items or []:
+        try:
+            d = date.fromisoformat(str(u.get("date"))[:10])
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if today <= d <= today + timedelta(days=days):
+            out.append({"date": d.isoformat(), "what": u.get("what")})
+    return sorted(out, key=lambda x: x["date"])
+
+
 def floor_hits(weeks: dict, terms: list[str], today: date) -> dict:
     """House floor schedule entries for this week and later whose bill number
     or title contains one of a case's floor_terms (cases.yaml). A final NDAA or
@@ -1074,7 +1088,8 @@ def run(cli) -> list[dict]:
                               "kind": c.get("kind"), "headline": b.get("headline"), "changes": b.get("changes"),
                               "markets": [{k: m.get(k) for k in ("ticker", "subtitle", "bid", "ask", "mid", "volume",
                                                                 "volume_24h", "days_left", "prev")} for m in b.get("markets") or []],
-                              "errors": b.get("errors")})
+                              "errors": b.get("errors"), "upcoming": coming_up(b.get("upcoming"), _now().date()),
+                              "floor_hits": len((b.get("floor") or {}).get("hits") or [])})
             steps.append({"step": f"case:{c['id']}", "ok": not b.get("errors"), "errors": b.get("errors")})
         except Exception as e:  # noqa: BLE001
             steps.append({"step": f"case:{c['id']}", "ok": False, "error": repr(e)[:500],
