@@ -31,7 +31,7 @@ checkpointed every 10 minutes to branch `foresight-history`), and the
 the lab, then commit `foresight/history/summary.json`:
 
 ```bash
-python3 $S/khtools/merge_history.py $S/kh $S/khm /home/user/prediction-desk
+python3 foresight/history/merge_history.py $S/kh $S/khm "$PWD"
 ```
 
 If this container was replaced and `$S/kh` is gone, rebuild it from the
