@@ -1,0 +1,49 @@
+# Annotated timeline for Kalshi's ACA credit ladder (KXACAEXT: an extension or
+# reinstatement of the enhanced premium tax credits becomes law before Jan 1,
+# 2027, Jul 1, 2027 or Jan 1, 2028). Each entry explains a price move or a
+# structural event. `dir` is the direction the event should push YES prices;
+# `link` says how sure we are that it caused a move: "reported" (a source ties
+# them, or a structural fact), "inferred" (our reading of timing),
+# "unverified" (secondhand). Dates are Eastern days (D-26). Prices quoted are
+# the Jan 1, 2027 contract's unless named; the runner keeps that contract's
+# daily prices only from Jul 1, 2026, so earlier prices come from Kalshi's
+# candles read on Nov 28. Researched Nov 28, 2026.
+events:
+  - {date: "2025-11-23", dir: up, title: "The White House floats a two-year extension with income limits and minimum premiums", detail: "Before the market opened. Trump has not endorsed an extension since.", link: reported, src: [JR1]}
+  - {date: "2025-12-08", dir: neutral, title: "Kalshi opens the market; the Jan 1, 2027 contract trades about 50-55c", link: reported, src: [K1]}
+  - {date: "2025-12-11", dir: down, title: "The Senate rejects both parties' bills 51-48", detail: "Four Republicans (Collins, Hawley, Murkowski, Sullivan) backed the Democrats' three-year extension; Rand Paul opposed the Crapo-Cassidy alternative. The contract held near 50c on about 5,100 contracts: the failure was expected.", link: reported, src: [WT1]}
+  - {date: "2025-12-16", dir: down, title: "House Republican leaders drop a planned vote on extension amendments", detail: "Speaker Johnson: 'an agreement wasn't made.' The contract slid from about 50c on Dec 12 to 36-39c.", link: inferred, src: [DS1]}
+  - {date: "2025-12-17", dir: up, title: "Republican moderates sign the Democrats' discharge petition for a three-year extension", detail: "That forced a House vote. The contract rebounded to 47-48c on about 4,300 contracts.", link: inferred, src: [JR1, AM1]}
+  - {date: "2026-01-01", dir: down, title: "The enhanced credits lapse", detail: "The contract drifted from about 48c before Christmas to 29-31c by Jan 4.", link: inferred, src: [CB1]}
+  - {date: "2026-01-06", dir: up, title: "Trump asks conservatives to be 'flexible' on abortion language", detail: "Sen. Lankford answered that he was not flexible on it.", link: reported, src: [JR1]}
+  - {date: "2026-01-08", dir: up, title: "The House passes the three-year extension 230-196, with 17 Republicans", detail: "H.R. 1834, over the Speaker's objection. The contract rose from about 38c to 45-49c.", link: inferred, src: [CG1, NP1, AM1]}
+  - {date: "2026-01-11", dir: down, title: "Trump says he might veto an extension", detail: "A Saturday spike to 75c on 784 contracts, with quotes 56-77c, reversed on Sunday to 43-46c.", link: inferred, src: [RT1]}
+  - {date: "2026-01-15", dir: down, title: "Senate talks stall as open enrollment ends", detail: "Moreno said Schumer had to publicly back a two-year extension with income limits and a $5 minimum payment; the sticking points were health savings accounts and abortion language. The contract fell from 45c on Jan 13 to 30-31c. The article is undated; Jan 15 is our reading of its timing.", link: inferred, src: [NB1]}
+  - {date: "2026-02-02", dir: down, title: "At the group's last meeting, Republicans add abortion limits for the savings accounts", detail: "Sen. Kaine: Democrats told them to take the provision out. The contract traded about 30c on 10,222 contracts.", link: reported, src: [JR1]}
+  - {date: "2026-02-05", dir: down, title: "Moreno says the talks are 'effectively over'", detail: "Kaine said they fell apart over the Hyde Amendment; Moreno blamed Schumer. The contract had already fallen from 30c to 21c on Feb 4 on 13,727 contracts, its heaviest day, a day before these reports; it traded 12-24c on Feb 5.", link: inferred, src: [BK1, NT1]}
+  - {date: "2026-02-10", dir: neutral, title: "H.R. 1834 is placed on the Senate calendar; it never gets a vote", link: reported, src: [CG1]}
+  - {date: "2026-10-12", dir: neutral, title: "Kalshi lists a contract for before Jan 1, 2028", detail: "First trades on Oct 23, closing at 29c.", link: reported, src: [K1]}
+  - {date: "2026-11-03", dir: up, title: "Election: Democrats win both chambers", detail: "At least 237 House and 54 Senate seats (projected Nov 4). The Jan 1, 2028 contract traded 32-34c on Nov 4 on 16,100 contracts, its heaviest day, then 26-30c on Nov 6. The Jan 1, 2027 contract stayed near 4c.", link: inferred, src: [CB1]}
+  - {date: "2026-11-04", dir: up, title: "Trump: 'I don't want to just be sitting there for two years vetoing everything'", detail: "He said voters wanted him to work with Democrats (CBS, citing Politico).", link: reported, src: [CB1]}
+  - {date: "2026-11-24", dir: neutral, title: "Kalshi adds a contract for before Jul 1, 2027", detail: "Quoted 14-21c, untraded as of Nov 28.", link: reported, src: [K1]}
+  - {date: "2026-11-27", dir: mixed, title: "Jeffries promises action 'right out of the gate'; the White House calls Democrats' plans 'socialist'", detail: "Rep. Neal called restoring the credits 'eminently doable': 'We ought to put a plan on the president's desk.'", link: reported, src: [BG1]}
+upcoming:
+  - {date: "2026-12-11", what: "Government funding runs out; the credits are not expected in the stopgap", src: [CB1]}
+  - {date: "2027-01-01", what: "Jan 1, 2027 contract closes at 10 AM ET"}
+  - {date: "2027-01-03", what: "Democrats take control of both chambers"}
+  - {date: "2027-01-15", what: "Open enrollment ends in most states", src: [CB1]}
+  - {date: "2027-07-01", what: "Jul 1, 2027 contract closes at 10 AM ET"}
+sources:
+  K1: {outlet: "Kalshi", title: "Will the ACA premium tax credits be extended?", date: "2025-12-08", url: "https://kalshi.com/markets/kxacaext"}
+  CG1: {outlet: "Congress.gov", title: "H.R. 1834, Breaking the Gridlock Act: all actions", date: "2026-02-10", url: "https://www.congress.gov/bill/119th-congress/house-bill/1834/all-actions"}
+  WT1: {outlet: "Washington Times", title: "Senate rejects dueling health care bills", date: "2025-12-11", url: "https://m.washingtontimes.com/news/2025/dec/11/senate-rejects-dueling-health-care-bills-enhanced-obamacare-subsidy/"}
+  DS1: {outlet: "Deseret News", title: "How ACA subsidy talks fell apart", date: "2025-12-16", url: "https://www.deseret.com/politics/2025/12/16/how-aca-subsidy-talks-fell-apart/"}
+  JR1: {outlet: "Politico (via J&R Report)", title: "Why Congress failed to reach an Obamacare deal", date: "2026-02-17", url: "https://jrreport.wordandbrown.com/2026/02/19/why-congress-failed-to-reach-an-obamacare-deal/"}
+  AM1: {outlet: "AAMC", title: "House passes three-year extension of enhanced premium tax credits", date: "2026-01-09", url: "https://www.aamc.org/advocacy-policy/washington-highlights/house-passes-3-year-extension-enhanced-premium-tax-credits"}
+  NP1: {outlet: "NPR", title: "House votes to renew ACA subsidies", date: "2026-01-08", url: "https://npr.org/2026/01/08/nx-s1-5662625/house-vote-affordable-care-act-subsidies"}
+  RT1: {outlet: "Reuters (via Yahoo)", title: "Trump says he may veto extension of Obamacare subsidies", date: "2026-01-11", url: "https://www.yahoo.com/news/articles/trump-says-may-veto-extension-021936581.html"}
+  NB1: {outlet: "NBC News", title: "Senate ACA funding talks fizzle as higher premiums take effect for millions", url: "https://www.nbcnews.com/politics/congress/senate-aca-funding-talks-fizzle-higher-premiums-take-effect-millions-rcna254227"}
+  BK1: {outlet: "Becker's Payer Issues", title: "Senate effort to extend ACA subsidies 'effectively over'", date: "2026-02-06", url: "https://www.beckerspayer.com/finance/senate-effort-to-extend-aca-subsidies-effectively-over/"}
+  NT1: {outlet: "NOTUS", title: "ACA tax credit negotiations have stalled", date: "2026-02-05", url: "https://www.notus.org/congress/aca-republicans-democrats-abortion-health-care"}
+  CB1: {outlet: "CBS News / KFF Health News", title: "Democrats' election rout is poised to dramatically reorder federal health policy", date: "2026-11-04", url: "https://www.cbsnews.com/news/democrats-2026-midterm-election-health-policy/"}
+  BG1: {outlet: "Boston Globe", title: "Democrats dream big on health care, but a Trump veto looms first", date: "2026-11-27", url: "https://bostonglobe.com/2026/11/27/metro/democrats-medicaid-trump-massachusetts"}
