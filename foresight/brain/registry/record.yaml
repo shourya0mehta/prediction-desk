@@ -2,6 +2,14 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-32
+    date: 2026-11-28
+    who: Claude
+    title: Count ladders are read as a distribution, and case files can list positions outside Congress
+    status: in-force
+    decision: "For any event with two or more live 'At least N' contracts, the build derives the chance of exactly N as the gap between neighboring rungs (from mids, with a range across both spreads; settled rungs count as certain) and the case page shows it as bars. Case files may give `stands` (label, status, notes) in place of the Senate, House and White House when a market is decided by states, governors or agencies."
+    why: "The state data-center moratorium count on Nov 28: 'at least 4' at 42c and 'at least 5' at 34c imply only about an 8% chance of exactly four, so the ladder treats a fourth and fifth state as likely to arrive together, which nothing found supports. The monotonicity check in the scout cannot see this; the gaps can. The same case is decided in state capitals, which the chamber-by-chamber card could not show."
+    alternatives: "Flag only strict ladder violations (misses the shape); fit a smooth distribution to the rungs (hides what each contract says)."
   - id: D-31
     date: 2026-11-28
     who: Claude

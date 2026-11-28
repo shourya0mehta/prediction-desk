@@ -468,6 +468,57 @@ def watched_pages(pages: dict, wanted: list) -> list[dict]:
     return out
 
 
+AT_LEAST = re.compile(r"^\s*at least\s+(\d+)\s*$", re.I)
+
+
+def count_ladder(markets: list[dict]) -> list[dict]:
+    """'At least N' contracts in one event (how many states, how many
+    shutdowns) read as a distribution: the chance of exactly N is the gap
+    between neighboring rungs, from mids, with a range across both spreads.
+    Settled rungs count as certain. Events with fewer than two live rungs are
+    skipped."""
+    by_ev = defaultdict(list)
+    for m in markets or []:
+        g = AT_LEAST.match(m.get("subtitle") or "")
+        if g:
+            by_ev[m.get("event")].append((int(g.group(1)), m))
+
+    def level(m):
+        if m.get("result") in ("yes", "no"):
+            v = 1.0 if m["result"] == "yes" else 0.0
+            return v, v, v, True
+        mid = m.get("mid") if m.get("mid") is not None else m.get("last")
+        if mid is None:
+            return None
+        bid = m.get("bid") if m.get("bid") is not None else mid
+        ask = m.get("ask") if m.get("ask") else mid
+        return mid, bid, ask, False
+    out = []
+    for ev, rungs in by_ev.items():
+        rungs.sort(key=lambda r: r[0])
+        lv = [(n, level(m)) for n, m in rungs]
+        lv = [(n, x) for n, x in lv if x is not None]
+        if sum(1 for _, x in lv if not x[3]) < 2:
+            continue
+        rows = []
+        first_n, (f_mid, f_bid, f_ask, _f) = lv[0]
+        if f_mid < 1:
+            rows.append({"label": f"Fewer than {first_n}", "p": round(1 - f_mid, 4),
+                         "low": round(max(0.0, 1 - f_ask), 4), "high": round(min(1.0, 1 - f_bid), 4)})
+        for (n, (mid, bid, ask, _s)), (n2, (mid2, bid2, ask2, _s2)) in zip(lv, lv[1:]):
+            if mid <= 0:
+                break
+            label = f"Exactly {n}" if n2 == n + 1 else f"{n} to {n2 - 1}"
+            rows.append({"label": label, "p": round(max(0.0, mid - mid2), 4),
+                         "low": round(max(0.0, bid - ask2), 4), "high": round(min(1.0, max(0.0, ask - bid2)), 4)})
+        last_n, (l_mid, l_bid, l_ask, _l) = lv[-1]
+        rows.append({"label": f"{last_n} or more", "p": round(l_mid, 4), "low": round(l_bid, 4), "high": round(l_ask, 4)})
+        settled = [f"at least {n}" for n, x in lv if x[3] and x[0] == 1.0]
+        out.append({"event": ev, "title": rungs[0][1].get("title"), "rows": rows,
+                    "settled": settled[-1] if settled else None})
+    return out
+
+
 def link_math(mine: dict | None, theirs: dict | None) -> dict | None:
     """`mine` can pay only if `theirs` pays (chip language rides on the NDAA).
     The price ratio is the market's implied chance of the extra step given
@@ -738,7 +789,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
            "rules_note": spec.get("rules_note"), "spec": {k: spec.get(k) for k in ("vehicle", "senate", "house", "white_house", "path", "path_title",
                                                                                       "alternate_paths", "key_dates",
                                                                                       "sources", "analog_rolls",
-                                                                                      "reference_class", "links")},
+                                                                                      "reference_class", "links", "stands")},
            "as_of": _now().isoformat(timespec="seconds"), "errors": []}
     out["floor"] = floor_hits((cli.read_json("congress/floor_schedule.json", {}) or {}).get("weeks") or {},
                               c.get("floor_terms") or [], today_)
@@ -758,6 +809,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
                     | {"mid": mid, "days_left": dl, "calibrated": round(cal, 4) if cal is not None else None,
                        "calibration_source": how, "book": m.get("book")})
     out["markets"] = rows
+    out["count_ladder"] = count_ladder(rows)
 
     # ---------------------------------------------------------- annotations and flow
     ann, fl = {}, {}

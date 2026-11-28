@@ -67,15 +67,18 @@ cases:
 
   - id: dc-moratorium
     depth: watch
-    title: State data center moratorium laws
+    title: State data center moratoriums
     short: Data center pauses
     kind: legislation
     kalshi_series: [KXDCMORATORIUMLAW, KXMORATORIUMCOUNT]
     polymarket_search: ["data center moratorium"]
-    news_queries: ['data center moratorium bill governor']
-    gdelt_query: '("data center moratorium")'
-    social_queries: ["data center moratorium"]
-    match_terms: ["data center", moratorium]
+    # The old single query ("... bill governor") missed governors' orders and
+    # New York's bill; "data center" alone as a match term let in every data
+    # center story from the outlet feeds.
+    news_queries: ['data center moratorium', '"data center" pause governor', 'Hochul data center bill']
+    gdelt_query: '("data center moratorium" OR "data center pause")'
+    social_queries: ["data center moratorium", "data center pause"]
+    match_terms: [moratorium, "data center pause", "pause on data centers", "pause on new data centers"]
 
   - id: ratepayer
     depth: watch

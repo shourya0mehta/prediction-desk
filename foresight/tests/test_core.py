@@ -381,3 +381,21 @@ def test_a_move_off_an_untraded_opening_quote_is_first_trades_not_news():
     assert [m.get("opening", False) for m in mv] == [True, False]
     out = explain(mv, [], [], {})
     assert [m["status"] for m in out] == ["opening", "UNEXPLAINED"]
+
+
+def test_count_ladder_reads_exactly_n_from_at_least_rungs():
+    from foresight.analysis.build import count_ladder
+
+    ms = [{"event": "E", "subtitle": "At least 3", "result": "yes", "bid": 0.0, "ask": 1.0, "mid": 0.92},
+          {"event": "E", "subtitle": "At least 4", "result": "", "bid": 0.41, "ask": 0.43, "mid": 0.42},
+          {"event": "E", "subtitle": "At least 5", "result": "", "bid": 0.31, "ask": 0.36, "mid": 0.335},
+          {"event": "E", "subtitle": "At least 6", "result": "", "bid": 0.04, "ask": 0.10, "mid": 0.07},
+          {"event": "F", "subtitle": "Before Jan 1, 2027", "bid": 0.2, "ask": 0.3, "mid": 0.25},
+          {"event": "G", "subtitle": "At least 2", "bid": 0.5, "ask": 0.6, "mid": 0.55}]  # one live rung: skipped
+    out = count_ladder(ms)
+    assert len(out) == 1 and out[0]["settled"] == "at least 3"
+    rows = {r["label"]: r for r in out[0]["rows"]}
+    assert list(rows) == ["Exactly 3", "Exactly 4", "Exactly 5", "6 or more"]  # settled rung: no "fewer than"
+    assert rows["Exactly 3"]["p"] == 0.58 and rows["Exactly 3"]["low"] == 0.57
+    assert rows["Exactly 4"]["p"] == 0.085 and rows["Exactly 4"]["low"] == 0.05 and rows["Exactly 4"]["high"] == 0.12
+    assert abs(sum(r["p"] for r in out[0]["rows"]) - 1) < 1e-9
