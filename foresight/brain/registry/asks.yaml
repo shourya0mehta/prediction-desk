@@ -23,10 +23,9 @@ asks:
     how: All seated members in five tiers by modeled odds, a hemicycle, a sortable table and a drawer per member.
   - id: A-05
     ask: What could sway each member
-    status: partial
+    status: done
     where: Whip board > member drawer
-    how: Every term behind a member's odds (ideology, caucus, analog votes, lame duck, stance) plus evidence lines with sources. Next, a statements tracker for the 40 pivotal members.
-    next: I-31
+    how: Every term behind a member's odds (ideology, caucus, analog votes, lame duck, stance), evidence lines with sources, and recent coverage of the 30 most pivotal members on the bill (Google News, 120 days) plus every tracked headline that names them.
   - id: A-06
     ask: How they voted on recent related legislation
     status: done
@@ -41,14 +40,14 @@ asks:
     ask: Social sentiment on X, pundits, political advisors, leaks
     status: partial
     where: Case > Signals
-    how: News from 17 feeds plus Google News; pundit posts from Bluesky author feeds. X has no free API and Bluesky search now refuses logged-out callers. Leak tagging of headlines is next.
-    next: I-08
+    how: News from 17 feeds plus Google News; pundit posts from Bluesky author feeds. Every headline is tagged (leak or sourcing, whip count, floor schedule, leadership, White House, opinion) and linked to the members it names. Still partial because X has no free API and Bluesky search refuses logged-out callers.
+    next: I-07
   - id: A-09
     ask: Historical trends for similar bills, time of year, re-election incentives, the landscape
     status: building
     where: History lab; member drawer (lame-duck terms); Simulator (week-by-week attendance)
-    how: Lame ducks and departing members get attendance and ideology terms; December weeks carry their own attendance scale; the history lab measures base rates and seasonality once the Kalshi pull lands.
-    next: I-10
+    how: Lame ducks and departing members get attendance and ideology terms; December weeks carry their own attendance scale; the history lab measures base rates by question type, month of close and the lame-duck window against the rest of the year, filling in as the price-history pull runs (most-traded markets first).
+    next: I-09
   - id: A-10
     ask: Quantitative and qualitative reporting with critical thought
     status: done
@@ -72,9 +71,9 @@ asks:
     next: I-16
   - id: A-14
     ask: A scorecard of real pundits over the past two to three years, weighted
-    status: building
+    status: partial
     where: Pundits page
-    how: Brier scores with shrinkage. Weight in the fair value stays at zero until a pundit has 50 resolved calls, because small samples lie.
+    how: 73 sourced calls from 29 people (2023 to 2026), Brier scores with shrinkage, one house word table for verbal calls (pundits/README.md). Weight in the fair value stays at zero until a pundit has 50 resolved calls, because small samples lie; 16 roster names still have no scoreable call.
     next: I-18
   - id: A-15
     ask: Automatically scout other open positions
@@ -89,9 +88,9 @@ asks:
     next: I-22
   - id: A-17
     ask: An in-depth literature review of political modeling, polling and prediction markets
-    status: building
-    where: Research tab; literature review doc
-    how: Prediction-market accuracy and biases, legislative vote modeling, whip counts, polling aggregation and how political-risk firms work.
+    status: done
+    where: "Literature review doc (https://claude.ai/artifact/HZFGm4gWaL3EfJR2j8JYaV); Research tab"
+    how: "About 7,000 words in nine sections: prediction-market accuracy and biases, legislative vote modeling, whip counts, polling and aggregation, expert judgment, how political-risk firms work, and what each means for the desk. Sources the research notes summarized from memory are marked, and the gaps the literature leaves (no study of 'by date' policy contracts) are named."
   - id: A-18
     ask: A brain document like the weather bot's
     status: done
@@ -109,9 +108,9 @@ asks:
     how: Code on the foresight branch, data on foresight-data, a pull request into main for review.
   - id: A-21
     ask: Community consensus like Oddpool
-    status: partial
-    where: Case > Market > Venues
-    how: Kalshi, Polymarket, Manifold and PredictIt side by side. Oddpool's own data is not public, so the engine builds its own cross-venue view.
+    status: done
+    where: Consensus page; Case > Market > Venues
+    how: Every liquid Kalshi politics and economics market matched to its twin on Polymarket and PredictIt, with one liquidity-weighted consensus number and the gap between venues. Oddpool's own data is not public, so the engine builds its own cross-venue view.
   - id: A-22
     ask: What would being number one in the world at this take
     status: done

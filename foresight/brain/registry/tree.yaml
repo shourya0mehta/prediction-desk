@@ -2,6 +2,7 @@
 # foresight/ on the foresight branch.
 tree:
   - {name: "Start here", page: brain/README.md, what: "What Cloakroom is and how the brain is organized"}
+  - {name: "Literature review", url: "https://claude.ai/artifact/HZFGm4gWaL3EfJR2j8JYaV", what: "Prediction markets, legislative vote modeling, polls, expert judgment and how political-risk firms work, with what each means for the desk (Claude Doc)"}
   - name: How it works
     children:
       - {name: Architecture, page: brain/pages/architecture.md}

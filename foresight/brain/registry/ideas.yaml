@@ -29,12 +29,12 @@ ideas:
   - {id: I-07, title: X sentiment, status: blocked, from: Shourya, area: signals,
      verdict: X has no free API; scraping is against its terms.,
      next: "Options: a paid X API key held as a GitHub secret, or a curated account list read through another service. Decision is Shourya's (Q-04)."}
-  - {id: I-08, title: Leak and whip-count tagging of headlines, status: candidate, from: Claude, area: signals,
+  - {id: I-08, title: Leak and whip-count tagging of headlines, status: live, from: Claude, area: signals,
      verdict: "Tag stories with 'sources say', 'whip count', 'privately', 'Rules Committee' and named pivotal members, and alert when one lands without a price move.",
      evidence: "The literature finds prices move first on insider knowledge and late on public procedure; procedure stories are the edge."}
   - {id: I-09, title: Base rates for similar bills, status: building, from: Shourya, area: history,
      verdict: The history lab measures how comparable Kalshi markets resolved.}
-  - {id: I-10, title: Time-of-year effects, status: candidate, from: Shourya, area: history,
+  - {id: I-10, title: Time-of-year effects, status: live, from: Shourya, area: history,
      verdict: "Measure December crunch, August recess and election-year effects on passage timing and attendance from Kalshi history and roll calls."}
   - {id: I-11, title: Re-election incentives, status: live, from: Shourya, area: model,
      verdict: "Members who lost, retired or ran for other office get higher absence priors and a drift toward the middle on passage.",
@@ -72,16 +72,16 @@ ideas:
      next: "Proxy: cluster unusually large Kalshi trades by size and timing; follow named winners on Polymarket instead."}
   - {id: I-26, title: Literature review, status: building, from: Shourya, area: research,
      verdict: Prediction-market accuracy and biases, legislative modeling, whip counts, polling and political-risk practice.}
-  - {id: I-27, title: Oddpool-style consensus view, status: building, from: Shourya, area: market,
+  - {id: I-27, title: Oddpool-style consensus view, status: live, from: Shourya, area: market,
      verdict: Cross-venue view built in; Oddpool's data is not public.}
-  - {id: I-28, title: Post-mortem scoring of every call, status: candidate, from: Claude, area: process,
+  - {id: I-28, title: Post-mortem scoring of every call, status: live, from: Claude, area: process,
      verdict: "Brier score of fair value and market at T-7 and T-1 after each resolution; ledger lines marked helped or hurt.",
      next: "First post-mortem after the permitting bill resolves."}
   - {id: I-29, title: Automatic re-run triggers, status: candidate, from: Claude, area: analyst,
      verdict: "Rules Committee posts, schedule changes, an 8c move or a surge without news wake the analyst."}
   - {id: I-30, title: Phone alerts, status: waiting, from: Claude, area: analyst,
      verdict: Needs a channel Shourya wants (Q-03).}
-  - {id: I-31, title: Statements tracker for pivotal members, status: candidate, from: Claude, area: signals,
+  - {id: I-31, title: Statements tracker for pivotal members, status: live, from: Claude, area: signals,
      verdict: "Press releases and posts of the 40 members nearest 50%, tagged for or against."}
   - {id: I-32, title: Senate model, status: candidate, from: Claude, area: model,
      verdict: "Cloture math, holds and time agreements for bills still in the Senate."}
@@ -107,5 +107,5 @@ ideas:
      verdict: "The Dec 11 funding deadline and the NDAA are next; both are House votes with the same machinery."}
   - {id: I-43, title: Which judgments helped, status: candidate, from: Claude, area: process,
      verdict: Score each ledger line after resolution so judgment earns or loses weight.}
-  - {id: I-44, title: Kalshi rulebook watcher, status: candidate, from: Claude, area: market,
+  - {id: I-44, title: Kalshi rulebook watcher, status: live, from: Claude, area: market,
      verdict: Flag when a market's rules or settlement source change.}

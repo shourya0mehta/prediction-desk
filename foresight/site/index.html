@@ -1475,7 +1475,10 @@ async function viewScout(app) {
 async function viewHistory(app) {
   if (STATE.history === undefined) STATE.history = await getJSON('data/history.json');
   const H = STATE.history;
-  const head = h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'History lab'), h('p', { class: 'sub' }, 'Every settled Kalshi politics and policy market: how often a price actually came true, when the crowd was wrong, how shocks behave and how "by date" markets decay into their deadline. The fair value uses this table to correct the market price.')));
+  const cov = (H && H.coverage) || {};
+  const head = h('section', { class: 'page-head' }, h('div', {}, h('h1', {}, 'History lab'), h('p', { class: 'sub' }, 'Every settled Kalshi politics and policy market: how often a price actually came true, when the crowd was wrong, how shocks behave and how "by date" markets decay into their deadline. The fair value uses this table to correct the market price.')),
+    H ? h('div', { class: 'chips' }, H.span ? h('span', { class: 'chip' }, `${fmtDayY(H.span.first)} to ${fmtDayY(H.span.last)}`) : null,
+      cov.eligible_by_volume && cov.with_price_history < cov.eligible_by_volume ? h('span', { class: 'chip warn', title: cov.note || '' }, `Price histories for ${fmtNum(cov.with_price_history)} of ${fmtNum(cov.eligible_by_volume)} markets so far, most-traded first`) : null) : null);
   if (!H) {
     setKids(app, head, h('div', { class: 'card' }, h('h3', {}, 'The full pull is still running'),
       h('p', { class: 'small' }, 'The collector is reading every settled market in Kalshi\'s politics, economics-policy and world categories (about 2,900 series), then their daily price histories. This page fills in automatically when it finishes.'),
@@ -1502,8 +1505,14 @@ async function viewHistory(app) {
     tableOf([{ label: 'Price band 7 days out', v: r => r[0].replace('_', ' ') }, { label: 'Markets', r: true, v: r => fmtNum(r[1].n) }, { label: 'Upset rate', r: true, v: r => pct(r[1].upset_rate, 1) }], Object.entries(up)),
     h('h2', {}, 'By question type'),
     tableOf([{ label: 'Type', v: r => r[0] }, { label: 'Markets', r: true, v: r => fmtNum(r[1].n) }, { label: 'Resolved YES', r: true, v: r => pct(r[1].yes_rate) }, { label: 'Settled early', r: true, v: r => pct(r[1].early_settle_rate) }, { label: 'Brier 7d', r: true, v: r => ((H.calibration_by_type_T7 || {})[r[0]] || {}).brier?.toFixed(3) ?? '–' }], Object.entries(H.base_rates || {}).sort((a, b) => b[1].n - a[1].n)),
+    h('h2', {}, 'Time of year'),
+    h('p', { class: 'small muted' }, 'By the month a market closed. "Lean" is how often things happened minus what the price said a week out: positive means the crowd under-priced action that month.'),
+    (() => { const sm = H.seasonality || {}; const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; const rows = Object.entries(sm.by_month || {}).sort((a, b) => Number(a[0]) - Number(b[0]));
+      const ld = sm.lame_duck_congress, ry = sm.rest_of_year_congress;
+      return h('div', {}, rows.length ? tableOf([{ label: 'Month closed', v: r => MON[Number(r[0]) - 1] }, { label: 'Markets', r: true, v: r => fmtNum(r[1].n) }, { label: 'Resolved YES', r: true, v: r => pct(r[1].yes_rate) }, { label: 'Price a week out', r: true, v: r => pct(r[1].mean_price_T7) }, { label: 'Lean', r: true, v: r => h('span', { class: Math.abs(r[1].lean) >= 0.08 ? 'warnTxt' : '' }, ptsTxt(r[1].lean)) }, { label: 'Brier 7d', r: true, v: r => r[1].brier_T7.toFixed(3) }], rows) : empty('Not enough settled markets yet'),
+        (ld || ry) ? h('p', { class: 'small', style: 'margin-top:8px' }, `Questions about Congress acting (bills, shutdowns): in lame-duck windows ${ld ? `${fmtNum(ld.n)} markets, YES ${pct(ld.yes_rate)} against a price of ${pct(ld.mean_price_T7)} a week out` : 'no settled markets yet'}; the rest of the year ${ry ? `${fmtNum(ry.n)} markets, YES ${pct(ry.yes_rate)} against ${pct(ry.mean_price_T7)}` : '–'}.`) : null); })(),
     h('h2', {}, 'Biggest shocks'),
-    tableOf([{ label: 'Market', v: r => h('span', { class: 'mono' }, r.ticker) }, { label: 'Move', r: true, v: r => h('span', { class: r.move > 0 ? 'dirup' : 'dirdown' }, `${cents(r.from)} → ${cents(r.to)}`) }, { label: 'Days to close', r: true, v: r => r.days_to_close }, { label: 'Right direction', v: r => r.toward_outcome ? 'yes' : 'no' }, { label: 'Reversed in 3 days', v: r => r.reversed_3d ? 'yes' : 'no' }], (S.biggest || []).slice(0, 25)),
+    tableOf([{ label: 'Market', v: r => r.title ? h('span', {}, r.title, h('div', { class: 'tiny muted mono' }, r.ticker)) : h('span', { class: 'mono' }, r.ticker) }, { label: 'Move', r: true, v: r => h('span', { class: r.move > 0 ? 'dirup' : 'dirdown' }, `${cents(r.from)} → ${cents(r.to)}`) }, { label: 'Days to close', r: true, v: r => r.days_to_close }, { label: 'Right direction', v: r => r.toward_outcome ? 'yes' : 'no' }, { label: 'Reversed in 3 days', v: r => r.reversed_3d ? 'yes' : 'no' }], (S.biggest || []).slice(0, 25)),
     h('h2', {}, 'Notable upsets'),
     tableOf([{ label: 'Market', v: r => r.title }, { label: '7 days out', r: true, v: r => pct(r.p_T7) }, { label: '1 day out', r: true, v: r => pct(r.p_T1) }, { label: 'Result', v: r => r.result }, { label: 'Closed', v: r => fmtDayY(r.end) }], (H.upsets_T7 || []).slice(0, 25)));
   const tbl = cal7.table || [];
@@ -1713,7 +1722,7 @@ function viewProtocol(app) {
     h('h2', {}, 'Execution notes (method, not advice)'),
     h('ul', { class: 'prose small' }, h('li', {}, 'Kalshi takers lose far more than makers in the literature (about −31% vs −10% average returns): resting limit orders beat paying the spread.'), h('li', {}, 'Long shots are systematically overpriced; never pay taker fees on them.'), h('li', {}, 'Do not fade unexplained moves in contracts where a few people know the answer first.'), h('li', {}, 'Deadline standoffs are hazards: model the odds week by week, not the market\'s first guess of how long they last.')));
 }
-const LINKS = { brain: 'https://claude.ai/artifact/USx5Mswsr7ty9sPYuTEips', review: '', repo: 'https://github.com/shourya0mehta/prediction-desk/tree/foresight/foresight' };
+const LINKS = { brain: 'https://claude.ai/artifact/USx5Mswsr7ty9sPYuTEips', review: 'https://claude.ai/artifact/HZFGm4gWaL3EfJR2j8JYaV', repo: 'https://github.com/shourya0mehta/prediction-desk/tree/foresight/foresight' };
 function viewResearch(app) {
   const rules = [
     ['Political markets are under-confident', 'Push prices away from 50%: log-odds × 1.2 inside 30 days, 1.3 to 100 days, 1.4 beyond (Page & Clemen 2013; recent Kalshi and Polymarket studies). Replaced by the history lab table as it fills.'],

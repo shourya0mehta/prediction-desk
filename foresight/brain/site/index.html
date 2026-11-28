@@ -163,6 +163,7 @@ footer { padding: 22px 0 40px; color: var(--muted); font-size: 13px; }
   "use strict";
   var APP_URL = "https://claude.ai/artifact/JeMjNmQPBBJEuz3kq4edQp";
   var REPO_URL = "https://github.com/shourya0mehta/prediction-desk/tree/foresight/foresight";
+  var REVIEW_URL = "https://claude.ai/artifact/HZFGm4gWaL3EfJR2j8JYaV";
   var SVGNS = "http://www.w3.org/2000/svg";
   function el(tag, attrs) {
     var e = document.createElement(tag), k, i;
@@ -382,9 +383,10 @@ footer { padding: 22px 0 40px; color: var(--muted); font-size: 13px; }
     var s = section("tree", "The tree", "The brain's pages, grouped the way questions come. Every link opens the page in the repo.");
     var t = el("div", { "class": "card tree" });
     (D.tree || []).forEach(function (b) {
-      if (!b.children) { t.appendChild(el("div", { style: "margin-bottom:6px" }, link(D.repo + b.page, b.name), b.what ? el("span", { "class": "small", text: ": " + b.what }) : null)); return; }
+      var href = function (x) { return x.url && /^https:\/\//.test(x.url) ? x.url : D.repo + x.page; };
+      if (!b.children) { t.appendChild(el("div", { style: "margin-bottom:6px" }, link(href(b), b.name), b.what ? el("span", { "class": "small", text: ": " + b.what }) : null)); return; }
       var d = el("details", { open: "" }, el("summary", { text: b.name }));
-      b.children.forEach(function (c) { d.appendChild(link(D.repo + c.page, c.name)); });
+      b.children.forEach(function (c) { d.appendChild(link(href(c), c.name)); });
       t.appendChild(d);
     });
     s.appendChild(t); app.appendChild(s);
@@ -429,6 +431,7 @@ footer { padding: 22px 0 40px; color: var(--muted); font-size: 13px; }
 
   var links = document.getElementById("links");
   links.appendChild(link(APP_URL, "Open the Cloakroom app", "btn primary"));
+  links.appendChild(link(REVIEW_URL, "Literature review", "btn"));
   links.appendChild(link(REPO_URL, "Code on GitHub", "btn"));
   fetch("brain.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("brain.json answered " + r.status); return r.json(); }).then(function (D) {
     var app = document.getElementById("app"); app.textContent = "";

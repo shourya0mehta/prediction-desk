@@ -199,6 +199,27 @@ nodes:
     internal: analysis/scout.py
     where: build step
     page: pages/scout.md
+  - id: consensus
+    name: Cross-venue consensus
+    status: live
+    what: "Every liquid Kalshi politics and economics market matched to its twin on Polymarket and PredictIt: each venue's price, one liquidity-weighted consensus number and the gap between venues. Question and outcome are matched separately, with checks on numbers, years, stage, chamber and named people."
+    internal: analysis/consensus.py, config/consensus_pairs.yaml
+    where: build step
+    page: pages/scout.md
+  - id: headline_tags
+    name: Headline tags and member coverage
+    status: live
+    what: "Every headline tagged for leaks and sourcing, whip counts, floor schedule, leadership, White House and opinion, and linked to the members it names. The 30 most pivotal members get their own coverage search."
+    internal: analysis/tags.py, cli.py member_coverage
+    where: runner (coverage search), build step (tags)
+    page: pages/data-sources.md
+  - id: track_record
+    name: Track record
+    status: live
+    what: "One snapshot per tracked market per day (market, model, fair value), scored by Brier score when the market settles. The honest test of whether the desk beats the market."
+    internal: analysis/build.py track_record, data branch ledger/calls.jsonl
+    where: build step
+    page: pages/fair-value.md
   # ------------------------------------------------------------ outputs
   - id: runner
     name: GitHub runner
@@ -242,6 +263,15 @@ nodes:
     where: Kalshi app
 
 edges:
+  - [kalshi_api, consensus, "every liquid market"]
+  - [polymarket, consensus, "every open market"]
+  - [other_venues, consensus, "PredictIt contracts"]
+  - [consensus, app, "consensus page"]
+  - [news_feeds, headline_tags, "headlines"]
+  - [headline_tags, app, "tagged news, member coverage"]
+  - [headline_tags, analyst, "leaks and whip counts"]
+  - [blend, track_record, "daily fair value"]
+  - [track_record, app, "scores"]
   - [kalshi_api, annotate, "price candles"]
   - [kalshi_api, flow, "trade tape"]
   - [kalshi_api, blend, "ladder and book"]
@@ -292,8 +322,8 @@ figures:
     start: blend
     columns:
       - {title: Sources, nodes: [kalshi_api, kalshi_history, polymarket, polymarket_wallets, other_venues, news_feeds, pundit_calls]}
-      - {title: Reading, nodes: [scout, annotate, flow, history_lab, pundit_score]}
-      - {title: Deciding, nodes: [timing, ledger, blend, gates]}
+      - {title: Reading, nodes: [scout, consensus, headline_tags, annotate, flow, history_lab, pundit_score]}
+      - {title: Deciding, nodes: [timing, ledger, blend, gates, track_record]}
       - {title: Using, nodes: [app, analyst, shourya]}
   - id: house
     title: The House vote model

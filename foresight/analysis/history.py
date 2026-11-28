@@ -83,8 +83,18 @@ def load(dirpath: Path):
                 c = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            candles[c["ticker"]] = c["rows"]
+            candles[c["ticker"]] = [[_num(x) for x in r] for r in c.get("rows") or []]
     return events, markets, candles
+
+
+def _num(x):
+    """The historical API sends prices and volumes as dollar strings ("0.1400")."""
+    if x is None or isinstance(x, (int, float)):
+        return x
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
 
 
 def series_at(rows, t):
@@ -173,7 +183,11 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
         vol = float(m.get("volume_fp") or m.get("volume") or 0)
         if vol < min_vol:
             continue
-        usable.append({"ticker": t, "event": m.get("event_ticker"), "title": title, "type": classify(title),
+        name = m.get("title") or ev.get("title") or t
+        sub = m.get("yes_sub_title") or ""
+        if sub and sub.lower() not in name.lower() and sub.lower() != "yes":
+            name = f"{name} ({sub})"
+        usable.append({"ticker": t, "event": m.get("event_ticker"), "title": title, "name": name, "type": classify(title),
                        "y": y, "end": end, "open": ts(m.get("open_time")), "rows": rows, "vol": vol,
                        "category": ev.get("category") or ev.get("_series_category"),
                        "early": bool(st and ts(m.get("close_time")) and st < ts(m.get("close_time")) - 86400)})
@@ -228,7 +242,7 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
         if p is None:
             continue
         if (p <= 0.15 and u["y"] == 1) or (p >= 0.85 and u["y"] == 0):
-            ups.append({"ticker": u["ticker"], "title": u["title"][:160], "type": u["type"], "p_T7": round(p, 3),
+            ups.append({"ticker": u["ticker"], "title": u["name"][:160], "type": u["type"], "p_T7": round(p, 3),
                         "p_T1": round(p1, 3) if p1 is not None else None, "result": "yes" if u["y"] else "no",
                         "volume": u["vol"], "end": datetime.fromtimestamp(u["end"], timezone.utc).date().isoformat()})
     ups.sort(key=lambda x: -x["volume"])
@@ -244,8 +258,9 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
             p = price_of(r)
             if p is None:
                 continue
-            if prev is not None and abs(p - prev[1]) >= 0.15 and (r[4] or 0) > 0:
-                d_close = (u["end"] - r[0]) / 86400
+            d_close = (u["end"] - r[0]) / 86400
+            # A jump on the last day is the outcome arriving, not a shock.
+            if prev is not None and abs(p - prev[1]) >= 0.15 and (r[4] or 0) > 0 and d_close >= 1:
                 toward = (p - prev[1]) * (1 if u["y"] else -1) > 0
                 # reversal: within 3 days price returns >= half the move
                 rev = False
@@ -255,7 +270,7 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
                         rev = True
                         break
                 wd = datetime.fromtimestamp(r[0] - 3600, timezone.utc).strftime("%a")
-                shocks.append({"ticker": u["ticker"], "type": u["type"], "move": round(p - prev[1], 3),
+                shocks.append({"ticker": u["ticker"], "title": u["name"][:120], "type": u["type"], "move": round(p - prev[1], 3),
                                "days_to_close": round(d_close, 1), "toward_outcome": toward, "reversed_3d": rev,
                                "weekday": wd, "from": round(prev[1], 3), "to": round(p, 3), "early_settle": u["early"]})
             prev = (r[0], p)
@@ -271,7 +286,66 @@ def analyze(dirpath: Path, min_vol: float = 300) -> dict:
         br[typ] = {"n": len(g), "yes_rate": round(sum(u["y"] for u in g) / len(g), 4),
                    "early_settle_rate": round(sum(1 for u in g if u["early"]) / len(g), 4)}
     out["base_rates"] = br
+
+    # ------------------------------------------------- time of year
+    out["seasonality"] = _seasonality(usable)
+
+    # ------------------------------------------------- coverage, span, headline
+    eligible = sum(1 for m in markets.values() if m.get("result") in ("yes", "no")
+                   and float(m.get("volume_fp") or m.get("volume") or 0) >= min_vol)
+    ends = sorted(u["end"] for u in usable)
+    day = lambda t: datetime.fromtimestamp(t, timezone.utc).date().isoformat()
+    out["span"] = {"first": day(ends[0]), "last": day(ends[-1])} if ends else None
+    out["coverage"] = {"settled_markets_in_pull": sum(1 for m in markets.values() if m.get("result") in ("yes", "no")),
+                       "eligible_by_volume": eligible, "with_price_history": len(usable), "min_volume": min_vol,
+                       "events_in_pull": len(events),
+                       "note": "Price histories are pulled most-traded first, so a partial pull covers the markets that matter most."}
+    c7 = cal.get("T-7d") or {}
+    lng = (out["upset_rate_T7"] or {}).get("longshot_0.05-0.15") or {}
+    out["headline"] = {"n_markets": len(usable), "brier_T7": c7.get("brier"), "favorite_right_T7": c7.get("favorite_right"),
+                       "longshot_win_rate_5_15": lng.get("upset_rate"), "shocks": (out["shocks"] or {}).get("n"),
+                       "shocks_held": round(1 - out["shocks"]["reversal_3d_rate"], 4) if out["shocks"].get("n") else None}
     return out
+
+
+def _seasonality(usable):
+    """By month of close: how often YES, how good the price was a week out,
+    and how far the crowd leaned the wrong way (mean of outcome minus price).
+    Plus the lame-duck window (Nov 5 to Dec 31 of even years) for questions
+    about Congress acting, against the same questions the rest of the year."""
+    by = defaultdict(list)
+    for u in usable:
+        p = series_at(u["rows"], u["end"] - 7 * 86400)
+        if p is None:
+            continue
+        d = datetime.fromtimestamp(u["end"], timezone.utc)
+        by[d.month].append((p, u["y"], u))
+    months = {}
+    for mth in range(1, 13):
+        g = by.get(mth) or []
+        if len(g) < 8:
+            continue
+        months[mth] = {"n": len(g), "yes_rate": round(sum(y for _, y, _ in g) / len(g), 4),
+                       "mean_price_T7": round(sum(p for p, _, _ in g) / len(g), 4),
+                       "lean": round(sum(y - p for p, y, _ in g) / len(g), 4),
+                       "brier_T7": round(brier([(p, y) for p, y, _ in g]), 5)}
+    act = ("legislation", "shutdown")
+    lame, rest = [], []
+    for g in by.values():
+        for p, y, u in g:
+            if u["type"] not in act:
+                continue
+            d = datetime.fromtimestamp(u["end"], timezone.utc)
+            in_lame = d.year % 2 == 0 and (d.month == 12 or (d.month == 11 and d.day >= 5))
+            (lame if in_lame else rest).append((p, y))
+    def summ(g):
+        if not g:
+            return None
+        return {"n": len(g), "yes_rate": round(sum(y for _, y in g) / len(g), 4),
+                "mean_price_T7": round(sum(p for p, _ in g) / len(g), 4),
+                "lean": round(sum(y - p for p, y in g) / len(g), 4), "brier_T7": round(brier(g), 5)}
+    return {"by_month": months, "lame_duck_congress": summ(lame), "rest_of_year_congress": summ(rest),
+            "note": "lean > 0: things happened more often than the price a week out implied; < 0: less often."}
 
 
 def _fav_right(pairs):

@@ -2,6 +2,29 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-17
+    date: 2026-11-28
+    who: Claude
+    title: Score ourselves against the market, every day
+    status: in-force
+    decision: "Each build appends one snapshot per tracked market per day (market price, model, fair value, grade) to ledger/calls.jsonl on the data branch. When a market settles, all three get a Brier score. The board shows the running result."
+    why: "The only honest test of an edge is whether fair value beats the price it trades against, across many settled markets. Without a running score the desk can fool itself."
+  - id: D-16
+    date: 2026-11-28
+    who: Claude
+    title: One word table for pundit calls
+    status: in-force
+    decision: "Verbal calls map to will 0.9, likely 0.7, lean 0.6, toss-up 0.5, unlikely 0.3, won't 0.1 (pundits/README.md). The second batch, collected with a finer table, was re-mapped before merging."
+    why: "Pooled Brier scores are only comparable on one table, and a coarse table keeps the mapper's choices from deciding who looks skilled."
+    alternatives: "The finer table (0.95 / 0.75 / 0.25): rejected because most seed rows were mapped coarsely and could not be re-read word by word."
+  - id: D-15
+    date: 2026-11-28
+    who: Claude
+    title: Match venues by question and outcome separately
+    status: in-force
+    decision: "The consensus page pairs a Kalshi market with a Polymarket or PredictIt market only when the question stems match and the outcomes (person, bill, number) match, and when numbers, years, negation, stage (passes vs law, nominated vs confirmed), chamber, race vs deadline and named people all agree. Overrides live in config/consensus_pairs.yaml."
+    why: "Plain title similarity paired 'Who will Trump pardon? (Donald Trump)' with 'Who wins 2028? Donald Trump'. A wrong twin shows a fake gap, which is worse than no twin."
+    alternatives: "Hand-curated pairs only (does not scale past a few dozen); embeddings (not available offline on the runner, harder to audit)."
   - id: D-14
     date: 2026-11-28
     who: Claude
@@ -106,6 +129,20 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-10
+    date: 2026-11-28
+    title: The Kalshi price-history pull was crawling
+    cost: "About 33 markets a minute: the full 14,447-market pull would have taken seven hours."
+    cause: "The pull paused after every request whenever Kalshi's rate-limit headroom read under 120, which on this tier is always."
+    done: "A threaded puller waits only when the bucket is nearly empty and keeps the most-traded-first order, so partial results cover the markets that matter."
+    checked: History lab rebuilt from the partial pull; numbers fill in as it runs.
+  - id: X-09
+    date: 2026-11-28
+    title: Polymarket stopped serving trades to the collector
+    cost: "No Polymarket trade tape, so no Polymarket money surges, for two runner passes."
+    cause: "The v2 trades endpoint answers 400 to both parameter spellings we know."
+    done: "The collector now tries smaller pages and the other spelling, stops after one failed round, and the fetcher keeps the start of every 4xx body so the next pass names the problem."
+    checked: Pending the next runner pass.
   - id: X-08
     date: 2026-11-28
     title: The member model failed once real analog votes arrived

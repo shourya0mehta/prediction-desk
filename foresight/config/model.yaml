@@ -140,6 +140,7 @@ blend:
   w_model: 0.4
   ledger_cap: 1.0             # max total |log-odds| shift from qualitative adjustments
   calibrate_market: true      # map price -> probability with the Kalshi history lab table
+  history_min_markets: 3000   # ...but only once the history pull covers this many settled markets
   # Prior calibration when the history table is too thin: political markets
   # are underconfident, so extremize log-odds by beta (literature review rule 1:
   # Page & Clemen 2013; Le 2026). Days to resolution -> beta.

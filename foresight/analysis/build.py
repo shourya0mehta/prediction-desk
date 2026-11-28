@@ -98,7 +98,11 @@ def prior_extremize(p: float | None, days_left: int | None, cfg: dict) -> float 
 
 
 def calibrated(p: float | None, days_left: int | None, hist: dict | None, cfg: dict) -> tuple[float | None, str]:
-    table = calib_table_for(hist, days_left)
+    # A partial history pull (most-traded markets first) is not allowed to move
+    # fair values: the table takes over from the literature prior only once
+    # the pull covers enough markets (experiment T-02 decides the rest).
+    enough = (hist or {}).get("n_markets", 0) >= cfg["blend"].get("history_min_markets", 3000)
+    table = calib_table_for(hist, days_left) if enough else None
     if table and sum(1 for r in table if r.get("n", 0) >= 20) >= 4:
         return blend.calibrate(p, table), "history lab"
     return prior_extremize(p, days_left, cfg), "literature prior (extremize)"
