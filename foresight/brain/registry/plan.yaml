@@ -19,12 +19,12 @@ roadmap:
       - Brain map, literature review, scheduled analyst
       - "Kalshi history pull finished (14,446 markets) and folded into fair values; out-of-sample test re-run, the history table still wins (T-02, D-21)"
       - "Followed Bluesky accounts looked up, fixed and pinned by permanent ID; ten Hill and energy reporters added (D-22)"
+      - "Per-type price tables tested and rejected (T-07); the history table checked forward on 2026 markets"
   - phase: Week of Nov 30
     status: next
     items:
       - Watch the permitting bill's Rules Committee meeting and floor vote; the analyst re-runs on every procedural step
       - Pundit scorecard pass 3 with a fresh search budget (Washington research shops on bills, 2023 to 2026)
-      - Leak and whip-count tagging of headlines; statements tracker for pivotal members
       - First post-mortem as soon as the permitting markets resolve
   - phase: December
     status: planned

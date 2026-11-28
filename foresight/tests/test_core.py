@@ -145,3 +145,27 @@ def test_brain_registry_is_consistent():
     assert all(e[0] in ids and e[1] in ids for e in b["edges"])
     assert {a["status"] for a in b["asks"]} <= {"done", "partial", "building", "blocked"}
     assert len({i["id"] for i in b["ideas"]}) == len(b["ideas"])
+
+
+def test_registry_has_no_comma_split_values():
+    # In a YAML flow mapping {a: x, y} an unquoted comma starts a new key, so
+    # "verdict: Kalshi, Polymarket, ..." silently became verdict "Kalshi" plus
+    # empty keys. Any key that looks like a sentence fragment with no value is
+    # that bug.
+    import glob
+    import yaml
+
+    def walk(x, path, out):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if v is None and isinstance(k, str) and (" " in k or k.endswith(".")):
+                    out.append(f"{path}: {k!r}")
+                walk(v, f"{path}/{k}", out)
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, f"{path}[{i}]", out)
+
+    out = []
+    for f in sorted(glob.glob("foresight/brain/registry/*.yaml")) + sorted(glob.glob("foresight/config/*.yaml")):
+        walk(yaml.safe_load(open(f)), f, out)
+    assert out == []

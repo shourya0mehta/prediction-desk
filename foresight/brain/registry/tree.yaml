@@ -12,7 +12,7 @@ tree:
     children:
       - {name: Member vote model, page: brain/pages/member-model.md}
       - {name: Simulation and timing, page: brain/pages/simulation-timing.md}
-      - {name: Fair value, gates and grade, page: brain/pages/fair-value.md}
+      - {name: "Fair value, gates and grade", page: brain/pages/fair-value.md}
       - {name: Model parameters, page: config/model.yaml}
   - name: Reading the market
     children:
