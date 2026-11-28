@@ -88,6 +88,51 @@ def calib_table_for(hist: dict | None, days_left: int | None) -> list[dict] | No
     return best
 
 
+def history_band(hist: dict | None, days_left: int | None, price: float | None) -> dict | None:
+    """How markets priced like this one, this far from their scheduled close,
+    actually resolved: the history-lab band holding the price, widened to
+    neighbouring bands until it covers 100 markets. Shown beside the fair value
+    whether or not the table is in use yet."""
+    if not hist or price is None:
+        return None
+    cal = hist.get("calibration") or {}
+    want = days_left if days_left is not None else 7
+    keyed = []
+    for key, block in cal.items():
+        try:
+            keyed.append((abs(int(re.sub(r"\D", "", key)) - want), key, block.get("table") or []))
+        except ValueError:
+            continue
+    if not keyed:
+        return None
+    _, key, table = min(keyed)
+    table = sorted(table, key=lambda r: r["lo"])
+    idx = next((i for i, r in enumerate(table) if r["lo"] <= price < r["hi"] or (price >= 1 and r["hi"] >= 1)), None)
+    if idx is None:
+        return None
+    lo_i = hi_i = idx
+    n = lambda: sum(r["n"] for r in table[lo_i:hi_i + 1])  # noqa: E731
+    while n() < 100 and (lo_i > 0 or hi_i < len(table) - 1):
+        below = abs(price - (table[lo_i - 1]["lo"] + table[lo_i - 1]["hi"]) / 2) if lo_i > 0 else 9
+        above = abs(price - (table[hi_i + 1]["lo"] + table[hi_i + 1]["hi"]) / 2) if hi_i < len(table) - 1 else 9
+        if below <= above:
+            lo_i -= 1
+        else:
+            hi_i += 1
+    g = table[lo_i:hi_i + 1]
+    tot = sum(r["n"] for r in g)
+    freq = sum(r["n"] * r["freq"] for r in g) / tot
+    z = 1.96
+    den = 1 + z * z / tot
+    mid = (freq + z * z / (2 * tot)) / den
+    half = z * math.sqrt(freq * (1 - freq) / tot + z * z / (4 * tot * tot)) / den
+    cov = hist.get("coverage") or {}
+    share = (cov.get("with_price_history") or 0) / max(cov.get("eligible_by_volume") or 0, 1)
+    return {"horizon": key, "days": int(re.sub(r"\D", "", key)), "lo": g[0]["lo"], "hi": g[-1]["hi"], "n": tot,
+            "freq": round(freq, 4), "mean_price": round(sum(r["n"] * r["mean_price"] for r in g) / tot, 4),
+            "ci": [round(mid - half, 4), round(mid + half, 4)], "coverage": round(share, 3)}
+
+
 def prior_extremize(p: float | None, days_left: int | None, cfg: dict) -> float | None:
     if p is None:
         return None
@@ -748,6 +793,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
         fv["market_mid"] = mid
         fv["market_calibrated"] = cal_for_blend
         fv["calibration_source"] = r.get("calibration_source")
+        fv["history_band"] = history_band(hist, r.get("days_left"), mid)
         ed = blend.edges(fv["fair"], r.get("bid"), r.get("ask"), cfg["fees"]["kalshi_taker"])
         row = {"ticker": r["ticker"], "subtitle": r.get("subtitle"), "title": r.get("title"),
                "bid": r.get("bid"), "ask": r.get("ask"), "days_left": r.get("days_left"), **fv, **ed,

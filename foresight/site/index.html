@@ -975,7 +975,15 @@ function waterfallEl(f) {
   const box = h('div', { class: 'svgbox' });
   onRender(() => box.replaceChildren(waterfallSvg(f, boxW(box, 520))));
   return h('div', {}, h('div', { class: 'small muted', style: 'margin-bottom:6px' }, f.subtitle || f.ticker, ' · ', f.calibration_source || ''), box,
-    (f.ledger_active || []).length ? h('div', { class: 'small', style: 'margin-top:6px' }, 'Ledger: ' + f.ledger_active.map(e => e.id || e).join(', ')) : null);
+    (f.ledger_active || []).length ? h('div', { class: 'small', style: 'margin-top:6px' }, 'Ledger: ' + f.ledger_active.map(e => e.id || e).join(', ')) : null,
+    historyBandEl(f.history_band));
+}
+function historyBandEl(hb) {
+  if (!hb || !hb.n) return null;
+  const prov = hb.coverage < 0.9;
+  return h('p', { class: 'small', style: 'margin-top:8px' }, h('b', {}, 'History lab: '),
+    `of ${fmtNum(hb.n)} settled Kalshi policy markets priced ${pct(hb.lo)} to ${pct(hb.hi)} about ${hb.days} days before their scheduled close, ${pct(hb.freq)} came true against an average price of ${pct(hb.mean_price)} (95% range ${pct(hb.ci[0])} to ${pct(hb.ci[1])}).`,
+    prov ? h('span', { class: 'muted' }, ` Provisional: ${pct(hb.coverage)} of markets pulled so far, so the fair value does not use it yet.`) : null);
 }
 function waterfallSvg(f, svgW) {
   const steps = f.waterfall || [];
@@ -1852,7 +1860,7 @@ function caseContext(c) {
   const risks = ((c.whip || {}).rule_risks || []).slice(0, 15).map(id => (c.members || []).find(m => m.bioguide === id)).filter(Boolean).map(m => ({ name: m.label, p_rule: m.p_rule, p_vote: m.p_vote, lame_duck: m.lame_duck }));
   return {
     title: c.title, question: c.question, rules: c.rules_note, data_as_of: c.as_of, headline: c.headline,
-    ladder: (c.fair || []).map(f => ({ market: f.subtitle, bid: f.bid, ask: f.ask, calibrated: f.market_calibrated, model: f.model, fair: f.fair, yes_gap_after_fees: f.yes_edge, no_gap_after_fees: f.no_edge, grade: f.grade })),
+    ladder: (c.fair || []).map(f => ({ market: f.subtitle, bid: f.bid, ask: f.ask, calibrated: f.market_calibrated, model: f.model, fair: f.fair, yes_gap_after_fees: f.yes_edge, no_gap_after_fees: f.no_edge, grade: f.grade, history_band: f.history_band })),
     gates: c.gates, model: md.timing ? { p_rule_once_called: md.p_rule, p_rule_random_day: md.p_rule_any_day, p_bill_on_floor: md.p_passage_given_floor, p_house_once_called: md.p_house_passes_if_brought_up, weeks: md.timing.weeks_meta, passes_before: md.timing.passes_congress_before, law_before: md.timing.law_before, rule_votes_by_party: md.rule && md.rule.by_party, bill_votes_by_party: md.passage && md.passage.by_party, scenarios: (md.scenarios || []).map(s => ({ name: s.name, passes_before: s.passes_before })), backtest: md.calibration_check } : null,
     ledger: (c.ledger || []).map(e => ({ id: e.id, scope: e.scope, target: e.target, logodds: e.logodds, why: e.why, active: e.active })),
     timeline: (c.timeline || []).slice(-14).map(e => ({ date: e.date, dir: e.dir, title: e.title })), upcoming: c.upcoming,

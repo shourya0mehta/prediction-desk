@@ -66,3 +66,15 @@ def test_early_close_is_not_measured_from_its_surprise(tmp_path):
     assert out["lookahead_check_T7"]["n"] == 5 and out["lookahead_check_T7"]["early_closed"] == 2
     # Thirty days out both YES markets were still open at 10 cents.
     assert out["calibration"]["T-30d"]["n"] == 5
+
+
+def test_history_band_widens_to_100_markets():
+    from foresight.analysis.build import history_band
+    rows = [{"lo": lo, "hi": hi, "n": n, "freq": f, "mean_price": (lo + hi) / 2}
+            for lo, hi, n, f in [(0.4, 0.5, 40, 0.5), (0.5, 0.6, 70, 0.47), (0.6, 0.7, 60, 0.6), (0.7, 0.8, 50, 0.75)]]
+    hist = {"calibration": {"T-7d": {"table": rows}, "T-30d": {"table": rows}},
+            "coverage": {"with_price_history": 50, "eligible_by_volume": 100}}
+    b = history_band(hist, 6, 0.57)
+    assert b["horizon"] == "T-7d" and (b["lo"], b["hi"], b["n"]) == (0.5, 0.7, 130)   # nearer neighbour added
+    assert b["ci"][0] < b["freq"] < b["ci"][1] and b["coverage"] == 0.5
+    assert history_band(hist, 6, None) is None and history_band(None, 6, 0.5) is None
