@@ -58,7 +58,9 @@ stands:
       could not read his statement at the source). Schumer's team has
       released no whip list; his allies project 40 votes (Newsweek,
       secondhand). Ten of the 17 have no Kalshi contract, so the contracts
-      undercount his public support by design.
+      undercount his public support by design. One backer, John Fetterman,
+      said on Fox on Nov 14 that it "would be troubling" if the caucus chose
+      Van Hollen, when asked what would make him leave the party (IBTimes).
   - label: "Van Hollen: 7 on record, plus 2 who won't back Schumer"
     status: "Claims support from \"north of 15\" senators (Nov 22)"
     notes: >
@@ -75,7 +77,10 @@ stands:
       Drop Site counts 56 seats but 55 eligible voters, because Amy
       Klobuchar's seat cannot vote; some outlets count 56 and say 29. The vote
       is reported for Dec 1, closed-door and by secret ballot (AP, Newsweek,
-      The New Republic), though no page cites an official caucus notice. In
+      The New Republic, Punchbowl, and the Washington Examiner on Nov 26),
+      though no page cites an official caucus notice. Peter Welch, once seen
+      as a sure Schumer vote, said on Nov 17 he was undecided (Punchbowl, per
+      Common Dreams). In
       mid-November senators discussed holding it before Thanksgiving; Van
       Hollen called that "a sign of weakness" and it did not happen (Politico,
       Nov 15).
@@ -128,6 +133,13 @@ sources:
   - {name: "tl;dr daily news: Schumer and Van Hollen rally support ahead of the December vote (Nov 26, 2026; aggregator citing the Washington Post)", url: "https://tldrdailynews.com/news/nation/politics/schumer-and-van-hollen-rally-support-ahead-of-december-senate-leadership-vote-k28mqlihsv"}
   - {name: "Newsweek: Chuck Schumer's approval rating amid the Van Hollen challenge (Nov 22-24, 2026)", url: "https://www.newsweek.com/chuck-schumers-approval-rating-compared-to-trump-amid-van-hollen-challenge-12774897"}
   - {name: "WSET: Mark Warner shares thoughts on Democratic Senate leadership (Nov 10, 2026)", url: "https://wset.com/news/local/mark-warner-shares-thoughts-on-future-of-democratic-senate-leadership-novembr-2026"}
+  - {name: "Washington Examiner: Schumer and Van Hollen court the freshman vote (Nov 26, 2026, 7 AM ET; paywalled)", url: "https://www.washingtonexaminer.com/news/senate/4815647/schumer-van-hollen-court-freshmen-vote-senate-leader/"}
+  - {name: "Denver Gazette: the same Washington Examiner story, reprinted in full (Nov 27, 2026)", url: "https://www.denvergazette.com/2026/11/27/schumer-and-van-hollen-court-senators-in-feud-for-senate-leader-post/"}
+  - {name: "SC Daily Gazette: After calling for a 'new generation' of leadership, Andrews is undecided (Nov 17, 2026)", url: "https://scdailygazette.com/2026/11/17/after-calling-for-a-new-generation-of-leadership-sc-sen-elect-andrews-is-undecided-on-her-vote/"}
+  - {name: "Common Dreams: Welch goes from backing Schumer to undecided, per Punchbowl (Nov 17, 2026)", url: "https://www.commondreams.org/news/welch-schumer-van-hollen"}
+  - {name: "WAMC: Markey talks Senate leadership (Nov 18, 2026)", url: "https://www.wamc.org/news/2026-11-18/markey-talks-senate-leadership-el-sayed-israel-after-dominating-democratic-win"}
+  - {name: "IBTimes: Fetterman would consider leaving the party if Van Hollen becomes leader (Nov 15, 2026)", url: "https://www.ibtimes.com/fetterman-leave-democratic-party-van-hollen-senate-3809775"}
+  - {name: "IBTimes: Schumer aide altered the celebrity letter backing Van Hollen (Nov 26, 2026; citing Politico)", url: "https://www.ibtimes.com/schumer-aide-altered-van-hollen-endorsement-letter-3810245"}
   - {name: "Congressional Research Service: Party leaders in the United States Congress (RL30704), leadership ballot tables", url: "https://www.everycrsreport.com/files/20030425_RL30704_858e43c75d8d802c61fcb75c575e5ef29c74fd71.html"}
   - {name: "Harvard Crimson: Byrd flails Kennedy in whip race (Jan 22, 1971)", url: "https://thecrimson.com/article/1971/1/22/byrd-flails-kennedy-in-whip-race"}
   - {name: "Roll Call: Clashes of the titans (Jun 9, 2005)", url: "https://rollcall.com/2005/06/09/clashes-of-the-titans/"}
@@ -159,7 +171,7 @@ whip:
     - {name: Richard Blumenthal, stance: Schumer, role: "Connecticut", date: "2026-11-11", source: "CT Public, per Drop Site (first said Nov 9)", url: "https://whipcount.dropsitenews.com/"}
     - {name: Sherrod Brown, stance: Schumer, role: "Ohio · senator-elect", date: "2026-11-09", source: "Punchbowl, per Drop Site; AP", url: "https://whipcount.dropsitenews.com/"}
     - {name: Catherine Cortez Masto, stance: Schumer, role: "Nevada", said: "I will be supporting him as our Democratic leader.", date: "2026-11-12", source: "AP via the Philadelphia Inquirer", url: "https://www.inquirer.com/politics/nation/chris-van-hollen-senate-schumer-challenge-20261113.html"}
-    - {name: John Fetterman, stance: Schumer, role: "Pennsylvania", said: "Yes, I mean, there's no one making a move.", source: "CBS on Sept 26, before Van Hollen entered, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: John Fetterman, stance: Schumer, role: "Pennsylvania", said: "It would be troubling if my caucus elects someone like Van Hollen", date: "2026-11-14", source: "Fox News, per IBTimes, asked what would make him leave the party; ABC27 reported him backing Schumer on Nov 9", url: "https://www.ibtimes.com/fetterman-leave-democratic-party-van-hollen-senate-3809775"}
     - {name: Ruben Gallego, stance: Schumer, role: "Arizona", said: "you give him another contract", date: "2026-11-11", source: "KJZZ, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Kirsten Gillibrand, stance: Schumer, role: "New York", date: "2026-11-10", source: "Roll Call, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Mazie Hirono, stance: Schumer, role: "Hawaii", said: "we have to make sure that all these voices are heard", date: "2026-11-16", source: "Secondhand: AP calls her a Schumer backer; Drop Site could not verify it", url: "https://www.bostonglobe.com/2026/11/17/nation/van-hollen-schumer-democrats-senate-leader/"}
@@ -182,14 +194,14 @@ whip:
     - {name: Adam Hamilton, stance: "Won't back Schumer", role: "Kansas · senator-elect", said: "I mean no disrespect for Chuck Schumer, but we need new leadership.", date: "2026-11-04", source: "Daily Wire, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Juliana Stratton, stance: "Won't back Schumer", role: "Illinois · senator-elect", said: "My position hasn't changed", date: "2026-11-04", source: "Per Drop Site; the quote is from Fox, Mar 18, 2026", url: "https://whipcount.dropsitenews.com/"}
     # Uncommitted
-    - {name: Annie Andrews, stance: Uncommitted, role: "South Carolina · senator-elect", date: "2026-11-19", source: "Queen City News, per Drop Site. Disputed: the Daily Signal and The New Republic list her as not backing Schumer", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Annie Andrews, stance: Uncommitted, role: "South Carolina · senator-elect", said: "I continue to believe we need generational change", date: "2026-11-17", source: "SC Daily Gazette: undecided and meeting both men first; still uncommitted on Nov 19 (Queen City News, per Drop Site). Disputed: before the election she called for generational change, and the Daily Signal, The New Republic and the Washington Examiner (Nov 26) list her as not backing Schumer", url: "https://scdailygazette.com/2026/11/17/after-calling-for-a-new-generation-of-leadership-sc-sen-elect-andrews-is-undecided-on-her-vote/"}
     - {name: Michael Bennet, stance: Uncommitted, role: "Colorado", date: "2026-11-17", source: "Axios, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Lisa Blunt Rochester, stance: Uncommitted, role: "Delaware", date: "2026-11-17", source: "Puck, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Cory Booker, stance: Uncommitted, role: "New Jersey", date: "2026-11-22", source: "Declined to endorse either, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Maria Cantwell, stance: Uncommitted, role: "Washington", said: "I'll certainly listen to the debate.", date: "2026-11-04", source: "Per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Scott Colom, stance: Uncommitted, role: "Mississippi · senator-elect", said: "I gotta know my options, and I'm not trying to be cute.", date: "2026-11-13", source: "MS NOW, per The New Republic", url: "https://newrepublic.com/post/217991/full-list-senators-back-chris-van-hollen-leader"}
     - {name: Chris Coons, stance: Uncommitted, role: "Delaware", date: "2026-11-16", source: "Washington Sun, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
-    - {name: Roy Cooper, stance: Uncommitted, role: "North Carolina · senator-elect", date: "2026-11-19", source: "Queen City News, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Roy Cooper, stance: Uncommitted, role: "North Carolina · senator-elect", date: "2026-11-19", source: "Queen City News, per Drop Site; noncommittal per the Washington Examiner (Nov 26)", url: "https://whipcount.dropsitenews.com/"}
     - {name: Tammy Duckworth, stance: Uncommitted, role: "Illinois", date: "2026-11-18", source: "The Hill, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Maggie Hassan, stance: Uncommitted, role: "New Hampshire", date: "2026-11-16", source: "NHPR, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Martin Heinrich, stance: Uncommitted, role: "New Mexico", date: "2026-11-17", source: "Roll Call, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
@@ -197,18 +209,18 @@ whip:
     - {name: Tim Kaine, stance: Uncommitted, role: "Virginia", said: "Chuck delivered an amazing win", date: "2026-11-20", source: "AP; on Nov 20 he wanted a caucus discussion first (Capital News Service, per Drop Site). Disputed: The New Republic counts him for Schumer from a June interview", url: "https://www.bostonglobe.com/2026/11/17/nation/van-hollen-schumer-democrats-senate-leader/"}
     - {name: Andy Kim, stance: Uncommitted, role: "New Jersey", said: "I have been supportive of our leadership right now.", date: "2026-11-09", source: "Punchbowl, per Drop Site; the quote is from Mar 29, 2026", url: "https://whipcount.dropsitenews.com/"}
     - {name: Ben Ray Luján, stance: Uncommitted, role: "New Mexico", date: "2026-10-12", source: "No pledge, WCAX, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
-    - {name: Ed Markey, stance: Uncommitted, role: "Massachusetts", date: "2026-11-25", source: "The New Republic; GBH on Nov 18, per Drop Site", url: "https://newrepublic.com/post/218358/schumer-van-hollen-warren-uncommitted"}
+    - {name: Ed Markey, stance: Uncommitted, role: "Massachusetts", said: "I'm in a conversation with all of my colleagues about the agenda", date: "2026-11-17", source: "WAMC; still uncommitted per The New Republic (Nov 25) and holding off per Boston 25 (Nov 26), as Massachusetts progressives press him and Warren to back Van Hollen (WCVB, Nov 27)", url: "https://www.wamc.org/news/2026-11-18/markey-talks-senate-leadership-el-sayed-israel-after-dominating-democratic-win"}
     - {name: Chris Murphy, stance: Uncommitted, role: "Connecticut", said: "we are united as a caucus right now", source: "Per Drop Site; the quote is from Mar 22, 2026, nothing since", url: "https://whipcount.dropsitenews.com/"}
     - {name: Patty Murray, stance: Uncommitted, role: "Washington", date: "2026-11-12", source: "KIRO 7, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Jon Ossoff, stance: Uncommitted, role: "Georgia", said: "I want to hear from any candidate what their vision is", date: "2026-11-21", source: "AP via the Boston Globe; committed to no one on Nov 21 (AP, per Drop Site)", url: "https://www.bostonglobe.com/2026/11/17/nation/van-hollen-schumer-democrats-senate-leader/"}
     - {name: Alex Padilla, stance: Uncommitted, role: "California", date: "2026-11-10", source: "The New Republic, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
-    - {name: Chris Pappas, stance: Uncommitted, role: "New Hampshire · senator-elect", date: "2026-11-16", source: "NHPR, per Drop Site. Disputed: The New Republic and Newsweek say he won't back Schumer", url: "https://whipcount.dropsitenews.com/"}
-    - {name: Mary Peltola, stance: Uncommitted, role: "Alaska · senator-elect", date: "2026-11-23", source: "Had not decided, Alaska's News Source, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Chris Pappas, stance: Uncommitted, role: "New Hampshire · senator-elect", date: "2026-11-16", source: "NHPR, per Drop Site; the Washington Examiner (Nov 26) calls him noncommittal. Disputed: The New Republic and Newsweek say he won't back Schumer", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Mary Peltola, stance: Uncommitted, role: "Alaska · senator-elect", date: "2026-11-23", source: "Had not decided, Alaska's News Source, per Drop Site; noncommittal per the Washington Examiner (Nov 26)", url: "https://whipcount.dropsitenews.com/"}
     - {name: James Talarico, stance: Uncommitted, role: "Texas · senator-elect", date: "2026-11-21", source: "Stopped short of rejecting Schumer, AP, per Drop Site. Disputed: The New Republic lists him as not backing Schumer", url: "https://whipcount.dropsitenews.com/"}
     - {name: Josh Turek, stance: Uncommitted, role: "Iowa · senator-elect", said: "who is going to put forth the most robust anti-corruption agenda", date: "2026-11-17", source: "KCRG, per Drop Site; the quote via AP", url: "https://www.bostonglobe.com/2026/11/17/nation/van-hollen-schumer-democrats-senate-leader/"}
     - {name: Raphael Warnock, stance: Uncommitted, role: "Georgia", said: "We're going through that process.", date: "2026-11-10", source: "CNN, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
     - {name: Elizabeth Warren, stance: Uncommitted, role: "Massachusetts", date: "2026-11-25", source: "The New Republic; declined to say on Nov 16 (AP)", url: "https://newrepublic.com/post/218358/schumer-van-hollen-warren-uncommitted"}
-    - {name: Peter Welch, stance: Uncommitted, role: "Vermont", date: "2026-11-24", source: "NBC5, per Drop Site", url: "https://whipcount.dropsitenews.com/"}
+    - {name: Peter Welch, stance: Uncommitted, role: "Vermont", date: "2026-11-24", source: "NBC5, per Drop Site. Punchbowl reported him undecided on Nov 17 after he had been seen as a sure Schumer vote; his office said he was talking with both (Common Dreams)", url: "https://www.commondreams.org/news/welch-schumer-van-hollen"}
     - {name: Ron Wyden, stance: Uncommitted, role: "Oregon", date: "2026-11-25", source: "The New Republic; KOIN on Nov 17, per Drop Site", url: "https://newrepublic.com/post/218358/schumer-van-hollen-warren-uncommitted"}
     # No stated position found
     - {name: Adam Schiff, role: "California", source: "Drop Site found no stated position", url: "https://whipcount.dropsitenews.com/"}

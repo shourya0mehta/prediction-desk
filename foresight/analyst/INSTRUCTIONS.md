@@ -173,7 +173,8 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
   public backing by an uncommitted senator, a candidate withdrawing, the vote
   moving off Dec 1, or a flagged row. After the vote, a senator's own word by
   the end of the next day that they voted for someone decides their
-  contracts; record each one.
+  contracts; record each one. A timeline event about particular senators
+  gets `who: [their names]`, so it explains only their contracts (D-35).
 
 ## 3. Explain
 

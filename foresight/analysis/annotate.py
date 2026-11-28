@@ -96,11 +96,32 @@ def moves(pts: list[dict], min_move: float = 0.08, z: float = 2.5) -> list[dict]
     return out
 
 
+def names_market(e: dict, label: str | None) -> bool:
+    """An event with `who` (people's names) explains only the contracts on
+    those people, e.g. one senator's "backs Schumer" contract; an event
+    without `who`, or a market with no label, matches every contract (D-35)."""
+    names = e.get("who")
+    if not names or not label:
+        return True
+    lab = label.lower()
+    return any(str(n).lower() in lab for n in names)
+
+
+def market_label(mkt: dict) -> str | None:
+    """The market's own name for matching `who`: its subtitle (a senator's
+    name on the "backs" ladders), or its title when the subtitle is Yes/No."""
+    sub = (mkt.get("subtitle") or "").strip()
+    if sub and sub.lower() not in ("yes", "no"):
+        return sub
+    return mkt.get("title") or None
+
+
 def explain(mv: list[dict], timeline: list[dict], news: list[dict], sources: dict, hourly: bool = False,
-            thin: int = THIN_CONTRACTS) -> list[dict]:
+            thin: int = THIN_CONTRACTS, label: str | None = None) -> list[dict]:
     ev_by_day: dict[str, list] = {}
     for e in timeline or []:
-        ev_by_day.setdefault(str(e["date"]), []).append(e)
+        if names_market(e, label):
+            ev_by_day.setdefault(str(e["date"]), []).append(e)
     out = []
     for m in mv:
         end = _et_end(m["ts"])
@@ -145,9 +166,10 @@ def annotate_market(mkt: dict, timeline: list[dict], news: list[dict], sources: 
     lots (case.yaml `thin_contracts`), where one order moves a price as far as
     20 contracts do elsewhere."""
     thin = thin or THIN_CONTRACTS
+    label = market_label(mkt)
     daily = series(mkt.get("daily") or mkt.get("candles_daily") or [])
     hourly = series(mkt.get("hourly") or mkt.get("candles_hourly") or [])
-    dm = explain(moves(daily, 0.08), timeline, news, sources, thin=thin)
-    hm = explain(moves(hourly, 0.06, z=3.0), timeline, news, sources, hourly=True, thin=thin)
+    dm = explain(moves(daily, 0.08), timeline, news, sources, thin=thin, label=label)
+    hm = explain(moves(hourly, 0.06, z=3.0), timeline, news, sources, hourly=True, thin=thin, label=label)
     return {"daily": daily, "hourly": hourly, "daily_moves": dm, "hourly_moves": hm,
             "unexplained": [m for m in dm + hm if m["status"] == "UNEXPLAINED"]}

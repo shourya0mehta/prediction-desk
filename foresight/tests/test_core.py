@@ -456,6 +456,18 @@ def test_case_thin_threshold_overrides_default():
     assert annotate.explain(mv, [], [], {}, thin=250)[0]["status"] == "thin"
 
 
+def test_event_who_limits_matching_to_named_contracts():
+    # Nov 26, 2026 4 PM ET; an event naming only Mary Peltola.
+    mv = [{"ts": 1795726800, "delta": -0.16, "volume": 430, "from": 0.66, "to": 0.50}]
+    tl = [{"date": "2026-11-26", "dir": "down", "title": "Peltola noncommittal", "who": ["Mary Peltola"]}]
+    assert annotate.explain(mv, tl, [], {}, hourly=True, label="Mary Peltola")[0]["status"] == "explained"
+    assert annotate.explain(mv, tl, [], {}, hourly=True, label="Tim Kaine")[0]["status"] == "UNEXPLAINED"
+    # A Yes/No market falls back to its title; events without `who` match everything.
+    assert annotate.market_label({"subtitle": "Yes", "title": "Will Scott Colom back Schumer?"}) == "Will Scott Colom back Schumer?"
+    assert annotate.names_market({"who": ["Scott Colom"]}, "Will Scott Colom back Schumer?")
+    assert annotate.names_market({"title": "general"}, "Tim Kaine")
+
+
 def test_diff_vs_prev_names_whip_contracts():
     from foresight.analysis.build import diff_vs_prev
 

@@ -2,6 +2,14 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-35
+    date: 2026-11-28
+    who: Claude
+    title: A timeline event can name the people whose contracts it explains
+    status: in-force
+    decision: "A timeline event may carry `who`, a list of names. It then explains moves only in contracts on those people: the market's subtitle (a senator's name on the 'backs' ladders), or its title when the subtitle is Yes or No. Events without `who` still match every contract in the case."
+    why: "The leader race has 84 contracts on one timeline. An event about six senators-elect (the Washington Examiner's Nov 26 freshman roundup) should explain the slides in Peltola's and Cooper's 'backs Schumer' contracts, not a jump in Tim Kaine's 'backs Van Hollen' the same afternoon. Without names, any same-day event marks every move explained, which overstates what we know."
+    alternatives: "One timeline per contract (84 files to keep current); leaving case-wide matching and accepting false explanations."
   - id: D-34
     date: 2026-11-28
     who: Claude
