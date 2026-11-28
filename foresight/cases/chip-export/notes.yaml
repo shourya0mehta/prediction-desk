@@ -1,0 +1,9 @@
+notes:
+- when: '2026-11-28T22:50:00Z'
+  author: Analyst
+  title: The path model reads this market under the price
+  text: 'The path model (D-37) gives 52.9% for a chip law before Jan 1 against a 61c price,
+    because binding limits must survive the final NDAA text (we put that at 65%; the price
+    fits about 75%). Fair value 60.3% to 57.9%; no gap after fees; the model-versus-market
+    check now passes, grade C to A. Decided in advance: binding limits in the final text,
+    79%; studies only, 4%.'

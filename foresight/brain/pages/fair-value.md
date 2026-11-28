@@ -13,6 +13,12 @@
   The table only reaches 45 days before the scheduled close (it is measured
   1 to 30 days out); further out the price is used as is (D-23).
 - Ledger: the sum of live ledger lines (unexpired), capped at +/-1.0 log-odds.
+- Path models (D-37, Nov 28): six markets that turn on a chain of events are
+  modeled as steps, who can stop each step, and the real calendar
+  (`model/pathways.py`). Their contracts weight the model by its stated
+  confidence instead of 0.4: 0.4 high, 0.3 medium, 0.2 low against the
+  market's 0.6, until a scored record exists. A high or medium contract
+  counts as explained for gate 4.
 
 ## Gap after fees
 

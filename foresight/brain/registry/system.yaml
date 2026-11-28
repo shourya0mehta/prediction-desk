@@ -178,10 +178,17 @@ nodes:
     internal: cases/<id>/ledger.yaml, analysis/build.py ledger_view
     where: repo and build step
     page: pages/fair-value.md
+  - id: path_model
+    name: Path model
+    status: live
+    what: "Six markets that turn on a chain of events (the Dec 12 shutdown and the shutdown counts, the NDAA, chip limits, the farm bill, the ACA credits and the data-center cost floor), each written as steps, the people who can stop each step and the real House and Senate calendar, with every judgment sourced and given a range. All six run together on shared draws so linked markets agree. Each gets odds per contract, the share of each path, a sensitivity run of every crux, a playbook of odds decided in advance and a calendar check."
+    internal: model/pathways.py, cases/<id>/pathways.yaml, config/calendar.yaml
+    where: build step
+    page: pages/fair-value.md
   - id: blend
     name: Fair value blend
     status: live
-    what: 60% calibrated market and 40% model on the log-odds scale, plus the ledger. The model gains weight only through a scored record.
+    what: 60% calibrated market and 40% model on the log-odds scale, plus the ledger. Path-model contracts take a weight set by confidence instead (40%, 33% or 25% of the blend). The model gains weight only through a scored record.
     internal: model/blend.py
     where: build step
     page: pages/fair-value.md
@@ -302,6 +309,11 @@ edges:
   - [whip_count, simulator, "vote called or not"]
   - [simulator, timing, "passes if called"]
   - [timing, blend, "model odds by deadline"]
+  - [case_research, path_model, "steps, blockers, judgments"]
+  - [blend, path_model, "the permitting bill's fair odds"]
+  - [path_model, blend, "odds per contract, weighted by confidence"]
+  - [path_model, app, "Paths tab, where we disagree"]
+  - [path_model, analyst, "playbook lines to check"]
   - [ledger, blend, "log-odds shifts"]
   - [blend, gates, "fair value and gap"]
   - [gates, app, "grade and opportunity"]
@@ -323,7 +335,7 @@ figures:
     columns:
       - {title: Sources, nodes: [kalshi_api, kalshi_history, polymarket, polymarket_wallets, other_venues, news_feeds, pundit_calls]}
       - {title: Reading, nodes: [scout, consensus, headline_tags, annotate, flow, history_lab, pundit_score]}
-      - {title: Deciding, nodes: [timing, ledger, blend, gates, track_record]}
+      - {title: Deciding, nodes: [timing, path_model, ledger, blend, gates, track_record]}
       - {title: Using, nodes: [app, analyst, shourya]}
   - id: house
     title: The House vote model

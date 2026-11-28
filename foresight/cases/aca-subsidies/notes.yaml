@@ -1,0 +1,9 @@
+notes:
+- when: '2026-11-28T22:50:00Z'
+  author: Analyst
+  title: The path model now reads this market
+  text: 'The path model (D-37) gives 36.0% for the credits back before 2028 against a 32.5c
+    price, and 23% before Jul 1, 2027 against 17c: the President signs only in a trade at
+    a funding deadline. Low confidence, so the model gets 25% of the blend; fair value 32.5%
+    to 33.4%; no gap after fees. The model-versus-market check now passes; time to resolution
+    still fails (399 days).'

@@ -1,0 +1,8 @@
+notes:
+- when: '2026-11-28T22:50:00Z'
+  author: Analyst
+  title: The path model now reads this market
+  text: 'The path model (D-37) gives 67.0% for law before Dec 25 against a 66.5c price, and
+    80% before Jan 1 against 75.5c. Fair value 66.0% to 66.3%; the model-versus-market check
+    now passes, grade C to A; liquidity still fails (7c spread). The crux is the final text
+    date: the model''s median is Dec 5; a slip past Dec 14 is a playbook line.'
