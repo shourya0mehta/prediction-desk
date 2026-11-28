@@ -30,6 +30,10 @@ roadmap:
       - "Collector no longer stalls when Congress.gov's shared key asks for an hour's wait"
       - "Board shows one calendar of the next three weeks across every market"
       - "NDAA final-text clock: 16 years of text-to-law days from Congress.gov and a table of what each text date this year would mean (D-27)"
+      - "Calendar also lists every Kalshi contract closing in the next three weeks"
+      - "Ask the analyst now sees each case file: where it stands, the path and the past-case tables"
+      - "Until the PR is merged, the analyst starts a runner pass itself when web data is over 2 hours old"
+      - "Bluesky search reads from the server that still allows it; README for the engine"
   - phase: Week of Nov 30
     status: next
     items:
