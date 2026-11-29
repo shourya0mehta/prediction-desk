@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-UA = "prediction-desk-foresight/1.0 (read-only research; github.com/shourya0mehta/prediction-desk)"
+UA = "research-client/1.0 (read-only)"
 CONGRESSES = range(108, 120)
 TYPES = ("hjres", "sjres", "hr", "s")
 GOV = "https://www.govinfo.gov/bulkdata"
@@ -114,14 +114,16 @@ def parse_billstatus(raw: bytes) -> dict | None:
     # (as in the 118th Congress files) does not drop them.
     for sroot in list(root.iter("summaries")) + list(root.iter("billSummaries")):
         for s in sroot.iter():
-            if s.tag not in ("summary", "item", "billSummary") or s.find("text") is None:
+            # 118th Congress files wrap the text as <cdata><text>; earlier ones use <text> directly.
+            tnode = s.find("text") if s.find("text") is not None else s.find("cdata/text")
+            if s.tag not in ("summary", "item", "billSummary") or tnode is None:
                 continue
             d = _t(s, "actionDate") or ""
             desc = _t(s, "actionDesc") or ""
             if not d or (d, desc) in seen:
                 continue
             seen.add((d, desc))
-            tx = re.sub(r"<[^>]+>", " ", s.find("text").text or "")
+            tx = re.sub(r"<[^>]+>", " ", tnode.text or "")
             summ.append([d, desc, re.sub(r"\s+", " ", tx).strip()[:2000]])
     summ.sort(key=lambda x: x[0])
     if not summ and b.find("laws/item") is not None and congress not in NOSUM_TAGS:

@@ -1,0 +1,60 @@
+{
+ "why": "Hand-kept exceptions, each with its reason. They decide labels and which bills count as in play; none uses anything that happened after the day it applies to. skip: laws that cover only some of the agencies whose funding runs out on a deadline, so they do not settle it for the rest. include: regular bills that were the only funding left on a deadline, so their steps are steps toward meeting it. settle: the laws that together settled a deadline when no single broad law did (the label uses the last of them).",
+ "skip": {
+  "2024-03-22": [
+   "118-42"
+  ],
+  "2024-02-02": [],
+  "2026-01-30": [
+   "119-74"
+  ],
+  "2024-03-08": [
+   "118-40"
+  ]
+ },
+ "reasons": {
+  "2024-03-22/118-42": "Consolidated Appropriations Act, 2024 (Mar 9) funded the six bills whose stopgap ended Mar 8; the other six ran to Mar 22 and were funded by P.L. 118-47 (Mar 23).",
+  "2026-01-30/119-74": "The Jan 23, 2026 minibus funded Commerce-Justice-Science, Energy-Water and Interior only; the other agencies on the stopgap lapsed Jan 31 (Wikipedia: 2026 Jan-Feb, 4 days).",
+  "2005-12-31/include": "FY2006: the third stopgap (P.L. 109-128) ran to Dec 31 for the last two bills, Defense and Labor-HHS; both were signed Dec 30, 2005 (CRS R46595 appendix; GovInfo bill status).",
+  "2015-02-27/include": "FY2015: the December 2014 law funded Homeland Security only to Feb 27; the fight was over H.R. 240, the full-year Homeland Security bill (House Jan 14, Senate cloture votes in Feb).",
+  "2015-03-06/include": "FY2015: the one-week stopgap (P.L. 114-3) ran to Mar 6; H.R. 240 cleared Mar 3 and was signed Mar 4, 2015 as P.L. 114-4.",
+  "2009-12-18/include": "FY2010: the Dec 16, 2009 omnibus (P.L. 111-117) funded six bills and kept Defense on its stopgap to Dec 18; the Defense bill (P.L. 111-118) was signed Saturday Dec 19, a technical lapse with no shutdown.",
+  "2026-02-13/include": "FY2026: the Feb 3, 2026 law (P.L. 119-75) funded everything except Homeland Security, which ran on a stopgap to Feb 13; the Homeland Security bill (H.R. 7147) was the only funding left.",
+  "2024-03-08/118-40": "FY2024: the Mar 1 law set this Mar 8 date for the first group of agencies (and moved the second group from Mar 8 to Mar 22), so it does not settle the Mar 8 date; P.L. 118-42 (Mar 9) did.",
+  "2015-03-06/settle": "FY2015: H.R. 240, the full-year Homeland Security bill, was signed Mar 4, 2015 (P.L. 114-4)."
+ },
+ "include": {
+  "2005-12-31": [
+   "109-hr-2863",
+   "109-hr-3010"
+  ],
+  "2009-12-18": [
+   "111-hr-3326"
+  ],
+  "2015-02-27": [
+   "114-hr-240"
+  ],
+  "2015-03-06": [
+   "114-hr-240"
+  ],
+  "2026-02-13": [
+   "119-hr-7147"
+  ]
+ },
+ "settle": {
+  "2005-12-31": [
+   "109-hr-2863",
+   "109-hr-3010"
+  ],
+  "2009-12-18": [
+   "111-hr-3288",
+   "111-hr-3326"
+  ],
+  "2015-03-06": [
+   "114-hr-240"
+  ]
+ },
+ "not_funding": {
+  "113-67": "H.J.Res. 59 began as the FY2014 stopgap but was enacted Dec 26, 2013 as the Bipartisan Budget Act of 2013, which appropriates nothing; its display title kept the stopgap's name."
+ }
+}

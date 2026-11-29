@@ -21,7 +21,7 @@ from typing import Any
 
 import httpx
 
-UA = "prediction-desk-foresight/1.0 (read-only research; github.com/shourya0mehta/prediction-desk)"
+UA = "research-client/1.0 (read-only)"
 
 # Seconds between requests to the same host.
 HOST_GAP = {
