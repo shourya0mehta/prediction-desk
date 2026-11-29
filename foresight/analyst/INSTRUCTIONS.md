@@ -12,10 +12,12 @@ cd /home/user/prediction-desk 2>/dev/null || git clone https://github.com/shoury
 cd /home/user/prediction-desk && git fetch -q origin foresight && git checkout -q foresight && git pull -q --ff-only
 pip install -q -r foresight/requirements.txt
 S=<your scratchpad>
-rm -rf $S/fd && git clone -q --depth 1 --branch foresight-data https://github.com/shourya0mehta/prediction-desk.git $S/fd
-cp $S/fd/site/index.json $S/prev_index.json 2>/dev/null   # the last published read
-FORESIGHT_DATA=$S/fd python -m foresight.cli collect-kalshi   # cloud threads reach Kalshi directly
-FORESIGHT_DATA=$S/fd python -m foresight.cli build
+OLD=$(ls -dt $S/fd_*/site 2>/dev/null | head -1)   # the last run's read
+FD=$S/fd_$(date -u +%m%d%H%M)                       # a new folder each run (about 28 MB), so nothing is deleted
+git clone -q --depth 1 --branch foresight-data https://github.com/shourya0mehta/prediction-desk.git $FD
+[ -n "$OLD" ] || { cp -r $FD/site $FD.prev_site; OLD=$FD.prev_site; }   # fresh machine: the last published read
+FORESIGHT_DATA=$FD python -m foresight.cli collect-kalshi   # about 14 minutes: run it in the background
+FORESIGHT_DATA=$FD python -m foresight.cli build
 ```
 
 Web sources (Polymarket, news, votes, wallets) come only from the GitHub
@@ -67,7 +69,14 @@ market price, so a long-dated contract's fair value is price plus model.
 
 ## 2. Find what changed (compare with the previous read)
 
-For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
+Start with the two scripts:
+
+```bash
+python3 foresight/analyst/compare_reads.py $OLD $FD/site   # prices, fair values, gates; marks MATERIAL and POST
+python3 foresight/analyst/diff_signals.py $OLD $FD/site    # floor, watched pages, headlines, unexplained moves, rules edits
+```
+
+Then, for each case in `$FD/site/index.json` and `site/cases/<id>.json`:
 
 - Price on the lead deadline moved 5c or more; fair value or model moved 5 points or more.
 - A gate flipped; the grade or the opportunity score changed band.
@@ -238,17 +247,33 @@ would change your mind. Keep each note under 150 words.
    `data/whales.json`, `data/consensus.json`, `data/track.json`,
    `data/history.json` (if present), `data/backtest.json` and
    `data/cases/<id>.json` for every case,
-   all from `$S/fd/site/`.
+   all from `$FD/site/`.
 4. Rebuild and republish the brain map when the registry changed:
-   `FORESIGHT_DATA=$S/fd python -m foresight.brain.build_brain --out $S/brain/brain.json`.
+   `FORESIGHT_DATA=$FD python -m foresight.brain.build_brain --out $S/brain/brain.json`.
 
 ## 6. Tell Shourya only when it matters
 
-Post in the project thread when: a lead price moves 8c or more, a gate flips,
-the schedule or the Rules Committee acts, a surge lands without news, a pivotal
-member takes a position, a market resolves, or the fair value moves 5 points or
-more. Open with the change and the read in under 80 words and link the app.
-Otherwise update nothing in the thread and end quietly.
+Post in the project thread only for news or a big move. Shourya set this bar
+on Nov 29, 2026: the overnight posts about one trader moving a thin book, with
+no news behind it, were noise.
+
+- News, with a source: the floor schedule or the Rules Committee acts on a
+  tracked bill (`FLOOR CHANGED` or a new watch hit, not a new `as_of`); a
+  pivotal member takes a public position; a story changes a case's path (a
+  vehicle named, a deal struck or collapsing, a veto threat), even before the
+  price moves; Kalshi changes what counts as YES on a tracked market; a market
+  resolves; or a reported story moves a lead price 5c or more.
+- A big move: a case's lead contract (`primary`) moves 15c or more since the
+  last run, its fair value moves 10 points or more, or a leadership race's
+  implied backer count moves 2 or more (`POST` in compare_reads.py).
+
+Everything else stays out of the thread: thin-book trading with no news,
+surges under 15c, gate flips that only follow the spread. Those still get
+their notes and timeline entries in the app (sections 3 and 4).
+
+Open with "Two-hourly analyst run" and the change, keep it under 80 words,
+link the app, and never give a buy or sell call or a size. Otherwise end the
+turn quietly.
 
 ## 7. Timing
 
