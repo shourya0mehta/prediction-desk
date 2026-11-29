@@ -35,7 +35,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 B = "https://api.elections.kalshi.com/trade-api/v2"
-UA = "prediction-desk-foresight/1.0 (read-only research; github.com/shourya0mehta/prediction-desk)"
+UA = "research-client/1.0 (read-only)"
 GAP = 0.12
 lock, gate = threading.Lock(), threading.Lock()
 state = {"next": 0.0, "done": 0, "fail": 0, "stop": False, "skipped": 0}
