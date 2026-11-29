@@ -1,4 +1,14 @@
 notes:
+- when: '2026-11-29T12:55:00Z'
+  author: Analyst
+  title: Murray's empty book refills; no trades
+  text: 'Murray''s ''backs Schumer'' book went from 34-85c to 50-57c on new quotes alone:
+    no contract traded between 5:45 and 7:45 AM ET (trade tape read with retries). The 6c
+    drop in the mid (59.5c to 53.5c) is the 34-85c gap closing, not a sale, and the fair value
+    rose 5 points (47% to 52%) because the book is now tight. Andrews'' ask moved from 37c
+    to 38c, so her spread is 7c and the liquidity check fails again (it needs 6c or less).
+    Murray is still uncommitted; WTOP''s week-ahead story only confirms the leader vote comes
+    this week. Read: quotes, not news.'
 - when: '2026-11-29T10:55:00Z'
   author: Analyst
   title: Peltola 'backs Van Hollen' slips on one 180-contract sale
