@@ -1,4 +1,15 @@
 notes:
+- when: '2026-11-29T05:10:00Z'
+  author: Analyst
+  title: The 2027 contracts fell about 10c, toward the path model
+  text: 'Between 10:30 and 11 PM ET the Apr 1 book moved from 26-30c to 16-20c with no trades
+    (none are on record), and on Jul 1 a 100-contract buy at 38-39c was followed by one 200-contract
+    sale at 27c, leaving a 20-29c book. Jan 1 slipped from 7c to 4.5c on quotes. Searches
+    found no new farm bill reporting. The mids (18c and 24.5c) now sit near the path model
+    (12.9% and 18.9%, unchanged), so the gaps after fees described on Nov 28 have closed;
+    fair values fell to 15.8% and 22.1%. Books this thin move on one order. Still material:
+    a deal on SNAP cost-sharing and Prop 12, farm text in the Dec 11 package, or a Senate
+    floor vote.'
 - when: '2026-11-28T22:50:00Z'
   author: Analyst
   title: The path model is far under the 2027 prices

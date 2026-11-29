@@ -1,4 +1,16 @@
 notes:
+- when: '2026-11-29T05:10:00Z'
+  author: Analyst
+  title: Saturday-night buying lifts Dec 5 to 67.5c with no news
+  text: 'Three buy orders in three hours: 200 contracts at 55c (8:10 PM ET), about 114 at
+    61-62c (10:00 PM) and 200 at 65c (11:01 PM), about $310 in all. The Dec 5 mid rose from
+    57c to 67.5c on a 64-71c book; the later dates rose 3.5-4.5c on quotes alone (Dec 12 69.5c,
+    Jan 3 84.5c). Searches found nothing new: the latest items are the Washington Examiner''s
+    Nov 28 piece on Democratic holdouts and op-eds. The member model holds 44.9%, so the market
+    sits 20 points above it and the ''model vs market'' check fails; fair value 51.1% to 57.1%.
+    Settled policy markets at 60-70c a week out resolved YES 58% of the time (95% range 50-66%),
+    so 67.5c sits just above history. Monday''s 4 PM Rules Committee meeting is still the
+    test.'
 - when: '2026-11-29T03:05:00Z'
   author: Analyst
   title: One order thinned the book; the liquidity check fails
