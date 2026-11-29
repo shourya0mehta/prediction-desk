@@ -231,7 +231,8 @@ would change your mind. Keep each note under 150 words.
 3. Republish the app: Artifact publish of `foresight/site/index.html` with the
    files map `data/index.json`, `data/scout.json`, `data/pundits.json`,
    `data/whales.json`, `data/consensus.json`, `data/track.json`,
-   `data/history.json` (if present) and `data/cases/<id>.json` for every case,
+   `data/history.json` (if present), `data/backtest.json` and
+   `data/cases/<id>.json` for every case,
    all from `$S/fd/site/`.
 4. Rebuild and republish the brain map when the registry changed:
    `FORESIGHT_DATA=$S/fd python -m foresight.brain.build_brain --out $S/brain/brain.json`.
