@@ -1,0 +1,958 @@
+{
+ "started": "2026-11-29T00:07:50.308224+00:00",
+ "fetched": [
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/Government_shutdowns_in_the_United_States",
+   "bytes": 768755,
+   "at": "2026-11-29T00:07:50.479908+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/National_Defense_Authorization_Act",
+   "bytes": 125313,
+   "at": "2026-11-29T00:07:50.586705+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/Continuing_resolution",
+   "bytes": 284854,
+   "at": "2026-11-29T00:07:50.675621+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_103rd_United_States_Congress",
+   "bytes": 887337,
+   "at": "2026-11-29T00:08:03.380784+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_104th_United_States_Congress",
+   "bytes": 566141,
+   "at": "2026-11-29T00:08:03.555193+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_105th_United_States_Congress",
+   "bytes": 806848,
+   "at": "2026-11-29T00:08:03.719128+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_106th_United_States_Congress",
+   "bytes": 1052450,
+   "at": "2026-11-29T00:08:03.902242+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_107th_United_States_Congress",
+   "bytes": 690384,
+   "at": "2026-11-29T00:08:04.071656+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_108th_United_States_Congress",
+   "bytes": 839555,
+   "at": "2026-11-29T00:08:04.233520+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_109th_United_States_Congress",
+   "bytes": 823789,
+   "at": "2026-11-29T00:08:04.379060+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_110th_United_States_Congress",
+   "bytes": 699670,
+   "at": "2026-11-29T00:08:08.529192+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_111th_United_States_Congress",
+   "bytes": 365994,
+   "at": "2026-11-29T00:08:08.646741+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_114th_United_States_Congress",
+   "bytes": 648703,
+   "at": "2026-11-29T00:09:01.059950+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_115th_United_States_Congress",
+   "bytes": 706980,
+   "at": "2026-11-29T00:09:01.187644+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_116th_United_States_Congress",
+   "bytes": 750938,
+   "at": "2026-11-29T00:09:01.346807+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_117th_United_States_Congress",
+   "bytes": 910617,
+   "at": "2026-11-29T00:09:01.539862+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_118th_United_States_Congress",
+   "bytes": 606573,
+   "at": "2026-11-29T00:09:01.688252+00:00"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_119th_United_States_Congress",
+   "bytes": 159339,
+   "at": "2026-11-29T00:09:01.785296+00:00"
+  },
+  {
+   "url": "https://www.everycrsreport.com/reports/RL32614.html",
+   "bytes": 266383,
+   "at": "2026-11-29T00:09:01.900450+00:00"
+  },
+  {
+   "url": "https://www.everycrsreport.com/reports/R42647.html",
+   "bytes": 264599,
+   "at": "2026-11-29T00:09:02.039235+00:00"
+  },
+  {
+   "url": "https://www.everycrsreport.com/reports/RL34680.html",
+   "bytes": 277665,
+   "at": "2026-11-29T00:09:02.136071+00:00"
+  },
+  {
+   "url": "https://www.everycrsreport.com/reports/R44925.html",
+   "bytes": 48690,
+   "at": "2026-11-29T00:09:02.264410+00:00"
+  },
+  {
+   "url": "https://www.everycrsreport.com/reports/R46595.html",
+   "bytes": 172564,
+   "at": "2026-11-29T00:09:02.369645+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/rollcalls/HSall_rollcalls.csv",
+   "bytes": 29785014,
+   "at": "2026-11-29T00:09:03.434898+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H100_members.csv",
+   "bytes": 55540,
+   "at": "2026-11-29T00:09:06.612198+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H100_votes.csv",
+   "bytes": 10657958,
+   "at": "2026-11-29T00:09:07.350897+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S100_members.csv",
+   "bytes": 13160,
+   "at": "2026-11-29T00:09:08.479606+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S100_votes.csv",
+   "bytes": 2182715,
+   "at": "2026-11-29T00:09:09.055925+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H101_members.csv",
+   "bytes": 55922,
+   "at": "2026-11-29T00:09:09.540676+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H101_votes.csv",
+   "bytes": 10018523,
+   "at": "2026-11-29T00:09:10.243626+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S101_members.csv",
+   "bytes": 13218,
+   "at": "2026-11-29T00:09:11.283623+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S101_votes.csv",
+   "bytes": 1735838,
+   "at": "2026-11-29T00:09:11.820893+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H102_members.csv",
+   "bytes": 55320,
+   "at": "2026-11-29T00:09:12.254821+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H102_votes.csv",
+   "bytes": 10314544,
+   "at": "2026-11-29T00:09:12.955176+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S102_members.csv",
+   "bytes": 13235,
+   "at": "2026-11-29T00:09:14.015335+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S102_votes.csv",
+   "bytes": 1517224,
+   "at": "2026-11-29T00:09:14.497893+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H103_members.csv",
+   "bytes": 56254,
+   "at": "2026-11-29T00:09:14.883772+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H103_votes.csv",
+   "bytes": 12679436,
+   "at": "2026-11-29T00:09:15.614030+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S103_members.csv",
+   "bytes": 13428,
+   "at": "2026-11-29T00:09:16.859551+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S103_votes.csv",
+   "bytes": 2012187,
+   "at": "2026-11-29T00:09:17.391566+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H104_members.csv",
+   "bytes": 55336,
+   "at": "2026-11-29T00:09:17.825499+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H104_votes.csv",
+   "bytes": 15397751,
+   "at": "2026-11-29T00:09:18.602677+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S104_members.csv",
+   "bytes": 13300,
+   "at": "2026-11-29T00:09:20.075759+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S104_votes.csv",
+   "bytes": 2548007,
+   "at": "2026-11-29T00:09:20.610250+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H105_members.csv",
+   "bytes": 54379,
+   "at": "2026-11-29T00:09:21.084108+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H105_votes.csv",
+   "bytes": 13352026,
+   "at": "2026-11-29T00:09:21.856040+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S105_members.csv",
+   "bytes": 12883,
+   "at": "2026-11-29T00:09:23.165913+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S105_votes.csv",
+   "bytes": 1675142,
+   "at": "2026-11-29T00:09:23.708858+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H106_members.csv",
+   "bytes": 53660,
+   "at": "2026-11-29T00:09:24.126373+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H106_votes.csv",
+   "bytes": 13708248,
+   "at": "2026-11-29T00:09:24.914134+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S106_members.csv",
+   "bytes": 13095,
+   "at": "2026-11-29T00:09:26.210201+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S106_votes.csv",
+   "bytes": 1844524,
+   "at": "2026-11-29T00:09:26.741276+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H107_members.csv",
+   "bytes": 53541,
+   "at": "2026-11-29T00:09:27.155590+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H107_votes.csv",
+   "bytes": 11079068,
+   "at": "2026-11-29T00:09:27.866846+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S107_members.csv",
+   "bytes": 13038,
+   "at": "2026-11-29T00:09:28.952438+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S107_votes.csv",
+   "bytes": 1713939,
+   "at": "2026-11-29T00:09:29.492042+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H108_members.csv",
+   "bytes": 52964,
+   "at": "2026-11-29T00:09:29.927688+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H108_votes.csv",
+   "bytes": 13796479,
+   "at": "2026-11-29T00:09:30.723152+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S108_members.csv",
+   "bytes": 12730,
+   "at": "2026-11-29T00:09:32.035752+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S108_votes.csv",
+   "bytes": 1848449,
+   "at": "2026-11-29T00:09:32.568955+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H109_members.csv",
+   "bytes": 52964,
+   "at": "2026-11-29T00:09:32.986577+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H109_votes.csv",
+   "bytes": 13741310,
+   "at": "2026-11-29T00:09:33.752695+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S109_members.csv",
+   "bytes": 12841,
+   "at": "2026-11-29T00:09:35.063246+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S109_votes.csv",
+   "bytes": 1773916,
+   "at": "2026-11-29T00:09:35.550313+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H110_members.csv",
+   "bytes": 55450,
+   "at": "2026-11-29T00:09:35.966120+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H110_votes.csv",
+   "bytes": 21530803,
+   "at": "2026-11-29T00:09:36.899407+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S110_members.csv",
+   "bytes": 13139,
+   "at": "2026-11-29T00:09:38.845635+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S110_votes.csv",
+   "bytes": 1813140,
+   "at": "2026-11-29T00:09:39.372243+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H111_members.csv",
+   "bytes": 54794,
+   "at": "2026-11-29T00:09:39.803438+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H111_votes.csv",
+   "bytes": 18500379,
+   "at": "2026-11-29T00:09:40.635246+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S111_members.csv",
+   "bytes": 14043,
+   "at": "2026-11-29T00:09:42.411003+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S111_votes.csv",
+   "bytes": 1934256,
+   "at": "2026-11-29T00:09:42.948837+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H112_members.csv",
+   "bytes": 53357,
+   "at": "2026-11-29T00:09:43.372906+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H112_votes.csv",
+   "bytes": 18830277,
+   "at": "2026-11-29T00:09:44.216763+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S112_members.csv",
+   "bytes": 12708,
+   "at": "2026-11-29T00:09:45.881526+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S112_votes.csv",
+   "bytes": 1342797,
+   "at": "2026-11-29T00:09:46.366901+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H113_members.csv",
+   "bytes": 52799,
+   "at": "2026-11-29T00:09:46.753713+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H113_votes.csv",
+   "bytes": 13946043,
+   "at": "2026-11-29T00:09:47.523500+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S113_members.csv",
+   "bytes": 12981,
+   "at": "2026-11-29T00:09:48.861154+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S113_votes.csv",
+   "bytes": 1827400,
+   "at": "2026-11-29T00:09:49.392764+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H114_members.csv",
+   "bytes": 52535,
+   "at": "2026-11-29T00:09:49.809013+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H114_votes.csv",
+   "bytes": 16530175,
+   "at": "2026-11-29T00:09:50.595050+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S114_members.csv",
+   "bytes": 12429,
+   "at": "2026-11-29T00:09:52.063855+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S114_votes.csv",
+   "bytes": 1474354,
+   "at": "2026-11-29T00:09:52.575610+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H115_members.csv",
+   "bytes": 55031,
+   "at": "2026-11-29T00:09:52.956936+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H115_votes.csv",
+   "bytes": 13851309,
+   "at": "2026-11-29T00:09:53.710309+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S115_members.csv",
+   "bytes": 13442,
+   "at": "2026-11-29T00:09:55.000837+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S115_votes.csv",
+   "bytes": 1670475,
+   "at": "2026-11-29T00:09:55.528126+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H116_members.csv",
+   "bytes": 54828,
+   "at": "2026-11-29T00:09:55.935843+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H116_votes.csv",
+   "bytes": 11011046,
+   "at": "2026-11-29T00:09:56.643323+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S116_members.csv",
+   "bytes": 13040,
+   "at": "2026-11-29T00:09:57.712217+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S116_votes.csv",
+   "bytes": 2026453,
+   "at": "2026-11-29T00:09:58.245311+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H117_members.csv",
+   "bytes": 55320,
+   "at": "2026-11-29T00:09:58.674211+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H117_votes.csv",
+   "bytes": 11467313,
+   "at": "2026-11-29T00:09:59.384201+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S117_members.csv",
+   "bytes": 13188,
+   "at": "2026-11-29T00:10:00.571305+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S117_votes.csv",
+   "bytes": 2684245,
+   "at": "2026-11-29T00:10:01.122161+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H118_members.csv",
+   "bytes": 52447,
+   "at": "2026-11-29T00:10:01.602503+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H118_votes.csv",
+   "bytes": 14621311,
+   "at": "2026-11-29T00:10:02.369792+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S118_members.csv",
+   "bytes": 12798,
+   "at": "2026-11-29T00:10:03.727151+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S118_votes.csv",
+   "bytes": 1950162,
+   "at": "2026-11-29T00:10:04.262351+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H119_members.csv",
+   "bytes": 52610,
+   "at": "2026-11-29T00:10:04.687712+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H119_votes.csv",
+   "bytes": 7942401,
+   "at": "2026-11-29T00:10:05.341615+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S119_members.csv",
+   "bytes": 12816,
+   "at": "2026-11-29T00:10:06.160663+00:00"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S119_votes.csv",
+   "bytes": 2673380,
+   "at": "2026-11-29T00:10:06.699586+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/108/hjres/BILLSTATUS-108-hjres.zip",
+   "bytes": 627253,
+   "at": "2026-11-29T00:10:07.907638+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/108/sjres/BILLSTATUS-108-sjres.zip",
+   "bytes": 137570,
+   "at": "2026-11-29T00:10:08.058418+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/108/hr/BILLSTATUS-108-hr.zip",
+   "bytes": 21864287,
+   "at": "2026-11-29T00:10:09.146959+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/108/s/BILLSTATUS-108-s.zip",
+   "bytes": 10321935,
+   "at": "2026-11-29T00:10:13.053808+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/109/hjres/BILLSTATUS-109-hjres.zip",
+   "bytes": 349327,
+   "at": "2026-11-29T00:10:14.543613+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/109/sjres/BILLSTATUS-109-sjres.zip",
+   "bytes": 115243,
+   "at": "2026-11-29T00:10:14.644347+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/109/hr/BILLSTATUS-109-hr.zip",
+   "bytes": 24705887,
+   "at": "2026-11-29T00:10:15.955552+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/109/s/BILLSTATUS-109-s.zip",
+   "bytes": 12378409,
+   "at": "2026-11-29T00:10:20.548256+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/110/hjres/BILLSTATUS-110-hjres.zip",
+   "bytes": 370564,
+   "at": "2026-11-29T00:10:22.210499+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/110/sjres/BILLSTATUS-110-sjres.zip",
+   "bytes": 137684,
+   "at": "2026-11-29T00:10:22.357114+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/110/hr/BILLSTATUS-110-hr.zip",
+   "bytes": 28108110,
+   "at": "2026-11-29T00:10:23.694908+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/110/s/BILLSTATUS-110-s.zip",
+   "bytes": 12015255,
+   "at": "2026-11-29T00:10:28.885389+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/111/hjres/BILLSTATUS-111-hjres.zip",
+   "bytes": 346494,
+   "at": "2026-11-29T00:10:30.433168+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/111/sjres/BILLSTATUS-111-sjres.zip",
+   "bytes": 117463,
+   "at": "2026-11-29T00:10:30.579195+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/111/hr/BILLSTATUS-111-hr.zip",
+   "bytes": 25282891,
+   "at": "2026-11-29T00:10:31.687508+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/111/s/BILLSTATUS-111-s.zip",
+   "bytes": 11527979,
+   "at": "2026-11-29T00:10:36.049144+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/112/hjres/BILLSTATUS-112-hjres.zip",
+   "bytes": 450886,
+   "at": "2026-11-29T00:10:37.437521+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/112/sjres/BILLSTATUS-112-sjres.zip",
+   "bytes": 155811,
+   "at": "2026-11-29T00:10:37.565951+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/112/hr/BILLSTATUS-112-hr.zip",
+   "bytes": 25346487,
+   "at": "2026-11-29T00:10:38.677548+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/112/s/BILLSTATUS-112-s.zip",
+   "bytes": 10872730,
+   "at": "2026-11-29T00:10:42.784307+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/hjres/BILLSTATUS-113-hjres.zip",
+   "bytes": 523044,
+   "at": "2026-11-29T00:10:44.156568+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/sjres/BILLSTATUS-113-sjres.zip",
+   "bytes": 127635,
+   "at": "2026-11-29T00:10:44.299334+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/hr/BILLSTATUS-113-hr.zip",
+   "bytes": 24696449,
+   "at": "2026-11-29T00:10:45.613948+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/113/s/BILLSTATUS-113-s.zip",
+   "bytes": 9734814,
+   "at": "2026-11-29T00:10:49.506539+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/114/hjres/BILLSTATUS-114-hjres.zip",
+   "bytes": 383203,
+   "at": "2026-11-29T00:10:50.746178+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/114/sjres/BILLSTATUS-114-sjres.zip",
+   "bytes": 121724,
+   "at": "2026-11-29T00:10:50.859310+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/114/hr/BILLSTATUS-114-hr.zip",
+   "bytes": 27063907,
+   "at": "2026-11-29T00:10:52.089044+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/114/s/BILLSTATUS-114-s.zip",
+   "bytes": 11575042,
+   "at": "2026-11-29T00:10:56.611947+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/115/hjres/BILLSTATUS-115-hjres.zip",
+   "bytes": 529052,
+   "at": "2026-11-29T00:10:58.058178+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/115/sjres/BILLSTATUS-115-sjres.zip",
+   "bytes": 204810,
+   "at": "2026-11-29T00:10:58.182761+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/115/hr/BILLSTATUS-115-hr.zip",
+   "bytes": 28697203,
+   "at": "2026-11-29T00:10:59.415381+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/115/s/BILLSTATUS-115-s.zip",
+   "bytes": 10613629,
+   "at": "2026-11-29T00:11:04.185610+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/116/hjres/BILLSTATUS-116-hjres.zip",
+   "bytes": 536609,
+   "at": "2026-11-29T00:11:05.471020+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/116/sjres/BILLSTATUS-116-sjres.zip",
+   "bytes": 236199,
+   "at": "2026-11-29T00:11:05.619551+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/116/hr/BILLSTATUS-116-hr.zip",
+   "bytes": 33194205,
+   "at": "2026-11-29T00:11:07.182217+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/116/s/BILLSTATUS-116-s.zip",
+   "bytes": 13941002,
+   "at": "2026-11-29T00:11:12.893782+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hjres/BILLSTATUS-117-hjres.zip",
+   "bytes": 393085,
+   "at": "2026-11-29T00:11:14.574846+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/sjres/BILLSTATUS-117-sjres.zip",
+   "bytes": 188699,
+   "at": "2026-11-29T00:11:14.711794+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117-hr.zip",
+   "bytes": 33733417,
+   "at": "2026-11-29T00:11:16.212830+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/s/BILLSTATUS-117-s.zip",
+   "bytes": 14088276,
+   "at": "2026-11-29T00:11:21.651108+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hjres/BILLSTATUS-118-hjres.zip",
+   "bytes": 819266,
+   "at": "2026-11-29T00:11:23.318347+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/sjres/BILLSTATUS-118-sjres.zip",
+   "bytes": 344680,
+   "at": "2026-11-29T00:11:23.478402+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118-hr.zip",
+   "bytes": 35522726,
+   "at": "2026-11-29T00:11:25.142071+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/s/BILLSTATUS-118-s.zip",
+   "bytes": 14414272,
+   "at": "2026-11-29T00:11:30.660691+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119-hjres.zip",
+   "bytes": 686699,
+   "at": "2026-11-29T00:11:32.377115+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/sjres/BILLSTATUS-119-sjres.zip",
+   "bytes": 541910,
+   "at": "2026-11-29T00:11:32.521576+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119-hr.zip",
+   "bytes": 33843644,
+   "at": "2026-11-29T00:11:34.027363+00:00"
+  },
+  {
+   "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119-s.zip",
+   "bytes": 13844580,
+   "at": "2026-11-29T00:11:39.125977+00:00"
+  }
+ ],
+ "failed": [
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_95th_United_States_Congress",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_96th_United_States_Congress",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_97th_United_States_Congress",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_98th_United_States_Congress",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_99th_United_States_Congress",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_100th_United_States_Congress",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_101st_United_States_Congress",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_102nd_United_States_Congress",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_112th_United_States_Congress",
+   "error": "HTTP 429"
+  },
+  {
+   "url": "https://en.wikipedia.org/api/rest_v1/page/html/List_of_acts_of_the_113th_United_States_Congress",
+   "error": "HTTP 429"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H97_members.csv",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H97_votes.csv",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S97_members.csv",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S97_votes.csv",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H98_members.csv",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H98_votes.csv",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S98_members.csv",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S98_votes.csv",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/H99_members.csv",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/H99_votes.csv",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/members/S99_members.csv",
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://voteview.com/static/data/out/votes/S99_votes.csv",
+   "error": "HTTP 404"
+  }
+ ],
+ "notes": [
+  "voteview splits H100: 939 roll calls, 939 with party counts",
+  "voteview splits S100: 799 roll calls, 799 with party counts",
+  "voteview splits H101: 879 roll calls, 879 with party counts",
+  "voteview splits S101: 638 roll calls, 638 with party counts",
+  "voteview splits H102: 901 roll calls, 901 with party counts",
+  "voteview splits S102: 550 roll calls, 550 with party counts",
+  "voteview splits H103: 1094 roll calls, 1094 with party counts",
+  "voteview splits S103: 724 roll calls, 724 with party counts",
+  "voteview splits H104: 1321 roll calls, 1321 with party counts",
+  "voteview splits S104: 919 roll calls, 919 with party counts",
+  "voteview splits H105: 1166 roll calls, 1166 with party counts",
+  "voteview splits S105: 612 roll calls, 612 with party counts",
+  "voteview splits H106: 1209 roll calls, 1209 with party counts",
+  "voteview splits S106: 672 roll calls, 672 with party counts",
+  "voteview splits H107: 990 roll calls, 990 with party counts",
+  "voteview splits S107: 633 roll calls, 633 with party counts",
+  "voteview splits H108: 1218 roll calls, 1218 with party counts",
+  "voteview splits S108: 675 roll calls, 675 with party counts",
+  "voteview splits H109: 1210 roll calls, 1210 with party counts",
+  "voteview splits S109: 645 roll calls, 645 with party counts",
+  "voteview splits H110: 1865 roll calls, 1865 with party counts",
+  "voteview splits S110: 657 roll calls, 657 with party counts",
+  "voteview splits H111: 1647 roll calls, 1647 with party counts",
+  "voteview splits S111: 696 roll calls, 696 with party counts",
+  "voteview splits H112: 1602 roll calls, 1602 with party counts",
+  "voteview splits S112: 486 roll calls, 486 with party counts",
+  "voteview splits H113: 1202 roll calls, 1202 with party counts",
+  "voteview splits S113: 657 roll calls, 657 with party counts",
+  "voteview splits H114: 1322 roll calls, 1322 with party counts",
+  "voteview splits S114: 502 roll calls, 502 with party counts",
+  "voteview splits H115: 1207 roll calls, 1207 with party counts",
+  "voteview splits S115: 599 roll calls, 599 with party counts",
+  "voteview splits H116: 952 roll calls, 952 with party counts",
+  "voteview splits S116: 720 roll calls, 720 with party counts",
+  "voteview splits H117: 996 roll calls, 996 with party counts",
+  "voteview splits S117: 949 roll calls, 949 with party counts",
+  "voteview splits H118: 1235 roll calls, 1235 with party counts",
+  "voteview splits S118: 691 roll calls, 691 with party counts",
+  "voteview splits H119: 687 roll calls, 687 with party counts",
+  "voteview splits S119: 938 roll calls, 938 with party counts",
+  "BILLSTATUS 108 hjres: zip, 115 parsed, 37 kept, 0s",
+  "BILLSTATUS 108 sjres: zip, 42 parsed, 13 kept, 0s",
+  "BILLSTATUS 108 hr: zip, 5429 parsed, 701 kept, 4s",
+  "BILLSTATUS 108 s: zip, 3035 parsed, 465 kept, 2s",
+  "BILLSTATUS 109 hjres: zip, 102 parsed, 29 kept, 0s",
+  "BILLSTATUS 109 sjres: zip, 41 parsed, 8 kept, 0s",
+  "BILLSTATUS 109 hr: zip, 6432 parsed, 692 kept, 5s",
+  "BILLSTATUS 109 s: zip, 4122 parsed, 376 kept, 2s",
+  "BILLSTATUS 110 hjres: zip, 101 parsed, 14 kept, 0s",
+  "BILLSTATUS 110 sjres: zip, 46 parsed, 12 kept, 0s",
+  "BILLSTATUS 110 hr: zip, 7336 parsed, 1042 kept, 6s",
+  "BILLSTATUS 110 s: zip, 3741 parsed, 310 kept, 2s",
+  "BILLSTATUS 111 hjres: zip, 107 parsed, 17 kept, 0s",
+  "BILLSTATUS 111 sjres: zip, 42 parsed, 13 kept, 0s",
+  "BILLSTATUS 111 hr: zip, 6562 parsed, 798 kept, 5s",
+  "BILLSTATUS 111 s: zip, 4059 parsed, 236 kept, 2s",
+  "BILLSTATUS 112 hjres: zip, 122 parsed, 15 kept, 0s",
+  "BILLSTATUS 112 sjres: zip, 51 parsed, 15 kept, 0s",
+  "BILLSTATUS 112 hr: zip, 6723 parsed, 591 kept, 5s",
+  "BILLSTATUS 112 s: zip, 3716 parsed, 220 kept, 2s",
+  "BILLSTATUS 113 hjres: zip, 131 parsed, 42 kept, 0s",
+  "BILLSTATUS 113 sjres: zip, 47 parsed, 11 kept, 0s",
+  "BILLSTATUS 113 hr: zip, 5885 parsed, 690 kept, 5s",
+  "BILLSTATUS 113 s: zip, 3020 parsed, 228 kept, 2s",
+  "BILLSTATUS 114 hjres: zip, 108 parsed, 10 kept, 0s",
+  "BILLSTATUS 114 sjres: zip, 41 parsed, 7 kept, 0s",
+  "BILLSTATUS 114 hr: zip, 6526 parsed, 866 kept, 5s",
+  "BILLSTATUS 114 s: zip, 3548 parsed, 268 kept, 2s",
+  "BILLSTATUS 115 hjres: zip, 146 parsed, 27 kept, 0s",
+  "BILLSTATUS 115 sjres: zip, 69 parsed, 16 kept, 0s",
+  "BILLSTATUS 115 hr: zip, 7394 parsed, 1130 kept, 5s",
+  "BILLSTATUS 115 s: zip, 3805 parsed, 317 kept, 2s",
+  "BILLSTATUS 116 hjres: zip, 110 parsed, 18 kept, 0s",
+  "BILLSTATUS 116 sjres: zip, 82 parsed, 36 kept, 0s",
+  "BILLSTATUS 116 hr: zip, 9062 parsed, 962 kept, 6s",
+  "BILLSTATUS 116 s: zip, 5086 parsed, 354 kept, 3s",
+  "BILLSTATUS 117 hjres: zip, 106 parsed, 5 kept, 0s",
+  "BILLSTATUS 117 sjres: zip, 70 parsed, 14 kept, 0s",
+  "BILLSTATUS 117 hr: zip, 9709 parsed, 862 kept, 6s",
+  "BILLSTATUS 117 s: zip, 5357 parsed, 384 kept, 2s",
+  "BILLSTATUS 118 hjres: zip, 230 parsed, 22 kept, 0s",
+  "BILLSTATUS 118 sjres: zip, 122 parsed, 17 kept, 0s",
+  "BILLSTATUS 118 hr: zip, 10564 parsed, 837 kept, 6s",
+  "BILLSTATUS 118 s: zip, 5649 parsed, 369 kept, 2s",
+  "BILLSTATUS 119 hjres: zip, 222 parsed, 26 kept, 0s",
+  "BILLSTATUS 119 sjres: zip, 221 parsed, 61 kept, 0s",
+  "BILLSTATUS 119 hr: zip, 11159 parsed, 960 kept, 6s",
+  "BILLSTATUS 119 s: zip, 5804 parsed, 322 kept, 2s"
+ ],
+ "rollcalls": {
+  "rows": 47407,
+  "with_split": 37404
+ },
+ "bills": {
+  "parsed": 146197,
+  "kept": 14465
+ },
+ "enacted_without_summaries_tags": {},
+ "finished": "2026-11-29T00:11:40.625985+00:00",
+ "seconds": 230,
+ "n_fetched": 152,
+ "n_failed": 22
+}
