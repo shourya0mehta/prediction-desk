@@ -1,4 +1,15 @@
 notes:
+- when: '2026-11-29T21:00:00Z'
+  author: Analyst
+  title: Sunday's Nvidia headlines point both ways; price flat
+  text: 'The chip-law price held at 59-60c through a busy Sunday of Nvidia coverage, seen
+    as headlines only. The Hill says the GOP and Trump are on course to clash over export
+    controls; Seeking Alpha says the White House signals tighter controls as Nvidia faces
+    scrutiny; Kevin Hassett defended the administration''s mixed messaging (Washington Examiner);
+    Sen. Ricketts said Huang has no credibility (The Hill). None names a deal, a change to
+    the NDAA text or a veto threat, so the White House stance stays the main blocker on the
+    path (it got the GAIN AI Act stripped last year). Next tests: Huang before three House
+    panels (reported for Dec 1) and Senate Banking (Dec 3).'
 - when: '2026-11-28T22:50:00Z'
   author: Analyst
   title: The path model reads this market under the price
