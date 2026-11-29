@@ -298,6 +298,15 @@ CR_VERB = re.compile(r"(makes|provides) (further |full-year |additional )*contin
                      r"( for (FY ?\d{4}|fiscal year \d{4}))?" + NARROW_AFTER, re.I)
 
 
+CR_HEAD = re.compile(r"((?:[A-Z][\w'\-]*,?\s+(?:of\s+|and\s+|the\s+)?){0,6}Continuing Appropriations"
+                     r"(?: and (?:Other )?Extensions)? Act, \d{4})\s+(?:This|The|It)\s")
+CR_VERB_NARROW = re.compile(r"continuing (FY ?\d{4} )?appropriations( for (FY ?\d{4}|fiscal year \d{4}))? (for|to) (the )?"
+                            r"(Department|National|Federal|Head Start|pay|Food|Special|Impact|District|military)", re.I)
+PARTIAL = re.compile(r"includes (\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven) of the 12 regular", re.I)
+NUMS = {str(i): i for i in range(1, 13)} | {w: i for i, w in enumerate(
+    "one two three four five six seven eight nine ten eleven".split(), start=1)}
+
+
 def short_title_general(t: str) -> bool:
     if ALWAYS_NARROW.search(t) or re.search(r"Continuing Appropriations Amendments", t, re.I):
         return False  # one program's pay, or technical fixes to a stopgap already in law
@@ -327,8 +336,18 @@ def general_text(titles: list[tuple[str, str]], summary: str) -> bool:
             return True
     if not summary:
         return False
-    lead = re.sub(r"\s+", " ", summary)[:500]
-    return short_title_general(summary_name(summary)) or bool(CR_VERB.search(lead))
+    flat = re.sub(r"\s+", " ", summary)
+    # A stopgap carried as one part of a larger bill: its own heading ("<Name> This division ...").
+    if any(short_title_general(m.group(1)) for m in CR_HEAD.finditer(flat)):
+        return True
+    if CR_VERB.search(flat[:500]) and not CR_VERB_NARROW.search(flat[:500]):
+        return True
+    if short_title_general(summary_name(summary)):
+        # An omnibus name without a stopgap inside, on a version that says it holds only some of
+        # the twelve bills, funds part of the government: it cannot meet a deadline for all of it.
+        m = PARTIAL.search(flat)
+        return not (m and NUMS.get(m.group(1).lower(), 12) < 12)
+    return False
 
 
 NOT_FUNDING: dict[str, str] = {}  # filled from data/funding_skip.json ("not_funding")
@@ -634,13 +653,26 @@ def build_ndaa(bills: dict, vix) -> list[dict]:
     return eps
 
 
+def prior_rate(raw: Path) -> dict:
+    """Lapse rate before the record starts (FY1980-FY2003), for the base rate's prior: shutdowns in
+    Wikipedia's table over deadlines (each CR end date in CRS R46595's table, plus every Sep 30)."""
+    lo, hi = date(1979, 9, 30), date(2003, 9, 29)
+    dls = {date(y, 9, 30) for y in range(1979, 2003)}
+    for r in crs_stopgaps(raw):
+        dls |= {D(e) for e in r["ends"] if lo <= D(e) <= hi}
+    shut = [s for s in shutdown_table(raw) if 1980 <= s["year"] <= 2003]
+    return {"deadlines": len(dls), "shutdowns": len(shut), "rate": round(len(shut) / len(dls), 4),
+            "shutdown_rows": [s["label"] for s in shut], "years": "FY1980-FY2003",
+            "source": "CRS R46595 appendix table (CR end dates) plus Sep 30 of each year; Wikipedia's shutdown table"}
+
+
 def main() -> None:
     raw = Path(sys.argv[1])
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "data" / "episodes.json"
     bills = load_bills(raw)
     vix = vote_index(load_rollcalls(raw))
     rec = {"built_from": json.loads((raw / "MANIFEST.json").read_text()).get("finished"),
-           "funding": build_funding(raw, bills, vix), "ndaa": build_ndaa(bills, vix)}
+           "prior": prior_rate(raw), "funding": build_funding(raw, bills, vix), "ndaa": build_ndaa(bills, vix)}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rec, indent=1))
     print(f"funding {len(rec['funding'])} deadlines, ndaa {len(rec['ndaa'])} years -> {out}")

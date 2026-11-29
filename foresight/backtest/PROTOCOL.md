@@ -1,7 +1,8 @@
 # Backtest protocol: Cloakroom's path model on past deadlines
 
-Version 1.0, committed Nov 29, 2026 before any model was run on the record.
-Every rule below is fixed before results exist. A change after a run is a new
+Version 1.1, Nov 29, 2026. Both versions were committed before any model was
+run on the record; 1.1 pins down details settled while writing the code (see
+"Changes" at the end). Every rule below is fixed before results exist. A change after a run is a new
 version with its reason, and every run (including failed ones) is logged in
 `runs.jsonl` with hashes of this file, the code and the data.
 
@@ -71,9 +72,16 @@ after the day it applies to.
    an extreme outcome. Every prediction must be identical.
 3. **Walk-forward audit:** for every prediction, every episode used to fit it
    settled on or before the as-of time.
-4. **Placebo:** shuffle outcomes across episodes; skill over the base rate
-   should vanish. Reported.
+4. **Placebo:** shuffle outcomes across episodes (50 seeded draws), refit
+   and rescore; skill over the base rate should vanish. Reported with the
+   share of draws whose skill reaches the real one.
 5. **Determinism:** two runs give identical output.
+
+The tests judge "settled by the cutoff" with their own code, apart from the
+wall's, so a bug in the wall cannot hide from them. They were checked by
+breaking the wall on purpose (one extra day of facts, episodes admitted
+three days early, the target seeing its planted outcome): each break fails
+the canary.
 
 ## Models (fixed before the first run)
 
@@ -92,25 +100,44 @@ through D - h.
 - **M1, reference class.** Lapse share among past scored points with the same
   horizon, stage and conflict, shrunk toward M0 with weight 5.
 - **M2, daily ladder.** A day-by-day chain over stages 0-3 (3 absorbing),
-  with transition probabilities by conflict and days left
-  (15+, 8-14, 4-7, 3, 2, 1, and 0 for the day after the deadline). Fit from
-  the daily stage paths of settled episodes, shrunk in three levels
-  (conflict x days-left toward days-left toward all days, weight 5, and a
-  0.5 floor). P(YES) = chance of not reaching law by the end of the day after
-  the deadline, computed exactly. Conflict is held at its as-of value.
+  with transition probabilities by conflict and days left, k = (D + 1) - day
+  (bins 8-14, 4-7, 3, 2, 1, and 0 for the day after the deadline; only days
+  with k of 14 or less are fit, since no forecast starts further out). Fit
+  from the daily stage paths of settled episodes, shrunk in three levels:
+  all days get a pseudo-count of 0.5 on every allowed move, the days-left
+  bin shrinks to that with weight 5, and conflict x days-left shrinks to the
+  bin with weight 5. Allowed moves in one day: from 0 to any stage, from 1
+  to 1-3, from 2 to 1-3 (2 to 1 is a veto). P(YES) = chance of not reaching
+  law by the end of the day after the deadline, computed exactly. Conflict
+  is held at its as-of value.
+
+Stage is read per bill and the ladder is the furthest bill; a veto sends
+that bill back to stage 1. A carrying measure is one that would fund every
+agency whose funding ends at D: a stopgap (alone or as one part of a larger
+bill) or an omnibus. A package that its own summary says holds only some of
+the twelve bills, with no stopgap inside, does not count, unless a hand
+exception names it for a deadline where only those bills ran out.
+M1's reference class is past forecasts at the same horizon.
 
 NDAA models use the same three forms with stages 0 = no final text,
 1 = final text filed or one chamber passed it, 2 = cleared, 3 = law, a veto
 returning the chain to stage 1, calendar bins (before Dec 1, Dec 1-10,
-Dec 11-20, Dec 21-Jan 3, later), and a Beta prior worth 2 at one half
-(no pre-2004 NDAA dates are in the pulled record).
+Dec 11-20, Dec 21-Jan 3, later; the chain is fit from Nov 1), no conflict
+variable, and a Beta prior worth 2 at one half (no pre-2004 NDAA dates are
+in the pulled record). Forecasts are made at 00:00 Eastern on each scoring
+day and see facts through the day before; "law before Dec 15" means the
+law's date is earlier than Dec 15. M1's reference class is past forecasts
+for the same target on the same scoring day.
 
 ## Benchmarks
 
 - **Base rate:** M0.
-- **Kalshi:** where a market existed (2021 on), the last daily close at or
-  before the as-of time. Sensitivity: the next close. Reported, never used in
-  fitting.
+- **Kalshi:** where a market existed (2021 on), the last daily close (last
+  trade) at or before the as-of time. Sensitivity: the next close. Reported,
+  never used in fitting. Matching: for deadline D, the "Will the government be
+  shut down on X?" market with the earliest X from D + 1 to D + 4; failing
+  that, a "shutdown before X" market with X from D + 2 to D + 5. The daily
+  candles are copied into data/kalshi_shutdown.json.
 
 ## Scores
 
@@ -124,14 +151,18 @@ intervals from 2,000 bootstrap draws resampling fiscal years (seed 20261128).
   May be run as often as needed; every run is logged.
 - **Test:** FY2021-FY2027 for funding, FY2018-FY2026 for the NDAA. Run once,
   after the models are frozen. The freeze is the commit that records the code
-  and protocol hashes in runs.jsonl before the test run.
+  and protocol hashes in runs.jsonl before the test run. run.py refuses the
+  test years unless the latest freeze matches the current code, protocol and
+  data, and refuses a second test run under the same freeze unless given a
+  reason, which it logs.
 
 ## Pass marks (test set)
 
 - M2 beats M0 on Brier at h = 3 and h = 1, with the 90% interval of the
   difference excluding zero.
-- Calibration: in every reliability bin with 5 or more points, the observed
-  lapse rate falls inside the 90% binomial interval around the mean forecast.
+- Calibration: in every reliability bin with 5 or more of M2's forecasts
+  (the four horizons pooled), the observed number of lapses falls inside the
+  90% binomial interval around the bin's mean forecast.
 - The Kalshi comparison is reported, not a pass mark.
 
 ## Known limits (stated before the run)
@@ -150,3 +181,13 @@ intervals from 2,000 bootstrap draws resampling fiscal years (seed 20261128).
   the final round, the record cannot date what that text said, so the round is
   not counted (the House's Dec 8, 2010 full-year stopgap on H.R. 3082 is
   missed this way).
+
+## Changes
+
+- 1.1 (Nov 29, 2026, before any model run): the details above on M2's fit
+  window and floor, per-bill stages, what counts as a carrying measure
+  (stopgaps inside larger bills count; partial packages without a stopgap do
+  not), M1's reference classes, the NDAA forecast clock, the Kalshi matching
+  rule, the calibration pass mark, the placebo draws and the test-run guard.
+  The record now also reads 2023-2024 bill summaries (missing from the first
+  pull) and the FY1980-FY2003 prior: 7 shutdowns over 130 deadlines (5.4%).
