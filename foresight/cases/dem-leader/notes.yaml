@@ -1,25 +1,39 @@
 notes:
+- when: '2026-11-29T09:10:00Z'
+  author: Analyst
+  title: '3 AM sweep: one trader works through 12 senators'
+  text: 'Between 2:42 and 3:11 AM ET about 2,600 contracts traded in 12 leader-race contracts,
+    mostly single orders of 170-220 (one of 489). Sales took Padilla ''backs Schumer'' to
+    a 23-74c book (mid 48.5c), Murray to 41-74c (57.5c), Hassan to 41c and Warren to 5c, and
+    hit Kaine at 42-43c. Buys lifted Cooper (56c), Luján (54c), Bennet (53.5c), Peltola (51.5c)
+    and Hickenlooper (49c) ''backs Schumer'', and Warren (21c) and Markey (28c) ''backs Van
+    Hollen''. No new statement from any of them turned up: the latest are Massachusetts progressives
+    urging Warren and Markey to oppose Schumer (Nov 23) and Bennet and Hickenlooper declining
+    to commit (Axios Denver, Nov 17). Read: one trader repositioning at 3 AM on a Sunday,
+    not news; Murray''s and Padilla''s fair values fell mostly because their books emptied.'
 - when: '2026-11-29T06:55:00Z'
   author: Analyst
-  title: Murray and Padilla give back the late burst, on quotes
-  text: 'With no trades since 10:37 PM ET, quotes on Murray ''backs Schumer'' fell from 63-73c
-    to 57-64c (mid 68c to 60.5c) and Padilla''s from 57-66c to 50-59c (61.5c to 54.5c), undoing
-    most of the burst. Andrews'' book refilled to 32-38c, so the liquidity check passes again
-    (6c spread). Schiff (66-73c) and Ossoff (32-42c) held. Benzinga''s Sanders item repeats
-    his Van Hollen backing. Read: thin books swinging on one trader''s orders; a statement
-    from any of these senators before the Dec 1 vote is what would count.'
+  title: Murray and Padilla give back the late burst
+  text: 'Sales, then quotes, undid most of the 10:31 PM burst: one seller sold 200 Padilla
+    ''backs Schumer'' at 57c (12:05 AM ET) and 241 Murray at 63-64c (12:47 AM), and their
+    books slid to 50-59c (Padilla, mid 61.5c to 54.5c) and 57-64c (Murray, 68c to 60.5c).
+    Andrews'' book refilled to 32-38c, so the liquidity check passes again (6c spread). Schiff
+    (66-73c) and Ossoff (32-42c) held. Benzinga''s Sanders item repeats his Van Hollen backing.
+    Read: thin books swinging on one trader''s orders; a statement from any of these senators
+    before the Dec 1 vote is what would count. Corrected 4 AM ET: this note first said there
+    were no trades; the trade check had been rate-limited (X-13).'
 - when: '2026-11-29T05:10:00Z'
   author: Analyst
   title: 'Second Saturday-night burst: Murray, Padilla and Schiff up, Ossoff down'
   text: 'Between 10:31 and 10:37 PM ET buyers took about 190 Murray ''backs Schumer'' contracts
-    at 64-69c (mid 59.5c to 68c) and 160 of Padilla''s at 61c (55.5c to 61.5c); Schiff''s
-    quotes rose 9c to 66-74c with no trades; one 200-contract sale at 40c took Ossoff from
-    45c to 37c. Their ''backs Van Hollen'' contracts held. No new statement from any of the
-    four turned up. The one fresh story is The Hill''s 6:27 PM headline that Gov. Andy Beshear
-    floated Ossoff to replace Schumer, which could keep Ossoff quiet before the vote, though
-    a buyer paid 47-48c at 9:43 PM, after it. Wisevoter''s ''King backs Schumer'' repeats
-    his Nov 12 position. Read: a trader or two in thin books; a statement from any of them
-    before the Dec 1 vote would change that.'
+    at 64-69c (mid 59.5c to 68c) and 160 of Padilla''s at 61c (55.5c to 61.5c); 144 of Schiff''s
+    at 68c (61c to 70c); one 200-contract sale at 40c took Ossoff from 45c to 37c. Their ''backs
+    Van Hollen'' contracts held. No new statement from any of the four turned up. The one
+    fresh story is The Hill''s 6:27 PM headline that Gov. Andy Beshear floated Ossoff to replace
+    Schumer, which could keep Ossoff quiet before the vote, though a buyer paid 47-48c at
+    9:43 PM, after it. Read: a trader or two in thin books; a statement from any of them before
+    the Dec 1 vote would change that. Corrected 4 AM ET: Schiff traded; this note first said
+    quotes alone (X-13).'
 - when: '2026-11-29T03:05:00Z'
   author: Analyst
   title: Andrews "backs Schumer" slips on one sale
@@ -35,9 +49,10 @@ notes:
   text: 'Between 7:38 and 7:43 PM ET, 232 contracts bought Murray "backs Schumer" at 55-57c
     (mid 51.5c to 59.5c), and 355 bought Kaine "backs Van Hollen" at 37-43c before a seller
     swept the bids down to 7c two minutes later (mid 33c to 46.5c on a 42-51c book). Hamilton
-    "backs Van Hollen" rose 6c on quotes alone, with no trades. The mirror contracts did not
-    move: Kaine "backs Schumer" held 44c and Murray "backs Van Hollen" has never traded. No new
-    statement from any of the three turned up in searches; Murray was uncommitted (KIRO 7, Nov
-    12; Spokesman-Review, Nov 21) and Kaine wanted a caucus discussion first (Nov 20). Read: one
-    or two traders in thin books, not news. A public statement before the Dec 1 vote would
-    change that.'
+    "backs Van Hollen" rose 6c as about 550 contracts were bought at 31-36c at 7:44 PM. The
+    mirror contracts did not move: Kaine "backs Schumer" held 44c and Murray "backs Van Hollen"
+    has never traded. No new statement from any of the three turned up in searches; Murray
+    was uncommitted (KIRO 7, Nov 12; Spokesman-Review, Nov 21) and Kaine wanted a caucus discussion
+    first (Nov 20). Read: one or two traders in thin books, not news. A public statement before
+    the Dec 1 vote would change that. Corrected 4 AM ET: Hamilton traded; this note
+    first said quotes alone (X-13).'

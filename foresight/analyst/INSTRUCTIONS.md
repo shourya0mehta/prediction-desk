@@ -141,6 +141,11 @@ For each case in `$S/fd/site/index.json` and `site/cases/<id>.json`:
   `thin` (D-28), not unexplained: one order in an empty book. Don't research
   or alert on thin moves; do look at them if several in a row point the same
   way.
+- To see who traded, read the tape with
+  `python3 foresight/analyst/ktrades.py FROM TO TICKER ...` (UTC, e.g.
+  `2026-11-29T04:53 2026-11-29T06:43`). Kalshi rate-limits hard right after
+  `collect-kalshi`, and a 429 reply has no trades in it: never write "no
+  trades" or "on quotes alone" from a hand-rolled curl (incident X-13).
 - Ladders (`count_ladder` in each case's JSON, D-32 and D-33): a `count`
   ladder gives the chance of exactly N from the "at least N" contracts; a
   `date` ladder gives the chance of each window from the "before <date>"

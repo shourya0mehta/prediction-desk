@@ -297,6 +297,13 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-13
+    date: 2026-11-29
+    title: Rate-limited trade reads were written up as "no trades"
+    cost: "Four analyst notes (Nov 28, 8 PM to Nov 29, 2 AM ET) said contracts moved on quotes alone when they had traded: Hamilton 'backs Van Hollen' (about 550 contracts), Schiff 'backs Schumer' (144), Murray and Padilla (241 and 200) and the farm bill's Apr 1 contract (210). The read of each move (one trader, no news) held, and the thread posts did not carry the claim."
+    cause: "Hand-run curl checks of the trade tape ran right after collect-kalshi and hit Kalshi's rate limit (HTTP 429). The error reply has no trades in it, and the script printed that as none."
+    done: "foresight/analyst/ktrades.py retries 429s with back-off, pages by cursor and prints ERROR instead of an empty list; INSTRUCTIONS.md now says to use it and never to write 'no trades' from a hand-rolled curl. The four notes were corrected and marked."
+    checked: "Every 'no trades' claim from the night was re-read with the new script: the permitting ladder's quote-only moves (Dec 12, Dec 20, Jan 3) and Murray's never-traded 'backs Van Hollen' held up; the four above did not."
   - id: X-12
     date: 2026-11-28
     title: Followed Bluesky accounts were wrong, gone or not who they said
