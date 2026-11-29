@@ -20,6 +20,12 @@ FORESIGHT_DATA=$FD python -m foresight.cli collect-kalshi   # about 14 minutes: 
 FORESIGHT_DATA=$FD python -m foresight.cli build
 ```
 
+Before building, check that every `kalshi case` line in the collect log shows
+markets. A line that says `FAILED` (Kalshi rate-limited that series) kept the
+case's last good read: re-run it with
+`FORESIGHT_DATA=$FD python -m foresight.cli collect-kalshi --case <id> --no-board`
+(X-14). A case with no prices in the comparison means the same thing.
+
 Web sources (Polymarket, news, votes, wallets) come only from the GitHub
 runner; note their age from `index.json runs.web`. Check `run-web.json`
 failures too: a source that failed twice in a row is an incident for

@@ -48,7 +48,10 @@ class Kalshi:
         return self.fx.get(API + path, params)
 
     # ------------------------------------------------------------ discovery
-    def events(self, series: str, status: str | None = None, nested: bool = True) -> list[dict]:
+    def events(self, series: str, status: str | None = None, nested: bool = True) -> list[dict] | None:
+        """Every event in a series. None when a page could not be fetched (a rate
+        limit or an error), so a caller keeps its last good read instead of
+        writing an empty one (incident X-14)."""
         out, cur = [], None
         while True:
             p = {"series_ticker": series, "limit": 200}
@@ -59,6 +62,8 @@ class Kalshi:
             if cur:
                 p["cursor"] = cur
             d = self.get("/events", p)
+            if d is None:
+                return None
             if not d:
                 break
             out += d.get("events", [])

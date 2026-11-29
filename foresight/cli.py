@@ -152,10 +152,16 @@ def collect_kalshi(args) -> int:
     k = Kalshi(fx)
     now = now_ts()
     out_cases = {}
+    only = set(getattr(args, "case", None) or [])
     for c in cases():
-        rows, events_meta = [], []
+        if only and c["id"] not in only:
+            continue
+        rows, events_meta, failed = [], [], []
         for s in c.get("kalshi_series", []):
             evs = k.events(s)
+            if evs is None:
+                failed.append(s)
+                continue
             ser = k.series(s) or {}
             for e in evs:
                 ms = e.get("markets") or []
@@ -183,6 +189,11 @@ def collect_kalshi(args) -> int:
                         if m.get("status") in ("active", "open"):
                             r["book"] = k.orderbook(m["ticker"], depth=10)
                     rows.append(r)
+        if failed:
+            # A rate-limited series must not overwrite the last good read with
+            # an empty one: the build would show the case with no prices.
+            print(f"kalshi case {c['id']}: FAILED to fetch {', '.join(failed)}; kept the last good read", flush=True)
+            continue
         out_cases[c["id"]] = {"case": c["id"], "title": c["title"], "events": events_meta, "markets": rows,
                               "as_of": stamp()}
         write_json(f"kalshi/cases/{c['id']}.json", out_cases[c["id"]], compact=True)
@@ -585,6 +596,8 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("collect-kalshi")
     a.add_argument("--no-board", action="store_true")
+    a.add_argument("--case", action="append", default=None,
+                   help="collect only this case id (repeatable), e.g. after a FAILED line")
     a.set_defaults(fn=collect_kalshi)
     b = sub.add_parser("collect-web")
     b.add_argument("--only", default="poly,congress,news")

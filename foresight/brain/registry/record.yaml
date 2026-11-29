@@ -297,6 +297,13 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-14
+    date: 2026-11-29
+    title: A rate-limited Kalshi read emptied the permitting bill's case
+    cost: "The 9:38 AM ET run's build showed the permitting bill with no markets (no price, fair value or model) and pulled the ratepayer model down 5 points, because the ratepayer path reads the permitting price. Caught before publishing; the app never showed it."
+    cause: "Kalshi answered the run's first request (/events for the permitting series) with HTTP 429 six times. The fetcher gave up and returned nothing, Kalshi.events() turned that into an empty list, and collect-kalshi wrote the case file with zero markets over the last good read. Same family as X-13: an error read as an answer."
+    done: "Kalshi.events() now returns None when a page fails, and collect-kalshi skips that case (printing FAILED and keeping the last good read) instead of writing an empty one; a test covers it. New `collect-kalshi --case ID --no-board` re-collects one case. INSTRUCTIONS.md says to re-run any FAILED case before building."
+    checked: "Re-collected the case (6 markets, Dec 5 at 70.5c), rebuilt, and the comparison with the 7:38 AM read showed no moves; the ratepayer model returned to 67.8%."
   - id: X-13
     date: 2026-11-29
     title: Rate-limited trade reads were written up as "no trades"

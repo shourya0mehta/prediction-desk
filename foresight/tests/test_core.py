@@ -490,3 +490,21 @@ def test_diff_vs_prev_names_whip_contracts():
     cur = {"markets": [{"ticker": "S-AND", "subtitle": "Annie Andrews", "mid": 0.47}]}
     assert diff_vs_prev(cur, prev) == ["Annie Andrews: 41 -> 47c"]
     assert diff_vs_prev(cur, prev, {"S-AND": "Annie Andrews backs Schumer"}) == ["Annie Andrews backs Schumer: 41 -> 47c"]
+
+
+def test_kalshi_events_tells_a_failed_fetch_from_no_events():
+    # X-14: a rate-limited /events call came back as an empty list, and the
+    # collector wrote the permitting bill's case with no markets at all.
+    from foresight.collect.kalshi import Kalshi
+
+    class Fake:
+        def __init__(self, reply):
+            self.reply = reply
+
+        def get(self, url, params=None):
+            return self.reply
+
+    assert Kalshi(Fake(None)).events("KXPERMITBILL") is None
+    assert Kalshi(Fake({"events": [], "cursor": ""})).events("KXPERMITBILL") == []
+    one = {"event_ticker": "KXPERMITBILL-26NOV"}
+    assert Kalshi(Fake({"events": [one], "cursor": ""})).events("KXPERMITBILL") == [one]
