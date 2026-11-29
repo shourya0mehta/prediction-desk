@@ -1,4 +1,13 @@
 notes:
+- when: '2026-11-29T06:55:00Z'
+  author: Analyst
+  title: Later dates follow Dec 5 up, on quotes alone
+  text: 'No permitting trades of size since 11:01 PM ET; market makers raised their quotes
+    instead. Dec 5 now shows a 66-74c book (mid 70c), Dec 12 went from 69-70c to 72-80c (mid
+    69.5c to 76c, on one 2-contract trade) and Dec 20 to 77-86c. Fair values follow the mids:
+    Dec 5 59.3%, Dec 12 70.1% (up 6.4 points). The member model is unchanged (44.9% for Dec
+    5, 62.8% for Dec 12), so the Dec 5 gap is now 23 points. Quote-only moves in thin books
+    are not news (D-28); Monday''s 4 PM Rules Committee meeting still decides it.'
 - when: '2026-11-29T05:10:00Z'
   author: Analyst
   title: Saturday-night buying lifts Dec 5 to 67.5c with no news
