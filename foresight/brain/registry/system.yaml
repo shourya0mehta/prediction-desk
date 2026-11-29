@@ -178,6 +178,13 @@ nodes:
     internal: cases/<id>/ledger.yaml, analysis/build.py ledger_view
     where: repo and build step
     page: pages/fair-value.md
+  - id: deadline_backtest
+    name: Deadline backtest
+    status: live
+    what: "Every funding deadline since FY2004 and every NDAA, rebuilt with dated facts. History-only models forecast each one seeing only what was public the day before, frozen before the test years and scored once against the base rate and Kalshi. History alone barely beats the base rate on shutdowns; Kalshi has about half its error; NDAA timing is where history helps (D-38, T-08)."
+    internal: backtest/record.py, wall.py, models.py, run.py, live.py, bundle.py; tests/test_backtest.py
+    where: run by hand; results bundled every build
+    page: pages/backtest.md
   - id: path_model
     name: Path model
     status: live
@@ -314,6 +321,9 @@ edges:
   - [path_model, blend, "odds per contract, weighted by confidence"]
   - [path_model, app, "Paths tab, where we disagree"]
   - [path_model, analyst, "playbook lines to check"]
+  - [congress_votes, deadline_backtest, "dated bill actions and roll calls"]
+  - [deadline_backtest, path_model, "measured rates (late finishes)"]
+  - [deadline_backtest, app, "Backtest page, history-only odds"]
   - [ledger, blend, "log-odds shifts"]
   - [blend, gates, "fair value and gap"]
   - [gates, app, "grade and opportunity"]
@@ -335,7 +345,7 @@ figures:
     columns:
       - {title: Sources, nodes: [kalshi_api, kalshi_history, polymarket, polymarket_wallets, other_venues, news_feeds, pundit_calls]}
       - {title: Reading, nodes: [scout, consensus, headline_tags, annotate, flow, history_lab, pundit_score]}
-      - {title: Deciding, nodes: [timing, path_model, ledger, blend, gates, track_record]}
+      - {title: Deciding, nodes: [timing, deadline_backtest, path_model, ledger, blend, gates, track_record]}
       - {title: Using, nodes: [app, analyst, shourya]}
   - id: house
     title: The House vote model

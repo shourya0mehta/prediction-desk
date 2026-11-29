@@ -113,9 +113,16 @@ params:
       Finishing by Friday night needs unanimous consent to skip debate time.
       In December 2024 the bill was signed hours late.
   p_technical:
-    value: 0.6
+    value: 0.9
     label: "A late finish is only a technical lapse (resolves NO)"
-    why: "Signed before 10 AM Saturday, or OMB tells agencies to keep working, resolves NO, as on Dec 21, 2024."
+    why: >
+      Signed before 10 AM Saturday, or OMB tells agencies to keep working,
+      resolves NO, as on Dec 21, 2024. Measured in the backtest record: of
+      the 20 deadlines since 2003 where the law came the day after, none led
+      to furloughs; all 6 misses of three or more days did, and none missed
+      by exactly two. Kept under 20 of 20 because an overnight gap like Feb 9,
+      2018 still turns on the 10 AM rule. Was 0.6 before Nov 29, 2026.
+    source: "foresight/backtest/data/episodes.json (late_days by deadline, FY2004 on)"
   p_short:
     value: 0.25
     label: "The on-time law is a short stopgap of days, to finish a bigger bill"

@@ -157,5 +157,23 @@ class TestModels(unittest.TestCase):
         self.assertEqual(ch.probs(("3", 0), 0), {0: 0.25, 1: 0.25, 2: 0.25, 3: 0.25})
 
 
+class TestLiveAndBundle(unittest.TestCase):
+    def test_live_stops_at_the_record_end(self):
+        """A day past the record must not read 'nothing happened' into days the record never saw."""
+        from foresight.backtest import live as LV
+        late = LV.forecast(REC, "2026-12-05")
+        self.assertEqual(late["as_of"], W.day(W.D(W.RECORD_END) + timedelta(days=1)))
+        self.assertEqual(late["funding"], LV.forecast(REC, late["as_of"])["funding"])
+
+    def test_bundle_reshapes_without_rescoring(self):
+        from foresight.backtest import bundle as BU
+        out = BU.build(None, (), W.RECORD_END)
+        test = json.loads((ROOT / "backtest" / "results" / "test.json").read_text())
+        self.assertEqual(out["funding"]["n"], test["funding"]["all"]["n"])
+        self.assertEqual(out["funding"]["models"]["M2"]["brier"], test["funding"]["all"]["M2"]["brier"])
+        self.assertEqual(sum(d["y"] for d in out["deadlines"]), 3)
+        self.assertEqual(sum(len(d["h"]) for d in out["deadlines"]), out["funding"]["n"])
+
+
 if __name__ == "__main__":
     unittest.main()

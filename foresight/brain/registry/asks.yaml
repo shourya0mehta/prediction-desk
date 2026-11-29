@@ -116,3 +116,8 @@ asks:
     status: done
     where: This page > Edge thesis
     how: Ten principles the system is built around, from reading procedure faster than the market to keeping score on every call.
+  - id: A-23
+    ask: Backtest the model on past policy outcomes without letting later information leak in, the way isotherm was validated
+    status: done
+    where: Backtest page; foresight/backtest
+    how: "Every past funding deadline and NDAA rebuilt with dated facts, a dated wall checked by a planted-outcome leak test, models and pass marks fixed in advance, frozen, and the test years scored once against the base rate and Kalshi. Judgment can only be scored forward, starting Dec 11."

@@ -1,7 +1,7 @@
 # Foresight model parameters, version 1.0 (Nov 28, 2026).
 # Every number here is a judgment call written down so it can be tested.
 # Change a value -> bump `version` and log why in foresight/brain/registry/decisions.yaml.
-version: "1.5"
+version: "1.6"
 
 passage:
   # Party base log-odds of a YES on final passage for a member with no other

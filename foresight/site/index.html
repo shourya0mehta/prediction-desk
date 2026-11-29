@@ -539,6 +539,21 @@ body.has-sample .needs-sample { display: block !important; }
 @media (max-width: 900px) { .simgrid { grid-template-columns: minmax(0, 1fr); } .simctl { position: static; max-height: none; } }
 .lookup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
 @media (max-width: 640px) { .lookup { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+.btl { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.btl-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr); gap: 16px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); }
+.btl-row:first-child { border-top: 0; }
+.btl-head { padding-block: 9px; background: rgba(255, 255, 255, .02); }
+.btl-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; text-align: right; }
+.btl-nums b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.btl-k { display: none; }
+.btl-sub { display: block; margin-top: 2px; }
+@media (max-width: 640px) {
+  .btl-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .btl-head { display: none; }
+  .btl-nums { text-align: left; gap: 8px; }
+  .btl-k { display: block; margin-bottom: 2px; }
+  .btl-sub { display: none; }
+}
 .risein { animation: rise 460ms var(--ease) both; animation-delay: calc(min(var(--i, 0), 12) * 30ms); }
 .pick.toggle { max-width: none; flex: none; }
 .pick.toggle[aria-pressed="true"] { background: var(--brass-dim); border-color: rgba(212, 176, 106, .4); }
@@ -641,7 +656,7 @@ body.has-sample .needs-sample { display: block !important; }
 <script>
 'use strict';
 /* ====================================================================== state & utils */
-const STATE = { index: null, cases: {}, loading: {}, scout: undefined, pundits: undefined, whales: undefined, history: undefined, consensus: undefined,
+const STATE = { index: null, cases: {}, loading: {}, scout: undefined, pundits: undefined, whales: undefined, history: undefined, backtest: undefined, consensus: undefined,
   caseTab: {}, wb: { mode: 'rule', q: '', party: 'all', only: 'all' }, market: {}, renders: [], current: null, route: null, caseView: null, first: true };
 let ANIM = false;
 const $ = (s, r = document) => r.querySelector(s);
@@ -2765,6 +2780,102 @@ async function viewHistory(view) {
     { h: 260, xmin: 0, xmax: 21, ymin: 0, ymax: 1, reverseX: true, xticks: [21, 14, 7, 0], yticks: [0, .25, .5, .75, 1], xfmt: v => v + 'd', yfmt: v => pct(v), label: 'Deadline decay' });
 }
 
+/* ---------------------------------------------------------------- backtest */
+async function viewBacktest(view) {
+  if (STATE.backtest === undefined) STATE.backtest = await getJSON('data/backtest.json');
+  const B = STATE.backtest;
+  const lede = 'Could our models have called past funding deadlines and defense bills, seeing only what was public at the time? Every forecast sees facts dated before its day, the models were frozen before the test years, and the test years were scored once.';
+  if (!B) { put(view, pageHead(['Explore'], 'Backtest', lede), empty('No backtest results in this bundle yet', 'They land with the next rebuild.')); return; }
+  const F = B.funding || {}, K = B.kalshi || {}, N = B.ndaa || {}, L = B.live || {}, T = B.test_run || {};
+  const FM = F.models || {}, NM = N.models || {};
+  const cut = s => isNum(s) ? (Math.abs(s) < 0.095 ? (s * 100).toFixed(1) : Math.round(s * 100)) + '%' : '–';
+  const br = x => isNum(x) ? x.toFixed(3) : '–';
+  const lessErr = sk => isNum(sk) ? [cut(sk).replace('%', ''), h('small', {}, '% less error')] : '–';
+  const p1 = p => isNum(p) ? ((p > 0 && p < 0.1) || (p > 0.9 && p < 1) ? pct(p, 1) : pct(p)) : '–';
+  const shut = (B.deadlines || []).filter(d => d.y === 1);
+  const fyRange = r => Array.isArray(r) ? `${r[0]} to ${r[1]}` : '';
+  const h3 = shut.map(d => (d.h['3'] || {}).K).filter(isNum);
+  const kalshiLine = h3.length === shut.length && h3.length ? `Kalshi priced all ${shut.length} test-year shutdowns at ${pct(Math.min(...h3))} or more three days out.` : '';
+
+  /* right now: history alone next to the path model and Kalshi */
+  const liveRows = [];
+  (L.funding || []).forEach(f => liveRows.push({ label: f.label || `Shutdown after ${fmtDay(f.deadline)}`, sub: `funding runs out ${fmtDow(f.deadline)}`, hist: f.M2, sim: f.reference_class ? `${f.reference_class.lapses} of ${f.reference_class.n} similar spots lapsed` : '', base: f.M0, baseTxt: `${f.settled_lapses} of ${f.settled_deadlines} deadlines`, path: f.path, kalshi: f.kalshi, case: f.case }));
+  (L.ndaa || []).filter(f => isNum(f.path) || isNum(f.kalshi)).forEach(f => liveRows.push({ label: `Defense bill law before ${f.target}`, sub: `FY${f.fy} NDAA`, hist: f.M2, sim: '', base: f.past_yes / Math.max(1, f.past_years), baseTxt: `${f.past_yes} of ${f.past_years} years`, path: f.path, kalshi: f.kalshi, case: f.case }));
+  const COLS = [['hist', 'History alone', 'sim'], ['base', 'Base rate', 'baseTxt'], ['path', 'Path model', null], ['kalshi', 'Kalshi', null]];
+  const liveTbl = liveRows.length ? h('div', { class: 'btl' },
+    h('div', { class: 'btl-row btl-head' }, h('span', { class: 'label' }, 'Contract'), h('div', { class: 'btl-nums' }, COLS.map(c => h('span', { class: 'label' }, c[1])))),
+    liveRows.map(r => h('div', { class: 'btl-row' },
+      h('div', {}, r.case ? h('a', { href: '#case-' + r.case }, r.label) : h('b', {}, r.label), h('div', { class: 'tiny muted' }, r.sub)),
+      h('div', { class: 'btl-nums' }, COLS.map(([k, name, sub]) => h('div', {}, h('span', { class: 'label btl-k' }, name), h('b', {}, p1(r[k])), sub && r[sub] ? h('span', { class: 'tiny muted btl-sub' }, r[sub]) : null)))))) : empty('No open deadline inside 14 days of the record\'s end');
+
+  /* error by days left, on the forecasts that have a Kalshi price */
+  const chartBox = h('div', { class: 'svgbox' });
+  const kh = K.by_horizon || [];
+
+  /* every test-year deadline */
+  const four = (d, key) => h('span', { class: 'mono', style: 'white-space:nowrap' }, ['14', '7', '3', '1'].map(x => { const v = (d.h[x] || {})[key]; return isNum(v) ? String(Math.round(v * 100)).padStart(2, ' ') : ' –'; }).join('  '));
+  const outcome = d => d.y === 1 ? h('span', { class: 'chip bad' }, 'Shutdown') : d.late_days === 1 ? h('span', { class: 'chip' }, 'Funded a day late') : h('span', { class: 'chip good' }, 'Funded in time');
+  const dlTable = () => h('div', {}, h('p', { class: 'small muted' }, 'Lapse chances in percent at 14, 7, 3 and 1 days before each deadline. A dash means the deadline was not yet set that far out, or Kalshi had no market. "Funded a day late" counts as no lapse: none of the 20 such cases since 2003 led to furloughs.'),
+    tableOf([{ label: 'Deadline', v: d => h('span', { style: 'white-space:nowrap' }, fmtDayY(d.deadline)) }, { label: 'What happened', v: outcome },
+      { label: 'Kalshi', v: d => four(d, 'K') }, { label: 'History alone', v: d => four(d, 'M2') }], (B.deadlines || []).slice().reverse(), { maxH: 560 }));
+
+  /* pass marks */
+  const ci = Object.fromEntries((F.by_horizon || []).map(r => [r.h, r]));
+  const rel = (F.reliability || [])[0];
+  const pmText = {
+    'M2 beats M0 at h=3': ['History alone beats the base rate 3 days out', ci[3] ? `Error difference ${signed(ci[3].M2_minus_M0, 4)}, 90% range ${signed(ci[3].ci[0], 4)} to ${signed(ci[3].ci[1], 4)}.` : ''],
+    'M2 beats M0 at h=1': ['History alone beats the base rate 1 day out', ci[1] ? `Better on average (${signed(ci[1].M2_minus_M0, 4)}), but the 90% range of ${signed(ci[1].ci[0], 3)} to ${signed(ci[1].ci[1], 3)} crosses zero.` : ''],
+    'M2 calibrated (every bin with 5+ points inside the 90% band)': ['Forecasts mean what they say', rel ? `Forecasts under 10% averaged ${pct(rel.mean_forecast, 1)}, yet ${rel.hits} of ${rel.n} lapsed; chance alone allows ${rel.interval_hits_90[0]} to ${rel.interval_hits_90[1]}.` : '']};
+  const pl = (F.placebo || {}).M2;
+  const passList = () => h('div', {}, h('ul', { class: 'list small' }, (F.pass_marks || []).map(pm => { const [t, d] = pmText[pm.label] || [pm.label, '']; return h('li', {}, h('div', { class: 'row spread' }, h('b', {}, t), h('span', { class: 'chip ' + (pm.ok ? 'good' : 'bad') }, pm.ok ? 'Passed' : 'Failed')), d ? h('div', { class: 'tiny muted', style: 'margin-top:4px' }, d) : null); }),
+    pl ? (() => { const dr = (F.placebo || {}).draws || 50, k = Math.round(pl.share_at_or_above_actual * dr); return h('li', {}, h('div', { class: 'row spread' }, h('b', {}, 'Placebo: shuffle which years lapsed'), h('span', { class: 'chip' }, `${k} of ${dr} matched it`)), h('div', { class: 'tiny muted', style: 'margin-top:4px' }, `Fit on years with their outcomes shuffled, the same model did at least as well ${k} times in ${dr}, so its small edge is within chance.`)); })() : null));
+
+  /* defense bills */
+  const ndTable = () => h('div', {}, h('p', { class: 'small muted' }, `Will the year's defense bill (NDAA) be law before each date, forecast on Nov 15, Dec 1, Dec 10 and Dec 20, FY${fyRange((B.split || {}).ndaa_test).replace(' to ', ' to FY')}. Average error (Brier), lower is better.`),
+    tableOf([{ label: 'Law before', v: r => r.target }, { label: 'Forecasts', r: true, v: r => String(r.n) }, { label: 'Came true', r: true, v: r => String(r.yes) },
+      { label: 'Base rate', r: true, v: r => br(r.M0) }, { label: 'Similar years', r: true, cls: 'wide-only', v: r => br(r.M1) }, { label: 'History alone', r: true, v: r => br(r.M2) }], N.by_target || []),
+    N.M2_minus_M0 ? h('p', { class: 'tiny muted', style: 'margin-top:10px' }, `Overall the day-by-day model cut the base rate's error by ${cut((NM.M2 || {}).skill_vs_M0)} (difference ${signed(N.M2_minus_M0.diff, 3)}, 90% range ${signed(N.M2_minus_M0.lo, 3)} to ${signed(N.M2_minus_M0.hi, 3)} across ${N.M2_minus_M0.groups} years).`) : null);
+
+  /* how it was built */
+  const R = B.record || {}, P = B.prior || {};
+  const method = () => h('ul', { class: 'list small' }, [
+    ['The record', `${R.funding_deadlines} funding deadlines from FY${R.first_fy} on and ${R.ndaa_years} defense bills, rebuilt from Congress.gov bill actions, roll-call votes and CRS tables, with every fact dated.`],
+    ['The wall', 'A forecast for a given day sees only facts dated before it, and fits only on past deadlines already settled by then. The leak test plants the true outcome and loud fake facts after every cutoff, in every episode: no forecast moves.'],
+    ['No hand-set numbers', `Three models fixed in advance: the base rate (its prior is FY${String(P.years || '').replace('FY', '').replace('-FY', ' to FY')}: ${P.shutdowns} shutdowns in ${P.deadlines} deadlines), the share of similar past spots that lapsed, and a day-by-day ladder of bill stages fit on past paths.`],
+    ['Rules first', 'Models, scores, pass marks and the split between development and test years were committed before any run. Development runs on 2004 to 2020 changed the model twice; each change and its reason is logged below.'],
+    ['Frozen, then run once', `Code, rules and record were hashed ${T.freeze_time ? fmtWhen(T.freeze_time) : ''} before the test years were scored. The runner refuses a second test run unless a reason is logged.`],
+    ['Benchmarks', 'The base rate, and Kalshi\'s last daily close before each forecast time (the next close is reported as a check).'],
+    ['What this cannot test', 'Judgment. Today\'s AI models were trained after the 2025 and 2026 shutdowns, so a blind historical test of the path model\'s judgment is impossible. It is scored going forward instead.']]
+    .map(([t, d]) => h('li', {}, h('b', {}, t), h('div', { class: 'tiny muted', style: 'margin-top:3px' }, d))));
+  const runLog = () => tableOf([{ label: 'When', v: r => h('span', { style: 'white-space:nowrap' }, fmtWhen(r.time)) }, { label: 'Run', v: r => ({ dev: 'Development', freeze: 'Freeze', test: 'Test years' })[r.mode] || r.mode },
+    { label: 'Rules', cls: 'wide-only', v: r => r.protocol ? 'v' + r.protocol : '–' }, { label: 'What changed', v: r => h('span', { class: 'small' }, r.note || '') }], B.dev_log || []);
+
+  put(view,
+    pageHead(['Explore', T.time ? 'Test years scored once, ' + fmtDayY(T.time) : null], 'Backtest', lede),
+    h('div', { class: 'figs' },
+      stat('Shutdowns, history alone', lessErr((FM.M2 || {}).skill_vs_M0), `than the base rate, over ${F.n} forecasts`),
+      stat('Shutdowns, Kalshi', lessErr(K.skill_vs_M0), `than the base rate, over the ${K.n} with a price`, { brass: true }),
+      stat('Defense bills, history alone', lessErr((NM.M2 || {}).skill_vs_M0), `than the base rate, over ${N.n} forecasts`)),
+    h('div', { class: 'callout' }, h('b', {}, 'The read: '), `History alone barely beats the base rate on shutdowns and fails all ${(F.pass_marks || []).length} pass marks set in advance. ${kalshiLine} The defense bill's calendar is more regular, and there history helps. So any edge on shutdowns has to come from judgment about this Congress, which is scored going forward.`),
+    h('section', { class: 'panel' }, h('div', { class: 'sec-h' }, h('h2', {}, 'Right now'), h('span', { class: 'label' }, L.record_end ? 'record through ' + fmtDay(L.record_end) : '')),
+      h('p', { class: 'small muted', style: 'margin-top:-4px' }, 'History alone reads only dates, votes and bill stages. The path model adds judgment about this Congress. The gap between them is the judgment\'s bet, and it is scored when these settle.'),
+      liveTbl),
+    h('section', { class: 'panel' }, h('div', { class: 'sec-h' }, h('h2', {}, 'Average error by days left'), h('span', { class: 'label' }, `${K.n} forecasts, ${K.deadlines} deadlines`)),
+      h('p', { class: 'small muted', style: 'margin-top:-4px' }, 'Brier score on the test-year forecasts that had a Kalshi price; lower is better, and 0.25 is a coin flip. The market sharpens into the deadline while history alone barely moves.'), chartBox),
+    discs(
+      disclosure('bt-deadlines', 'Every test-year deadline', `${(B.deadlines || []).length} deadlines, ${shut.length} shutdowns`, dlTable),
+      disclosure('bt-pass', 'Pass marks set before the run', `${(F.pass_marks || []).filter(p => p.ok).length} of ${(F.pass_marks || []).length} passed`, passList),
+      disclosure('bt-ndaa', 'Defense bills', `history alone cut error ${cut((NM.M2 || {}).skill_vs_M0)}`, ndTable),
+      disclosure('bt-method', 'How the test was built', 'no look-ahead', method),
+      disclosure('bt-log', 'Run log', `${(B.dev_log || []).length} runs`, runLog)));
+  const HZ = [14, 7, 3, 1], xi = hz => HZ.indexOf(hz);
+  lineChart(chartBox, [
+    { name: 'Kalshi', color: 'var(--s1)', dots: true, pts: kh.map(r => ({ x: xi(r.h), y: r.K })) },
+    { name: 'History alone', color: 'var(--s3)', dots: true, pts: kh.map(r => ({ x: xi(r.h), y: r.M2 })) },
+    { name: 'Base rate', color: 'var(--muted)', dots: true, pts: kh.map(r => ({ x: xi(r.h), y: r.M0 })) }],
+    { h: 240, xmin: 0, xmax: 3, ymin: 0, ymax: 0.25, xticks: [0, 1, 2, 3], yticks: [0, 0.05, 0.1, 0.15, 0.2, 0.25], xfmt: i => { const d = HZ[Math.round(i)]; return isNarrow() ? d + 'd' : d + (d === 1 ? ' day left' : ' days left'); }, yfmt: v => v.toFixed(2), label: 'Average error by days left' });
+}
+
 /* ---------------------------------------------------------------- whales */
 async function viewWhales(view) {
   if (STATE.whales === undefined) STATE.whales = await getJSON('data/whales.json');
@@ -2960,11 +3071,12 @@ const EXPLORE = [
   ['scout', 'Scout', 'Prices that cannot all be right'],
   ['consensus', 'Consensus', 'Same question on Kalshi, Polymarket and PredictIt'],
   ['history', 'History lab', 'How often prices came true'],
+  ['backtest', 'Backtest', 'Our models against past deadlines'],
   ['whales', 'Whales', 'Where winning wallets bet'],
   ['pundits', 'Pundit scorecard', 'Calls, scored'],
   ['protocol', 'The protocol', 'The twelve steps every market follows'],
   ['research', 'Research and documents', 'Literature, brain map, code']];
-const VIEWS = { desk: v => viewDesk(v), case: (v, r) => viewCase(v, r.id, r.tab), scout: viewScout, consensus: viewConsensus, history: viewHistory, whales: viewWhales, pundits: viewPundits, protocol: viewProtocol, research: viewResearch };
+const VIEWS = { desk: v => viewDesk(v), case: (v, r) => viewCase(v, r.id, r.tab), scout: viewScout, consensus: viewConsensus, history: viewHistory, backtest: viewBacktest, whales: viewWhales, pundits: viewPundits, protocol: viewProtocol, research: viewResearch };
 function go(hash) { if (location.hash.replace(/^#/, '') === hash) route(); else location.hash = hash; }
 function setHashQuiet(hash) { try { history.replaceState(null, '', '#' + hash); if (STATE.route) STATE.route = parseRoute(); } catch { /* the address is not writable here */ } }
 function parseRoute() {
@@ -3119,7 +3231,7 @@ async function route() {
   const app = $('#app');
   const view = h('div', { class: 'view' + (STATE.first ? '' : ' go') });
   const lead = leadOf(STATE.index);
-  const cached = r.name === 'case' ? (r.id in STATE.cases) : r.name === 'desk' ? (!lead || lead.id in STATE.cases) : ['scout', 'history', 'whales', 'consensus', 'pundits'].includes(r.name) ? STATE[r.name] !== undefined : true;
+  const cached = r.name === 'case' ? (r.id in STATE.cases) : r.name === 'desk' ? (!lead || lead.id in STATE.cases) : ['scout', 'history', 'backtest', 'whales', 'consensus', 'pundits'].includes(r.name) ? STATE[r.name] !== undefined : true;
   if (!cached && !STATE.first) { setKids(app, h('div', { class: 'view' }, skeleton(5))); scrollTo(0, 0); }
   try { await VIEWS[r.name](view, r); } catch (err) { console.error(err); view.replaceChildren(empty('Something broke while drawing this page', String(err && err.message || err))); }
   if (token !== ROUTE_TOKEN) return;

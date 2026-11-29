@@ -20,6 +20,8 @@ tree:
       - {name: Scout, page: brain/pages/scout.md}
       - {name: Whales and money flow, page: brain/pages/whales-flow.md}
       - {name: History lab, page: brain/pages/history-lab.md}
+      - {name: Deadline backtest, page: brain/pages/backtest.md}
+      - {name: Backtest rules, page: backtest/PROTOCOL.md}
       - {name: Pundit scorecard, page: brain/pages/pundits.md}
   - name: People and judgment
     children:

@@ -1567,6 +1567,16 @@ def run(cli) -> list[dict]:
     # History (static research output, copied into the bundle)
     if hist:
         cli.write_json("site/history.json", hist, compact=True)
+    # Backtest (frozen results from foresight/backtest, next to today's path model and Kalshi prices)
+    try:
+        from ..backtest import bundle as btbundle
+        bt = btbundle.build(lambda cid: cli.read_json(f"site/cases/{cid}.json"), [c["id"] for c in all_cases],
+                            _now().astimezone(annotate.ET).date().isoformat())
+        if bt:
+            cli.write_json("site/backtest.json", bt, compact=True)
+        steps.append({"step": "backtest", "ok": bool(bt), "live": len((bt or {}).get("live", {}).get("funding") or [])})
+    except Exception as e:  # noqa: BLE001
+        steps.append({"step": "backtest", "ok": False, "error": repr(e)[:500], "trace": traceback.format_exc()[-2000:]})
     # Index
     runs = {k: cli.read_json(f"run-{k}.json", {}) or {} for k in ("kalshi", "web")}
     idx = {

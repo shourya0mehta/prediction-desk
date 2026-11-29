@@ -2,6 +2,14 @@
 # Newest first within each list. Model changes bump config/model.yaml version
 # and get a decision here.
 decisions:
+  - id: D-38
+    date: 2026-11-29
+    who: Claude
+    title: Past deadlines get a no-look-ahead backtest, and measured history feeds the path model
+    status: in-force
+    decision: "foresight/backtest rebuilds every funding deadline from FY2004 on (104) and every NDAA since FY2004 from Congress.gov actions, roll calls and CRS tables, with every fact dated. A forecast for a day sees only facts dated before it and fits only on episodes settled by then; a leak test plants the true outcome and loud fake facts after every cutoff and checks that no forecast moves. Three history-only models with no hand-set numbers (base rate with an FY1980-FY2003 prior, similar past spots, a day-by-day stage ladder) were pre-registered with scores and pass marks, developed on 2004-2020 (two logged changes), frozen by hash, and run once on 2021-2026 against the base rate and Kalshi's last close. The app's Backtest page shows the results next to today's history-only, path-model and Kalshi odds. One measured input moves into the path model, as model version 1.6: p_technical 0.6 to 0.9 (shutdown on Dec 12: 24.1% to 23.0%)."
+    why: "Shourya asked whether Cloakroom can be backtested like isotherm without leaking later information. History alone barely beats the base rate on shutdowns (1.6% less error over 89 forecasts) and fails all three pass marks; Kalshi had 48% less error than the base rate on the 54 forecasts it priced, and priced all three test-year shutdowns at 63% or more three days out. On NDAA timing history helps (17% less error over 114). So the edge on shutdowns has to come from judgment, which cannot be tested blind on the past (today's models were trained after those shutdowns) and is scored forward, starting Dec 11. Of the 20 deadlines since 2003 where the law came the day after, none led to furloughs; all 6 misses of three or more days did."
+    alternatives: "Asking a model to replay past episodes from news (it already knows the outcomes); fitting thresholds on all years at once (no out-of-sample read); scoring only against the base rate (hides that the market already knew)."
   - id: D-37
     date: 2026-11-28
     who: Claude
@@ -381,6 +389,15 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-08
+    date: 2026-11-29
+    name: Can history alone call shutdowns and NDAA timing?
+    window: "Funding deadlines FY2021-FY2027 (27 deadlines, 89 forecasts at 14, 7, 3 and 1 days out, 3 shutdowns) and NDAA years FY2018-FY2026 (114 forecasts); developed on FY2004-FY2020 and FY2004-FY2017"
+    bar: "Fixed before any run (backtest/PROTOCOL.md): the day-by-day model beats the base rate at 3 and 1 days out with the 90% interval (fiscal-year bootstrap) below zero, and every reliability bin with 5 or more forecasts falls inside its 90% binomial band."
+    result: "Brier, funding: base rate 0.1149, similar spots 0.1133 (+1.4%), day-by-day 0.1130 (+1.6%); a day out the day-by-day model is +10% but its interval crosses zero (-0.050 to +0.011). Forecasts under 10% averaged 3.0% and 9 of 82 lapsed (band 0 to 5). A placebo with shuffled outcomes matched it 18 times in 50. Kalshi on its 54 forecasts: 0.098 against the base rate's 0.188 (next close 0.078). NDAA: similar years +18.3%, day-by-day +17.2% (difference -0.014, interval -0.037 to +0.008)."
+    verdict: failed
+    led_to: D-38
+    files: backtest/run.py, backtest/results/test.json
   - id: T-07
     date: 2026-11-28
     name: Does each market type need its own calibration?
