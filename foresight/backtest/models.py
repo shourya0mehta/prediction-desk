@@ -20,7 +20,7 @@ SHRINK = 5.0            # M1 toward M0; M2 one level toward the next
 FLOOR = 0.5             # pseudo-count on every allowed move at M2's top level
 MAX_FIT_K = 14          # M2 fits days with 14 or fewer days left (no forecast starts further out)
 ALLOWED = {0: (0, 1, 2, 3), 1: (1, 2, 3), 2: (1, 2, 3)}  # stage moves in one day (2 -> 1 is a veto)
-ORDER = {"pass": 1, "failed": 1, "text": 1, "cleared": 2, "veto": 3, "override": 4, "law": 5}
+ORDER = {"pass": 1, "failed": 1, "text": 1, "cleared": 2, "veto": 3, "override": 4, "law": 5, "partial_law": 5}
 
 
 # ---------------------------------------------------------------------------- the ladder
@@ -35,6 +35,8 @@ def stage(facts: list[dict], upto: str | None = None) -> int:
         b, k, cur = f["bill"], f["kind"], per.get(f["bill"], 0)
         if k == "law":
             per[b] = 3
+        elif k == "partial_law":
+            per[b] = 0  # became law without settling the deadline: it no longer carries what is left
         elif k == "cleared":
             per[b] = max(cur, 2)
         elif k in ("pass", "text"):
@@ -74,9 +76,12 @@ def cal_bin(d: date) -> str:
 
 # ---------------------------------------------------------------------------- chain fitting
 class Chain:
-    """Stage-move probabilities by cell, shrunk cell -> coarser cells -> all days (FLOOR at the top)."""
+    """Stage-move probabilities by cell. Funding (pooled=False): each time bin gets FLOOR on its own
+    and finer cells shrink toward it. NDAA (pooled=True): all days pooled with FLOOR, each calendar
+    bin shrunk toward the pool (its bins are wide, hold one path a year, and have no deadline spike)."""
 
-    def __init__(self):
+    def __init__(self, pooled: bool = False):
+        self.pooled = pooled
         self.n = defaultdict(lambda: defaultdict(float))  # (level key, from) -> {to: count}
 
     def add(self, keys: tuple, s: int, s2: int) -> None:
@@ -86,11 +91,13 @@ class Chain:
             self.n[(keys[:lvl], s)][s2] += 1
 
     def probs(self, keys: tuple, s: int) -> dict[int, float]:
+        # Funding (v1.2): pooling all days first let quiet days far from the deadline swamp the last days.
         al = ALLOWED[s]
-        top = self.n[((), s)]
-        tot = sum(top.values())
-        p = {t: (top.get(t, 0.0) + FLOOR) / (tot + FLOOR * len(al)) for t in al}
-        for lvl in range(1, len(keys) + 1):
+        first = 0 if self.pooled else 1
+        base = self.n[(keys[:first], s)]
+        tot = sum(base.values())
+        p = {t: (base.get(t, 0.0) + FLOOR) / (tot + FLOOR * len(al)) for t in al}
+        for lvl in range(first + 1, len(keys) + 1):
             c = self.n[(keys[:lvl], s)]
             tot = sum(c.values())
             p = {t: (c.get(t, 0.0) + SHRINK * p[t]) / (tot + SHRINK) for t in al}
@@ -198,7 +205,7 @@ def m1_ndaa(snap: Snapshot, m0: float) -> float:
 
 
 def ndaa_chain(snap: Snapshot) -> Chain:
-    ch = Chain()
+    ch = Chain(pooled=True)
     for e in snap.history:
         t = date(e["fy"] - 1, 11, 1)
         end = D(e["target"]) - timedelta(days=1)

@@ -573,6 +573,12 @@ def build_funding(raw: Path, bills: dict, vix) -> list[dict]:
         inc = set(includes.get(row["deadline"], []))
         res = resolving_law(row, crs, bills, skip, settles.get(row["deadline"], []))
         facts = funding_facts(row, bills, vix, skip, inc, crs)
+        if res:  # a law that did not settle this deadline funded only part of what was running out
+            bills_ = set(filter(None, (res.get("bill") or "").split(",")))
+            laws_ = set(re.findall(r"\d+-\d+", res.get("law") or ""))
+            for f in facts:
+                if f["kind"] == "law" and not (f["d"] == res["enacted"] and (f["bill"] in bills_ or f.get("law") in laws_)):
+                    f["kind"] = "partial_law"
         gap_days = (D(res["enacted"]) - d).days if res else None
         listed = None
         if res and gap_days and gap_days >= 1:

@@ -1687,7 +1687,7 @@
     },
     {
      "d": "2009-12-16",
-     "kind": "law",
+     "kind": "partial_law",
      "bill": "111-hr-3288",
      "law": "111-117",
      "text": "Became Public Law No: 111-117.",
@@ -2547,7 +2547,7 @@
     },
     {
      "d": "2011-12-17",
-     "kind": "law",
+     "kind": "partial_law",
      "bill": "112-hjres-95",
      "law": "112-68",
      "text": "Became Public Law No: 112-68.",
@@ -4783,7 +4783,7 @@
     },
     {
      "d": "2019-12-20",
-     "kind": "law",
+     "kind": "partial_law",
      "bill": "116-hr-1865",
      "law": "116-94",
      "text": "Became Public Law No: 116-94.",

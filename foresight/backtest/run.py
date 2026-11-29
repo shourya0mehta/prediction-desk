@@ -136,6 +136,10 @@ def placebo(rec: dict, years: tuple[int, int], rows: list[dict]) -> dict:
     return out
 
 
+def _r(x, n: int = 5):
+    return None if x is None else round(x, n)
+
+
 def funding_report(rows: list[dict]) -> dict:
     rep = {"all": summarize(rows, ["M0", "M1", "M2"]), "by_horizon": {}, "bootstrap_M2_minus_M0": {},
            "bootstrap_M1_minus_M0": {}, "reliability": {m: reliability(rows, m) for m in ("M0", "M1", "M2")}}
@@ -148,7 +152,11 @@ def funding_report(rows: list[dict]) -> dict:
     if kr:
         rep["kalshi"] = {"n": len(kr), "deadlines": len({r["id"] for r in kr}), "lapses": sum(r["y"] for r in kr),
                          "brier": {m: round(mean(brier(r[m], r["y"]) for r in kr), 5) for m in ("K", "M0", "M1", "M2")},
-                         "brier_next_close": round(mean(brier(r["K_next"], r["y"]) for r in kr if r["K_next"] is not None), 5),
+                         "brier_next_close": _r(mean(brier(r["K_next"], r["y"]) for r in kr if r["K_next"] is not None)),
+                         "brier_same_rows_as_next": {m: _r(mean(brier(r[m], r["y"]) for r in kr if r["K_next"] is not None))
+                                                     for m in ("K", "M0", "M1", "M2")},
+                         "rows": [{k: r[k] for k in ("id", "h", "K", "K_next", "M0", "M1", "M2", "y", "stage", "conflict")}
+                                  for r in kr],
                          "by_horizon": {str(h): {m: round(mean(brier(r[m], r["y"]) for r in kr if r["h"] == h), 5)
                                                  for m in ("K", "M0", "M1", "M2")}
                                         for h in HORIZONS if any(r["h"] == h for r in kr)}}
