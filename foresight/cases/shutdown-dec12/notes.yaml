@@ -1,4 +1,14 @@
 notes:
+- when: '2026-11-29T00:52:00Z'
+  author: Analyst
+  title: A late finish now counts as a technical lapse 90% of the time
+  text: 'The backtest record (D-38) measured it: of the 20 deadlines since 2003 where the funding
+    law came the day after, none led to furloughs; all 6 misses of three or more days did, and
+    none missed by exactly two. p_technical moves from 0.6 to 0.9 (model 1.6), kept under 20 of
+    20 because an overnight gap like Feb 9, 2018 still turns on the 10 AM rule. The path model''s
+    Dec 12 shutdown odds fall from 24.1% to 23.0%. The same backtest puts this deadline near 2.5%
+    from history alone; the gap to 23% is the judgment about this Congress (Iran limits, the
+    length fight), scored when it settles.'
 - when: '2026-11-28T22:50:00Z'
   author: Analyst
   title: The path model now reads this market
