@@ -1,4 +1,13 @@
 notes:
+- when: '2026-11-29T03:05:00Z'
+  author: Analyst
+  title: One order thinned the book; the liquidity check fails
+  text: 'At 8:10 PM ET one buyer took 200 contracts at 55c, clearing the offers there; the next
+    offer is 61c, so the mid rose from 53c to 57c on a 53-61c book and the spread check fails
+    (8c, depth about 1,000 a side). No news on a holiday Saturday night. Fair value 49.1% to
+    51.1%, under the mid. The Rules Committee still meets Monday at 4 PM: a reported rule that
+    concurs in the Senate amendment with no changes is the event that matters. The check should
+    pass again when quotes refill.'
 - when: '2026-11-28T22:50:00Z'
   author: Analyst
   title: The Dec 5 contract slid 5.5c with no news
