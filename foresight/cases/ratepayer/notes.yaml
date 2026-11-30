@@ -1,4 +1,15 @@
 notes:
+- when: '2026-11-30T13:00:00Z'
+  author: Analyst
+  title: Round-lot buying lifts the cost-floor contract to 80c
+  text: 'At 6:35 AM ET one buyer took about 256 ''law before Jan 1'' contracts at 75-77c and
+    200 ''before Jul 1'' at 82c, the same round-lot pattern as the 5:03 AM permitting buys.
+    The Jan 1 book moved from 71-75c to 76-84c (mid 73c to 80c, fair 72.2% to 76.8%); the
+    8c spread now fails the liquidity check. No ratepayer news. The price now implies a 98%
+    chance the cost floor counts if the permitting bill becomes law (80c over the permitting
+    law price of 82c), against the model''s 95%. Monday''s permitting headlines (Punchbowl:
+    ''House permitting vote tests both parties''; Bloomberg Law: the bill''s foes face hurdles
+    in a bid to delay the vote) left the permitting prices flat (Dec 5 at 73c).'
 - when: '2026-11-28T22:50:00Z'
   author: Analyst
   title: The path model now reads this market
