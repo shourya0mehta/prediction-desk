@@ -1,4 +1,16 @@
 notes:
+- when: '2026-11-30T21:50:00Z'
+  author: Analyst
+  title: Quotes widen on 'backs Schumer' contracts; one seller trims both sides
+  text: 'In the hour to 4:47 PM ET, quotes widened on about fifteen ''backs Schumer'' contracts
+    with no trades, asks pulled as high as 94c, so their mids jumped. Andrews'' lead contract
+    shows a 58.5c mid but last traded at 42c and printed nothing in the hour; the liquidity
+    gate''s flip to fail only follows the spread. The real trades came from one seller between
+    4:33 and 4:37 PM, in round lots: Padilla ''backs Schumer'' at 65-66c (226 contracts),
+    Schiff ''backs Schumer'' at 80-81c (217), Stratton ''backs Van Hollen'' at 79c (200),
+    Markey ''backs Van Hollen'' at 46-49c (504) and Warnock ''backs Van Hollen'' at 18c (215).
+    Implied backers barely moved: Schumer 19.1, Van Hollen 11.2. No new public commitments
+    found ahead of tomorrow''s reported vote.'
 - when: '2026-11-30T21:00:00Z'
   author: Analyst
   title: One order sells 1,422 Andrews 'backs Van Hollen'; Hickenlooper, Bennet marked down
