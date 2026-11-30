@@ -1,4 +1,16 @@
 notes:
+- when: '2026-11-30T11:00:00Z'
+  author: Analyst
+  title: A 5 AM buyer lifts four permitting contracts at once; no news
+  text: 'At 5:03 AM ET one buyer took about 637 contracts on four permitting contracts in
+    36 seconds, about $505: 205 ''passes before Dec 5'' at 74-75c, 200 ''passes before Dec
+    12'' at 83c, 205 ''law before Jan 1'' at 79-80c and 27 ''law before Mar 1'' at 80c. Dec
+    5 now shows a 73-74c book (mid 70c to 73.5c, fair 59.3% to 62.7%); Dec 12 shows 82-89c
+    (mid 78c to 85.5c, fair 71.8% to 78.5%). The 1c Dec 5 spread now passes the liquidity
+    check, which only follows the quotes. The member model holds 44.9%, so the Dec 5 gap is
+    28 points. The ratepayer case reads the two law prices as its vehicle, so its fair value
+    rose 1.5 points. Searches found nothing new overnight. The Rules Committee meets at 4
+    PM ET today.'
 - when: '2026-11-30T09:00:00Z'
   author: Analyst
   title: One 2:42 AM sweep lifts the Dec 20 contract to 89c; Dec 5 flat
