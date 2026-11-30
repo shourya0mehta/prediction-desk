@@ -1,4 +1,15 @@
 notes:
+- when: '2026-11-30T19:00:00Z'
+  author: Analyst
+  title: Dec 5 climbs to 82c ahead of today's 4 PM Rules meeting
+  text: 'Late-morning sellers took ''passes before Dec 5'' from 75.5c to 71c (about 124 contracts
+    at 70-72c, 11:19-11:32 AM ET). At 11:42 one buyer took about 206 at 73-78c, 18 minutes
+    after a Legis1 preview of the Rules Committee''s 4 PM meeting on permitting, stock-trading
+    limits and labor bills; the meeting itself was already scheduled. No trades since, but
+    market makers raised every quote: Dec 5 now shows 79-85c (mid 71c to 82c, fair 60.3% to
+    68.0%), Dec 12 and Dec 20 both 88-91c (89.5c) and Jan 3 85-91c. The member model holds
+    44.9%, so the Dec 5 gap is now 35 points. The rule decides the next step: whether the
+    House concurs with or without changes, and on which day. A check runs at 4:30 PM ET.'
 - when: '2026-11-30T11:00:00Z'
   author: Analyst
   title: A 5 AM buyer lifts four permitting contracts at once; no news
