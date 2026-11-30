@@ -297,6 +297,13 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-15
+    date: '2026-11-30'
+    title: The app listed analyst notes oldest first and dropped the newest leader-race note
+    cost: From the night of Nov 28 the Analyst notes panel showed each case's oldest note on top, and Ask the analyst was handed the three oldest notes instead of the newest. Once the leader race passed 20 notes (the Nov 30, 5:38 PM ET run) its newest note fell out of the bundle. Prices, fair values and thread posts were unaffected.
+    cause: From the second note on, notes were written at the top of notes.yaml, newest first, while the build kept the last 20 entries and the page reversed the list, both assuming oldest first.
+    done: The build now sorts notes by `when` before keeping the newest 20 (notes_for_bundle), so file order no longer matters; tests cover a newest-first file, YAML datetimes and stray entries. INSTRUCTIONS.md says where to add notes.
+    checked: 'Rebuilt: the leader race carries its 5:38 PM ET note, every case''s bundle runs oldest to newest, and the page shows the newest note first.'
   - id: X-14
     date: 2026-11-29
     title: A rate-limited Kalshi read emptied the permitting bill's case

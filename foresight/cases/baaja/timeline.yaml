@@ -44,6 +44,7 @@ events:
   - {date: "2026-11-26", dir: neutral, title: "NPR: critics want to stop it in the House", link: reported, src: [H30]}
   - {date: "2026-11-28", dir: down, title: "Washington Examiner: House Democratic holdouts want changes on four fronts", detail: "Permit certainty, tribal sovereignty, data centers and endangered species. Many House Democrats are expected to vote no unless Republicans agree to substantial changes; the vote is set for next week. The free part of the story names no members and gives no count, so it adds the demands, not new opponents.", link: reported, src: [H40]}
   - {date: "2026-11-30", dir: neutral, title: "Rules Committee takes up the Senate amendment", detail: "Met at 4 p.m. ET with three other bills. As of the last read of the committee page, no rule or H. Res. number had been posted, so it is not yet known whether the House will concur as is or amend the text.", link: reported, src: [S24]}
+  - {date: "2026-11-30", dir: down, title: "Jeffries urges Democrats to oppose the rule", detail: "The Hill: the House Democratic leader asked Democrats to vote against the procedural vote, so the rule needs Republican votes alone. 'Becomes law by Jan 1' was swept from 73c to 36c at 4:54 p.m. ET, then traded back at 72-75c; Dec 5 did not trade but its quotes rose.", link: reported, src: [H41]}
 upcoming:
   - {date: "2026-11-30", what: "House Rules Committee meets, 4 p.m.", src: [S10]}
   - {date: "2026-12-01", what: "Rule vote (reported, not official)", src: [S10]}
@@ -97,3 +98,4 @@ sources:
   H30: {outlet: "NPR", title: "A sweeping permitting reform bill is headed to the House. Critics want to stop it", date: "2026-11-26", url: "https://www.npr.org/2026/11/26/nx-s1-6046134/a-sweeping-permitting-reform-bill-is-headed-to-the-house-critics-want-to-stop-it"}
   H39: {outlet: "Al Jazeera", title: "US Senate advances major bill boosting energy infrastructure", date: "2026-11-10", url: "https://www.aljazeera.com/news/2026/11/10/us-senate-advances-major-bill-boosting-energy-infrastructure"}
   H40: {outlet: "Washington Examiner", title: "Here's what House Democratic holdouts want to change in the bipartisan permitting reform bill", date: "2026-11-28", url: "https://www.washingtonexaminer.com/policy/energy-and-environment/4815147/what-house-democrats-want-bipartisan-permitting-reform-bill/"}
+  H41: {outlet: "The Hill", title: "Jeffries urges Democrats to oppose procedural vote on permitting reform", date: "2026-11-30", url: "https://thehill.com/policy/energy-environment/6249528-jeffries-democrats-permitting-reform-bill/"}

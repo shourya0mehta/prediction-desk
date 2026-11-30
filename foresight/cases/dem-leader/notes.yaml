@@ -1,4 +1,15 @@
 notes:
+- when: '2026-11-30T23:00:00Z'
+  author: Analyst
+  title: Tiny prints into empty books swing several fair values; no new commitments
+  text: Market makers pulled quotes again on most 'backs Schumer' contracts, so mids and fair
+    values swung on very small trades. Wyden's fair jumped from 40% to 94% on under one contract
+    bought at 94c (five contracts in all at 74-94c, 4:50 PM ET); Colom's rose to 58% on 33
+    contracts at 59c, Cooper's to 69% on 25 at 57-70c and Peltola's to 65% on 15 at 62-65c.
+    The largest order bought 127 Warnock 'backs Schumer' at 36-38c at 5:20 PM. Implied Schumer
+    backers rose from 19.1 to 20.6 on these prints; Van Hollen stays at 11.2. No new public
+    commitments found. When a spread is this wide, fair follows the last trade, so read these
+    fair values as noise until the books refill.
 - when: '2026-11-30T21:50:00Z'
   author: Analyst
   title: Quotes widen on 'backs Schumer' contracts; one seller trims both sides

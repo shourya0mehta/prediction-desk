@@ -41,6 +41,21 @@ def _age_hours(stamp: dict | None) -> float | None:
     return round((_now().timestamp() - stamp["ts"]) / 3600, 2)
 
 
+def _when_key(n: dict) -> str:
+    w = n.get("when")
+    if hasattr(w, "isoformat"):
+        w = w.isoformat()
+    return str(w or "").replace(" ", "T")
+
+
+def notes_for_bundle(notes: list | None, keep: int = 20) -> list:
+    """Oldest first, newest last, at most `keep`. The page reverses the list to show the
+    newest note on top and hands the last three to Ask the analyst, while notes.yaml is
+    written newest first, so sort on `when` instead of trusting file order (X-15)."""
+    ordered = sorted((n for n in notes or [] if isinstance(n, dict)), key=_when_key)
+    return ordered[-keep:]
+
+
 def _yaml(p: Path, default=None):
     if not p.exists():
         return default
@@ -970,7 +985,7 @@ def build_case(c: dict, cli, cfg: dict, hist: dict | None, prev_bundle: dict | N
                                    and (not terms or _matches(x, terms))], 30)
                      + compact_news([x for x in s_items if x.get("via") != "bluesky_account"], 60))
     out["social_status"] = social.get("status") or {}
-    out["notes"] = notes[-20:]
+    out["notes"] = notes_for_bundle(notes)
     out["ledger"] = ledger_view
     out["ladder"] = spec.get("ladder") or {}
 

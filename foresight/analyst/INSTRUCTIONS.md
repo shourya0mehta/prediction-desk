@@ -228,7 +228,9 @@ For each material change, search the news (web search) for the cause. Then:
 
 ## 4. Write it down
 
-Append one note to `cases/<id>/notes.yaml` for each case with a material change:
+Add one note to `cases/<id>/notes.yaml` for each case with a material change.
+Put it at the top of the list (newest first); the build sorts notes by `when`
+and keeps the newest 20, so the order in the file does not change the app:
 
 ```yaml
 notes:
