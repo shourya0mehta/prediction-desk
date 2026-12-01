@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-01T01:00:00Z'
+  author: Analyst
+  title: Books refill and last run's thin-print swings reverse; Murphy sold on both sides
+  text: 'Market makers returned, so the fair values that followed tiny prints last run fell
+    back: Wyden 94% to 37%, Colom 58% to 15%, Ossoff 70% to 43%. Implied Schumer backers fell
+    from 20.6 to 18.3, just under the 19.1 of two runs ago, which is book noise rather than
+    news. The one real flow came between 6:05 and 6:11 PM ET, when a seller dumped 790 ''Murphy
+    backs Van Hollen'' from 19c to 5c and 132 ''Murphy backs Schumer'' from 9c to 5c, a bet
+    that Murphy names neither before the vote. No new Murphy statement found; our record still
+    has him uncommitted. Stratton''s ''backs Schumer'' is back to a 0-7c book, in line with
+    her ''won''t back Schumer'' record. The vote is reported for Tuesday.'
 - when: '2026-11-30T23:00:00Z'
   author: Analyst
   title: Tiny prints into empty books swing several fair values; no new commitments

@@ -1,4 +1,9 @@
 notes:
+- when: '2026-12-01T01:00:00Z'
+  author: Analyst
+  title: Model recovers as the permitting sweep reverses
+  text: The path model is back to 78.1% (fair 79.7%, grade A) now that the permitting 'becomes
+    law by Jan 1' book has refilled at 87/92c. The cost-floor contracts did not trade.
 - when: '2026-11-30T23:00:00Z'
   author: Analyst
   title: Model dips on the permitting sweep; ratepayer contracts did not trade
