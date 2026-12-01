@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-01T20:55:00Z'
+  author: Analyst
+  title: House adopts the rule 213-210; only the vote on concurring is left in the House
+  text: 'The House adopted H. Res. 1678, the closed rule for the Senate amendment, on Dec
+    1 by a record vote of 213-210 (Rules Committee page), mostly on Republican votes (Bloomberg
+    Government; also Washington Post, Bloomberg, Reuters, The Intercept). That three-vote
+    margin was the step this case called the decider. Next is the motion to concur, one up-or-down
+    vote; Jeffries whipped only against the rule, and the building trades and the White House
+    back passage. Buyers moved first: about 1,400 ''passes by Dec 5'' contracts traded at
+    98-99c at 2:08-2:09 PM ET. Dec 5 and ''law by Jan 1'' now quote 99c bid, 100c ask (from
+    93/96c and 79/95c). Our Dec 5 fair rose from 79 to 94, but the model still simulates the
+    rule vote as pending, so read the market until the final vote. Watch for the vote on concurring,
+    then Trump''s signature.'
 - when: '2026-12-01T10:30:00Z'
   author: Analyst
   title: Rules reports a closed rule, 8-5, for a straight concurrence; the House takes it

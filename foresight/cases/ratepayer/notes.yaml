@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-01T20:55:00Z'
+  author: Analyst
+  title: Rises with the permitting bill as the House adopts its rule, 213-210
+  text: 'The House adopted the permitting bill''s rule 213-210 on Dec 1 (Rules Committee page;
+    Washington Post, Bloomberg Government). The rule allows only a vote on concurring in the
+    Senate amendment, so section 229, the data-center cost floor, cannot be changed on the
+    floor. Buyers took ''law by Jan 1'' from 85c to 95c on about 240 contracts at 2:10-2:11
+    PM ET; it now quotes 86c bid, 98c ask, and our fair rose from 80 to 91. What is left:
+    the House''s final vote, Trump''s signature, and our reading that section 229 counts as
+    an equivalent standard under Kalshi''s rules.'
 - when: '2026-12-01T01:00:00Z'
   author: Analyst
   title: Model recovers as the permitting sweep reverses
