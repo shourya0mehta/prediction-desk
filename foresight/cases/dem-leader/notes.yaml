@@ -1,4 +1,11 @@
 notes:
+- when: '2026-12-01T11:00:00Z'
+  author: Analyst
+  title: One round-lot buy lifts Kaine 'backs Schumer' to 65c; no news
+  text: 'A single buyer took 200 ''Kaine backs Schumer'' at 61c at 5:24 AM ET, moving the
+    mid from 56.5c to 65c (fair 55.4% to 64.6%). None of the 43 new race headlines since 9:50
+    PM shows a new public commitment from Kaine or anyone else. Implied backers: Schumer 18.4,
+    Van Hollen 10.3. The closed-door vote is today.'
 - when: '2026-12-01T10:30:00Z'
   author: Analyst
   title: Murphy will miss the leader vote; his contracts were dumped minutes before it was
