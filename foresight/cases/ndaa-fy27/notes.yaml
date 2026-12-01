@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-01T15:05:00Z'
+  author: Analyst
+  title: One 215-contract sale steps the Dec 25 quotes down; the rest of the ladder holds
+  text: 'At 7:47 AM ET a seller hit 215 ''law before Dec 25'' contracts at 61-62c, and market
+    makers then lowered their quotes from 62/70c to 54/63c (mid 66c to 58.5c; fair 66.0% to
+    60.8%). The later deadlines did not move: Jan 1 holds at 65/74c and Feb 1 at 73/81c, so
+    this reads as one seller on a thin book rather than a repricing of the whole ladder. The
+    only new story is Punchbowl''s 6:15 AM ''Will Congress screw up the NDAA?'', seen as a
+    headline only. The House Armed Services press page we watch shows no final text yet. The
+    open risk to the timing is still the fight over adding chip-export bills that the White
+    House resists. A released compromise text would argue for the higher price; a slip past
+    Dec 14 would justify this one.'
 - when: '2026-11-28T22:50:00Z'
   author: Analyst
   title: The path model now reads this market

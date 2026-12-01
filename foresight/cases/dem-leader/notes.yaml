@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-01T15:05:00Z'
+  author: Analyst
+  title: Pre-vote buying leans Schumer on Kaine, Murray, Wyden and Warren; then quotes are
+    pulled
+  text: 'Before the vote, buyers leaned Schumer''s way on a few names: 402 ''Kaine backs Schumer''
+    at 61-77c while 390 ''Kaine backs Van Hollen'' sold at 1-14c (7:58-9:12 AM ET); Murray
+    211 at 58-65c; Wyden 200 at 44c, with 180 of his ''backs Van Hollen'' sold at 13c; Warren
+    218 at 22-29c; Warnock 114 at 39-40c. Another 214 ''Talarico backs Van Hollen'' sold at
+    7-16c. From about 9:30 AM, market makers pulled most quotes (books like 0/49c and 0/92c),
+    so mids on dozens of contracts jumped toward 50c, and fair values that follow empty books
+    rose on both sides. Implied backers: Schumer 18.8 to 20.3, Van Hollen 10.5 to 12.1, mostly
+    that book noise. No new public commitment found, and no result was reported as of 10 AM
+    ET.'
 - when: '2026-12-01T13:00:00Z'
   author: Analyst
   title: Round-lot buys lift several 'backs Schumer' contracts on vote morning; no news
