@@ -43,12 +43,12 @@ events:
   - {date: "2026-11-25", dir: up, title: "Rules Committee noticed for Nov 30; TD Cowen 75%", detail: "'Passes Congress by Dec 5' rose further, to ~52-56c.", link: reported, src: [S8, S9, S10]}
   - {date: "2026-11-26", dir: neutral, title: "NPR: critics want to stop it in the House", link: reported, src: [H30]}
   - {date: "2026-11-28", dir: down, title: "Washington Examiner: House Democratic holdouts want changes on four fronts", detail: "Permit certainty, tribal sovereignty, data centers and endangered species. Many House Democrats are expected to vote no unless Republicans agree to substantial changes; the vote is set for next week. The free part of the story names no members and gives no count, so it adds the demands, not new opponents.", link: reported, src: [H40]}
-  - {date: "2026-11-30", dir: neutral, title: "Rules Committee takes up the Senate amendment", detail: "Met at 4 p.m. ET with three other bills. As of the last read of the committee page, no rule or H. Res. number had been posted, so it is not yet known whether the House will concur as is or amend the text.", link: reported, src: [S24]}
   - {date: "2026-11-30", dir: down, title: "Jeffries urges Democrats to oppose the rule", detail: "The Hill: the House Democratic leader asked Democrats to vote against the procedural vote, so the rule needs Republican votes alone. 'Becomes law by Jan 1' was swept from 73c to 36c at 4:54 p.m. ET, then traded back at 72-75c; Dec 5 did not trade but its quotes rose.", link: reported, src: [H41]}
+  - {date: "2026-11-30", dir: up, title: "Rules Committee reports a closed rule, 8-5, for a straight concurrence", detail: "The rule provides for a motion that the House concur in the Senate amendment, with no amendments made in order, so a House majority would send the bill to the President. Chip Roy (R-Texas) voted no with the four Democrats. The rule was reported by 9:53 p.m. ET; its H. Res. number was not yet posted. The House meets at 11 a.m. Dec 1 to take it up.", link: reported, src: [S25, H42, H43]}
 upcoming:
   - {date: "2026-11-30", what: "House Rules Committee meets, 4 p.m.", src: [S10]}
-  - {date: "2026-12-01", what: "Rule vote (reported, not official)", src: [S10]}
-  - {date: "2026-12-02", what: "Possible final vote, Dec 2-3 (reported)", src: [S10]}
+  - {date: "2026-12-01", what: "House meets 11 a.m. to take up the closed rule; the vote on concurring can follow once it passes (reported)", src: [H43]}
+  - {date: "2026-12-02", what: "Final vote could slip to Dec 2-3 (earlier reports)", src: [S10]}
   - {date: "2026-12-11", what: "Government funding deadline", src: [S6, S11]}
   - {date: "2027-01-03", what: "New Congress convenes; unpassed bills die"}
 sources:
@@ -76,6 +76,7 @@ sources:
   S22: {outlet: "Bloomberg Government", title: "Senate Permitting Vote Set for Monday Even as Pushback Grows", date: "2026-11-06", url: "https://news.bgov.com/bloomberg-government-news/senate-permitting-vote-set-for-monday-even-as-pushback-grows"}
   S23: {outlet: "Manifold Markets", title: "[Short Fuse] Will BAAJA clear the cloture vote to proceed?", date: "2026-11-28", url: "https://manifold.markets/Dssc/short-fuse-will-baaja-permitting-re"}
   S24: {outlet: "House Rules Committee", title: "Meeting Announcement for November 30, 2026", date: "2026-11-25", url: "https://rules.house.gov/media/announcement/meeting-announcement-november-30-2026"}
+  S25: {outlet: "House Rules Committee", title: "Senate amendment to H.R. 2347: rule information", date: "2026-11-30", url: "https://rules.house.gov/bill/119/hr-2347"}
   H1: {outlet: "Semafor", title: "Senate permitting talks reach a turning point", date: "2026-09-18", url: "https://www.semafor.com/article/09/18/2026/senate-permitting-talks-reach-a-turning-point"}
   H2: {outlet: "Daily Caller", title: "Senators Reportedly Could Ditch Washington Early If They Fail To Make Permitting Reform Deal", date: "2026-09-21", url: "https://dailycaller.com/2026/09/21/senate-leave-town-permitting-reform-midterm-elections/"}
   H3: {outlet: "Roll Call", title: "Permitting deal down to the wire as senators look to the exits", date: "2026-09-23", url: "https://rollcall.com/2026/09/23/permitting-deal-down-to-the-wire-as-senators-look-to-the-exits/"}
@@ -99,3 +100,5 @@ sources:
   H39: {outlet: "Al Jazeera", title: "US Senate advances major bill boosting energy infrastructure", date: "2026-11-10", url: "https://www.aljazeera.com/news/2026/11/10/us-senate-advances-major-bill-boosting-energy-infrastructure"}
   H40: {outlet: "Washington Examiner", title: "Here's what House Democratic holdouts want to change in the bipartisan permitting reform bill", date: "2026-11-28", url: "https://www.washingtonexaminer.com/policy/energy-and-environment/4815147/what-house-democrats-want-bipartisan-permitting-reform-bill/"}
   H41: {outlet: "The Hill", title: "Jeffries urges Democrats to oppose procedural vote on permitting reform", date: "2026-11-30", url: "https://thehill.com/policy/energy-environment/6249528-jeffries-democrats-permitting-reform-bill/"}
+  H42: {outlet: "Joshua Siegel on X", title: "House Rules Committee advanced the rule for BAAJA with no amendments made in order, 8-5; Chip Roy a nay", date: "2026-11-30", url: "https://x.com/SiegelScribe/status/2127576743653646611"}
+  H43: {outlet: "Craig Caplan on X", title: "House returns at 11am to consider the rule for the Senate-passed BAAJA permitting reform", date: "2026-11-30", url: "https://x.com/CraigCaplan/status/2127591173133140362"}

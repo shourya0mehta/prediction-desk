@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-01T10:30:00Z'
+  author: Analyst
+  title: Murphy will miss the leader vote; his contracts were dumped minutes before it was
+    reported
+  text: 'NBC Connecticut (6:21 PM ET) and Politico (6:36 PM) report that Chris Murphy will
+    not vote in today''s leader election while he recovers; Blumenthal repeated his support
+    for Schumer. The seller who dumped 790 ''Murphy backs Van Hollen'' and 132 ''Murphy backs
+    Schumer'' between 6:05 and 6:11 PM traded 10 to 30 minutes before those stories, and both
+    contracts now sit at 0-7c. This corrects the 7:38 PM note, which found no Murphy news.
+    Overnight moves were otherwise small: Booker ''backs Van Hollen'' sold from 35c to 10c
+    on about 730 contracts, Pappas ''backs Schumer'' from 56c to 25c, and Kaine ''backs Schumer''
+    rose to 54c. Implied backers: Schumer 18.3 (flat), Van Hollen 10.3. The closed-door vote
+    is today.'
 - when: '2026-12-01T01:00:00Z'
   author: Analyst
   title: Books refill and last run's thin-print swings reverse; Murphy sold on both sides

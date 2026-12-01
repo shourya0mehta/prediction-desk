@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-01T10:30:00Z'
+  author: Analyst
+  title: Rules reports a closed rule, 8-5, for a straight concurrence; the House takes it
+    up at 11 AM
+  text: 'The Rules Committee reported the rule by 9:53 PM ET Monday on an 8-5 vote, with Chip
+    Roy (R-Texas) joining the four Democrats against (Rules page; Joshua Siegel and Craig
+    Caplan on X). It provides for a motion that the House concur in the Senate amendment with
+    no amendments made in order, so if the House agrees, the bill goes to the President. The
+    H. Res. number was not yet posted. The House meets at 11 AM ET to take up the rule; The
+    Hill reports the swing votes on it are up in the air, and the Washington Examiner says
+    Roy''s amendments were denied a vote. Prices barely moved overnight: Dec 5 traded 80-88c
+    on 779 contracts and sits at 83c, and ''law by Jan 1'' traded 84-88c.'
 - when: '2026-12-01T01:00:00Z'
   author: Analyst
   title: Still no rule at 7:42 PM; Cole files a tribal amendment; buyers return to the law
