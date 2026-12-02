@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-02T23:00:00Z'
+  author: Analyst
+  title: Late 200-lot sweeps nudge implied Schumer backers from 2.0 to 2.3, with no new statements
+  text: Between 4:10 and 5:12 PM ET, orders of about 200 contracts bought 'backs Schumer'
+    for Talarico (198 at 11-12c), Cooper (186 at 15c, then 50 at 70c through an empty book),
+    Warnock (125 at 19c) and Booker (130 at 18-22c), and sold Padilla's (207 at 11-12c) and
+    the Van Hollen contracts for Pappas (227 at 6-8c) and Hickenlooper (225 at 2-3c). No statement
+    from any of them was found; Vermont Public only repeats that Welch and Sanders backed
+    Van Hollen, both already paid. Implied Schumer backers rise from 2.0 to 2.3 and Van Hollen's
+    dip from 1.2 to 1.1. 63 contracts stay open; any still without a statement at the end
+    of today, Eastern, should resolve NO, likely tomorrow.
 - when: '2026-12-02T17:00:00Z'
   author: Analyst
   title: Buyers take about 2,800 'backs Schumer' contracts at 8-21c; implied Schumer backers

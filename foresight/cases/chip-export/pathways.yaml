@@ -28,7 +28,7 @@ steps:
 
 params:
   p_in_ndaa:
-    value: 0.65
+    value: 0.55
     label: "Binding chip limits make the final NDAA text"
     crux: true
     range: [0.4, 0.9]
@@ -43,8 +43,12 @@ params:
       from the final text; the President defended Huang this fall; Beacon
       Policy expects the bills "likely in a weaker form" and among the last
       pieces settled, and a weakened version that only orders studies would
-      not count.
-    source: "Export Compliance Daily (Nov 13); Puck; The Hill via ndaa.ai; Axios (2025)"
+      not count. Dec 2: cut from 0.65 to 0.55, about the size of the market's
+      own move, after Semafor's "Congress doubts more export controls" (4:18 PM
+      ET) and Crypto Briefing's "unlikely to make final FY2027 NDAA, reports
+      say", both headlines only. Nvidia's reported retreat from lobbying
+      (Politico, Dec 1) keeps it from going lower before the text is out.
+    source: "Export Compliance Daily (Nov 13); Puck; The Hill via ndaa.ai; Axios (2025); Semafor and Crypto Briefing (Dec 2)"
   p_funding_vehicle:
     value: 0.04
     label: "The chip bills ride a December funding package directly"

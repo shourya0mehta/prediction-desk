@@ -28,6 +28,8 @@ events:
   - {date: "2026-11-24", dir: mixed, title: "Package talk, and issues still open", detail: "Rogers tells Punchbowl that House Republicans are weighing one bill with the NDAA, a stopgap, FISA and full-year spending bills before Dec 11, and signals right-to-repair will be dropped (Military.com). POLITICO: export controls, Ukraine and Iran war language unresolved. Bloomberg Government: Hegseth presses to keep $1B for the battleship program. 47 members ask to drop the Israel provisions (Khanna). The Jan 1 contract fell 7.5c that night.", link: unverified, src: [MIL1, PO1, BG3, KH1]}
   - {date: "2026-11-25", dir: neutral, title: "The Hill: Huang's return to Nvidia gives chip export-control bills momentum for the NDAA", link: unverified, src: [TH1]}
 
+  - {date: "2026-12-01", dir: up, title: "ndaa.ai: Wicker says the NDAA is 'very close'", detail: "The headline of ndaa.ai's Dec 1 update, found by web search on Dec 2; the context of the quote is not seen. The Senate Armed Services chair's read fits a final text around the Dec 4 defense forum, as last year.", link: reported, src: [NA3]}
+  - {date: "2026-12-02", dir: up, title: "Reports that the chip curbs may miss the final text; a 200-contract buy lifts the Dec 25 quotes to 54/62c", detail: "Semafor ran 'Congress doubts more export controls' at 4:18 PM ET, and Crypto Briefing has the restrictions 'unlikely to make final FY2027 NDAA, reports say' (its time not seen); headlines only. At 4:34 PM ET a buyer took 201 contracts at 54-55c, three minutes after the chip-export selloff, and quotes moved from 46/54c to 54/62c. Dropping the chip fight would remove one late dispute over the text, but that reading rests on timing.", link: inferred, src: [SEM1, CB1, K1]}
 upcoming:
   - {date: "2026-11-30", what: "Congress returns; the NDAA is not on that week's House floor schedule", src: [FS1]}
   - {date: "2026-12-04", what: "Reagan National Defense Forum, Trump keynote (last year's final text came out just after it)", src: [NA2, HASC25]}
@@ -36,6 +38,9 @@ upcoming:
   - {date: "2027-01-03", what: "119th Congress ends: a bill it has not passed dies"}
 
 sources:
+  SEM1: {outlet: "Semafor", title: "Congress doubts more export controls", date: "2026-12-02", url: "https://www.semafor.com/article/12/02/2026/congress-doubts-more-export-controls"}
+  CB1: {outlet: "Crypto Briefing (time not seen; found by web search Dec 2)", title: "Nvidia chip export restrictions unlikely to make final FY2027 NDAA, reports say", date: "2026-12-02", url: "https://cryptobriefing.com/nvidia-chip-restrictions-unlikely-final-ndaa/"}
+  NA3: {outlet: "ndaa.ai (found by web search Dec 2)", title: "NDAA Update Dec 1: Wicker: NDAA very close", date: "2026-12-01", url: "https://ndaa.ai/updates/2026-12-01"}
   CG1: {outlet: "Congress.gov", title: "H.R. 8800, National Defense Authorization Act for Fiscal Year 2027: all actions", date: "2026-11-28", url: "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"}
   CG2: {outlet: "Congress.gov", title: "S. 4784, National Defense Authorization Act for Fiscal Year 2027: all actions", date: "2026-11-28", url: "https://www.congress.gov/bill/119th-congress/senate-bill/4784/all-actions"}
   K1: {outlet: "Kalshi", title: "When will the FY2027 NDAA become law?", date: "2026-07-09", url: "https://kalshi.com/markets/kxndaa"}

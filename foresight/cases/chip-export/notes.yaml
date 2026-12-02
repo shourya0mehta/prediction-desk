@@ -1,4 +1,18 @@
 notes:
+- when: '2026-12-02T23:00:00Z'
+  author: Analyst
+  title: Semafor's 'Congress doubts more export controls' takes the chip-law price from 58c
+    to 51c
+  text: 'At 4:31 PM ET sellers took about 1,280 contracts from 57c to 51c, 13 minutes after
+    Semafor ran ''Congress doubts more export controls''; quotes now 45/52c. Crypto Briefing
+    says reports have the restrictions ''unlikely to make final FY2027 NDAA'' (its time not
+    seen). Both are headlines only here, so who doubts what, and whether a weaker version
+    survives, is not seen. I cut the odds that binding chip limits make the final text from
+    65% to 55%, about the market''s own move: the Jan 1 model falls from 52.9% to 45.1% and
+    the fair from 56.0% to 46.8%. Against the reports, Nvidia stopped lobbying against the
+    curbs (Politico, Dec 1). The final text, expected around Dec 4-5, settles it: binding
+    location checks, license review or equipment limits send this toward the NDAA''s own odds;
+    studies only send it near zero.'
 - when: '2026-12-02T05:10:00Z'
   author: Analyst
   title: Huang's House grilling and Nvidia's reported retreat leave the chip-law price at
