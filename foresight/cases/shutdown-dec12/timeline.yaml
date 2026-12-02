@@ -32,12 +32,14 @@ events:
   - {date: "2026-12-01", dir: down, title: "Johnson: the House will work through Christmas if the Senate passes bills", detail: "Headline only; the story's address names the NDAA and government funding.", link: reported, src: [NND1]}
   - {date: "2026-12-01", dir: down, title: "The Hill: senators closing in on a government funding agreement", detail: "Headline only, 5:34 PM ET; its length and any Iran language not seen. No clean reaction: buyers took about 8,300 contracts at 22-25c from 6 to 6:30 PM ET, then sellers about 7,200 from 7:30 to 8 PM ET, down to 17c, before it recovered to 20-22c. It slid again to 17-18c after 11:30 PM ET on about 1,650 contracts of selling, with no new report found.", link: inferred, src: [HILL2, K1]}
   - {date: "2026-12-02", dir: up, title: "Semafor: the fight over Iran war money heats up ahead of the Dec 11 deadline", detail: "Headline only, 4:54 AM ET; which side gave ground, if any, is not seen. No reaction: the price held at 17-20c through the morning on about 3,000 contracts after it ran.", link: reported, src: [SEM1]}
+  - {date: "2026-12-02", dir: down, title: "Heavy selling takes the price from 19c to 15-16c; The Hill lists Schumer's win as a step toward shutdown talks", detail: "Sellers took about 10,000 contracts from 9:40 to 10:20 AM ET, 19c to 15-16c, with no report found before it. The Hill's '4 immediate consequences of Schumer's Senate leadership win' ran at 10:50 AM ET; headline only, but its address reads 'democrats negotiate shutdown avoidance'. At 11:42 AM ET one burst sold 19,800 contracts at 15c, and buyers took about 8,800 at 16-17c within eight minutes.", link: inferred, src: [HILL3, K1]}
 upcoming:
   - {date: "2026-12-11", what: "Stopgap (P.L. 119-103) runs out at 11:59 PM ET", src: [FT]}
   - {date: "2026-12-12", what: "Kalshi checks for a shutdown at 10:00 AM ET (Saturday)", src: [K1]}
   - {date: "2027-01-03", what: "Democrats take control of both chambers", src: [AJ1]}
 
 sources:
+  HILL3: {outlet: "The Hill", title: "4 immediate consequences of Schumer's Senate leadership win", date: "2026-12-02", url: "https://thehill.com/homenews/senate/6254062-democrats-negotiate-shutdown-avoidance/"}
   SEM1: {outlet: "Semafor", title: "Iran spending fight heats up ahead of shutdown deadline", date: "2026-12-02", url: "https://www.semafor.com/article/12/02/2026/iran-spending-fight-heats-up-ahead-of-shutdown-deadline"}
   AP1: {outlet: "AP via OPB", title: "Schumer is reelected Democratic leader, defeating an insurgent challenge from Van Hollen", date: "2026-12-01", url: "https://www.opb.org/article/2026/12/01/schumer-reelected-democratic-leader-defeating-challenge-van-hollen/"}
   HILL1: {outlet: "The Hill", title: "DeLauro wants to push government funding into mid-March", date: "2026-12-01", url: "https://thehill.com/homenews/house/6251544-house-democrats-push-march-funding/"}

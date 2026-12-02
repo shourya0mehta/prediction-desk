@@ -19,12 +19,14 @@ events:
   - {date: "2026-11-19", dir: up, title: "Trump says Republicans 'MUST PASS A NEW FARM BILL' before the new Congress", detail: "More than 400 farm and food groups have also urged passage. On Saturday Nov 21 buyers took 500 contracts at 5c, then swept 282 more from 6c to 9c.", link: inferred, src: [DT2, KT1]}
   - {date: "2026-11-20", dir: down, title: "Sens. Rick Scott and Susan Collins write against the House's Prop 12 override", detail: "Thompson calls the override a red line; the Senate bill leaves it out.", link: reported, src: [AP1]}
   - {date: "2026-11-27", dir: neutral, title: "One market order sweeps the book to 45c", detail: "At 9:20 AM ET, the day after Thanksgiving, a buyer took 857 contracts: 800 at 6-9c and the last 57 at 45c, where nobody was offering in between. About $95 in all, with no news found. The book refilled at 7-9c that day and 9-10c on Nov 28, so the 45c last trade is not the market's price.", link: reported, src: [KT1]}
+  - {date: "2026-12-02", dir: up, title: "The wheat growers' lobby puts a new farm bill by year's end at '50-50'", detail: "Capital Press headline (11:03 AM ET); NAWG wants a bill, so this is an interested estimate, not a whip count. The Jan 1 contract stayed at 3-4c. What would count: a deal on SNAP cost-sharing and Prop 12, farm text in the Dec 11 package, or a Senate floor vote.", link: reported, src: [CP1]}
 upcoming:
   - {date: "2026-12-11", what: "Government funding runs out at 11:59 PM ET; a farm bill deal could ride in the package", src: [DT1]}
   - {date: "2026-12-18", what: "Scheduled adjournment", src: [BM1]}
   - {date: "2027-01-01", what: "Dairy programs fall back to permanent law; the Jan 1 contract closes at 10 AM ET", src: [CR1]}
   - {date: "2027-01-03", what: "120th Congress begins with Democrats controlling both chambers"}
 sources:
+  CP1: {outlet: "Capital Press", title: "NAWG: '50-50' chance of new farm bill by end of year", date: "2026-12-02", url: "https://news.google.com/rss/articles/CBMijwFBVV95cUxOYURIZnBlTXYyQ0l3M0pTN05lVnVOaVFmczdTRmExYTNqS01NY3lscUxRbXl1ZkE0aUE3UzM1S3Q1Zlh0S1pzdGxlUG5ldkhqUFkxMzBucWVtQXZPMkJlYWtyUG50anpWekZsVHVrZ3pxcHZtdmpFbGpDRnFnc2k5WnFUeFVUTFIzZXdGVFowOA?oc=5"}
   CG1: {outlet: "Congress.gov", title: "H.R. 7567, Farm, Food, and National Security Act of 2026: all actions", date: "2026-04-30", url: "https://www.congress.gov/bill/119th-congress/house-bill/7567/all-actions"}
   CG2: {outlet: "Congress.gov", title: "S. 5526, Agricultural Act of 2026: all actions", date: "2026-09-24", url: "https://www.congress.gov/bill/119th-congress/senate-bill/5526/all-actions"}
   K1: {outlet: "Kalshi", title: "Farm bill becomes law", date: "2026-05-01", url: "https://kalshi.com/markets/kxfarmbill"}
