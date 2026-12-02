@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-02T13:00:00Z'
+  author: Analyst
+  title: A 5-contract sale and the market makers' retreat take 'law before Dec 25' to 50.5c
+  text: 'At 7:31 AM ET one trader sold 5 contracts on each of four dates at once (Dec 25 at
+    55c, Jan 1 at 66c, Feb 1 at 74c, May 1 at 89c), and market makers then moved their 200-lot
+    quotes 8-10c lower on every date: Dec 25 to 46/55c (mid 59c to 50.5c), Jan 1 to 58/67c,
+    Feb 1 to 63/72c. No news found; the new items are a reader''s letter and a funding-deadline
+    explainer. It is the third step down in a day, after two 200-plus-contract sales on Dec
+    1, and the price now sits 16 points under our path model, which still gives 66.7% (fair
+    61.0% to 55.5%). Final text around the Dec 4-5 Reagan forum would argue for the model;
+    none by Dec 14, a playbook line, would argue for the price.'
 - when: '2026-12-02T02:55:00Z'
   author: Analyst
   title: One 214-contract sale takes 'law before Dec 15' to 9c

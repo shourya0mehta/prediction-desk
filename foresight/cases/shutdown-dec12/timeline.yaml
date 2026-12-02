@@ -31,12 +31,14 @@ events:
   - {date: "2026-12-01", dir: down, title: "DeLauro wants funding pushed into mid-March", detail: "The Hill. The incoming House Appropriations chair had favored a short stopgap into February; mid-March sits close to the White House's March 31 ask, narrowing the fight over length.", link: reported, src: [HILL1]}
   - {date: "2026-12-01", dir: down, title: "Johnson: the House will work through Christmas if the Senate passes bills", detail: "Headline only; the story's address names the NDAA and government funding.", link: reported, src: [NND1]}
   - {date: "2026-12-01", dir: down, title: "The Hill: senators closing in on a government funding agreement", detail: "Headline only, 5:34 PM ET; its length and any Iran language not seen. No clean reaction: buyers took about 8,300 contracts at 22-25c from 6 to 6:30 PM ET, then sellers about 7,200 from 7:30 to 8 PM ET, down to 17c, before it recovered to 20-22c. It slid again to 17-18c after 11:30 PM ET on about 1,650 contracts of selling, with no new report found.", link: inferred, src: [HILL2, K1]}
+  - {date: "2026-12-02", dir: up, title: "Semafor: the fight over Iran war money heats up ahead of the Dec 11 deadline", detail: "Headline only, 4:54 AM ET; which side gave ground, if any, is not seen. No reaction: the price held at 17-20c through the morning on about 3,000 contracts after it ran.", link: reported, src: [SEM1]}
 upcoming:
   - {date: "2026-12-11", what: "Stopgap (P.L. 119-103) runs out at 11:59 PM ET", src: [FT]}
   - {date: "2026-12-12", what: "Kalshi checks for a shutdown at 10:00 AM ET (Saturday)", src: [K1]}
   - {date: "2027-01-03", what: "Democrats take control of both chambers", src: [AJ1]}
 
 sources:
+  SEM1: {outlet: "Semafor", title: "Iran spending fight heats up ahead of shutdown deadline", date: "2026-12-02", url: "https://www.semafor.com/article/12/02/2026/iran-spending-fight-heats-up-ahead-of-shutdown-deadline"}
   AP1: {outlet: "AP via OPB", title: "Schumer is reelected Democratic leader, defeating an insurgent challenge from Van Hollen", date: "2026-12-01", url: "https://www.opb.org/article/2026/12/01/schumer-reelected-democratic-leader-defeating-challenge-van-hollen/"}
   HILL1: {outlet: "The Hill", title: "DeLauro wants to push government funding into mid-March", date: "2026-12-01", url: "https://thehill.com/homenews/house/6251544-house-democrats-push-march-funding/"}
   HILL2: {outlet: "The Hill", title: "Senators closing in on government funding agreement", date: "2026-12-01", url: "https://thehill.com/homenews/senate/6252417-democrats-republicans-negotiate-cr/"}
