@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-02T09:00:00Z'
+  author: Analyst
+  title: 'Quote shuffles only: Warren''s offer pulled, Cantwell''s spread tightens'
+  text: No 'backs' contract traded between 2 and 3:45 AM ET except 34 Talarico contracts at
+    4-6c. Market makers nudged most 'backs Schumer' quotes by 1-6c; Warren's offer moved from
+    15c to 77c, which lifts her midpoint but not her fair value (last trade 4c), and Cantwell's
+    spread tightened from 9-39c to 15-33c, so her fair value now reads the 24c midpoint instead
+    of the 37c last trade. Both follow the spread, not news. Implied Schumer count 3.7 to
+    3.5. No new statements or Kalshi rulings; statements count through the end of today, Dec
+    2 ET.
 - when: '2026-12-02T07:05:00Z'
   author: Analyst
   title: Luján's 98c print reverses to 7c; 'backs Schumer' books stay empty
