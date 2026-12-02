@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-02T19:15:00Z'
+  author: Analyst
+  title: One $65 order sweeps 'law before Jan 1' from 4c to 33c; Monday's farm bill talks
+    logged late
+  text: 'At 1:46 PM ET a single buyer took about 790 Jan 1 contracts in one second, mostly
+    at 4-11c with about 41 at 32-33c, leaving a 10/15c book (mid 3.5c to 12.5c, fair 3.1%
+    to 8.7%). No report found at that moment. This run also logged Monday''s news the case
+    had missed: the four Agriculture leaders met and Agri-Pulse called them optimistic, DTN
+    says the SNAP compromise has White House interest while House Republicans still want a
+    Prop 12 fix, and Grassley says the bill must ride another package. The path model keeps
+    a December deal at 25%: optimism after talks was already in the ''close'' of Nov 13, and
+    Prop 12 is unresolved. An announced deal, or Thompson dropping the Prop 12 override, are
+    the playbook lines that would move it.'
 - when: '2026-11-29T05:10:00Z'
   author: Analyst
   title: The 2027 contracts fell about 10c, toward the path model
