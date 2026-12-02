@@ -15,10 +15,13 @@ events:
   - {date: "2026-11-25", dir: up, title: "Heatmap: the permitting bill writes data-center ratepayer protections into federal law", detail: "Developers would pay for grid upgrades up front, so a failed project does not leave costs on everyone else.", link: reported, src: [HM1]}
   - {date: "2026-11-28", dir: mixed, title: "House Democratic holdouts' list of changes includes data centers", detail: "Any House change sends the permitting bill back to the Senate, and section 229 could change with it (Washington Examiner).", link: reported, src: [WE1]}
   - {date: "2026-12-01", dir: up, title: "House adopts the permitting bill's rule, 213-210; its final vote is next", detail: "The rule sets up one vote on concurring in the Senate amendment, which carries section 229 unchanged (Rules Committee page; Washington Post, Bloomberg Government). Buyers took 'law by Jan 1' from 85c to 95c on about 240 contracts at 2:10-2:11 PM ET.", link: reported, src: [RC1, WP1, BG1]}
+  - {date: "2026-12-01", dir: up, title: "House passes the permitting bill, 249-176; section 229 goes to the President", detail: "CBS News and The Hill report the passage; the count is from several outlets' headlines. 'Law by Jan 1' did not trade after the vote, and its book widened to 87c bid, 93c ask.", link: reported, src: [CBSN1, HILLK1]}
 upcoming:
-  - {date: "2026-12-01", what: "Final House vote on the permitting bill, which carries section 229 (today or Dec 2)", src: [BG1]}
+  - {date: "2026-12-02", what: "The permitting bill goes to Trump (date not set); he then has 10 days, Sundays excepted, to sign", src: [HILLK1]}
   - {date: "2027-01-03", what: "119th Congress ends; unpassed bills die"}
 sources:
+  CBSN1: {outlet: "CBS News", title: "House passes permitting reform bill that divided Democrats, sending it to Trump", date: "2026-12-01", url: "https://www.cbsnews.com/news/house-permitting-reform-bill/"}
+  HILLK1: {outlet: "The Hill via KARK", title: "House passes permitting reform bill BAAJA to speed up energy, infrastructure builds", date: "2026-12-01", url: "https://www.kark.com/hill-politics/house-passes-landmark-permitting-reform-bill-sending-it-to-trumps-desk/"}
   RC1: {outlet: "House Rules Committee", title: "Senate amendment to H.R. 2347: rule information (floor action on H. Res. 1678: agreed to, 213-210)", date: "2026-12-01", url: "https://rules.house.gov/bill/119/hr-2347"}
   WP1: {outlet: "Washington Post", title: "House approves fast-track vote on permitting bill", date: "2026-12-01", url: "https://www.washingtonpost.com/climate-environment/2026/12/01/house-approves-fast-track-vote-permitting-bill/"}
   BG1: {outlet: "Bloomberg Government", title: "Permitting Bill Advances to Final Vote With Mostly GOP Support", date: "2026-12-01", url: "https://news.bgov.com/bloomberg-government-news/permitting-bill-advances-to-final-vote-with-mostly-gop-support"}

@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-02T00:55:00Z'
+  author: Analyst
+  title: House passes the bill 249-176; Kalshi settles all four 'passes Congress' contracts
+    YES
+  text: 'The House concurred in the Senate amendment on Dec 1 before 6 PM ET, 249-176 by several
+    outlets'' headlines (CBS News, The Hill, Deseret News and Outdoor Life report the passage),
+    hours after the 213-210 rule vote. The bill goes to Trump, who has 10 days after presentment,
+    Sundays excepted, to sign; the White House backed passage. Kalshi closed ''passes Congress''
+    at 6:01 PM ET and settled the Dec 5, Dec 12, Dec 20 and Jan 3 contracts YES by 6:32 PM
+    ET. ''Law by Jan 1'' sits at 99c bid, 100c ask after a 467-contract sale at 99c. Scoring:
+    before the rule vote our Dec 5 fair was 79% against a 94.5c market, so the market read
+    this better; our model underrated the rule''s chances, and the post-mortem should find
+    out why.'
 - when: '2026-12-01T20:55:00Z'
   author: Analyst
   title: House adopts the rule 213-210; only the vote on concurring is left in the House

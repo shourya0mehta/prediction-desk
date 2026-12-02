@@ -51,8 +51,8 @@ path:
   - {stage: "Senate passes", status: done, date: "2026-11-19", note: "62-33"}
   - {stage: "House Rules Committee reports a rule", status: done, date: "2026-11-30", note: "Closed rule, 8-5: H. Res. 1678 (H. Rept. 119-900)"}
   - {stage: "House adopts the rule", status: done, date: "2026-12-01", note: "Adopted 213-210, mostly on Republican votes (Rules Committee page; Bloomberg Government); the decider"}
-  - {stage: "House concurs in the Senate amendment", status: next, note: "Bipartisan; easy if reached. Jeffries whipped only against the rule"}
-  - {stage: "Enrolled and presented", status: pending, note: "Days to weeks"}
+  - {stage: "House concurs in the Senate amendment", status: done, date: "2026-12-01", note: "249-176 (several outlets' headlines); Kalshi settled 'passes Congress' YES"}
+  - {stage: "Enrolled and presented", status: next, note: "Days to weeks"}
   - {stage: "President signs", status: pending, note: "10 days, Sundays excepted"}
 alternate_paths:
   - "Suspension of the rules: 2/3 of those voting, no rule needed (~71+ Democrats)."
