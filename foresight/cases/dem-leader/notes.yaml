@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-02T11:00:00Z'
+  author: Analyst
+  title: More spread-driven flips overnight; still no statements or rulings
+  text: No 'backs' contract traded between 3:45 and 5:45 AM ET. Fair values for Heinrich,
+    Cantwell and Talarico jumped as their spreads widened or narrowed past the point where
+    the app switches between the midpoint and the last trade; none reflects news. Implied
+    Schumer count 3.5 to 3.4. Nothing new since Kim's ruling at 9:36 PM ET; senators have
+    until the end of today, Dec 2 ET, to say how they voted.
 - when: '2026-12-02T09:00:00Z'
   author: Analyst
   title: 'Quote shuffles only: Warren''s offer pulled, Cantwell''s spread tightens'
