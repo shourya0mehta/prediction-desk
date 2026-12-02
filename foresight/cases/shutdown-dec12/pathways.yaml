@@ -45,7 +45,7 @@ steps:
 params:
   deadline: "2026-12-11"
   p_insist:
-    value: 0.30
+    value: 0.27
     label: "Senate Democrats as a group refuse any stopgap without binding Iran limits"
     crux: true
     range: [0.15, 0.6]
@@ -59,8 +59,9 @@ params:
       short one into February; Democrats take both chambers on Jan 3 and can
       fight then from a stronger position. Holding needs 41 of 47 together:
       ten Democrats crossed in March 2025, while in October 2025 they held for
-      43 days.
-    source: "Roll Call and States Newsroom (Nov 12); case file"
+      43 days. Schumer kept the leader job on Dec 1, 38-12 over Van Hollen,
+      one of the four who vowed, so the playbook's preset 0.27 applies.
+    source: "Roll Call and States Newsroom (Nov 12); C-SPAN and AP (Dec 1); case file"
   p_include:
     value: 0.55
     label: "If they insist, Republican leaders put binding limits in the bill"
@@ -197,12 +198,6 @@ playbook:
     set: {force_insist: true}
   - if: "Schumer backs a stopgap without binding limits"
     set: {force_insist: false}
-  - if: "Van Hollen wins the leader vote (one of the four who vowed)"
-    when: "Dec 1"
-    set: {p_insist: 0.45}
-  - if: "Schumer keeps the leader job"
-    when: "Dec 1"
-    set: {p_insist: 0.27}
   - if: "The White House says the President would sign Collins's Iran language"
     set: {p_sign_limits: 0.9}
   - if: "The White House threatens a veto over any Iran limits"

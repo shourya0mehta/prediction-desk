@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-02T05:10:00Z'
+  author: Analyst
+  title: Quotes vanish on about 15 'backs Schumer' contracts; Turek voted for Duckworth
+  text: At 10 PM ET sellers took 200 contracts each of 'backs Schumer' for Padilla (43c),
+    Duckworth (41c) and Booker (37c); market makers then pulled quotes on about 15 senators,
+    leaving spreads like 0-93c. With no quotes, the app's fair values for those names follow
+    last trades and swing on single prints, so treat them as unreliable until quotes return;
+    the implied Schumer count fell from 6.4 to 4.7 on that alone. At 11:38 PM ET buyers paid
+    87-98c for a few Coons and Luján contracts; a matching Coons sale at 37c followed 72 seconds
+    later, and no statement turned up for either, so both read as thin-book prints until Kalshi
+    rules. Turek told the Des Moines Register he voted for Duckworth, so neither of his contracts
+    can pay. Statements count through the end of Dec 2 ET.
 - when: '2026-12-02T02:55:00Z'
   author: Analyst
   title: Kim's contract pays; sellers sweep six silent senators' 'backs Schumer'

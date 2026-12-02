@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-02T05:10:00Z'
+  author: Analyst
+  title: Huang's House grilling and Nvidia's reported retreat leave the chip-law price at
+    57-58c
+  text: Monday was this case's busiest news day, and the Jan 1 contract barely traded (21
+    contracts at 57-58c). Huang sat for about 12 hours with House panels; Mast called his
+    answers 'certainly not satisfactory' and a GOP chair accused him of willful blindness.
+    Politico reported Nvidia stopped lobbying against the NDAA's chip curbs (seen only through
+    summaries), which would remove the loudest opponent. Against that, Trump said Congress
+    should let Huang 'get back to business', the White House stance that got the GAIN AI Act
+    stripped last year. Lutnick pulled out of Senate testimony, then the White House said
+    he will testify after Tim Scott threatened a subpoena. The real test is the NDAA's final
+    text, expected around Dec 4.
 - when: '2026-11-29T21:00:00Z'
   author: Analyst
   title: Sunday's Nvidia headlines point both ways; price flat

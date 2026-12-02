@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-02T05:10:00Z'
+  author: Analyst
+  title: Schumer's win trims the path model to 21.3%; the price slides to 17-18c
+  text: 'Schumer kept the leader job on Dec 1, so the preset playbook line applies: the chance
+    Senate Democrats insist as a group on Iran limits goes from 30% to 27%, and the path model''s
+    Dec 12 shutdown odds from 23.0% to 21.3% (preset estimate 20.8%; simulation noise). Fair
+    value 19.1% to 18.5%. Other Dec 1 path news: DeLauro now wants funding into mid-March
+    (The Hill), near the White House''s March 31; Johnson says the House will work through
+    Christmas if the Senate passes bills; The Hill reports senators closing in on a funding
+    agreement (headline only). The price swung 17-25c in the evening, then slid from 21c to
+    17-18c after 11:30 PM ET on about 1,650 contracts of selling, with no new report found.
+    One trader paired a 200-contract buy of ''at least 2 through 2027'' at 59c with a sale
+    of ''exactly 2 in 2026'' at 72-73c.'
 - when: '2026-11-29T00:52:00Z'
   author: Analyst
   title: A late finish now counts as a technical lapse 90% of the time

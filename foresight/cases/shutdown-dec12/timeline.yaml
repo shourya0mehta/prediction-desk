@@ -27,13 +27,20 @@ events:
   - {date: "2026-11-26", dir: down, title: "Thune: a shutdown would be a 'colossal mistake'", link: reported, src: [AJ1]}
   - {date: "2026-11-27", dir: down, title: "Report: Democrats back further off the war-funding demand", detail: "From the World Socialist Web Site (partisan), citing Kaine on munitions money and Reed and Coons warning against a cutoff. Not confirmed elsewhere.", link: unverified, src: [WS1]}
 
+  - {date: "2026-12-01", dir: down, title: "Schumer keeps the leader job, 38-12; the path model's preset applies", detail: "Van Hollen, one of four senators who vowed to oppose any stopgap without Iran limits, lost the closed-door vote. Set in advance (D-37): the chance Senate Democrats insist as a group falls from 30% to 27%.", link: reported, src: [AP1]}
+  - {date: "2026-12-01", dir: down, title: "DeLauro wants funding pushed into mid-March", detail: "The Hill. The incoming House Appropriations chair had favored a short stopgap into February; mid-March sits close to the White House's March 31 ask, narrowing the fight over length.", link: reported, src: [HILL1]}
+  - {date: "2026-12-01", dir: down, title: "Johnson: the House will work through Christmas if the Senate passes bills", detail: "Headline only; the story's address names the NDAA and government funding.", link: reported, src: [NND1]}
+  - {date: "2026-12-01", dir: down, title: "The Hill: senators closing in on a government funding agreement", detail: "Headline only, 5:34 PM ET; its length and any Iran language not seen. No clean reaction: buyers took about 8,300 contracts at 22-25c from 6 to 6:30 PM ET, then sellers about 7,200 from 7:30 to 8 PM ET, down to 17c, before it recovered to 20-22c. It slid again to 17-18c after 11:30 PM ET on about 1,650 contracts of selling, with no new report found.", link: inferred, src: [HILL2, K1]}
 upcoming:
-  - {date: "2026-11-30", what: "Congress returns from Thanksgiving", src: [WP1]}
   - {date: "2026-12-11", what: "Stopgap (P.L. 119-103) runs out at 11:59 PM ET", src: [FT]}
   - {date: "2026-12-12", what: "Kalshi checks for a shutdown at 10:00 AM ET (Saturday)", src: [K1]}
   - {date: "2027-01-03", what: "Democrats take control of both chambers", src: [AJ1]}
 
 sources:
+  AP1: {outlet: "AP via OPB", title: "Schumer is reelected Democratic leader, defeating an insurgent challenge from Van Hollen", date: "2026-12-01", url: "https://www.opb.org/article/2026/12/01/schumer-reelected-democratic-leader-defeating-challenge-van-hollen/"}
+  HILL1: {outlet: "The Hill", title: "DeLauro wants to push government funding into mid-March", date: "2026-12-01", url: "https://thehill.com/homenews/house/6251544-house-democrats-push-march-funding/"}
+  HILL2: {outlet: "The Hill", title: "Senators closing in on government funding agreement", date: "2026-12-01", url: "https://thehill.com/homenews/senate/6252417-democrats-republicans-negotiate-cr/"}
+  NND1: {outlet: "Sinclair National News Desk (via Fox 4 Beaumont)", title: "Johnson says House will work through Christmas if Senate passes bills", date: "2026-12-01", url: "https://fox4beaumont.com/news/nation-world/johnson-says-house-will-work-through-christmas-if-senate-passes-bills-ndaa-government-funding-shutdown-republicans-rrt"}
   FT: {outlet: "FedTools", title: "Government shutdown December 2026: funding runs out Dec 11", date: "2026-10-28", url: "https://www.fedtools.com/blog/government-shutdown-october-2026"}
   CRFB: {outlet: "CRFB", title: "Appropriations Watch: FY 2027", date: "2026-09-03", url: "https://www.crfb.org/blogs/appropriations-watch-fy-2027"}
   FFIS: {outlet: "FFIS", title: "FY 2027 CR enacted, shutdown averted", date: "2026-09-03", url: "https://ffis.org/budget-brief/house-approves-senate-cr-averts-shutdown/"}
