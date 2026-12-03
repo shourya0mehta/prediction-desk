@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-03T12:55:00Z'
+  author: Analyst
+  title: Buyers take about 3,500 contracts to 21c after a report that the NDAA may ride the
+    stopgap
+  text: From 6:22 to 6:29 AM ET buyers took about 3,500 'shutdown on Dec 12' contracts from
+    18c to 21c, 22 minutes after The Hill ran 'Plan to combine NDAA, stopgap spending bill
+    raises shutdown stakes'; the price has held at 19-20c since. The link is a guess from
+    timing, and the story is headline only. Folding in the NDAA raises what a shutdown would
+    cost both sides, but it also brings the NDAA's Iran and Israel fights into the funding
+    bill. The path model holds at 21.3%; fair value rises from 16.0% to 17.9%.
 - when: '2026-12-02T17:05:00Z'
   author: Analyst
   title: About 30,000 contracts of selling take the shutdown price from 19c to 15-16c

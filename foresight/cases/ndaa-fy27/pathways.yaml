@@ -34,7 +34,7 @@ steps:
 
 params:
   p_package:
-    value: 0.10
+    value: 0.20
     label: "The NDAA rides the funding bill that ends the December fight"
     crux: true
     range: [0.03, 0.3]
@@ -44,8 +44,13 @@ params:
       the NDAA, a stopgap, FISA and full-year spending bills (via Military.com,
       Nov 24). It would be a first: all 16 final NDAAs since FY2011 moved on
       their own, and it would tie the NDAA to the Iran fight over the funding
-      bill.
-    source: "Military.com (Nov 24); Congress.gov"
+      bill. On Dec 3 The Hill reported a plan to combine the NDAA and the
+      stopgap ('Plan to combine NDAA, stopgap spending bill raises shutdown
+      stakes', 6:00 AM ET), and The World Signal has both parties eyeing it.
+      Headlines only, so who backs it and whether House leaders have decided
+      is not seen: raised from 10% to 20%. House leaders putting it in the
+      bill is the playbook line that takes it to 100%.
+    source: "Military.com (Nov 24); Congress.gov; The Hill and The World Signal (Dec 3)"
   p_text:
     value: 0.95
     label: "A final text comes out before the Congress ends Jan 3"

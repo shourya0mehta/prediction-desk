@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-03T12:55:00Z'
+  author: Analyst
+  title: The Hill reports a plan to put the NDAA in the stopgap; the package route goes from
+    10% to 20%
+  text: 'The Hill ran ''Plan to combine NDAA, stopgap spending bill raises shutdown stakes''
+    at 6:00 AM ET, and The World Signal has both parties eyeing it. Headlines only, so who
+    backs it and whether House leaders have decided is not seen; Rogers floated one bill on
+    Nov 24, so this is that idea gaining ground, not a decision. I raised the chance the NDAA
+    rides the funding bill from 10% to 20% (range 3-30%): the model''s Dec 15 odds go from
+    13.6% to 18.9%, Dec 25 from 66.1% to 68.8% and Jan 1 from 79.9% to 81.6%. The chip-law
+    model, which rides these draws, goes from 45.0% to 46.0%. No NDAA contract traded; Dec
+    15 is quoted 3/8c. House leaders putting the NDAA in the bill is the playbook line that
+    takes the route to 100%.'
 - when: '2026-12-03T11:00:00Z'
   author: Analyst
   title: Quotes return to 54/62c; the swing from 72.5c back to 58c is spread, not trading
