@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-03T09:00:00Z'
+  author: Analyst
+  title: 'Overnight quote pull: leader-race mids near 50c are empty books, not prices'
+  text: Between about 2 and 4 AM ET market makers pulled most quotes, as on earlier nights.
+    Thirteen open Van Hollen contracts and four Schumer contracts now have spreads of 50c
+    or more, so their mids read 30-50c and the app's fair values follow them; the mid-based
+    count of implied Van Hollen backers jumps from 0.9 to 3.3. Only 10 contracts traded since
+    1 AM ET, and on last trades the implied count holds near 1.1 for each candidate. The 63
+    open contracts are still unresolved after the midnight statement deadline; Kalshi should
+    settle them today, nearly all NO.
 - when: '2026-12-03T03:00:00Z'
   author: Analyst
   title: Late two-way 200-lots leave nearly every open 'backs Schumer' bid at zero; implied

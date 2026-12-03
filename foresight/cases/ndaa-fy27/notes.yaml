@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-03T09:00:00Z'
+  author: Analyst
+  title: Quotes widen overnight to 54/91c; the 72.5c mid is not a trade
+  text: No NDAA contract has traded since the 4:34 PM ET buy at 55c. Overnight the 'law before
+    Dec 25' offer moved from 62c to 91c, so the mid reads 72.5c, and Jan 1 shows 60/90c. This
+    follows the spread, not news; the last trades (55c for Dec 25, 67c for Jan 1) are the
+    better read until quotes return in the morning. The path model holds at 66.7% for Dec
+    25 and 80.1% for Jan 1.
 - when: '2026-12-02T23:00:00Z'
   author: Analyst
   title: A 200-contract buy after the chip-curb reports lifts the Dec 25 quotes to 54/62c
