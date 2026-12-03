@@ -410,6 +410,15 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-09
+    date: 2026-12-03
+    name: "Post-mortem: the Senate Democratic leader race (84 'backs' contracts)"
+    window: "Kalshi's 84 'backs Schumer' and 'backs Van Hollen' contracts, one read a day from Nov 28 to Dec 3; vote Dec 1 (Schumer 38-12), statement deadline the end of Dec 2, last contracts ruled NO about 9:46 AM ET Dec 3"
+    bar: "Protocol step 12 (set Nov 28): Brier of fair value and market at T-7 and T-1. T-7 can't be scored, since daily reads began Nov 28 (T-3); T-1 is the read about 8 PM ET Nov 30, 15 hours before the result."
+    result: "20 of 84 paid YES. At T-1 the market's Brier was 0.1150 and fair value's 0.1124, and fair value was ahead at every daily read (Nov 28: 0.1135 against 0.1118). No model or ledger line on this case, so the gain is the history lab's calibration alone. Prices summed to 29.2 paying contracts at T-1 against 20 paid. The evening after the vote, open contracts still summed to 11.5 and one paid (Andy Kim, already disclosed); Schiff at 82c, Padilla at 72c and Murray at 63c to back Schumer all went NO. Before the vote the largest misses were Schiff, Stratton, Cooper, Padilla and Hickenlooper at 58-76c (all NO) and Colom, Hamilton, Kim, Welch and Wyden at 17-34c (all YES)."
+    verdict: exploratory
+    led_to: "A prior for disclosure markets after a secret ballot: a senator who has not said by the evening after the vote rarely says later, so such contracts are worth far less than their pre-vote price. One event of correlated contracts, so no weight changes on it."
+    files: "ledger/calls.jsonl on foresight-data; analysis/build.py track_record; cases/dem-leader/notes.yaml"
   - id: T-08
     date: 2026-11-29
     name: Can history alone call shutdowns and NDAA timing?

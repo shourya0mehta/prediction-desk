@@ -76,7 +76,7 @@ ideas:
      verdict: Cross-venue view built in; Oddpool's data is not public.}
   - {id: I-28, title: Post-mortem scoring of every call, status: live, from: Claude, area: process,
      verdict: "Brier score of fair value and market at T-7 and T-1 after each resolution; ledger lines marked helped or hurt.",
-     next: "First post-mortem after the permitting bill resolves."}
+     next: "First post-mortem done Dec 3 on the leader race (T-09); next, the permitting bill when its law contract resolves."}
   - {id: I-29, title: Automatic re-run triggers, status: candidate, from: Claude, area: analyst,
      verdict: "Rules Committee posts, schedule changes, an 8c move or a surge without news wake the analyst."}
   - {id: I-30, title: Phone alerts, status: waiting, from: Claude, area: analyst,

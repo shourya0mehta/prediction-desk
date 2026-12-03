@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-03T15:00:00Z'
+  author: Analyst
+  title: 'Post-mortem: 20 of 84 ''backs'' contracts paid; the market expected about 29'
+  text: 'Kalshi ruled the last 63 contracts NO at about 9:46 AM ET, so 20 of 84 paid YES.
+    At the last read before the vote (about 8 PM ET Nov 30) prices summed to 29.2 paying contracts
+    and our fair value to 28.4: senators who kept quiet after the secret ballot mostly stayed
+    quiet. The evening after the vote, open contracts still summed to 11.5; only Andy Kim''s,
+    already disclosed, paid, while Schiff at 82c, Padilla at 72c and Murray at 63c to back
+    Schumer all went NO. Fair value beat the raw price at every daily read, slightly (Brier
+    0.1124 against 0.1150 before the vote), all from the history lab''s calibration: this
+    case has no model or ledger. T-7 can''t be scored, since daily reads began Nov 28. Recorded
+    as T-09.'
 - when: '2026-12-03T11:00:00Z'
   author: Analyst
   title: Quotes return; the implied Van Hollen count falls back from 3.3 to 0.8
