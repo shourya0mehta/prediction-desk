@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-03T11:00:00Z'
+  author: Analyst
+  title: Quotes return to 54/62c; the swing from 72.5c back to 58c is spread, not trading
+  text: 'By 6 AM ET market makers restored the offers they pulled overnight: ''law before
+    Dec 25'' is back to 54/62c (mid 58c) and Jan 1 to 60/68c (mid 64c). Nothing has traded
+    since the 4:34 PM ET buy at 55c, so the app''s fall from 72.5c to 58c, and its grade change
+    from B to A, follow the spread alone. Fair value reads 60.1% for Dec 25; the path model
+    is 66.1% for Dec 25 and 79.9% for Jan 1. The final text, expected around Dec 4-5, is the
+    next real test.'
 - when: '2026-12-03T09:00:00Z'
   author: Analyst
   title: Quotes widen overnight to 54/91c; the 72.5c mid is not a trade

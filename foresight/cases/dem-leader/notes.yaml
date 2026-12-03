@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-03T11:00:00Z'
+  author: Analyst
+  title: Quotes return; the implied Van Hollen count falls back from 3.3 to 0.8
+  text: 'Market makers restored most leader-race offers by 6 AM ET, so the mids that read
+    30-50c overnight are back to 2-5c and the mid-based count of implied Van Hollen backers
+    falls from 3.3 to 0.8 (Schumer 0.7). Neither move is trading: no contract traded or settled
+    since 4 AM ET. 63 contracts stay open, 20 have settled YES and 1 NO. The statement deadline
+    has passed, so Kalshi can settle the rest at any time before the Jan 3 close.'
 - when: '2026-12-03T09:00:00Z'
   author: Analyst
   title: 'Overnight quote pull: leader-race mids near 50c are empty books, not prices'
