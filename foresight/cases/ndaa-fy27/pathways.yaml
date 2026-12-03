@@ -34,10 +34,10 @@ steps:
 
 params:
   p_package:
-    value: 0.20
+    value: 0.55
     label: "The NDAA rides the funding bill that ends the December fight"
     crux: true
-    range: [0.03, 0.3]
+    range: [0.3, 0.8]
     step: "Armed Services leaders release the final text"
     why: >
       Rogers told Punchbowl that House Republicans are weighing one bill with
@@ -48,9 +48,16 @@ params:
       stopgap ('Plan to combine NDAA, stopgap spending bill raises shutdown
       stakes', 6:00 AM ET), and The World Signal has both parties eyeing it.
       Headlines only, so who backs it and whether House leaders have decided
-      is not seen: raised from 10% to 20%. House leaders putting it in the
-      bill is the playbook line that takes it to 100%.
-    source: "Military.com (Nov 24); Congress.gov; The Hill and The World Signal (Dec 3)"
+      is not seen: raised from 10% to 20%. At 11:10 AM ET The Hill reported
+      'Thune takes step for Senate to take up stopgap with NDAA, farm bill
+      next week', also headline only. The likelier reading is one package,
+      since the same outlet reported the combination plan that morning; it
+      could also mean three floor items in one week. A Senate leader moving
+      the package toward the floor is outside what the old 3% to 30% range
+      imagined, so the value goes to 55% and the range to 30% to 80%. House
+      leaders putting it in the bill is the playbook line that takes it to
+      100%.
+    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3)"
   p_text:
     value: 0.95
     label: "A final text comes out before the Congress ends Jan 3"

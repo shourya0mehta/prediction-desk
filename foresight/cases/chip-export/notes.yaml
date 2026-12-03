@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-03T17:30:00Z'
+  author: Analyst
+  title: Tim Scott endorses chip measures for the defense bill; inclusion odds go from 0.55
+    to 0.62
+  text: 'Politico (10:45 AM ET, headline only): Senate Banking chair Tim Scott endorses chip
+    measures for the year-end defense bill. His committee writes export-control law, and his
+    handling of the scandal drew Republican criticism on Dec 2, so this removes one Senate
+    objection; the White House remains the main blocker. I raised the inclusion odds from
+    0.55 to 0.62. With the NDAA''s package route also raised, the model''s Jan 1 goes from
+    46.0% to 55.8% and the fair from 47.7% to 51.0%; Jul 1 model from 57.3% to 64.8%. At the
+    hearing Huang called diversion ''possible'', Warren warned of prosecution and Tillis asked
+    to subpoena Lutnick. The Jan 1 contract has not traded since Dec 2; quotes 46/53c.'
 - when: '2026-12-02T23:00:00Z'
   author: Analyst
   title: Semafor's 'Congress doubts more export controls' takes the chip-law price from 58c

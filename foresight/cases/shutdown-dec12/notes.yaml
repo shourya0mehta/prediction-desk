@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-03T17:30:00Z'
+  author: Analyst
+  title: Thune takes a step toward a Senate vote on the stopgap next week; vehicle odds raised,
+    shutdown odds unchanged
+  text: The Hill (11:10 AM ET, headline only) has Thune taking a step for the Senate to take
+    up the stopgap with the NDAA and farm bill next week. I raised the odds that an on-time
+    bill carries other bills from 40% to 80%. That feeds the NDAA, farm bill, chip and ACA
+    cases, not the lapse odds, so the model's Dec 12 shutdown stays at 21.3% and the fair
+    at 17.9%. The open questions are still the Iran money and whether Democrats supply the
+    Senate votes. The Dec 12 contract eased from 20-21c to 19-20c on about 6,300 contracts
+    over two hours.
 - when: '2026-12-03T12:55:00Z'
   author: Analyst
   title: Buyers take about 3,500 contracts to 21c after a report that the NDAA may ride the

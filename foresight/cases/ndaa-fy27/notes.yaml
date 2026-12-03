@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-03T17:30:00Z'
+  author: Analyst
+  title: Thune moves the stopgap with the NDAA toward the Senate floor; the package route
+    goes from 20% to 55%
+  text: 'The Hill ran ''Thune takes step for Senate to take up stopgap with NDAA, farm bill
+    next week'' at 11:10 AM ET. Headline only; read with the same outlet''s 6 AM report of
+    a plan to combine them, one package is the likelier reading, though it could mean three
+    floor items in one week. A leader''s floor step is outside what the old 3-30% range imagined,
+    so I set the package odds to 55% and the range to 30-80%. Model: Dec 15 from 18.9% to
+    38.2%, Dec 25 from 68.8% to 78.9%, Jan 1 from 81.6% to 87.7%. Fair: Dec 15 from 15.6%
+    to 20.3%, Jan 1 from 71.3% to 74.4%. Buyers took Dec 15 from 11c to 18c on 609 contracts
+    (10:55 and 11:33 AM ET); quotes now 16/20c. The final text and a House vote on the package
+    are the next checks.'
 - when: '2026-12-03T12:55:00Z'
   author: Analyst
   title: The Hill reports a plan to put the NDAA in the stopgap; the package route goes from

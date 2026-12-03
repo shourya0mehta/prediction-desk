@@ -45,9 +45,10 @@ params:
     value: {p10: "2026-12-04", p50: "2026-12-10", p90: "2026-12-17"}
     label: "When a deal would come (p10, p50, p90)"
   p_ride_funding:
-    value: 0.55
+    value: 0.80
     label: "A deal rides the December funding law, when that law is a package"
-    why: "DTN (Nov 9) lists the funding package as a vehicle; the 2024 farm bill extension rode the year-end stopgap."
+    why: "DTN (Nov 9) lists the funding package as a vehicle; the 2024 farm bill extension rode the year-end stopgap; Grassley says the bill needs to ride along with another package (Brownfield, Dec 1). Dec 3: raised from 55% to 80% after The Hill's 'Thune takes step for Senate to take up stopgap with NDAA, farm bill next week' (11:10 AM ET, headline only), which names the farm bill next to the stopgap. Whether that is a new deal or another extension of the 2018 law is not seen, so the deal odds stay at 25%."
+    source: "DTN (Nov 9); Brownfield (Dec 1); The Hill (Dec 3)"
   p_counts_in_package:
     value: 0.75
     label: "What rides the package counts for Kalshi as a new multiyear farm bill"

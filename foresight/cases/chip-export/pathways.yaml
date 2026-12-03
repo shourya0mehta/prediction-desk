@@ -28,7 +28,7 @@ steps:
 
 params:
   p_in_ndaa:
-    value: 0.55
+    value: 0.62
     label: "Binding chip limits make the final NDAA text"
     crux: true
     range: [0.4, 0.9]
@@ -48,7 +48,12 @@ params:
       ET) and Crypto Briefing's "unlikely to make final FY2027 NDAA, reports
       say", both headlines only. Nvidia's reported retreat from lobbying
       (Politico, Dec 1) keeps it from going lower before the text is out.
-    source: "Export Compliance Daily (Nov 13); Puck; The Hill via ndaa.ai; Axios (2025); Semafor and Crypto Briefing (Dec 2)"
+      Dec 3: raised from 0.55 to 0.62 after Politico's 'Scott endorses chip
+      measures for year-end defense bill' (10:45 AM ET, headline only), during
+      Huang's Senate Banking hearing. Tim Scott chairs Senate Banking, which
+      writes export-control law, so his backing removes one Senate objection;
+      the White House is still the main blocker, so not back to 0.65.
+    source: "Export Compliance Daily (Nov 13); Puck; The Hill via ndaa.ai; Axios (2025); Semafor and Crypto Briefing (Dec 2); Politico (Dec 3)"
   p_funding_vehicle:
     value: 0.04
     label: "The chip bills ride a December funding package directly"
