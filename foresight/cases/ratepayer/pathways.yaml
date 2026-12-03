@@ -26,10 +26,26 @@ steps:
 params:
   p_floor_survives:
     value: 0.95
-    label: "Section 229 stays in the permitting bill that becomes law"
+    label: "Kalshi counts section 229, now law, as the standard"
     crux: true
     range: [0.8, 1.0]
-    why: "If the House concurs unchanged, section 229 goes with it; only a House change, which sends the bill back to the Senate, reopens it."
+    why: >
+      Until Dec 3 this was the chance section 229 stayed in the permitting bill.
+      The House concurred in the Senate text unchanged on Dec 1 and Trump signed
+      it on Dec 3 (CBS News, CNBC), so section 229 is law. What is left is
+      Kalshi's reading: the section has no 100-megawatt line and runs through
+      the Federal Power Act rather than PURPA. Our reading is that it is
+      substantively equivalent and counts; 5% covers Kalshi reading it
+      otherwise, so the value stays at 0.95 with a new meaning.
+    source: "Kalshi rules for KXRATEPAYERLAW; GovInfo text of the Senate amendment (section 229); CBS News and CNBC (Dec 3)"
+  force_perm_jan1:
+    value: 1.0
+    label: "The permitting bill is law before Jan 1"
+    why: "Trump signed it on Dec 3 (CBS News, CNBC headlines). Replaces the permitting case's fair value, whose member model still simulates the House vote."
+  force_perm_mar1:
+    value: 1.0
+    label: "The permitting bill is law before Mar 1"
+    why: "Signed on Dec 3."
   permitting_law_jan1_fallback: 0.72
   permitting_law_mar1_fallback: 0.78
   p_alone_lame_duck:

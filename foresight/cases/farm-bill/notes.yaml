@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-03T21:00:00Z'
+  author: Analyst
+  title: NOTUS says the farm bill nears the finish line; deal odds go from 25% to 30%
+  text: NOTUS ran 'Farm Bill Nears the Finish Line After Months of Negotiations' at 1:20 PM
+    ET (headline only), after Thune named the farm bill for next week's Senate floor. Against
+    it, Politico had House Republicans warning that the Save Our Bacon push could tank the
+    talks (11:53 AM ET), and no deal is announced. I raised the deal odds from 25% to 30%.
+    Model for Jan 1 from 9.1% to 10.8%, fair from 12.6% to 13.3%; Apr 1 model from 14.7% to
+    17.1%. The Jan 1 contract has not traded since 10:46 AM ET; quotes 14/20c. A signed deal
+    or released text is the next check.
 - when: '2026-12-03T17:30:00Z'
   author: Analyst
   title: Thune names the farm bill for the floor next to the stopgap; ride-along odds go from

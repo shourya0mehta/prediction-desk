@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-03T21:00:00Z'
+  author: Analyst
+  title: About 40,000 contracts sold in two minutes take the Dec 12 price from 20c to 15c;
+    no news found
+  text: At 2:36 and 2:38 PM ET sellers took about 22,000 and 17,800 contracts, moving the
+    price from 19-20c to 15c; buyers lifted it back to 16-18c within the hour. The runner's
+    feeds through 3:40 PM ET show no new funding story, so this looks like a large trader
+    repositioning, not a reported change. The model's lapse odds stay at 21.3%; the fair moved
+    from 17.9% to 16.0% with the price. The NDAA's Dec 15 contract was bought to 27c eleven
+    minutes later, which fits a view that the stopgap passes on time.
 - when: '2026-12-03T17:30:00Z'
   author: Analyst
   title: Thune takes a step toward a Senate vote on the stopgap next week; vehicle odds raised,

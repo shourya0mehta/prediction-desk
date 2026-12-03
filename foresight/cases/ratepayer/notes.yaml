@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-03T21:00:00Z'
+  author: Analyst
+  title: Section 229 becomes law with the permitting bill; Kalshi's reading is what is left
+  text: Trump signed the permitting bill on Dec 3 (The Hill, Politico, CBS News, CNBC headlines), and the House
+    had concurred in the Senate text unchanged, so section 229, the data-center cost floor,
+    is law. I pinned the permitting bill's law odds at 100% in this model instead of reading
+    that case's stale fair value, and the floor parameter now carries only Kalshi's reading,
+    kept at 95%. Model for Jan 1 from 86.6% to 95.0%, fair from 92.1% to 94.8%; Jul 1 fair
+    from 95.7% to 96.3%. No trades since the signing; quotes 95/99c. If Kalshi settles the
+    permitting contracts but not this one, its reading of section 229 is the open question.
 - when: '2026-12-02T00:55:00Z'
   author: Analyst
   title: The permitting bill passes Congress; the cost floor now needs Trump's signature and

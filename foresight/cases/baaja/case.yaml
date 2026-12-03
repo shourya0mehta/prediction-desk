@@ -52,8 +52,8 @@ path:
   - {stage: "House Rules Committee reports a rule", status: done, date: "2026-11-30", note: "Closed rule, 8-5: H. Res. 1678 (H. Rept. 119-900)"}
   - {stage: "House adopts the rule", status: done, date: "2026-12-01", note: "Adopted 213-210, mostly on Republican votes (Rules Committee page; Bloomberg Government); the decider"}
   - {stage: "House concurs in the Senate amendment", status: done, date: "2026-12-01", note: "249-176 (several outlets' headlines); Kalshi settled 'passes Congress' YES"}
-  - {stage: "Enrolled and presented", status: next, note: "Days to weeks"}
-  - {stage: "President signs", status: pending, note: "10 days, Sundays excepted"}
+  - {stage: "Enrolled and presented", status: done, date: "2026-12-03", note: "Presentment date not seen; signed the same week"}
+  - {stage: "President signs", status: done, date: "2026-12-03", note: "Signed at the Interior Department (CBS News, CNBC headlines); public law number not yet seen"}
 alternate_paths:
   - "Suspension of the rules: 2/3 of those voting, no rule needed (~71+ Democrats)."
   - "Ride on a must-pass bill (Dec 11 funding bill or the NDAA): counts for Kalshi."

@@ -28,7 +28,7 @@ steps:
 
 params:
   p_deal:
-    value: 0.25
+    value: 0.30
     label: "Agriculture leaders strike a House-Senate deal in December"
     crux: true
     range: [0.1, 0.45]
@@ -39,8 +39,14 @@ params:
       on Nov 19 that Congress "MUST PASS A NEW FARM BILL"; more than 400 farm
       groups pushed. Against: Thompson calls overriding Prop 12 a red line
       while the Senate bill leaves it out; the Senate committee bill drew no
-      Democratic votes; Democrats can write their own bill from Jan 3.
-    source: "Beef (Nov 13); DTN (Nov 20); Agri-Pulse (Nov 20)"
+      Democratic votes; Democrats can write their own bill from Jan 3. Dec 3:
+      raised from 25% to 30% after Thune named the farm bill for next week's
+      Senate floor next to the stopgap (The Hill, 11:10 AM ET) and NOTUS ran
+      'Farm Bill Nears the Finish Line After Months of Negotiations' (1:20 PM
+      ET), headlines only. Politico's 'House Republicans say Save Our Bacon
+      push could tank farm bill talks' (11:53 AM ET) and no announced deal
+      keep the step small.
+    source: "Beef (Nov 13); DTN (Nov 20); Agri-Pulse (Nov 20); The Hill, Politico and NOTUS (Dec 3)"
   deal_date:
     value: {p10: "2026-12-04", p50: "2026-12-10", p90: "2026-12-17"}
     label: "When a deal would come (p10, p50, p90)"

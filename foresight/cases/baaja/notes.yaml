@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-03T21:00:00Z'
+  author: Analyst
+  title: Trump signs the permitting bill; both law contracts should settle YES
+  text: The Hill, Politico, CBS News and CNBC report Trump signed the permitting bill at the Interior Department
+    on Dec 3; the live streams of his remarks went up at 1:00 and 1:20 PM ET. Headlines only,
+    and the public law number is not yet seen. Kalshi had not closed 'law before Jan 1' (99c
+    bid, 100c ask) or 'before Mar 1' (96c bid, 100c ask) by 3:45 PM ET. Our member model still
+    simulates the House vote, so its 66% and the 94% fair are stale; read the market until
+    Kalshi settles. The post-mortem on this case runs once it does.
 - when: '2026-12-02T00:55:00Z'
   author: Analyst
   title: House passes the bill 249-176; Kalshi settles all four 'passes Congress' contracts

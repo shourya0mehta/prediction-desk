@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-03T21:00:00Z'
+  author: Analyst
+  title: Dec 15 bought to 27c after the shutdown price falls; fair from 24.7% to 30.9%
+  text: A buyer took 200 'law before Dec 15' contracts at 27c at 2:49 PM ET, eleven minutes
+    after sellers cut the Dec 12 shutdown price from 20c to 15c on about 40,000 contracts.
+    An on-time funding bill is what lets the NDAA become law by Dec 15 if it rides the stopgap,
+    so the two moves fit together, but no report was found behind either. Quotes now 26/32c;
+    the model stays at 38.2%, and the fair rose from 24.7% to 30.9% with the market. Dec 15
+    has gone from 11c to 27c today on about 1,000 contracts.
 - when: '2026-12-03T17:30:00Z'
   author: Analyst
   title: Thune moves the stopgap with the NDAA toward the Senate floor; the package route
