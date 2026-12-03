@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-03T23:30:00Z'
+  author: Analyst
+  title: 'Post-mortem: all six contracts paid YES, and the market read the House better than
+    we did'
+  text: 'Kalshi ruled both law contracts YES at 5:35 PM ET. At the last read before the House
+    votes (about 8 PM ET Nov 30) the market''s Brier across the six contracts was 0.0109,
+    our fair value''s 0.0373 and the member model''s 0.1230; on Dec 5 the market said 84c,
+    the fair 66% and the model 45%. The roll calls show why: the model simulated about 11
+    Republicans absent and 26 voting no on passage, but 6 were absent for the rule (213-210)
+    and 5 for passage (249-176, 11 Republicans no). So it gave the final vote a 20% chance
+    of failing when it passed by 73. Recorded as T-10, verdict failed.'
 - when: '2026-12-03T21:00:00Z'
   author: Analyst
   title: Trump signs the permitting bill; both law contracts should settle YES

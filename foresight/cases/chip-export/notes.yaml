@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-03T23:30:00Z'
+  author: Analyst
+  title: Senate Banking subpoenas Lutnick; inclusion odds stay at 0.62
+  text: The Washington Examiner reports Senate Banking subpoenaed Commerce Secretary Lutnick
+    after a back-and-forth over a public hearing (4:14 PM ET, headline only), a step past
+    this afternoon's conditional authorization. Semafor has Scott dialing up pressure on Huang
+    and new questions about when chips were diverted; Reuters has an Nvidia lawyer contradicting
+    Huang. A Republican-led committee confronting the Commerce Secretary shows how far Senate
+    anger runs, but that was counted with Scott's endorsement this morning, and the White
+    House still decides whether binding limits survive. The Jan 1 contract has not traded
+    since Dec 2 (46/53c); model 55.8%, fair 51.0%, both unchanged. The final NDAA text, expected
+    around Dec 4-5, is the next check.
 - when: '2026-12-03T17:30:00Z'
   author: Analyst
   title: Tim Scott endorses chip measures for the defense bill; inclusion odds go from 0.55

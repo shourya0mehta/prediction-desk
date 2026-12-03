@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-03T23:30:00Z'
+  author: Analyst
+  title: One $95 order sweeps 'law before Jan 1' to 39c after Semafor's megabill headline;
+    Prop 12 fight goes public
+  text: 'At 3:59 PM ET, three minutes after Semafor''s ''Congress contemplates a year-end
+    megabill'' (headline only), one buyer took about 344 Jan 1 contracts in a second, from
+    20c to 39c, about $95: the third one-second sweep this week. The book reset to 21/27c
+    from 14/20c, and the untraded Apr 1 and Jul 1 quotes rose about 5c. The headline repeats
+    the package route the model already weights at 80%, so no parameter moves. Against it,
+    Republicans urged leaders to drop the Prop 12 override and Agri-Pulse says that language
+    threatens to sink the bill (4:29 PM ET). Deal odds stay at 30%. Model for Jan 1 stays
+    10.8%; the fair moves with the market from 13.3% to 18.2%.'
 - when: '2026-12-03T21:00:00Z'
   author: Analyst
   title: NOTUS says the farm bill nears the finish line; deal odds go from 25% to 30%

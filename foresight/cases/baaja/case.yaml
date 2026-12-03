@@ -53,7 +53,7 @@ path:
   - {stage: "House adopts the rule", status: done, date: "2026-12-01", note: "Adopted 213-210, mostly on Republican votes (Rules Committee page; Bloomberg Government); the decider"}
   - {stage: "House concurs in the Senate amendment", status: done, date: "2026-12-01", note: "249-176 (several outlets' headlines); Kalshi settled 'passes Congress' YES"}
   - {stage: "Enrolled and presented", status: done, date: "2026-12-03", note: "Presentment date not seen; signed the same week"}
-  - {stage: "President signs", status: done, date: "2026-12-03", note: "Signed at the Interior Department (CBS News, CNBC headlines); public law number not yet seen"}
+  - {stage: "President signs", status: done, date: "2026-12-03", note: "Signed at the Interior Department (The Hill, Politico, CBS News, CNBC); public law number not yet seen. Kalshi ruled both law contracts YES at 5:35 PM ET"}
 alternate_paths:
   - "Suspension of the rules: 2/3 of those voting, no rule needed (~71+ Democrats)."
   - "Ride on a must-pass bill (Dec 11 funding bill or the NDAA): counts for Kalshi."

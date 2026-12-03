@@ -410,6 +410,15 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-10
+    date: 2026-12-03
+    name: "Post-mortem: the permitting bill (6 contracts) and its data-center cost floor (2)"
+    window: "Kalshi's four 'passes Congress' contracts (Dec 5, Dec 12, Dec 20, Jan 3), two 'becomes law' contracts (Jan 1, Mar 1) and the two ratepayer-law contracts (Jan 1, Jul 1), one read a day from Nov 28. The House adopted the rule 213-210 and passed the bill 249-176 on Dec 1; Trump signed it Dec 3, and Kalshi ruled the law and ratepayer contracts YES at 5:35 PM ET Dec 3."
+    bar: "Protocol step 12 (set Nov 28): Brier of fair value and market at T-7 and T-1. T-7 can't be scored, since daily reads began Nov 28 (T-3); T-1 is the read about 8 PM ET Nov 30, about 22 hours before the House votes that decided all eight."
+    result: "All eight paid YES. Permitting bill at T-1: market 0.0109, fair value 0.0373, member model 0.1230, and the market was closer on all six (Dec 5: 84c, fair 66%, model 45%). At T-3 they were level (0.0828 against 0.0835); from Nov 29 the market was ahead on every contract, and over all 28 daily reads it scored 0.0496 against the fair's 0.0658 and the model's 0.1182. Rerun on today's roster, the same code (unchanged since Nov 28) gives 45% for Dec 5 as an 80% chance of an attempt that week, 87% that leaders would have the votes to bring the rule, 81% that the rule passes once brought and 80% that the final vote passes. The roll calls point at the vote simulation: it has about 11 Republicans absent and 26 voting no on passage; 6 were absent for the rule (one Republican no) and 5 for passage (11 Republicans no; 46 Democrats yes against about 44 modeled), so it gave a vote that passed by 73 a 20% chance of failing. After passage it had no 'passed' state, so the law contracts' fair sat at 91-94% against 99c for two days. Ratepayer floor at T-1: market 0.0265, fair 0.0309, model 0.0405; over all 12 reads the fair was slightly ahead (0.0406 against 0.0431)."
+    verdict: failed
+    led_to: "Two fixes for the member model before its next House vote: lame-duck absences should shrink on a whipped vote, and a chamber vote that has happened needs a passed state, so later contracts read the remaining steps instead of a re-simulated vote. One event of correlated contracts, so no weights change on it."
+    files: "ledger/calls.jsonl on foresight-data; model/members.py, model/simulate.py, model/timing.py; cases/baaja/notes.yaml; congress/house_latest.json (rolls 331 and 332)"
   - id: T-09
     date: 2026-12-03
     name: "Post-mortem: the Senate Democratic leader race (84 'backs' contracts)"

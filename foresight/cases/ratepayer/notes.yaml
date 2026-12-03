@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-03T23:30:00Z'
+  author: Analyst
+  title: 'Kalshi rules both contracts YES: section 229 counts as the standard'
+  text: Kalshi ruled 'law before Jan 1' and 'before Jul 1' YES at 5:35 PM ET, with the permitting
+    bill's law contracts, so it read section 229 of the new law as an equivalent standard.
+    At the last read before the House votes (about 8 PM ET Nov 30) the market's Brier was
+    0.0265 and our fair value's 0.0309; over all twelve daily reads the fair was slightly
+    ahead, 0.0406 against 0.0431. Scored with the permitting bill as T-10.
 - when: '2026-12-03T21:00:00Z'
   author: Analyst
   title: Section 229 becomes law with the permitting bill; Kalshi's reading is what is left

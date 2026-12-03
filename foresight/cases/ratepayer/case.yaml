@@ -64,8 +64,9 @@ path_title: "What has to happen for the data-center cost floor to become law"
 path:
   - {stage: "The House passes the Ratepayer Protection Act", status: done, date: "2026-09-16", note: "417-3 under suspension; the Senate never took it up"}
   - {stage: "The Senate passes the permitting bill with an equivalent floor", status: done, date: "2026-11-19", note: "62-33; new Federal Power Act section 229"}
-  - {stage: "The House concurs without changing section 229", status: next, note: "Rules meets Nov 30 at 4 PM; final vote reported for Dec 2-3. The permitting bill case has the member-by-member odds"}
-  - {stage: "The President signs it by Dec 31", status: pending, note: "Trump endorsed the bill; a House change would add a Senate round trip first"}
+  - {stage: "The House concurs without changing section 229", status: done, date: "2026-12-01", note: "249-176 on concurring in the Senate amendment unchanged, after the 213-210 rule"}
+  - {stage: "The President signs it by Dec 31", status: done, date: "2026-12-03", note: "Signed at the Interior Department (The Hill, Politico, CBS News, CNBC)"}
+  - {stage: "Kalshi counts section 229 as the standard", status: done, date: "2026-12-03", note: "Both contracts ruled YES at 5:35 PM ET"}
 alternate_paths:
   - "The House changes the permitting bill (the holdouts' list includes data centers): it returns to the Senate, and section 229 could change or stay."
   - "The Senate passes the Ratepayer Protection Act itself. It has not moved there since September."
