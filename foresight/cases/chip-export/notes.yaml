@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-04T05:00:00Z'
+  author: Analyst
+  title: 'Bloomberg: Congress moves closer to tougher chip curbs; inclusion odds stay at 0.62'
+  text: Bloomberg's 7:55 PM ET headline says Congress is moving closer to adopting tougher
+    China AI chip curbs (headline only; the body, which would say which bills and whether
+    negotiators agreed, was not reachable). It fits Scott's endorsement this morning, which
+    the model already counts, and the White House still decides whether binding limits survive,
+    so the inclusion odds stay at 0.62. Separately, a House Republican backed a DOJ referral
+    for Huang and Semafor says an Nvidia director urged him to resign. No Jan 1 contract traded
+    after the headline; the Jan 1 contract still quotes 45/53c. The model reads 55.8% and
+    the fair 50.7%, both unchanged. The final NDAA text, expected around Dec 4-5, is the check.
 - when: '2026-12-03T23:30:00Z'
   author: Analyst
   title: Senate Banking subpoenas Lutnick; inclusion odds stay at 0.62
