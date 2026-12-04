@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-04T20:55:00Z'
+  author: Analyst
+  title: A market maker marks down the NDAA ladder at 2:04 PM ET; no trades, no story
+  text: 'At 2:04-2:06 PM ET the quotes on ''law before Dec 15'' fell from 29/32c to 23/27c,
+    Jan 1 from 66/75c to 63/72c, and Dec 25 to 59/63c, with no trades on any rung today. The
+    runner''s feeds through 3:39 PM ET show no NDAA story. The newest reporting still has
+    the bill riding the Senate''s year-end package next week: Thune''s floor step on Dec 3,
+    and Rogers on Dec 1 saying it will likely pair with the stopgap (logged today). Dec 15
+    pays only if that package is signed by Dec 14, so it is the rung most exposed to a short
+    stopgap first. The model is unchanged (Dec 15 at 36.7%); the fair follows the quotes from
+    31.8% to 26.6%. Trump speaks at the Reagan forum on Saturday; last year''s final text
+    came out just after it.'
 - when: '2026-12-03T21:00:00Z'
   author: Analyst
   title: Dec 15 bought to 27c after the shutdown price falls; fair from 24.7% to 30.9%
