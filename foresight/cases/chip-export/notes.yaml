@@ -1,18 +1,8 @@
 notes:
 - when: '2026-12-04T10:55:00Z'
   author: Analyst
-  title: Jan 1 chip law contract jumps 15c before dawn; the market implies 89% survival, the
-    model holds 62%
-  text: 'Between 4:56 and 5:03 AM ET buyers took about 1,680 Jan 1 contracts from 51c to 66c,
-    roughly $1,040 in several orders. Quotes went from 45/51c to 61/66c and the fair from
-    50.1% to 60.6%. No story at that hour was found; the newest is Bloomberg''s Thursday-night
-    report, which summaries say has Scott clearing all three chip bills (AI OVERWATCH, MATCH,
-    Chip Security Act) for the defense bill. The model counted Scott''s backing Thursday and
-    holds the inclusion odds at 0.62, because the White House, which got last year''s chip
-    provision stripped, has said nothing new. With the NDAA''s Jan 1 contract unchanged at
-    67/75c, the market implies about 89% that chip language survives, against the model''s
-    62%. The final NDAA text, expected around Dec 4-5, settles it: binding limits take the
-    model to 0.98, studies only to 0.03, and a White House objection to 0.30.'
+  title: 'Jan 1 chip law contract jumps 15c before dawn; the market implies 89% survival, the model holds 62%'
+  text: "Between 4:56 and 5:03 AM ET buyers took about 1,680 Jan 1 contracts from 51c to 66c, roughly $1,040; quotes went from 45/51c to 61/66c and the fair from 50.1% to 60.6%. It began a minute after the morning newsletters: Semafor's 'White House warily eyes Nvidia drama' (4:55 AM ET), Politico on what's next for Huang and Lutnick, and Axios on Senate Republicans' 'hunger' to remove Lutnick (headlines only; none names the chip bills). Bloomberg reported Thursday night, per summaries, that Scott cleared all three chip bills for the defense bill. The model holds the inclusion odds at 0.62: Republicans look readier to break with Trump over Nvidia, but nothing says the White House dropped its objections. The market implies about 89% that chip language survives, given the NDAA. The final text settles it: binding limits take the model to 0.98, studies only to 0.03."
 - when: '2026-12-04T05:00:00Z'
   author: Analyst
   title: 'Bloomberg: Congress moves closer to tougher chip curbs; inclusion odds stay at 0.62'
