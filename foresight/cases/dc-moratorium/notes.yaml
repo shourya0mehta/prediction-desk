@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-04T18:55:00Z'
+  author: Analyst
+  title: '''Law before Jan 1'' jumps from 18/21c to 30/31c after Politico''s story on Hochul''s
+    data center path'
+  text: 'Two minutes after Politico''s 1:00 PM ET headline, ''New York governor is charting
+    a path for data centers after first-in-nation moratorium'', buyers took about 1,550 Jan
+    1 contracts from 22c to 34c; sellers pared it, buyers came back, and it quotes 30/31c
+    (from 18/21c), about 3,500 contracts today. The article was not reachable, so whether
+    her path includes signing the unsigned bill (A.11560) is not seen. Her morning op-ed spoke
+    of moving data centers forward under guardrails, which reads the other way, and the Assembly
+    page still shows the bill undelivered. A signature with agreed amendments would count;
+    a veto or a January decision would not. The case has no path model, so the fair follows
+    the market: 32.3% (from 17.8%). Watch the Assembly page for ''delivered to governor''.'
 - when: '2026-12-02T19:15:00Z'
   author: Analyst
   title: Two sellers take the state-count contracts down 4-12c; no state news

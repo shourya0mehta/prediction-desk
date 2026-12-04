@@ -1,4 +1,10 @@
 notes:
+- when: '2026-12-04T18:55:00Z'
+  author: Analyst
+  title: The Apr 1, 2027 extension contract gets real quotes; its 50% was an empty book
+  text: The 'before Apr 1, 2027' contract had no orders (1/99c), which the build reads as
+    50%. A market maker now quotes 4/14c, so its fair shows 9%. Nothing traded and no story
+    moved it; the lead contract, Jan 1, 2028, is unchanged at 38c.
 - when: '2026-11-28T22:50:00Z'
   author: Analyst
   title: The path model now reads this market

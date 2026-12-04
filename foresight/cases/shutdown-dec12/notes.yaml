@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-04T18:55:00Z'
+  author: Analyst
+  title: A third wave of Dec 12 buying, 15c to 20c, with no story; the day's range is 13c
+    to 24c
+  text: Buyers took about 50,000 contracts between 12:01 and 12:54 PM ET, lifting the price
+    from 15c to 20c, after the morning's burst to 24c and the late-morning sales back to 13-15c.
+    About 265,000 contracts have traded in 24 hours with no new funding story since the Washington
+    Examiner's at 7:00 AM ET, so this is large traders disagreeing, not news. The Dec 12 contract
+    quotes 18/20c (from 14/16c at the last read); the model's lapse odds stay at 21.3% and
+    the fair is 17.6% (from 15.0%). A seller also took the thin 'at least 3 shutdowns through
+    2027' contract from 23c to 14c on 400 contracts; its fair fell from 23.5% to 12.7% with
+    the quotes.
 - when: '2026-12-04T15:00:00Z'
   author: Analyst
   title: Buyers take about 56,000 Dec 12 contracts in 25 minutes, 13c to 24c; no story found
