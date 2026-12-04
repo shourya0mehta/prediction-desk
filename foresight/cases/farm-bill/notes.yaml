@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-04T09:00:00Z'
+  author: Analyst
+  title: A fourth $95 sweep lifts 'law before Jan 1' to 40c with no news
+  text: 'At 1:48 AM ET one order took about 295 Jan 1 contracts in a second, from 28c to 40c,
+    about $96. It is the fourth single-order sweep since Nov 27 (about $95, $65 and $95 before it), so it
+    looks like one buyer rather than news: no farm bill story came out overnight. The Jan 1 contract
+    quotes 29/36c (from 22/28c at the last read). The model for Jan 1 stays 10.8%; the fair
+    moves with the market from 19.0% to 24.7%. Nothing in the case moved: the year-end package
+    is still the only route, the Prop 12 fight is unresolved, and the deal odds stay at 30%.
+    Thin-book trading like this goes in notes, not alerts.'
 - when: '2026-12-03T23:30:00Z'
   author: Analyst
   title: One $95 order sweeps 'law before Jan 1' to 39c after Semafor's megabill headline;
