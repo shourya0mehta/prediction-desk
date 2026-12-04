@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-04T15:00:00Z'
+  author: Analyst
+  title: Trump defends Huang but leaves the Senate to it; the Jan 1 chip contract gives back
+    part of its dawn jump
+  text: Trump told reporters Friday morning that the Lutnick subpoena is 'somewhat insulting,
+    but let them issue the subpoena', and that whether Huang keeps running Nvidia is 'largely'
+    up to the senators, while calling him 'Babe Ruth' (The Hill, per the feed's summaries).
+    He is defending Nvidia, not blocking the Senate, and nothing seen mentions the chip bills,
+    so the model holds the inclusion odds at 0.62. A seller hit 335 Jan 1 contracts at 61-62c
+    at 8:05 AM ET, and it has quoted 55/61c since (from 62/66c at the last read); the fair
+    is 56.6% (from 61.0%). The market now implies about 82% that chip language survives, given
+    the NDAA, against the model's 62%. The final text, or a White House statement on the bills,
+    settles it.
 - when: '2026-12-04T10:55:00Z'
   author: Analyst
   title: 'Jan 1 chip law contract jumps 15c before dawn; the market implies 89% survival, the model holds 62%'

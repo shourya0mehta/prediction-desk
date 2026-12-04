@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-04T15:00:00Z'
+  author: Analyst
+  title: Buyers take about 56,000 Dec 12 contracts in 25 minutes, 13c to 24c; no story found
+  text: From 9:04 to 9:25 AM ET takers bought about 56,000 contracts, roughly $10,500, in
+    a few large orders, lifting the price from 13c to 24c; sellers brought it back to 17-19c
+    within the hour. The runner's feeds and a web search show no funding story in that window.
+    The newest before it, the Washington Examiner at 7:00 AM ET, has House lawmakers warning
+    that the Senate's year-end megabill could torpedo a spending deal (per its summary; they
+    are not named). A House-Senate clash is one path to a lapse, but a warning is not a vote.
+    The model's lapse odds stay at 21.3%. The Dec 12 contract quotes 18/19c (from 14/16c at
+    the last read); the fair is 17.3% (from 15.0%). Watch for the funding text Thune wants
+    by the weekend.
 - when: '2026-12-04T01:00:00Z'
   author: Analyst
   title: Thune wants the funding text by the weekend; The Hill sees competing demands
