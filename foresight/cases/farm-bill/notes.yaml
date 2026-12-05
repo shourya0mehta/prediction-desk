@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-05T03:00:00Z'
+  author: Analyst
+  title: Quotes pulled on the Apr 1 and Jul 1 contracts; their fair values follow the spread,
+    not news
+  text: 'Quotes on the Apr 1 and Jul 1, 2027 contracts were pulled this evening: both now
+    show a 30c bid and a 97c ask (from 41/50c and 47/56c at the last read), with no trades
+    today. With no usable ask, the build reads each off its last trade (21c and 35c), so their
+    fair values fell from 32.3% to 19.4% and from 39.0% to 29.9%. That follows the spread,
+    not news, and it leaves Apr 1 below the Jan 1 fair (24.4%), which cannot be right, since
+    a law by Jan 1 is also a law by Apr 1. Treat the two as unpriced until quotes return.
+    The Jan 1 contract is unchanged at 29/35c, and the model''s deal odds stay at 30%.'
 - when: '2026-12-04T09:00:00Z'
   author: Analyst
   title: A fourth $95 sweep lifts 'law before Jan 1' to 40c with no news
