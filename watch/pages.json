@@ -1,0 +1,159 @@
+{
+ "https://rules.house.gov/bill/119/hr-2347": {
+  "case": "baaja",
+  "cases": [
+   "baaja",
+   "ratepayer"
+  ],
+  "name": "Rules Committee page for H.R. 2347",
+  "hash": "446905365ea334fe",
+  "chars": 37071,
+  "changed_at": "2026-12-02T16:42:22+00:00",
+  "checked_at": "2026-12-05T22:41:35+00:00",
+  "excerpt": "Senate amendment to H.R. 2347 | House of Representatives Committee on Rules Skip to main content Image About Rules Committee Members Subcommittees Special Rule Process Special Rule Types History of the Chairs of the Standing House Committee on Rules Hearing Room Committee Chair Portraits Amendments Submission Form Adding Cosponsors Withdrawing Amendments Submitting Revisions Amendment Resources Legislation Special Rules Original Jurisdiction Matters Rules and Resources Rules of the House of Representatives Rules and Manuals of the House for Prior Congresses Rules of the Committees of the House of Representatives Surveys and Journals of Activities Additional Volumes Rules Committee Protocols 119th Congress Regulations Constitutional Authority Statement Rules Committee Prints Media Contact Press Releases Announcements Videos Minority Site Home Legislation Senate amendment to H.R. 2347 Senate amendment to H.R. 2347 - Bipartisan American Affordability and Jobs Act of 2026 Hearing Information Meeting Announcement Monday, November 30, 2026 - 4:00pm H-313, The Capitol View Announcement \u00bb Video Rules Committee Hearing H.R. 11142, H.R. 3495, H.R. 5267, Senate Amendment to H.R. 2347 Bill Text Text of Senate amendment to H.R. 2347 PDF XML (as engrossed by the Senate) Hearing Documents Rule PDF H. Res. 1678 PDF XML H. Rept. 119-900 PDF Rule Information COMMITTEE ACTION: REPORTED BY A RECORD VOTE of 8-5 on November 30, 2026. FLOOR ACTION ON H. RES. 1678: Agreed to by a record vote of 213-",
+  "present": [
+   "H. Res.",
+   "H. Rept.",
+   "concur in the Senate amendment"
+  ],
+  "baseline": {
+   "H. Res.": false,
+   "H. Rept.": false,
+   "closed rule": false,
+   "concur in the Senate amendment": false,
+   "with an amendment": false,
+   "considered as adopted": false
+  },
+  "hits": [
+   "H. Res.",
+   "H. Rept.",
+   "concur in the Senate amendment"
+  ]
+ },
+ "https://api.congress.gov/v3/bill/119/hr/2347/actions?api_key=DEMO_KEY&format=json&limit=50": {
+  "case": "baaja",
+  "cases": [
+   "baaja"
+  ],
+  "name": "Congress.gov actions for H.R. 2347",
+  "hash": "f83c8a2bc0ddd428",
+  "chars": 14034,
+  "changed_at": "2026-12-04T20:58:51+00:00",
+  "checked_at": "2026-12-05T22:41:36+00:00",
+  "excerpt": "{ \"actions\": [ { \"actionCode\": \"E40000\", \"actionDate\": \"2026-12-03\", \"sourceSystem\": { \"code\": 9, \"name\": \"Library of Congress\" }, \"text\": \"Became Public Law No: 119-155.\", \"type\": \"President\" }, { \"actionCode\": \"36000\", \"actionDate\": \"2026-12-03\", \"sourceSystem\": { \"code\": 9, \"name\": \"Library of Congress\" }, \"text\": \"Became Public Law No: 119-155.\", \"type\": \"BecameLaw\" }, { \"actionCode\": \"E30000\", \"actionDate\": \"2026-12-03\", \"sourceSystem\": { \"code\": 9, \"name\": \"Library of Congress\" }, \"text\": \"Signed by President.\", \"type\": \"President\" }, { \"actionCode\": \"36000\", \"actionDate\": \"2026-12-03\", \"sourceSystem\": { \"code\": 9, \"name\": \"Library of Congress\" }, \"text\": \"Signed by President.\", \"type\": \"BecameLaw\" }, { \"actionCode\": \"E20000\", \"actionDate\": \"2026-12-03\", \"sourceSystem\": { \"code\": 2, \"name\": \"House floor actions\" }, \"text\": \"Presented to President.\", \"type\": \"Floor\" }, { \"actionCode\": \"28000\", \"actionDate\": \"2026-12-03\", \"sourceSystem\": { \"code\": 9, \"name\": \"Library of Congress\" }, \"text\": \"Presented to President.\", \"type\": \"President\" }, { \"actionCode\": \"H41931\", \"actionDate\": \"2026-12-01\", \"actionTime\": \"17:53:32\", \"sourceSystem\": { \"code\": 2, \"name\": \"House floor actions\" }, \"text\": \"Motion to reconsider laid on the table Agreed to without objection.\", \"type\": \"ResolvingDifferences\" }, { \"actionCode\": \"H41610\", \"actionDate\": \"2026-12-01\", \"actionTime\": \"17:53:30\", \"recordedVotes\": [ { \"chamber\": \"House\", \"congress\": 119, \"date\": \"2026-12-01T22:53:30Z\", \"rollNumber\": 3",
+  "present": [
+   "Resolving differences",
+   "Presented to President",
+   "Became Public Law",
+   "H. Res."
+  ],
+  "baseline": {
+   "Motion to concur": false,
+   "Resolving differences": false,
+   "Presented to President": false,
+   "Became Public Law": false,
+   "H. Res.": false
+  },
+  "hits": [
+   "Resolving differences",
+   "Presented to President",
+   "Became Public Law",
+   "H. Res."
+  ]
+ },
+ "https://www.opm.gov/policy-data-oversight/snow-dismissal-procedures/current-status/": {
+  "case": "shutdown-dec12",
+  "cases": [
+   "shutdown-dec12"
+  ],
+  "name": "OPM operating status (a Kalshi resolution source)",
+  "hash": "bf4c5cdb0f3bb77d",
+  "chars": 12374,
+  "changed_at": "2026-12-05T12:41:48+00:00",
+  "checked_at": "2026-12-05T22:41:36+00:00",
+  "excerpt": "Current Status Skip to main content An official website of the United States government Here's how you know Here's how you know Official websites use .gov A .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPS A lock ( Lock A locked padlock ) or https:// means you\u2019ve safely connected to the .gov website. Share sensitive information only on official, secure websites. Menu Search all of OPM Submit Sections About Toggle submenu Our Agency Who We Are Our Work Mission &amp; History Careers at OPM Doing Business with OPM Reports &amp; Publications Open Government Get Help Contact Us News Data 2023 Agency Financial Report Combined Federal Campaign 2023 Annual Performance Report FY 2025 Congressional Budget Justification 2024 Agency Financial Report 2026 Agency Financial Report 2024 Annual Performance Report FY 2026 Congressional Budget Justification Fork HR Career Compass FY 2027 Congressional Budget Justification Office of Equal Employment Opportunity 2025 Agency Financial Report Policy Toggle submenu CHCO Council Reductions in Force Assessment &amp; Selection Classification &amp; Qualifications Data, Analysis &amp; Documentation Disability Employment Employee Relations Enterprise Risk Management Program Hiring Information Human Capital Management Human Capital Framework Labor Management Relations Oversight and Effectiveness Pay &amp; Leave Performance Management Senior Executive Service Settlement Guidelines Snow &amp; Di",
+  "present": [],
+  "baseline": {
+   "lapse in appropriations": false,
+   "shutdown": false,
+   "operations vary": false
+  },
+  "hits": []
+ },
+ "https://rules.house.gov/": {
+  "case": "ndaa-fy27",
+  "cases": [
+   "ndaa-fy27"
+  ],
+  "name": "House Rules Committee home page",
+  "hash": "6116cddd77188439",
+  "chars": 1975,
+  "changed_at": "2026-12-04T20:41:50+00:00",
+  "checked_at": "2026-12-05T22:41:36+00:00",
+  "excerpt": "House of Representatives Committee on Rules | Skip to main content Image About Rules Committee Members Subcommittees Special Rule Process Special Rule Types History of the Chairs of the Standing House Committee on Rules Hearing Room Committee Chair Portraits Amendments Submission Form Adding Cosponsors Withdrawing Amendments Submitting Revisions Amendment Resources Legislation Special Rules Original Jurisdiction Matters Rules and Resources Rules of the House of Representatives Rules and Manuals of the House for Prior Congresses Rules of the Committees of the House of Representatives Surveys and Journals of Activities Additional Volumes Rules Committee Protocols 119th Congress Regulations Constitutional Authority Statement Rules Committee Prints Media Contact Press Releases Announcements Videos Minority Site Home Active Legislation S. 4668 \u2014 Protect College Sports Act of 2026 View VIEW MORE LEGISLATION Upcoming Meetings There are no upcoming meetings scheduled at this time. View All Meetings Amendment Deadlines There are no upcoming amendment deadlines scheduled at this time. View All Amendment Deadlines Links of Interest Submit an Amendment Legislation Special Rules Rules of the House Meeting Videos Floor Activity Latest News Rules Announcement Meeting Announcement for November 30, 2026 Nov 23, 2026 Rules Announcement Announcement for S. 4668 \u2013 Protect College Sports Act of 2026 Nov 19, 2026 Rules Announcement Meeting Announcement For November 17, 2026 Nov 13, 2026 More News ",
+  "present": [],
+  "baseline": {
+   "National Defense Authorization": false,
+   "NDAA": false
+  },
+  "hits": []
+ },
+ "https://rules.house.gov/legislation": {
+  "case": "ndaa-fy27",
+  "cases": [
+   "ndaa-fy27"
+  ],
+  "name": "House Rules Committee legislation list",
+  "hash": "d55b8b4a1d8faaaa",
+  "chars": 5341,
+  "changed_at": "2026-12-04T20:41:52+00:00",
+  "checked_at": "2026-12-05T22:41:38+00:00",
+  "excerpt": "Legislation | House of Representatives Committee on Rules Skip to main content Image About Rules Committee Members Subcommittees Special Rule Process Special Rule Types History of the Chairs of the Standing House Committee on Rules Hearing Room Committee Chair Portraits Amendments Submission Form Adding Cosponsors Withdrawing Amendments Submitting Revisions Amendment Resources Legislation Special Rules Original Jurisdiction Matters Rules and Resources Rules of the House of Representatives Rules and Manuals of the House for Prior Congresses Rules of the Committees of the House of Representatives Surveys and Journals of Activities Additional Volumes Rules Committee Protocols 119th Congress Regulations Constitutional Authority Statement Rules Committee Prints Media Contact Press Releases Announcements Videos Minority Site Home Legislation Displaying 1 - 10 of 1487 H.R. 11142 - Stop Insider Trading Act Read More \u00bb View Text \u00bb View Rule Information \u00bb Hearing Nov 30, 2026 - 04:00 pm Managers Houchin, IN Scanlon, PA Status Rule Adopted by House Created: Nov 25, 2026 Search result relevance: 1 Senate amendment to H.R. 2347 - Bipartisan American Affordability and Jobs Act of 2026 Read More \u00bb View Text \u00bb View Rule Information \u00bb Hearing Nov 30, 2026 - 04:00 pm Managers Langworthy, NY Leger Fern\u00e1ndez, NM Status Rule Adopted by House Created: Nov 24, 2026 Search result relevance: 1 S. 4668 - Protect College Sports Act of 2026 Read More \u00bb View Text \u00bb Hearing ... Amendment Process Status Me",
+  "present": [],
+  "baseline": {
+   "National Defense Authorization": false,
+   "NDAA": false
+  },
+  "hits": []
+ },
+ "https://armedservices.house.gov/news/press-releases": {
+  "case": "ndaa-fy27",
+  "cases": [
+   "ndaa-fy27"
+  ],
+  "name": "House Armed Services press releases",
+  "hash": "063c0de93d75c5f8",
+  "chars": 9452,
+  "changed_at": "2026-11-28T12:01:52+00:00",
+  "checked_at": "2026-12-05T22:41:38+00:00",
+  "excerpt": "Latest News | House Armed Services Committee Skip to Content open mail Stay Connected mail Press Inquiries phone (202) 225-4151 marker 2216 RHOB, Washington, DC 20515 social Facebook social X social YouTube social Instagram About Chairman Mike Rogers Members Subcommittees Jurisdiction and Rules Committee History Hearings News Press Releases Videos Media Resources Stay Connected Watch Live Legislation Markups FY27 NDAA Resources FY26 NDAA Resources History of the NDAA Other Legislation Minority Contact Open search form search Submit Open main menu Contact Latest News Filter All Defense Drumbeat Opening Statements Press Releases Chairman Rogers Applauds House Passage of FY27 NDAA July 22, 2026 | Posted in Press Releases Rogers Applauds House Passage of FY27 NDAA House Armed Services Committee Chairman Mike Rogers (R-AL) released a statement today praising the House passage of H.R. 8800, The National Defense Authorization Act for Fiscal Year 2027 (FY27 NDAA). \u201cOur national security depends on a ready, capable, and well-equipped fighting force backed by a robust and innovative defense industrial base. The FY27 NDAA... Read More &raquo; Chairman Rogers' Floor Statement on the FY27 NDAA July 21, 2026 | Posted in Opening Statements Washington, D.C. \u2013 House Armed Services Committee Chairman Mike Rogers (R-AL) gave the following statement on the House floor during consideration of H.R. 8800, the National Defense Authorization Act for Fiscal Year 2027 (FY27 NDAA). Chairman Rogers&#39; ",
+  "present": [],
+  "baseline": {
+   "FY27 NDAA agreement": false,
+   "final FY27 NDAA": false,
+   "compromise FY27 NDAA": false,
+   "FY27 NDAA conference": false,
+   "Joint Explanatory Statement": false
+  },
+  "hits": []
+ },
+ "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A11560&term=2025&Summary=Y&Actions=Y": {
+  "case": "dc-moratorium",
+  "cases": [
+   "dc-moratorium"
+  ],
+  "name": "New York Assembly: A.11560 actions (the bill that passed both houses)",
+  "hash": "b0a292cb129bef3a",
+  "chars": 1898,
+  "changed_at": "2026-11-28T12:39:39+00:00",
+  "checked_at": "2026-12-05T22:41:39+00:00",
+  "excerpt": "Bill Search and Legislative Information | New York State Assembly Skip to main content New York State Assembly Speaker Carl E. Heastie --> --> --> Assembly Members Legislative Info Public Hearings Speaker's Press Assembly Reports Committees & More Bill Search Home Laws Legislative Calendar Public Hearing Schedule Assembly Calendars Assembly Committee Agenda Bill No.: Summary Actions Committee&nbspVotes Floor&nbspVotes Memo Text LFIN Chamber&nbspVideo/Transcript A11560 Summary: BILL NO A11560 &nbsp SAME AS SAME AS S10642 &nbsp SPONSOR Rules (Barrett) &nbsp COSPNSR Kelles, Tapia, Glick, Magnarelli, Clark, Forrest, Romero, Lasher, Bores, Shrestha, Mitaynes, Bronson, Gallagher, Lupardo, Moreno, Cashman, Otis, Kassay, Jacobson, Stern, Shimsky, Conrad, McMahon, Kay, Rosenthal, Beephan, Carroll P, Schiavoni, Davila, Simone, Torres, Levenberg, Paulin, Rivera, Cunningham, Lee, Lunsford, Lucas &nbsp MLTSPNSR &nbsp Add Art 31 ??31-0101 - 31-0107, En Con L; amd ??65 & 89-b, add ?114-b, Pub Serv L; add ?1854-e, Pub Auth L; add Art 19 ??19-101 - 19-105, Energy L; add ?224-g, Lab L &nbsp Places a one year moratorium on the issuance of data center permits; requires utilities to establish an independent classification of service for large data centers; sets energy efficiency goals for data centers; provides for benefits for host communities; sets labor standards for the construction of data centers. Go to top A11560 Actions: BILL NO A11560 &nbsp 06/01/2026 referred to ways and means 06/03/202",
+  "present": [],
+  "baseline": {
+   "delivered to governor": false,
+   "signed chap": false,
+   "vetoed memo": false
+  },
+  "hits": []
+ }
+}

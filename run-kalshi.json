@@ -1,0 +1,16 @@
+{
+ "as_of": {
+  "utc": "2026-12-05T22:53:41+00:00",
+  "ts": 1796511221
+ },
+ "requests": 424,
+ "ok": 423,
+ "failed": 1,
+ "failures": [
+  {
+   "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXCHIPSECURITY",
+   "status": 404,
+   "ms": 47
+  }
+ ]
+}

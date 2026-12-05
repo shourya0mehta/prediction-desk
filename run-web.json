@@ -1,0 +1,135 @@
+{
+ "as_of": {
+  "utc": "2026-12-05T22:39:10+00:00",
+  "ts": 1796510350
+ },
+ "sections": {
+  "polymarket_active": 3613,
+  "venues": {
+   "predictit_markets": 155
+  },
+  "polymarket": {
+   "leaderboard": 60,
+   "wallets": 38,
+   "trades_variant": [
+    "condition",
+    500
+   ],
+   "trades_dead": false,
+   "trades_shape": [
+    "data",
+    "pagination",
+    "pagination:has_more,limit,next_cursor,offset"
+   ]
+  },
+  "voteview_H": {
+   "members": 453,
+   "rolls": 699,
+   "last_date": "2026-12-03"
+  },
+  "voteview_S": {
+   "members": 105,
+   "rolls": 952,
+   "last_date": "2026-12-03"
+  },
+  "legislators": 539,
+  "senate_menu": {
+   "votes": 293,
+   "permitting_hits": 1
+  },
+  "analog_rolls_baaja": 5,
+  "analog_rolls_shutdown-dec12": 0,
+  "analog_rolls_ndaa-fy27": 0,
+  "analog_rolls_chip-export": 0,
+  "analog_rolls_dc-moratorium": 0,
+  "analog_rolls_ratepayer": 0,
+  "analog_rolls_farm-bill": 0,
+  "analog_rolls_aca-subsidies": 0,
+  "analog_rolls_dem-leader": 0,
+  "caucus_pages": {
+   "New Democrat Coalition": 42036,
+   "Blue Dog Coalition": 72507,
+   "Problem Solvers Caucus": 50996,
+   "Progressive Caucus": 61270,
+   "Freedom Caucus": 148409,
+   "Main Street Caucus": 21327,
+   "Republican Governance Group": 51269,
+   "Conservative Climate Caucus": 14293,
+   "Western Caucus": 10704
+  },
+  "pvi": "ok (435 districts)",
+  "floor_weeks": [
+   "20261130",
+   "20261207"
+  ],
+  "watched_pages": 7,
+  "bills": 1,
+  "feeds": {
+   "Roll Call": "ok",
+   "Politico Congress": "ok",
+   "Politico Energy": "ok",
+   "The Hill House": "ok",
+   "The Hill Senate": "ok",
+   "The Hill Energy": "ok",
+   "Axios": "ok",
+   "Punchbowl": "ok",
+   "Utility Dive": "ok",
+   "Canary Media": "ok",
+   "Heatmap": "ok",
+   "Latitude Media": "ok",
+   "Semafor": "ok",
+   "Washington Examiner": "ok",
+   "Deseret News Politics": "ok",
+   "House Rules Committee": "ok",
+   "Majority Leader": "ok"
+  },
+  "bluesky": {
+   "accounts": 34,
+   "verified": 34,
+   "posts": 1417,
+   "routes": {
+    "appview": 34
+   }
+  },
+  "statements_baaja": {
+   "members": 30,
+   "with_items": 19
+  }
+ },
+ "requests": 532,
+ "ok": 526,
+ "failed": 6,
+ "failures": [
+  {
+   "url": "https://api.congress.gov/v3/bill/119/sres/955/cosponsors?api_key=DEMO_KEY&format=json&limit=250",
+   "status": "rate-limited:429",
+   "ms": 286,
+   "retry_after_s": 4504
+  },
+  {
+   "url": "https://api.congress.gov/v3/bill/119/sres/955/titles",
+   "status": "skipped:rate-limited",
+   "ms": 0
+  },
+  {
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+   "status": "gave-up:429",
+   "ms": 0
+  },
+  {
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+   "status": "gave-up:429",
+   "ms": 0
+  },
+  {
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+   "status": "gave-up:429",
+   "ms": 0
+  },
+  {
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+   "status": "gave-up:429",
+   "ms": 0
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "as_of": {
+  "utc": "2026-12-05T22:44:56+00:00",
+  "ts": 1796510696
+ },
+ "hits": [
+  {
+   "type": "SRES",
+   "number": "955",
+   "title": "A resolution permitting the collection of clothing, toys, food, and housewares during the holiday season for charitable purposes in Senate buildings.",
+   "latest_action": {
+    "actionDate": "2026-11-10",
+    "text": "Submitted in the Senate, considered, and agreed to without amendment by Unanimous Consent. (consideration: CR S5524; text: CR S5416)"
+   },
+   "update": "2026-11-19",
+   "url": "https://api.congress.gov/v3/bill/119/sres/955?format=json"
+  }
+ ],
+ "detail": {
+  "SRES955": {
+   "bill": {
+    "actions": {
+     "count": 2,
+     "url": "https://api.congress.gov/v3/bill/119/sres/955/actions?format=json"
+    },
+    "congress": 119,
+    "cosponsors": {
+     "count": 1,
+     "countIncludingWithdrawnCosponsors": 1,
+     "url": "https://api.congress.gov/v3/bill/119/sres/955/cosponsors?format=json"
+    },
+    "introducedDate": "2026-11-10",
+    "latestAction": {
+     "actionDate": "2026-11-10",
+     "text": "Submitted in the Senate, considered, and agreed to without amendment by Unanimous Consent. (consideration: CR S5524; text: CR S5416)"
+    },
+    "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/955",
+    "number": "955",
+    "originChamber": "Senate",
+    "originChamberCode": "S",
+    "policyArea": {
+     "name": "Congress"
+    },
+    "relatedBills": {
+     "count": 1,
+     "url": "https://api.congress.gov/v3/bill/119/sres/955/relatedbills?format=json"
+    },
+    "sponsors": [
+     {
+      "bioguideId": "M000934",
+      "firstName": "Jerry",
+      "fullName": "Sen. Moran, Jerry [R-KS]",
+      "isByRequest": "N",
+      "lastName": "Moran",
+      "party": "R",
+      "state": "KS",
+      "url": "https://api.congress.gov/v3/member/M000934?format=json"
+     }
+    ],
+    "subjects": {
+     "count": 6,
+     "url": "https://api.congress.gov/v3/bill/119/sres/955/subjects?format=json"
+    },
+    "textVersions": {
+     "count": 1,
+     "url": "https://api.congress.gov/v3/bill/119/sres/955/text?format=json"
+    },
+    "title": "A resolution permitting the collection of clothing, toys, food, and housewares during the holiday season for charitable purposes in Senate buildings.",
+    "titles": {
+     "count": 2,
+     "url": "https://api.congress.gov/v3/bill/119/sres/955/titles?format=json"
+    },
+    "type": "SRES",
+    "updateDate": "2026-11-19T17:17:16Z",
+    "updateDateIncludingText": "2026-11-19T17:17:16Z"
+   },
+   "actions": [
+    {
+     "actionDate": "2026-11-10",
+     "sourceSystem": {
+      "name": "Senate"
+     },
+     "text": "Submitted in the Senate, considered, and agreed to without amendment by Unanimous Consent. (consideration: CR S5524; text: CR S5416)",
+     "type": "Floor"
+    },
+    {
+     "actionCode": "17000",
+     "actionDate": "2026-11-10",
+     "sourceSystem": {
+      "code": 9,
+      "name": "Library of Congress"
+     },
+     "text": "Passed/agreed to in Senate: Submitted in the Senate, considered, and agreed to without amendment by Unanimous Consent.",
+     "type": "Floor"
+    }
+   ],
+   "cosponsors": [],
+   "titles": []
+  }
+ }
+}

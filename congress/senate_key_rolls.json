@@ -1,0 +1,886 @@
+{
+ "as_of": {
+  "utc": "2026-12-05T22:41:16+00:00",
+  "ts": 1796510476
+ },
+ "rolls": [
+  {
+   "roll": 27,
+   "clerk_roll": "27",
+   "date": "2025-01-30",
+   "bill": "PN1115",
+   "question": "On the Cloture Motion",
+   "desc": "Christopher Wright, of Colorado, to be Secretary of Energy",
+   "dtl": "",
+   "result": "Cloture Motion Agreed to",
+   "yea": 62,
+   "nay": 35,
+   "mid1": -0.122,
+   "spread1": -0.545,
+   "by_party": {
+    "R": {
+     "Y": 53,
+     ".": 5
+    },
+    "D": {
+     "N": 34,
+     "Y": 8,
+     "0": 3
+    },
+    "I": {
+     "N": 1,
+     "Y": 1
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 30,
+   "clerk_roll": "30",
+   "date": "2025-02-03",
+   "bill": "PN1115",
+   "question": "On the Nomination",
+   "desc": "Christopher Wright, of Colorado, to be Secretary of Energy",
+   "dtl": "",
+   "result": "Nomination Confirmed",
+   "yea": 59,
+   "nay": 38,
+   "mid1": -0.108,
+   "spread1": -0.414,
+   "by_party": {
+    "R": {
+     "Y": 51,
+     "0": 2,
+     ".": 5
+    },
+    "D": {
+     "N": 37,
+     "Y": 7,
+     "0": 1
+    },
+    "I": {
+     "N": 1,
+     "Y": 1
+    },
+    "?": {
+     "Y": 1
+    }
+   }
+  },
+  {
+   "roll": 67,
+   "clerk_roll": "67",
+   "date": "2025-02-20",
+   "bill": "SCONRES7",
+   "question": "On the Motion",
+   "desc": "To create a point of order against legislation that would raise energy costs for Americans, including higher monthly electricity bills, building material expenses, and transportation costs.",
+   "dtl": "",
+   "result": "Motion Rejected",
+   "yea": 47,
+   "nay": 53,
+   "mid1": -0.005,
+   "spread1": 0.696,
+   "by_party": {
+    "R": {
+     "N": 53,
+     ".": 5
+    },
+    "D": {
+     "Y": 45
+    },
+    "I": {
+     "Y": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 91,
+   "clerk_roll": "91",
+   "date": "2025-02-25",
+   "bill": "SJRES11",
+   "question": "On the Motion to Proceed",
+   "desc": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Ocean Energy Management relating to \"Protection of Marine Archaeological Resources\".",
+   "dtl": "",
+   "result": "Motion to Proceed Agreed to",
+   "yea": 54,
+   "nay": 42,
+   "mid1": 0.106,
+   "spread1": -0.614,
+   "by_party": {
+    "R": {
+     "Y": 51,
+     "0": 2,
+     ".": 5
+    },
+    "D": {
+     "N": 40,
+     "0": 2,
+     "Y": 3
+    },
+    "I": {
+     "N": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 92,
+   "clerk_roll": "92",
+   "date": "2025-02-25",
+   "bill": "SJRES11",
+   "question": "On the Joint Resolution",
+   "desc": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Ocean Energy Management relating to \"Protection of Marine Archaeological Resources\".",
+   "dtl": "",
+   "result": "Joint Resolution Passed",
+   "yea": 54,
+   "nay": 44,
+   "mid1": 0.105,
+   "spread1": -0.614,
+   "by_party": {
+    "R": {
+     "Y": 51,
+     "0": 2,
+     ".": 5
+    },
+    "D": {
+     "N": 42,
+     "Y": 3
+    },
+    "I": {
+     "N": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 95,
+   "clerk_roll": "95",
+   "date": "2025-02-26",
+   "bill": "SJRES10",
+   "question": "On the Joint Resolution",
+   "desc": "A joint resolution terminating the national emergency declared with respect to energy.",
+   "dtl": "",
+   "result": "Joint Resolution Defeated",
+   "yea": 47,
+   "nay": 52,
+   "mid1": -0.004,
+   "spread1": 0.695,
+   "by_party": {
+    "R": {
+     "N": 52,
+     "0": 1,
+     ".": 5
+    },
+    "D": {
+     "Y": 45
+    },
+    "I": {
+     "Y": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 161,
+   "clerk_roll": "161",
+   "date": "2025-04-02",
+   "bill": "HJRES24",
+   "question": "On the Motion to Proceed",
+   "desc": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Walk-In",
+   "dtl": "",
+   "result": "Motion to Proceed Agreed to",
+   "yea": 51,
+   "nay": 46,
+   "mid1": -0.003,
+   "spread1": -0.692,
+   "by_party": {
+    "R": {
+     "Y": 51,
+     "0": 2,
+     ".": 5
+    },
+    "D": {
+     "N": 44,
+     "0": 1
+    },
+    "I": {
+     "N": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 162,
+   "clerk_roll": "162",
+   "date": "2025-04-03",
+   "bill": "HJRES24",
+   "question": "On the Joint Resolution",
+   "desc": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Walk-In",
+   "dtl": "",
+   "result": "Joint Resolution Passed",
+   "yea": 53,
+   "nay": 42,
+   "mid1": -0.004,
+   "spread1": -0.692,
+   "by_party": {
+    "R": {
+     "Y": 53,
+     ".": 5
+    },
+    "D": {
+     "N": 40,
+     "0": 5
+    },
+    "I": {
+     "N": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 189,
+   "clerk_roll": "189",
+   "date": "2025-04-05",
+   "bill": "HCONRES14",
+   "question": "On the Amendment",
+   "desc": "To strike section 2001(b)(4) relating to reconciliation instructions to the Committee on Energy and Commerce of the House of Representatives to cut $880,000,000,000 from Medicaid.",
+   "dtl": "",
+   "result": "Amendment Rejected",
+   "yea": 49,
+   "nay": 50,
+   "mid1": -0.185,
+   "spread1": 0.489,
+   "by_party": {
+    "R": {
+     "N": 50,
+     "Y": 3,
+     ".": 5
+    },
+    "D": {
+     "Y": 44,
+     "0": 1
+    },
+    "I": {
+     "Y": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 206,
+   "clerk_roll": "206",
+   "date": "2025-04-09",
+   "bill": "HJRES20",
+   "question": "On the Motion to Proceed",
+   "desc": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Consume",
+   "dtl": "",
+   "result": "Motion to Proceed Agreed to",
+   "yea": 52,
+   "nay": 42,
+   "mid1": 0.24,
+   "spread1": -0.56,
+   "by_party": {
+    "R": {
+     "Y": 50,
+     "0": 3,
+     ".": 5
+    },
+    "D": {
+     "N": 41,
+     "0": 2,
+     "Y": 2
+    },
+    "I": {
+     "0": 1,
+     "N": 1
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 207,
+   "clerk_roll": "207",
+   "date": "2025-04-10",
+   "bill": "HJRES20",
+   "question": "On the Joint Resolution",
+   "desc": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Consume",
+   "dtl": "",
+   "result": "Joint Resolution Passed",
+   "yea": 53,
+   "nay": 44,
+   "mid1": 0.244,
+   "spread1": -0.553,
+   "by_party": {
+    "R": {
+     "Y": 51,
+     "0": 2,
+     ".": 5
+    },
+    "D": {
+     "N": 43,
+     "Y": 2
+    },
+    "I": {
+     "0": 1,
+     "N": 1
+    },
+    "?": {
+     "Y": 1
+    }
+   }
+  },
+  {
+   "roll": 222,
+   "clerk_roll": "222",
+   "date": "2025-04-29",
+   "bill": "HJRES42",
+   "question": "On the Motion to Proceed",
+   "desc": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program for Appliance Standards: Certification Req",
+   "dtl": "",
+   "result": "Motion to Proceed Agreed to",
+   "yea": 52,
+   "nay": 46,
+   "mid1": -0.003,
+   "spread1": -0.693,
+   "by_party": {
+    "R": {
+     "Y": 52,
+     ".": 5,
+     "0": 1
+    },
+    "D": {
+     "N": 44,
+     "0": 1
+    },
+    "I": {
+     "N": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 223,
+   "clerk_roll": "223",
+   "date": "2025-04-30",
+   "bill": "HJRES42",
+   "question": "On the Joint Resolution",
+   "desc": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program for Appliance Standards: Certification Req",
+   "dtl": "",
+   "result": "Joint Resolution Passed",
+   "yea": 52,
+   "nay": 46,
+   "mid1": -0.003,
+   "spread1": -0.693,
+   "by_party": {
+    "R": {
+     "Y": 52,
+     "0": 1,
+     ".": 5
+    },
+    "D": {
+     "N": 44,
+     "0": 1
+    },
+    "I": {
+     "N": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 224,
+   "clerk_roll": "224",
+   "date": "2025-04-30",
+   "bill": "HJRES75",
+   "question": "On the Motion to Proceed",
+   "desc": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of Energy Efficiency and Renewable Energy, Department of Energy relating to \"Energy Conservation ",
+   "dtl": "",
+   "result": "Motion to Proceed Agreed to",
+   "yea": 52,
+   "nay": 46,
+   "mid1": -0.003,
+   "spread1": -0.693,
+   "by_party": {
+    "R": {
+     "Y": 52,
+     "0": 1,
+     ".": 5
+    },
+    "D": {
+     "N": 44,
+     "0": 1
+    },
+    "I": {
+     "N": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 228,
+   "clerk_roll": "228",
+   "date": "2025-05-01",
+   "bill": "HJRES75",
+   "question": "On the Joint Resolution",
+   "desc": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of Energy Efficiency and Renewable Energy, Department of Energy relating to \"Energy Conservation ",
+   "dtl": "",
+   "result": "Joint Resolution Passed",
+   "yea": 52,
+   "nay": 45,
+   "mid1": -0.003,
+   "spread1": -0.693,
+   "by_party": {
+    "R": {
+     "Y": 52,
+     ".": 5,
+     "0": 1
+    },
+    "D": {
+     "N": 43,
+     "0": 2
+    },
+    "I": {
+     "N": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 247,
+   "clerk_roll": "247",
+   "date": "2025-05-13",
+   "bill": "PN134",
+   "question": "On the Cloture Motion",
+   "desc": "James Danly, of Tennessee, to be Deputy Secretary of Energy",
+   "dtl": "",
+   "result": "Cloture Motion Agreed to",
+   "yea": 53,
+   "nay": 45,
+   "mid1": -0.124,
+   "spread1": -0.358,
+   "by_party": {
+    "R": {
+     "Y": 51,
+     "0": 2,
+     ".": 5
+    },
+    "D": {
+     "N": 44,
+     "Y": 1
+    },
+    "I": {
+     "N": 1,
+     "Y": 1
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 248,
+   "clerk_roll": "248",
+   "date": "2025-05-13",
+   "bill": "PN134",
+   "question": "On the Nomination",
+   "desc": "James Danly, of Tennessee, to be Deputy Secretary of Energy",
+   "dtl": "",
+   "result": "Nomination Confirmed",
+   "yea": 52,
+   "nay": 44,
+   "mid1": -0.122,
+   "spread1": -0.681,
+   "by_party": {
+    "R": {
+     "Y": 51,
+     "0": 2,
+     ".": 5
+    },
+    "D": {
+     "N": 43,
+     "0": 2
+    },
+    "I": {
+     "N": 1,
+     "Y": 1
+    },
+    "?": {
+     "Y": 1
+    }
+   }
+  },
+  {
+   "roll": 365,
+   "clerk_roll": "365",
+   "date": "2025-07-01",
+   "bill": "HR1",
+   "question": "On the Amendment",
+   "desc": "To modify the provision terminating the residential clean energy credit, and for other purposes.",
+   "dtl": "",
+   "result": "Amendment Rejected",
+   "yea": 48,
+   "nay": 52,
+   "mid1": 0.128,
+   "spread1": 0.645,
+   "by_party": {
+    "R": {
+     "N": 52,
+     ".": 5,
+     "Y": 1
+    },
+    "D": {
+     "Y": 45
+    },
+    "I": {
+     "Y": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 366,
+   "clerk_roll": "366",
+   "date": "2025-07-01",
+   "bill": "HR1",
+   "question": "On the Amendment",
+   "desc": "To repeal amendments that terminate certain clean energy credits, and for other purposes.",
+   "dtl": "",
+   "result": "Amendment Rejected",
+   "yea": 49,
+   "nay": 51,
+   "mid1": 0.227,
+   "spread1": 0.616,
+   "by_party": {
+    "R": {
+     "N": 51,
+     "Y": 2,
+     ".": 5
+    },
+    "D": {
+     "Y": 45
+    },
+    "I": {
+     "Y": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 373,
+   "clerk_roll": "373",
+   "date": "2025-07-08",
+   "bill": "PN1220",
+   "question": "On the Cloture Motion",
+   "desc": "Preston Griffith, of Virginia, to be Under Secretary of Energy",
+   "dtl": "",
+   "result": "Cloture Motion Agreed to",
+   "yea": 47,
+   "nay": 41,
+   "mid1": -0.127,
+   "spread1": -0.674,
+   "by_party": {
+    "R": {
+     "Y": 46,
+     "0": 7,
+     ".": 5
+    },
+    "D": {
+     "N": 40,
+     "0": 5
+    },
+    "I": {
+     "N": 1,
+     "Y": 1
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 375,
+   "clerk_roll": "375",
+   "date": "2025-07-09",
+   "bill": "PN1220",
+   "question": "On the Nomination",
+   "desc": "Preston Griffith, of Virginia, to be Under Secretary of Energy",
+   "dtl": "",
+   "result": "Nomination Confirmed",
+   "yea": 54,
+   "nay": 43,
+   "mid1": -0.125,
+   "spread1": -0.677,
+   "by_party": {
+    "R": {
+     "Y": 53,
+     ".": 5
+    },
+    "D": {
+     "N": 42,
+     "0": 3
+    },
+    "I": {
+     "N": 1,
+     "Y": 1
+    },
+    "?": {
+     "Y": 1
+    }
+   }
+  },
+  {
+   "roll": 500,
+   "clerk_roll": "500",
+   "date": "2025-09-02",
+   "bill": "S2296",
+   "question": "On Cloture on the Motion to Proceed",
+   "desc": "An original bill to authorize appropriations for fiscal year 2026 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel stren",
+   "dtl": "",
+   "result": "Cloture on the Motion to Proceed Agreed to",
+   "yea": 84,
+   "nay": 14,
+   "mid1": -0.739,
+   "spread1": -0.465,
+   "by_party": {
+    "R": {
+     "Y": 49,
+     "0": 2,
+     ".": 5,
+     "N": 2
+    },
+    "D": {
+     "N": 11,
+     "Y": 34
+    },
+    "I": {
+     "N": 1,
+     "Y": 1
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 503,
+   "clerk_roll": "503",
+   "date": "2025-09-04",
+   "bill": "S2296",
+   "question": "On the Motion to Proceed",
+   "desc": "An original bill to authorize appropriations for fiscal year 2026 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel stren",
+   "dtl": "",
+   "result": "Motion to Proceed Agreed to",
+   "yea": 83,
+   "nay": 13,
+   "mid1": -0.641,
+   "spread1": -0.481,
+   "by_party": {
+    "R": {
+     "Y": 48,
+     "0": 4,
+     ".": 5,
+     "N": 1
+    },
+    "D": {
+     "N": 11,
+     "Y": 34
+    },
+    "I": {
+     "N": 1,
+     "Y": 1
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 522,
+   "clerk_roll": "522",
+   "date": "2025-09-17",
+   "bill": "PN5525",
+   "question": "On the Cloture Motion",
+   "desc": "Jessica Kramer, of Wisconsin, to be an Assistant Administrator of the Environmental Protection Agency; and Dario Gil, of New York, to be Under Secretary for Science, Department of Energy; and Brandon Williams, of New York, to be Under Secre",
+   "dtl": "",
+   "result": "Cloture Motion Rejected",
+   "yea": 51,
+   "nay": 48,
+   "mid1": -0.132,
+   "spread1": -0.78,
+   "by_party": {
+    "R": {
+     "Y": 51,
+     "N": 1,
+     ".": 5,
+     "0": 1
+    },
+    "D": {
+     "N": 45
+    },
+    "I": {
+     "N": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 525,
+   "clerk_roll": "525",
+   "date": "2025-09-17",
+   "bill": "PN5525",
+   "question": "On the Cloture Motion",
+   "desc": "Jessica Kramer, of Wisconsin, to be an Assistant Administrator of the Environmental Protection Agency; and Dario Gil, of New York, to be Under Secretary for Science, Department of Energy; and Brandon Williams, of New York, to be Under Secre",
+   "dtl": "",
+   "result": "Cloture Motion Agreed to",
+   "yea": 52,
+   "nay": 47,
+   "mid1": -0.003,
+   "spread1": -0.694,
+   "by_party": {
+    "R": {
+     "Y": 52,
+     ".": 5,
+     "0": 1
+    },
+    "D": {
+     "N": 45
+    },
+    "I": {
+     "N": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 554,
+   "clerk_roll": "554",
+   "date": "2025-10-08",
+   "bill": "SJRES71",
+   "question": "On the Joint Resolution",
+   "desc": "A joint resolution terminating the national emergency declared with respect to energy.",
+   "dtl": "",
+   "result": "Joint Resolution Defeated",
+   "yea": 47,
+   "nay": 51,
+   "mid1": -0.002,
+   "spread1": 0.693,
+   "by_party": {
+    "R": {
+     "N": 51,
+     ".": 5,
+     "0": 2
+    },
+    "D": {
+     "Y": 45
+    },
+    "I": {
+     "Y": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 570,
+   "clerk_roll": "570",
+   "date": "2025-10-09",
+   "bill": "S2296",
+   "question": "On Passage of the Bill",
+   "desc": "An original bill to authorize appropriations for fiscal year 2026 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel stren",
+   "dtl": "",
+   "result": "Bill Passed",
+   "yea": 77,
+   "nay": 20,
+   "mid1": -0.483,
+   "spread1": -0.27,
+   "by_party": {
+    "R": {
+     "Y": 50,
+     ".": 5,
+     "N": 1,
+     "0": 2
+    },
+    "D": {
+     "N": 18,
+     "Y": 26,
+     "0": 1
+    },
+    "I": {
+     "N": 1,
+     "Y": 1
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 854,
+   "clerk_roll": "195",
+   "date": "2026-07-14",
+   "bill": "S4784",
+   "question": "On Cloture on the Motion to Proceed",
+   "desc": "An original bill to authorize appropriations for fiscal year 2027 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel stren",
+   "dtl": "",
+   "result": "Cloture on the Motion to Proceed Rejected",
+   "yea": 50,
+   "nay": 46,
+   "mid1": -0.122,
+   "spread1": -0.832,
+   "by_party": {
+    "R": {
+     "Y": 50,
+     "0": 2,
+     ".": 5,
+     "N": 1
+    },
+    "D": {
+     "N": 43,
+     "0": 2
+    },
+    "I": {
+     "N": 2
+    },
+    "?": {
+     ".": 1
+    }
+   }
+  }
+ ]
+}

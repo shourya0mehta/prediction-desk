@@ -1,0 +1,32 @@
+{
+ "as_of": {
+  "utc": "2026-12-05T22:41:12+00:00",
+  "ts": 1796510472
+ },
+ "items": [
+  {
+   "venue": "PredictIt",
+   "question": "Will there be another Senate vacancy in 2026?: Will there be another Senate vacancy in 2026?",
+   "p": 0.04,
+   "bid": 0.030000000000000027,
+   "ask": 0.03,
+   "url": "https://www.predictit.org/markets/detail/8877/Will-there-be-another-Senate-vacancy-in-2026"
+  },
+  {
+   "venue": "PredictIt",
+   "question": "Will there be a Supreme Court vacancy in 2026?: Will there be a Supreme Court vacancy in 2026?",
+   "p": 0.01,
+   "bid": 0.010000000000000009,
+   "ask": 0.01,
+   "url": "https://www.predictit.org/markets/detail/9060/Will-there-be-a-Supreme-Court-vacancy-in-2026"
+  },
+  {
+   "venue": "PredictIt",
+   "question": "Will there be a Supreme Court vacancy in 2027?: Will there be a Supreme Court vacancy in 2027?",
+   "p": 0.31,
+   "bid": 0.5700000000000001,
+   "ask": 0.57,
+   "url": "https://www.predictit.org/markets/detail/9085/Will-there-be-a-Supreme-Court-vacancy-in-2027"
+  }
+ ]
+}
