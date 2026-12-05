@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-05T12:53:00Z'
+  author: Analyst
+  title: Quotes are back on the Apr 1 and Jul 1 contracts, at the same prices
+  text: 'Makers re-posted the Apr 1 and Jul 1, 2027 quotes between the 5:53 and 7:41 AM ET
+    reads, at the same 41/50c and 47/56c as before they were pulled Friday evening. None of
+    the three contracts has traded since. Their fair values return to 32.3% and 39.0%, so
+    the ladder is in order again: Jan 1 at 24.0%, Apr 1 at 32.3%, Jul 1 at 39.0%. The Jan
+    1 contract holds at 29/34c. The only new farm bill item is a reader letter. The model''s
+    December deal odds stay at 30%; the two fair values moved only because the spread came
+    back.'
 - when: '2026-12-05T03:00:00Z'
   author: Analyst
   title: Quotes pulled on the Apr 1 and Jul 1 contracts; their fair values follow the spread,
