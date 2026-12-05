@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-05T18:58:00Z'
+  author: Analyst
+  title: Buyers lift 'law before Jan 1' from 44c to 50c at 1:37 PM ET with no story found
+  text: At 1:21 PM ET about 560 contracts traded both ways at 44c; at 1:37 PM ET buyers took
+    about 630 in seconds, from 45c to 53c, and the book settled at 47/50c (mid 48.5c from
+    43.5c, fair 47.7% from 43.3%). The feeds show no data center story before it, and the
+    New York Assembly page still shows A.11560 not delivered to Hochul (checked 1:41 PM ET).
+    The only story after it, the WSJ at 1:47 PM ET on Louisiana's governor backing data centers,
+    points the other way. The count ladder did not trade. Like the overnight run from 36c
+    to 56c, this came in a thin book with no news, so it stays a note.
 - when: '2026-12-05T06:51:00Z'
   author: Analyst
   title: Overnight buyers take the Jan 1 law contract from 36c to 56c with no story; it settles
