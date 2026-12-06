@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-06T18:57:00Z'
+  author: Analyst
+  title: Three orders in about a minute take 'law before Jan 1' from 35c to 58c, about $167;
+    no story found
+  text: 'Between 1:47:52 and 1:48:58 PM ET buyers took about 400 Jan 1 contracts in three
+    orders: 201 at 35c, 117 at 39-41c and 84 at 58c, roughly $167, the biggest burst yet in
+    this contract''s run of one-minute buys (earlier single orders ran $65 to $96). The book
+    is now 38c bid, with 762 more at 35c, and 55c asked, with only a few contracts offered
+    up to 61c, so the 46.5c mid (from 34.5c) rests on a thin offer and the liquidity gate
+    fails on the spread. The fair rises from 26.2% to 30.7%. Makers raised the untraded Apr
+    1 quote from 41/50c to 49/58c and Jul 1 from 47/56c to 54/63c. No farm story came out
+    since Agri-Pulse''s 11:33 AM ET preview. The model''s deal odds stay at 30%.'
 - when: '2026-12-06T16:58:00Z'
   author: Analyst
   title: One order buys 200 'law before Jan 1' contracts at 34c; makers move the book to 34/35c
