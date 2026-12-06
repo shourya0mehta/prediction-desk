@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-06T16:58:00Z'
+  author: Analyst
+  title: One order buys 200 'law before Jan 1' contracts at 34c; makers move the book to 34/35c
+  text: 'At 11:14 AM ET Sunday one order bought 200 Jan 1 contracts at 34c, about $68, in
+    the range of the earlier single-order buys ($65 to $96), though this one cleared only
+    the 34c offer. Makers then raised their bid from 29c to 34c (347 contracts) and offer
+    201 at 35c, so the mid rose 3c to 34.5c and the fair from 24.0% to 26.2%. No farm story
+    came before it: Agri-Pulse''s week-ahead piece, ''Farm bill in focus as Senate tees up
+    funding measure'', came 19 minutes later, headline only. The Apr 1 and Jul 1 quotes are
+    unchanged at 41/50c and 47/56c. The model''s deal odds stay at 30%, and its Jan 1 value
+    at 10.8%.'
 - when: '2026-12-05T12:53:00Z'
   author: Analyst
   title: Quotes are back on the Apr 1 and Jul 1 contracts, at the same prices
