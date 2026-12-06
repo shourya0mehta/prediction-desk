@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-06T00:57:00Z'
+  author: Analyst
+  title: Makers requote 'law before Jan 1' to 55/59c after a small 6:17 PM ET buy; no story
+    found
+  text: 'At 6:15 PM ET a buyer took about 205 ''before Jul 1'' contracts at 80c, and at 6:17
+    PM ET about 460 ''law before Jan 1'' contracts at 49-51c. Nothing traded higher, but makers
+    then requoted: Jan 1 to 55/59c from 49/50c (mid 57c, fair 55.9% from 48.2%), Jul 1 to
+    78/86c and Jan 1, 2028 to 88/95c. The feeds through 7:39 PM ET show no data center story
+    behind it, and the Assembly page still shows A.11560 not delivered to Hochul (checked
+    7:42 PM ET). The state-count ladder barely moved. Like the 1:37 PM ET buying, this is
+    a thin book with no news, so it stays a note.'
 - when: '2026-12-05T18:58:00Z'
   author: Analyst
   title: Buyers lift 'law before Jan 1' from 44c to 50c at 1:37 PM ET with no story found
