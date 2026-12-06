@@ -28,7 +28,7 @@ steps:
 
 params:
   p_deal:
-    value: 0.30
+    value: 0.40
     label: "Agriculture leaders strike a House-Senate deal in December"
     crux: true
     range: [0.1, 0.45]
@@ -45,8 +45,13 @@ params:
       'Farm Bill Nears the Finish Line After Months of Negotiations' (1:20 PM
       ET), headlines only. Politico's 'House Republicans say Save Our Bacon
       push could tank farm bill talks' (11:53 AM ET) and no announced deal
-      keep the step small.
-    source: "Beef (Nov 13); DTN (Nov 20); Agri-Pulse (Nov 20); The Hill, Politico and NOTUS (Dec 3)"
+      keep the step small. Dec 6: raised from 30% to 40% after Agri-Pulse
+      reported the farm bill plan includes E15 and a two-year delay in
+      states' SNAP costs (4:12 PM ET) and Ag Bull Trading said negotiators
+      agreed to the delay (4:16 PM ET), headlines only. Two years is the
+      Democrats' ask, so the SNAP fight looks settled; Prop 12 is not
+      mentioned, and no leader has announced a deal.
+    source: "Beef (Nov 13); DTN (Nov 20); Agri-Pulse (Nov 20); The Hill, Politico and NOTUS (Dec 3); Agri-Pulse and Ag Bull Trading (Dec 6)"
   deal_date:
     value: {p10: "2026-12-04", p50: "2026-12-10", p90: "2026-12-17"}
     label: "When a deal would come (p10, p50, p90)"
@@ -109,8 +114,8 @@ params:
 playbook:
   - if: "Agriculture leaders announce a deal"
     set: {p_deal: 1.0}
-  - if: "Thompson drops the Prop 12 override"
-    set: {p_deal: 0.5}
+  - if: "Thompson drops the Prop 12 override (the SNAP delay is reported settled, Dec 6)"
+    set: {p_deal: 0.75}
   - if: "The December funding law is a clean stopgap that carries nothing"
     set: {"shutdown-dec12:p_vehicle_on_time": 0.0, "shutdown-dec12:p_vehicle_after_short": 0.0, "shutdown-dec12:p_vehicle_after_lapse": 0.0}
   - if: "Congress extends the 2018 law again instead"
