@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-07T10:39:00Z'
+  author: Analyst
+  title: Makers trim the 'law before Jan 1' quote to 53/57c with no trades; Monday reports
+    repeat the plan to ride this week's stopgap
+  text: No farm contract has traded since Sunday night. Makers trimmed the Jan 1 quote from
+    54/60c to 53/57c, so the mid slips 2c to 55c and the fair to 56.1%, while the model holds
+    60.7%. A news account on Bluesky (4:43 AM ET, outlet not seen) repeats that the Agriculture
+    leaders hope to put the bill in this week's stopgap, which Politico's Grace Yarrow reported
+    with Sunday's scoop, and Political Wire (5:39 AM ET, headline only) says Thune eyes a
+    'megadeal'. Neither says the text is in, so the chance it rides the package stays at 80%.
+    The first test is the Senate's 5:30 PM ET cloture vote on taking up H.R. 2913.
 - when: '2026-12-07T04:55:00Z'
   author: Analyst
   title: Reuters and Bloomberg Government confirm the farm bill text; buyers take about 540
