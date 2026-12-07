@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-07T04:55:00Z'
+  author: Analyst
+  title: Reuters and Bloomberg Government confirm the farm bill text; buyers take about 540
+    'law before Jan 1' contracts at 56-57c
+  text: 'Bloomberg Government (10:07 PM ET) and Reuters (11:34 PM ET) confirm the 9:32 PM
+    ET release: the Senate Agriculture Committee put out updated farm bill text Sunday night
+    with the two-year SNAP cost-shift delay, and Klobuchar posted ''We''ve negotiated a bipartisan
+    Farm Bill''. Between 10:01 and 10:33 PM ET buyers took about 540 Jan 1 contracts at 56-57c,
+    roughly $305, and the book is 53/61c (mid 57c, from 54c); the spread is back over the
+    liquidity gate''s limit. The model''s Jan 1 value stays at 60.7% and the fair rises from
+    55.4% to 57.5% with the mid. Next: whether the text joins the funding package; the Senate
+    votes at 5:30 PM ET Monday on taking up H.R. 2913.'
 - when: '2026-12-07T02:58:00Z'
   author: Analyst
   title: The Agriculture leaders release the negotiated farm bill; deal odds to 100%, Jan
