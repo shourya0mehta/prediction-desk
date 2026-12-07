@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-07T17:10:00Z'
+  author: Analyst
+  title: One order lifts 'law before Jan 1' from 60c to 66c; no new chip text
+  text: 'At 11:43 AM ET one order bought about 585 Jan 1 contracts from 60c to 66c, about
+    $370. The book moved from 55/60c to 60/66c, mid 63c, fair 60% from 56%, and the wider
+    spread switched the liquidity gate off. The morning''s chip news was more scandal: Reuters
+    on Megaspeed''s $13.3 billion in Nvidia contracts, the Post on Lutnick''s Dec 17 testimony,
+    Cotton and Kennedy on Commerce. None of it is chip text, and no story landed in the minutes
+    before the buy, so the odds the curbs ride the NDAA stay at 62% and the model at 55.1%.
+    The megabill''s text, expected today with the NDAA in it, is the test: location checks,
+    license review or equipment limits in it would lift this toward the NDAA''s own odds.'
 - when: '2026-12-07T08:39:00Z'
   author: Analyst
   title: Van Hollen says he is prepared to withhold Commerce funding over the Nvidia scandal;

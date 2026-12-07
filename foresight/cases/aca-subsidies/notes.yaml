@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-07T17:10:00Z'
+  author: Analyst
+  title: Buyers take the 2027 contracts after a health-package headline; 'before Jan 1, 2027'
+    does not move
+  text: Fourteen minutes after Bloomberg Government said a health package will ride this week's
+    funding bill, buyers took 400 Jul 1, 2027 contracts at 28c and 940 Jan 1, 2028 contracts
+    at 43c, and one order swept the thin Jul 1 book to 73c on 47 contracts. The Jul 1 quote
+    is now 24/66c, so the app's 61% fair rests on that last print (from 24%), while the lead
+    Jan 1, 2028 contract holds at 36/43c and 39.5c mid. 'Before Jan 1, 2027', the contract
+    that pays if the credits ride this bill, stayed at 0.6/1.1c, so traders do not expect
+    the credits in the package. If the text includes them, every rung reprices; if not, the
+    Jul 1 print should fade.
 - when: '2026-12-07T15:05:00Z'
   author: Analyst
   title: Makers widen the Apr 1 quote to 5/27c, so its mid rises from 9c to 16c with no trades
