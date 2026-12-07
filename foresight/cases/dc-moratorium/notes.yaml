@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-07T15:05:00Z'
+  author: Analyst
+  title: One seller takes 'at least 5 states' from 29c to 16c with no state news
+  text: 'At 7:49 AM ET one order sold about 1,000 ''at least 5'' contracts from 29c to 16c,
+    and 375 more traded at 20c two minutes later; the quote went from 29/34c to 14/19c and
+    fair from 33.7% to 14.2%. Makers cut ''at least 4'' from 43/44c to 36/40c on one 2-contract
+    trade. No state pause was reported: Oregon, already counted, plans new rules, and the
+    other headlines are local. The ladder now prices about 21.5% for exactly four states,
+    up from 12%, so it no longer assumes a fifth arrives with a fourth. That fits this case:
+    no fourth-state candidate is in sight, and Georgia''s governor-elect did not address the
+    permit pause she promised. A governor''s order or a Kalshi ruling counting Texas would
+    change this. The law contract held at 54/55c.'
 - when: '2026-12-06T20:57:00Z'
   author: Analyst
   title: Makers lower 'law before Jan 1' to 53/55c, from 57/58c at noon, on light selling;

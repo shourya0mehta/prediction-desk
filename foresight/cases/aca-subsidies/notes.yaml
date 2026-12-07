@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-07T15:05:00Z'
+  author: Analyst
+  title: Makers widen the Apr 1 quote to 5/27c, so its mid rises from 9c to 16c with no trades
+  text: The 'before Apr 1, 2027' contract's ask moved from 13c to 27c while the bid stayed
+    at 5c, so its mid and fair rose from 9c to 16c without a trade; the last print was 80
+    contracts at 14c late Sunday. That follows the spread, not news. Nothing seen puts the
+    enhanced credits in the Senate's megabill, the Jan 1 contract holds at 0.6/1.1c, and the
+    Jul 1 and Jan 1, 2028 contracts are unchanged at 21/28c and 36/43c.
 - when: '2026-12-04T18:55:00Z'
   author: Analyst
   title: The Apr 1, 2027 extension contract gets real quotes; its 50% was an empty book
