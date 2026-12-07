@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-07T21:15:00Z'
+  author: Analyst
+  title: The 'at least 5 states' quote widens to 5/16c after a 71-contract buy at 19-20c
+  text: 'At 2:58 PM ET a buyer took 71 ''at least 5'' contracts at 19-20c, then makers quoted
+    5/16c (from 13/19c), so the mid fell from 16c to 10.5c and fair from 13.6% to 8.0% on
+    the spread, not on trades. No state pause was reported: the new items are local (San Jose,
+    St. Mary''s County, St. Cloud), and the Tennessee bills pause tax exemptions, which do
+    not count. ''At least 4'' held at 36/40c and the law contract at 54/56c.'
 - when: '2026-12-07T15:05:00Z'
   author: Analyst
   title: One seller takes 'at least 5 states' from 29c to 16c with no state news

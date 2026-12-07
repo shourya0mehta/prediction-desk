@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-07T21:15:00Z'
+  author: Analyst
+  title: Makers mark 'before Dec 25' down from 67/71c to 54/63c with no trades below 67c
+  text: 'Between the 1:59 and 3:51 PM ET reads makers lowered the whole ladder: ''before Dec
+    25'' went from 67/71c to 54/63c, mid 69c to 58.5c, on 69 contracts sold at 67c; the other
+    rungs fell 3-5c on one 52-contract trade. The wider spread switched the liquidity gate
+    off, and fair fell from 65.8% to 60.5%. No new story on the NDAA''s path came in that
+    window, so this reads as makers catching up to Politico''s 12:11 PM ET report that House
+    GOP leaders want a bare-bones funding bill, which already took the package route from
+    55% to 35% and the model to 70.2%. The mid moved on the spread, not on trades, so it stays
+    out of the thread.'
 - when: '2026-12-07T19:20:00Z'
   author: Analyst
   title: House GOP leaders plan a bare-bones funding bill; the package route goes from 55%
