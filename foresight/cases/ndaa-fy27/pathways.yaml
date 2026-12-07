@@ -34,7 +34,7 @@ steps:
 
 params:
   p_package:
-    value: 0.55
+    value: 0.35
     label: "The NDAA rides the funding bill that ends the December fight"
     crux: true
     range: [0.3, 0.8]
@@ -56,8 +56,12 @@ params:
       the package toward the floor is outside what the old 3% to 30% range
       imagined, so the value goes to 55% and the range to 30% to 80%. House
       leaders putting it in the bill is the playbook line that takes it to
-      100%.
-    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3)"
+      100%. Dec 7: lowered to 35% after Politico reported House GOP leaders
+      are preparing a bare-bones funding bill to head off the Senate's
+      package (12:11 PM ET; headline and summary only), the opposite of
+      that line; Punchbowl had House leaders disliking the megabill that
+      morning.
+    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3); Politico (Dec 7)"
   p_text:
     value: 0.95
     label: "A final text comes out before the Congress ends Jan 3"

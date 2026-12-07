@@ -58,8 +58,15 @@ def test_playbook_lines_move_the_right_way():
     insist = _run(overrides={"shutdown-dec12": {"force_insist": True}})
     fold = _run(overrides={"shutdown-dec12": {"force_insist": False}})
     assert insist["KXGOVTSHUTDOWN-26DEC12"] > base["KXGOVTSHUTDOWN-26DEC12"] > fold["KXGOVTSHUTDOWN-26DEC12"]
+    # The farm deal is already struck (p_deal 1.0 since Dec 6), so bracket the
+    # base case: a deal can only help, and no deal must hurt.
     deal = _run(overrides={"farm-bill": {"p_deal": 1.0}})
-    assert deal["KXFARMBILL-26MAY-JAN01"] > base["KXFARMBILL-26MAY-JAN01"]
+    collapse = _run(overrides={"farm-bill": {"p_deal": 0.0}})
+    assert deal["KXFARMBILL-26MAY-JAN01"] >= base["KXFARMBILL-26MAY-JAN01"] > collapse["KXFARMBILL-26MAY-JAN01"]
+    # A bare-bones House stopgap leaves the farm bill and the NDAA to move alone.
+    bare = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.2}, "ndaa-fy27": {"p_package": 0.1}})
+    assert bare["KXFARMBILL-26MAY-JAN01"] < base["KXFARMBILL-26MAY-JAN01"]
+    assert bare["KXNDAA-26JUL-26DEC25"] < base["KXNDAA-26JUL-26DEC25"]
     studies = _run(overrides={"chip-export": {"p_in_ndaa": 0.03}})
     assert studies["KXCHIPEXPORTLAW-26NOV-27JAN01"] < base["KXCHIPEXPORTLAW-26NOV-27JAN01"]
     # Chip limits ride the NDAA, so they can never beat the NDAA by Jan 1.

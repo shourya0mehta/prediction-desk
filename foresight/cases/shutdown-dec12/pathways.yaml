@@ -143,7 +143,7 @@ params:
     value: 0.03
     label: "A reopened government shuts again before Dec 31"
   p_vehicle_on_time:
-    value: 0.80
+    value: 0.55
     label: "An on-time long stopgap carries other bills"
     why: >
       Lame-duck funding laws often carry other bills: the 2014, 2020 and 2022
@@ -153,8 +153,13 @@ params:
       then 'Thune takes step for Senate to take up stopgap with NDAA, farm bill
       next week' (11:10 AM ET), headlines only. If that means one package, the
       on-time bill carries other bills by design; if it means separate floor
-      items, the old odds stand, hence 80% and not higher.
-    source: "History of lame-duck funding laws; The Hill (Dec 3)"
+      items, the old odds stand, hence 80% and not higher. Dec 7: lowered
+      to 55% after Politico reported House GOP leaders are preparing to
+      advance a bare-bones funding bill to head off the Senate's package
+      (12:11 PM ET; headline and summary only). The Senate still votes on
+      the package's shell that evening, so each chamber has its own vehicle;
+      55% sits between the 40% history and the Senate's plan.
+    source: "History of lame-duck funding laws; The Hill (Dec 3); Politico (Dec 7)"
   p_vehicle_after_short:
     value: 0.75
     label: "The bill that follows a short stopgap carries other bills"
@@ -210,3 +215,7 @@ playbook:
     set: {p_sign_limits: 0.15}
   - if: "A short stopgap to Dec 18 is signed before Dec 11"
     set: {force_stage1: short, force_d2: "2026-12-18"}
+  - if: "The House passes a bare-bones stopgap without the farm bill or the NDAA"
+    watch: "House floor schedule and Rules Committee; Politico's live updates"
+    set: {p_vehicle_on_time: 0.2, "ndaa-fy27:p_package": 0.1}
+    also: [KXFARMBILL-26MAY-JAN01, KXNDAA-26JUL-26DEC25, KXCHIPEXPORTLAW-26NOV-27JAN01]

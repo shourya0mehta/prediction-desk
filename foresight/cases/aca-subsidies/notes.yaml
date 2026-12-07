@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-07T19:20:00Z'
+  author: Analyst
+  title: The Jul 1, 2027 ask falls back to 46c, so its fair drops from 61% to 33% with no
+    trades
+  text: Makers cut the 'before Jul 1, 2027' ask from 66c to 46c and lifted the bid from 24c
+    to 26c, so the mid fell from 45c to 36c and the fair, which had rested on the 73c sweep
+    print, from 61% to 33%. Nothing on the ladder traded this run. The lead Jan 1, 2028 contract's
+    quote moved from 36/43c to 39/47c, mid 43c, also without trades. That follows the spread,
+    not news. Politico's report that House leaders want a bare-bones funding bill, if anything,
+    lowers the chance a health package rides it; 'before Jan 1, 2027' holds at 0.7/1.1c.
 - when: '2026-12-07T17:10:00Z'
   author: Analyst
   title: Buyers take the 2027 contracts after a health-package headline; 'before Jan 1, 2027'
