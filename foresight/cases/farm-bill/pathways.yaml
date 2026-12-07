@@ -12,7 +12,7 @@ primary: KXFARMBILL-26MAY-JAN01
 needs: law
 
 contracts:
-  - {ticker: KXFARMBILL-26MAY-JAN01, event: farm_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "Needs a deal that two red lines block, then floor time"}
+  - {ticker: KXFARMBILL-26MAY-JAN01, event: farm_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "A deal is reported but not announced; it still needs the funding package or its own floor time"}
   - {ticker: KXFARMBILL-26MAY-27APR01, event: farm_law, before: "2027-04-01", label: "Before Apr 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill within six months; only a December deal carried over gets there"}
   - {ticker: KXFARMBILL-26MAY-27JUL01, event: farm_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill inside six months; the fastest took seven"}
 
@@ -22,18 +22,18 @@ routes:
   - {id: next_congress, title: "The new Congress passes one in the first half of 2027"}
 
 steps:
-  - {step: "Agriculture leaders agree on SNAP cost-sharing and Prop 12", blockers: "Thompson calls the Prop 12 override a red line; the Senate bill leaves it out and Rick Scott and Collins oppose it; Democrats want a two-year SNAP delay, Boozman one"}
+  - {step: "Agriculture leaders agree on SNAP cost-sharing and Prop 12", blockers: "Reported settled Dec 6, headlines only: the Democrats' two-year SNAP delay is in and Thompson's Prop 12 override is out. No leader has announced the deal or released text"}
   - {step: "Both chambers pass it, alone or in the funding package", blockers: "60 Senate votes means Democrats must agree, and they take both chambers Jan 3; the House plans to leave Dec 18"}
   - {step: "The President signs it", blockers: "None: he posted that Congress 'MUST PASS A NEW FARM BILL'"}
 
 params:
   p_deal:
-    value: 0.40
+    value: 0.75
     label: "Agriculture leaders strike a House-Senate deal in December"
     crux: true
-    range: [0.1, 0.45]
+    range: [0.4, 0.95]
     step: "Agriculture leaders agree on SNAP cost-sharing and Prop 12"
-    blocker: "Thompson over Prop 12; Senate Democrats over SNAP"
+    blocker: "Both fights are reported settled (Dec 6, headlines only); it waits on an announcement and text"
     why: >
       For: Boozman says talks are "close" (Beef, Nov 13); the President posted
       on Nov 19 that Congress "MUST PASS A NEW FARM BILL"; more than 400 farm
@@ -50,8 +50,16 @@ params:
       states' SNAP costs (4:12 PM ET) and Ag Bull Trading said negotiators
       agreed to the delay (4:16 PM ET), headlines only. Two years is the
       Democrats' ask, so the SNAP fight looks settled; Prop 12 is not
-      mentioned, and no leader has announced a deal.
-    source: "Beef (Nov 13); DTN (Nov 20); Agri-Pulse (Nov 20); The Hill, Politico and NOTUS (Dec 3); Agri-Pulse and Ag Bull Trading (Dec 6)"
+      mentioned, and no leader has announced a deal. Dec 6 evening: raised
+      from 40% to 75% under the playbook after Agri-Pulse retitled that story
+      to say the 'Save Our Bacon' Prop 12 override is out of the final plan
+      (seen by web search about 7:40 PM ET) and a Politico Pro headline,
+      'Negotiators clinch last-minute farm bill that includes Democrats' SNAP
+      demand', surfaced late through the Howl.Link aggregator, dated 1:02 PM
+      ET. Headlines only. With the SNAP delay and Prop 12 both reported
+      settled the terms look done, but no leader has announced a deal or
+      released text, which is what 100% waits for.
+    source: "Beef (Nov 13); DTN (Nov 20); Agri-Pulse (Nov 20); The Hill, Politico and NOTUS (Dec 3); Agri-Pulse, Ag Bull Trading and Politico Pro (Dec 6)"
   deal_date:
     value: {p10: "2026-12-04", p50: "2026-12-10", p90: "2026-12-17"}
     label: "When a deal would come (p10, p50, p90)"
@@ -112,10 +120,12 @@ params:
     source: "CRS R45210"
 
 playbook:
-  - if: "Agriculture leaders announce a deal"
+  - if: "Agriculture leaders announce the deal or release its text"
     set: {p_deal: 1.0}
-  - if: "Thompson drops the Prop 12 override (the SNAP delay is reported settled, Dec 6)"
-    set: {p_deal: 0.75}
+  - if: "The farm bill text is added to the funding package"
+    set: {p_deal: 1.0, p_ride_funding: 0.95}
+  - if: "The deal is reported to collapse, or the Prop 12 override is back in"
+    set: {p_deal: 0.40}
   - if: "The December funding law is a clean stopgap that carries nothing"
     set: {"shutdown-dec12:p_vehicle_on_time": 0.0, "shutdown-dec12:p_vehicle_after_short": 0.0, "shutdown-dec12:p_vehicle_after_lapse": 0.0}
   - if: "Congress extends the 2018 law again instead"

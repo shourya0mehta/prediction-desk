@@ -62,7 +62,7 @@ path_title: "What has to happen for a new farm bill to become law by Dec 31"
 path:
   - {stage: "The House passes its farm bill", status: done, date: "2026-04-30", note: "H.R. 7567, 224-200"}
   - {stage: "Senate Agriculture reports its bill", status: done, date: "2026-09-16", note: "S. 5526, 12-11 on party lines once McConnell returned; the Aug 6 markup had failed without him"}
-  - {stage: "A House-Senate deal on SNAP cost-sharing and Prop 12", status: next, note: "Boozman says talks are close; Thompson calls the Prop 12 override a red line, and the Senate bill leaves it out"}
+  - {stage: "A House-Senate deal on SNAP cost-sharing and Prop 12", status: next, note: "Reported Dec 6, headlines only: the two-year SNAP delay and E15 are in and Thompson's Prop 12 override is out (Agri-Pulse), and negotiators 'clinch' a farm bill (Politico Pro). No leader has announced it or released text"}
   - {stage: "Both chambers pass it, alone or inside the funding package, by about Dec 18", status: pending, note: "The House plans to adjourn Dec 18 (Beef). The Senate needs 60 votes, so Democrats must agree"}
   - {stage: "Trump signs it by Dec 31", status: pending, note: "He has asked for it"}
 alternate_paths:
