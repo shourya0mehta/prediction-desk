@@ -3,16 +3,17 @@
 # vehicle is the funding package.
 title: "What it takes for a new farm bill to become law"
 summary: >
-  December needs a House-Senate deal on SNAP cost-sharing and California's
-  Prop 12, then either a ride on the funding package or 60 Senate votes and
-  floor time before the House leaves Dec 18. If that fails, the new Democratic
+  The Agriculture leaders released a negotiated bill on Dec 6, settling SNAP
+  cost-sharing and leaving out the Prop 12 override. December now needs a
+  ride on the funding package, or 60 Senate votes and floor time before the
+  House leaves Dec 18. If that fails, the new Democratic
   Congress starts over, and no new Congress has enacted a farm bill within
   six months of starting: the fastest of the ten since 1973 took seven.
 primary: KXFARMBILL-26MAY-JAN01
 needs: law
 
 contracts:
-  - {ticker: KXFARMBILL-26MAY-JAN01, event: farm_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "A deal is reported but not announced; it still needs the funding package or its own floor time"}
+  - {ticker: KXFARMBILL-26MAY-JAN01, event: farm_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "The negotiated bill is out (Dec 6); it still needs a ride on the funding package or its own floor time by about Dec 18"}
   - {ticker: KXFARMBILL-26MAY-27APR01, event: farm_law, before: "2027-04-01", label: "Before Apr 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill within six months; only a December deal carried over gets there"}
   - {ticker: KXFARMBILL-26MAY-27JUL01, event: farm_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill inside six months; the fastest took seven"}
 
@@ -22,18 +23,18 @@ routes:
   - {id: next_congress, title: "The new Congress passes one in the first half of 2027"}
 
 steps:
-  - {step: "Agriculture leaders agree on SNAP cost-sharing and Prop 12", blockers: "Reported settled Dec 6, headlines only: the Democrats' two-year SNAP delay is in and Thompson's Prop 12 override is out. No leader has announced the deal or released text"}
+  - {step: "Agriculture leaders agree on SNAP cost-sharing and Prop 12", blockers: "Done Dec 6: the Agriculture leaders released the negotiated bill, with the Democrats' two-year SNAP delay and E15 and without Thompson's Prop 12 override"}
   - {step: "Both chambers pass it, alone or in the funding package", blockers: "60 Senate votes means Democrats must agree, and they take both chambers Jan 3; the House plans to leave Dec 18"}
   - {step: "The President signs it", blockers: "None: he posted that Congress 'MUST PASS A NEW FARM BILL'"}
 
 params:
   p_deal:
-    value: 0.75
+    value: 1.0
     label: "Agriculture leaders strike a House-Senate deal in December"
     crux: true
-    range: [0.4, 0.95]
+    range: [0.8, 1.0]
     step: "Agriculture leaders agree on SNAP cost-sharing and Prop 12"
-    blocker: "Both fights are reported settled (Dec 6, headlines only); it waits on an announcement and text"
+    blocker: "None: the Agriculture leaders released the negotiated bill on Dec 6"
     why: >
       For: Boozman says talks are "close" (Beef, Nov 13); the President posted
       on Nov 19 that Congress "MUST PASS A NEW FARM BILL"; more than 400 farm
@@ -58,20 +59,27 @@ params:
       demand', surfaced late through the Howl.Link aggregator, dated 1:02 PM
       ET. Headlines only. With the SNAP delay and Prop 12 both reported
       settled the terms look done, but no leader has announced a deal or
-      released text, which is what 100% waits for.
-    source: "Beef (Nov 13); DTN (Nov 20); Agri-Pulse (Nov 20); The Hill, Politico and NOTUS (Dec 3); Agri-Pulse, Ag Bull Trading and Politico Pro (Dec 6)"
+      released text, which is what 100% waits for. Dec 6, 9:32 PM ET: set to
+      100% under the playbook when the Senate and House Agriculture leaders
+      released the negotiated farm bill and called on Congress to act (their
+      statement and Klobuchar's, relayed on Bluesky by Grainy Dispatch);
+      Agri-Pulse (9:41 PM ET) says the draft has the SNAP deal and new E15
+      text and omits Save Our Bacon, and a Reuters copy says lawmakers agreed
+      on text. The range moved with the news: it was 10% to 45% while no deal
+      was reported, and a released deal is outside what that range imagined.
+    source: "Beef (Nov 13); DTN (Nov 20); Agri-Pulse (Nov 20); The Hill, Politico and NOTUS (Dec 3); Agri-Pulse, Ag Bull Trading, Politico Pro, the Agriculture leaders' statement and Reuters (Dec 6)"
   deal_date:
-    value: {p10: "2026-12-04", p50: "2026-12-10", p90: "2026-12-17"}
-    label: "When a deal would come (p10, p50, p90)"
+    value: {p10: "2026-12-06", p50: "2026-12-06", p90: "2026-12-06"}
+    label: "When the deal came: the leaders released the negotiated bill on Dec 6"
   p_ride_funding:
     value: 0.80
     label: "A deal rides the December funding law, when that law is a package"
     why: "DTN (Nov 9) lists the funding package as a vehicle; the 2024 farm bill extension rode the year-end stopgap; Grassley says the bill needs to ride along with another package (Brownfield, Dec 1). Dec 3: raised from 55% to 80% after The Hill's 'Thune takes step for Senate to take up stopgap with NDAA, farm bill next week' (11:10 AM ET, headline only), which names the farm bill next to the stopgap. Whether that is a new deal or another extension of the 2018 law is not seen, so the deal odds stay at 25%."
     source: "DTN (Nov 9); Brownfield (Dec 1); The Hill (Dec 3)"
   p_counts_in_package:
-    value: 0.75
+    value: 0.90
     label: "What rides the package counts for Kalshi as a new multiyear farm bill"
-    why: "A full title-by-title bill counts; a 'skinny' bill of a few titles is a judgment call; an extension does not."
+    why: "A full title-by-title bill counts; a 'skinny' bill of a few titles is a judgment call; an extension does not. Dec 6: raised from 75% to 90% once the Agriculture leaders released a full negotiated bill; what is left is the chance the package carries only part of it, or an extension instead."
   p_alone:
     value: 0.30
     label: "Otherwise it moves as its own bill (60 Senate votes and floor time)"
@@ -120,11 +128,11 @@ params:
     source: "CRS R45210"
 
 playbook:
-  - if: "Agriculture leaders announce the deal or release its text"
-    set: {p_deal: 1.0}
   - if: "The farm bill text is added to the funding package"
-    set: {p_deal: 1.0, p_ride_funding: 0.95}
-  - if: "The deal is reported to collapse, or the Prop 12 override is back in"
+    set: {p_ride_funding: 0.95}
+  - if: "The funding package leaves the farm bill out"
+    set: {p_ride_funding: 0.0}
+  - if: "The deal collapses before a floor vote"
     set: {p_deal: 0.40}
   - if: "The December funding law is a clean stopgap that carries nothing"
     set: {"shutdown-dec12:p_vehicle_on_time": 0.0, "shutdown-dec12:p_vehicle_after_short": 0.0, "shutdown-dec12:p_vehicle_after_lapse": 0.0}
