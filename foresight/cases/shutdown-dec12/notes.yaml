@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-07T23:10:00Z'
+  author: Analyst
+  title: About $15,000 of buying takes the Dec 12 contract from 25c to 32c before the cloture
+    vote; it settles at 28/29c
+  text: From 5:01 PM ET buyers took about 55,000 Dec 12 contracts at 26-30c, starting with
+    about 23,600 at 26c in one minute, and it touched 32c at 5:29 PM ET; the 5:52 PM ET read
+    has 28/29c, mid 28.5c from 24.5c, fair 24.7% from 21.0%. The afternoon's stories had House
+    and Senate Republicans clashing over rival bills (The Hill, 4:36 PM ET), a report that
+    Senate GOP leaders weighed canceling the vote, and Thune saying the Senate is 'not there
+    yet'; none lines up with 5:01 PM ET. The model holds 21.3%. Makers also pulled the through-2027
+    count quotes with no trades ('at least 4' 0/78c, 'at least 1' 52/82c), which moves those
+    mids on the spread only. The cloture vote's result is the next check.
 - when: '2026-12-07T19:20:00Z'
   author: Analyst
   title: House GOP leaders plan a bare-bones funding bill against the Senate's megabill; the

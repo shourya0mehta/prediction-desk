@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-07T23:10:00Z'
+  author: Analyst
+  title: The Jul 1, 2027 quote widens to 11/49c, so its fair reverts to the 73c print with
+    no trades
+  text: Makers widened 'before Jul 1, 2027' from 27/48c to 11/49c without a trade, so the
+    app reads that rung off its last trade, the 73c sweep from Dec 7 morning, and its fair
+    goes from 34% back to 61%. That follows the spread. The lead Jan 1, 2028 contract quotes
+    43/49c after 11 contracts were bought at 48c, and 'before Jan 1, 2027' holds at 0.7/1.1c.
 - when: '2026-12-07T19:20:00Z'
   author: Analyst
   title: The Jul 1, 2027 ask falls back to 46c, so its fair drops from 61% to 33% with no

@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-07T23:10:00Z'
+  author: Analyst
+  title: Makers pull the Apr 1 and Jul 1 quotes again; the Jan 1 contract eases to 45/50c
+  text: The 'before Apr 1, 2027' quote went from 56/65c to 27/75c and Jul 1 from 61/70c to
+    42/79c with no trades, so their mids and fair values move on the spread only (Apr 1 fair
+    69%, read off the last trade). It matches Dec 4-5, when makers pulled these quotes in
+    the evening and restored them by morning. The Jan 1 contract quotes 45/50c after a seller
+    took 60 contracts at 45-47c at 5:12 PM ET; the model holds 53.0%. Whether the Senate's
+    5:30 PM ET vote on the package's shell was held is not seen by this read.
 - when: '2026-12-07T19:20:00Z'
   author: Analyst
   title: House GOP leaders plan a bare-bones funding bill to head off the package meant to
