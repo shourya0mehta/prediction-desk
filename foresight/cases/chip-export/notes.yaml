@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-07T06:54:00Z'
+  author: Analyst
+  title: One order sells about 380 'law before Jan 1' chip contracts at 58-60c at 1 AM ET;
+    no new story
+  text: 'At 1:00 AM ET Monday a single order sold about 378 Jan 1 contracts from 60c down
+    to 58c (five prints in the same second, roughly $220). The book is now 54/60c (mid 57c,
+    from 62c) and the fair falls from 59.4% to 55.7%; the model holds the odds that the curbs
+    ride the NDAA at 62%. No chip story came after Punchbowl''s 5:35 PM ET item: the late
+    items in the feed, Reuters on Lutnick and a rehash of Warren''s Dec 3 push to refer Huang
+    to the Justice Department, repeat known news.'
 - when: '2026-12-04T15:00:00Z'
   author: Analyst
   title: Trump defends Huang but leaves the Senate to it; the Jan 1 chip contract gives back

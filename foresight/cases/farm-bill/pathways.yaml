@@ -79,7 +79,7 @@ params:
   p_counts_in_package:
     value: 0.90
     label: "What rides the package counts for Kalshi as a new multiyear farm bill"
-    why: "A full title-by-title bill counts; a 'skinny' bill of a few titles is a judgment call; an extension does not. Dec 6: raised from 75% to 90% once the Agriculture leaders released a full negotiated bill; what is left is the chance the package carries only part of it, or an extension instead."
+    why: "A full title-by-title bill counts; a 'skinny' bill of a few titles is a judgment call; an extension does not. Dec 6: raised from 75% to 90% once the Agriculture leaders released a full negotiated bill; what is left is the chance the package carries only part of it, or an extension instead. Reuters calls it a five-year bill (Dec 7, 12:00 AM ET)."
   p_alone:
     value: 0.30
     label: "Otherwise it moves as its own bill (60 Senate votes and floor time)"
