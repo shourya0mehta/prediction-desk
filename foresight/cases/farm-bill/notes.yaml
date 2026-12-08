@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-08T23:10:00Z'
+  author: Analyst
+  title: House Ag Republicans push back; makers pull the Jan 1 bid to 30c with no trades
+  text: Politico's headline says House Agriculture Republicans demand a farm bill solution,
+    a sign of House Republican pushback against the stopgap's one-year extension; what they
+    demand is not seen. The 'law before Jan 1' contract has not traded since 3:08 PM ET, but
+    makers lowered the bid from 39c to 30c (quote 30/40c, mid 35c from 39.5c), and the 10c
+    spread fails the liquidity gate again. Fair 41.4% from 43.3%, model 48.4%. The April and
+    July 2027 quotes widened to 21/76c and 17/86c with no trades, so their mids say little.
 - when: '2026-12-08T21:10:00Z'
   author: Analyst
   title: Makers cut the Jan 1 offer to 40c; the quote tightens to 39/40c

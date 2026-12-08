@@ -1,4 +1,11 @@
 notes:
+- when: '2026-12-08T23:10:00Z'
+  author: Analyst
+  title: Buyers take 178 contracts up to 68c; the wider quote fails the liquidity gate
+  text: Between 4:03 and 5:01 PM ET 227 'law before Jan 1' contracts traded at 60-68c, 178
+    of them taker buys, and makers re-quoted 60/69c (mid 64.5c from 63.5c). The 9c spread
+    fails the liquidity gate. The only new items re-report the Megaspeed indictment and the
+    general counsel's transcript. Fair 63.2% from 62.4%, model 61.3%.
 - when: '2026-12-08T19:25:00Z'
   author: Analyst
   title: DOJ unseals the Megaspeed indictment; the law-before-Jan 1 quote holds 61/66c
