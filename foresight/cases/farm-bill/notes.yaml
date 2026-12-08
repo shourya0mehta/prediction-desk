@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-08T19:25:00Z'
+  author: Analyst
+  title: The House stopgap extends the 2018 law instead of carrying the farm bill; the Jan
+    1 quote falls 5c
+  text: Bloomberg Government says the House stopgap extends the 2018 farm bill through Sept.
+    30, 2027; an extension does not count here. At 12:45 PM ET sellers took 17 'law before
+    Jan 1' contracts at 41-44c and makers re-quoted 40/48c from 45/53c, so the mid falls 5c
+    to 44c. Thune still wants the negotiated bill in the Senate's package, so the remaining
+    routes are the Senate adding it to the House bill or a later December bill. Model 48.4%
+    from 53.0%, fair 45.2% from 49.8%; if the House passes its stopgap, the model goes to
+    41.7%.
 - when: '2026-12-08T17:10:00Z'
   author: Analyst
   title: Fifty-one contracts sell at 44-45c, the first trades since Monday; the quote widens

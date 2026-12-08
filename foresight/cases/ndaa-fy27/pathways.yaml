@@ -34,7 +34,7 @@ steps:
 
 params:
   p_package:
-    value: 0.35
+    value: 0.30
     label: "The NDAA rides the funding bill that ends the December fight"
     crux: true
     range: [0.3, 0.8]
@@ -60,8 +60,15 @@ params:
       are preparing a bare-bones funding bill to head off the Senate's
       package (12:11 PM ET; headline and summary only), the opposite of
       that line; Punchbowl had House leaders disliking the megabill that
-      morning.
-    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3); Politico (Dec 7)"
+      morning. Dec 8: lowered to 30%, the bottom of the range, after House
+      Republicans released a stopgap that leaves out the NDAA (on the House
+      floor schedule at 12:17 PM ET; NBC's Sahil Kapur lists its contents)
+      and Johnson said the House will vote on it (Reuters, 1:40 PM ET).
+      Punchbowl has the House GOP discussing a standalone NDAA-FISA vote on
+      Thursday instead. Thune still wants the NDAA in the Senate's package,
+      which keeps this at the floor of the range rather than below it; House
+      passage of the stopgap is the playbook line that takes it to 10%.
+    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3); Politico (Dec 7); House floor schedule, NBC and Reuters (Dec 8)"
   p_text:
     value: 0.95
     label: "A final text comes out before the Congress ends Jan 3"

@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-08T19:25:00Z'
+  author: Analyst
+  title: DOJ unseals the Megaspeed indictment; the law-before-Jan 1 quote holds 61/66c
+  text: 'The Justice Department unsealed an indictment alleging that an executive working
+    for Megaspeed and associates funneled servers with Nvidia AI chips to China (CNN, NYT,
+    NBC, Axios). Two aggregators put it at $2.5 billion, not yet seen from a primary outlet.
+    Axios also ran ''Nvidia''s secret deal with China'' (headline only), which a newsletter
+    dates to Nvidia''s 2020 push to buy an Israeli chip firm. The pressure favors the chip
+    bills reported in the final NDAA, but the contract has not traded since 11:16 AM ET: quote
+    61/66c, fair 62.4%, model 61.3% (from 62.1%, following the NDAA''s lower package odds).'
 - when: '2026-12-08T17:10:00Z'
   author: Analyst
   title: NYT and AP deepen the Megaspeed case; the law-before-Jan 1 quote holds 61/66c

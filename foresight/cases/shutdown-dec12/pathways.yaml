@@ -143,7 +143,7 @@ params:
     value: 0.03
     label: "A reopened government shuts again before Dec 31"
   p_vehicle_on_time:
-    value: 0.55
+    value: 0.40
     label: "An on-time long stopgap carries other bills"
     why: >
       Lame-duck funding laws often carry other bills: the 2014, 2020 and 2022
@@ -158,8 +158,18 @@ params:
       advance a bare-bones funding bill to head off the Senate's package
       (12:11 PM ET; headline and summary only). The Senate still votes on
       the package's shell that evening, so each chamber has its own vehicle;
-      55% sits between the 40% history and the Senate's plan.
-    source: "History of lame-duck funding laws; The Hill (Dec 3); Politico (Dec 7)"
+      55% sits between the 40% history and the Senate's plan. Dec 8:
+      lowered to 40%, the historical rate, after House Republicans released
+      their own stopgap (on the House floor schedule at 12:17 PM ET as a
+      House amendment to the Senate amendment to H.R. 1520): two full-year
+      spending bills and a stopgap for the rest through March 19, with a
+      one-year extension of the 2018 farm bill instead of the negotiated bill
+      and no NDAA (NBC's Sahil Kapur, 1:30 PM ET; Bloomberg Government, 1:45
+      PM ET). Johnson says the House will vote (Reuters, 1:40 PM ET; a Reuters
+      headline says Wednesday). Thune still wants his package (Semafor's
+      Burgess Everett, 10:45 AM ET), so the Senate could still add the bills;
+      House passage is the playbook line that takes this to 20%.
+    source: "History of lame-duck funding laws; The Hill (Dec 3); Politico (Dec 7); House floor schedule, NBC, Bloomberg Government and Reuters (Dec 8)"
   p_vehicle_after_short:
     value: 0.75
     label: "The bill that follows a short stopgap carries other bills"

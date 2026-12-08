@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-08T19:25:00Z'
+  author: Analyst
+  title: Thin trading swings the 2028 contract from 55c to 43c; a Wyden memo urges restoring
+    the subsidies
+  text: At 12:15 PM ET a buyer took about 89 'before Jan 1, 2028' contracts at 54-55c, and
+    at 1:18 PM ET a seller hit about 120 at 43-48c; it now quotes 44/51c (mid 47.5c, fair
+    44.6% from 45.7%, model 36.0%). The two orders risked about $48 and $66, too little to
+    read as news. STAT reports a Wyden memo urging Democrats to restore the ACA subsidies
+    while cautioning against compromise with Republicans; since Trump must sign any law, that
+    does not raise our model.
 - when: '2026-12-08T17:10:00Z'
   author: Analyst
   title: One 700-contract buy lifts the July 2027 mid; the 2028 lead holds 46/52c
