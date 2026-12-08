@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-08T17:10:00Z'
+  author: Analyst
+  title: NYT and AP deepen the Megaspeed case; the law-before-Jan 1 quote holds 61/66c
+  text: 'The New York Times reports intelligence showing several Megaspeed people, not only
+    Alice Huang, in contact with China''s spy agency (10:16 AM ET), and AP reports a US indictment
+    alleging a Chinese CEO working with Megaspeed conspired to divert Nvidia''s AI chips to
+    China (11:08 AM ET). Both add pressure for the chip bills reported in the final NDAA.
+    The market barely moves: one 50-contract buy at 66c at 11:16 AM ET, quote 61/66c, fair
+    62.7%, model 62.1%.'
 - when: '2026-12-08T07:05:00Z'
   author: Analyst
   title: The model's chip odds slip to 62.1% as the NDAA route it rides loses a day

@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-08T17:10:00Z'
+  author: Analyst
+  title: One 700-contract buy lifts the July 2027 mid; the 2028 lead holds 46/52c
+  text: At 11:12 AM ET one order bought 700 'before Jul 1, 2027' contracts at 29c, and makers
+    re-quoted 28/47c, so the mid jumps 10.5c to 37.5c on a 19c spread; its fair rises to 33.6%
+    from 26.1%. The 2028 lead has not traded since 9:06 AM ET; makers narrowed it to 46/52c
+    (mid 49c, fair 45.7%, model 36.2%), which passes the liquidity gate again. The only new
+    ACA items are re-reports of Vance's Monday announcement of 31 indictments in an exchange
+    fraud, already logged.
 - when: '2026-12-08T15:20:00Z'
   author: Analyst
   title: One buyer takes the 2028 contract to 50c and makers widen the quote to 46/53c

@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-08T17:10:00Z'
+  author: Analyst
+  title: A third order of about 18,700 contracts keeps the Dec 12 quote at 29/30c
+  text: 'At 10:33 AM ET one order bought 18,749 Dec 12 contracts at 29c, after about 19,900
+    at 7:57 AM and 21,200 at 8:51 AM. Since 9:52 AM ET about 44,300 traded at 28-30c, 88%
+    taker buys. The quote is 29/30c: mid 29.5c, fair 25.2% from 24.7%, model 21.3%. Semafor''s
+    Burgess Everett sees no discernible movement on a deal as Democrats press the White House
+    and Republicans to limit Iran war spending; Thune still aims for a Friday package with
+    the farm bill and the NDAA unless leaders punt short-term. No vote is on the Senate''s
+    list today.'
 - when: '2026-12-08T15:20:00Z'
   author: Analyst
   title: Two orders of about 20,000 Dec 12 contracts each lift the quote to 28/29c

@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-08T17:10:00Z'
+  author: Analyst
+  title: Fifty-one contracts sell at 44-45c, the first trades since Monday; the quote widens
+    to 45/53c
+  text: At 11:24 AM ET sellers hit the bid for 51 'law before Jan 1' contracts at 45c and
+    44c, and makers re-quoted 45/53c from 45/50c. The mid rises 1.5c to 49c only because the
+    offer moved up, and the wider spread fails the liquidity gate. Semafor's Everett says
+    Thune still plans to carry the farm bill in Friday's stopgap, though no deal has moved,
+    while House GOP leaders weigh leaving it out. Fair 49.8%, model 53.0%.
 - when: '2026-12-08T13:20:00Z'
   author: Analyst
   title: 'Roll Call: GOP leaders weigh leaving the farm bill out of the year-end package'

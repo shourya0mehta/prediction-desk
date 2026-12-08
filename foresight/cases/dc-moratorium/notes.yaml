@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-08T17:10:00Z'
+  author: Analyst
+  title: A seller marks down the four- and five-state counts with no state news
+  text: 'At 10:08 AM ET one seller hit the bids for 21 ''at least 4 states'' contracts at
+    36c and 217 ''at least 5'' at 12-14c, and makers re-quoted lower: at least 4 is now 28/35c
+    (mid 31.5c from 38c) and at least 5 is 9/14c (mid 11.5c from 16.5c). No state moratorium
+    law moved in our feeds. The new items are local pauses (Huron, S.D.; Galesburg, Ill.)
+    and a Bluesky quote of Arizona Attorney General Mayes telling a town hall to expect a
+    moratorium in next year''s session, which opens after these contracts close. The law-by-Jan
+    1 lead holds 56/57c.'
 - when: '2026-12-07T21:15:00Z'
   author: Analyst
   title: The 'at least 5 states' quote widens to 5/16c after a 71-contract buy at 19-20c
