@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-08T13:20:00Z'
+  author: Analyst
+  title: One buyer takes 'before Dec 25' at 59c and makers re-quote 55/63c
+  text: A taker bought 120 'before Dec 25' contracts at the 59c ask at 6:54 AM ET, the first
+    trade since 2:02 PM ET Monday, and makers re-quoted 55/63c from 51/59c. The mid rises
+    4c to 59c and the fair to 59.9% from 59.2%; the model holds 68.3%, since no final text
+    is seen. No new NDAA story is in our feeds this morning. The Jan 1 contract has not traded
+    and quotes 58/63c.
 - when: '2026-12-08T07:05:00Z'
   author: Analyst
   title: The model trims its NDAA odds as the calendar turns to Dec 8 with no final text

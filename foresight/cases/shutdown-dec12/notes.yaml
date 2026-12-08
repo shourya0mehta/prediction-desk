@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-08T13:20:00Z'
+  author: Analyst
+  title: Buyers take most of 8,500 Dec 12 contracts, but a seller holds the quote at 27/28c
+  text: 'From 5:40 to 7:44 AM ET about 8,500 contracts traded at 27-28c, about 7,200 of them
+    taker buys, and the quote stayed 27/28c: mid 27.5c, fair 24.2%, model 21.3%. Roll Call
+    reports GOP leaders weigh leaving the farm bill out of the Senate''s year-end package.
+    The Senate''s roll-call list at 7:42 AM ET still shows no vote on H.R. 2913, so the postponed
+    vote has no new time in our data.'
 - when: '2026-12-08T09:00:00Z'
   author: Analyst
   title: One buyer sweeps about 14,800 Dec 12 contracts to 28c at 1:55 AM ET, and the quote

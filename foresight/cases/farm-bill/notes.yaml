@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-08T13:20:00Z'
+  author: Analyst
+  title: 'Roll Call: GOP leaders weigh leaving the farm bill out of the year-end package'
+  text: Roll Call's 1:13 AM ET story says GOP leaders are considering leaving the farm bill
+    out of the massive year-end package, angering its supporters; the summary does not say
+    which leaders. Pro Farmer and Farm Policy News call its fate uncertain. If the package
+    drops it, the playbook cuts the Jan 1 model from 53.0% to about 25%; until a decision,
+    the model holds. The Jan 1 contract has not traded since 5:13 PM ET Monday and quotes
+    45/50c, fair 48.9%, so the price has not reacted to the story.
 - when: '2026-12-08T01:20:00Z'
   author: Analyst
   title: Makers restore the Apr 1 and Jul 1 quotes; Jan 1 holds 45/50c as the shell vote is
