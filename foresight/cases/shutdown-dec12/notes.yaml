@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-08T09:00:00Z'
+  author: Analyst
+  title: One buyer sweeps about 14,800 Dec 12 contracts to 28c at 1:55 AM ET, and the quote
+    settles back at 26/27c
+  text: 'At 1:55 AM ET a taker bought about 14,800 contracts in one second at up to 28c; in
+    all about 17,700 traded at 26-28c between the 1:50 and 3:50 AM ET reads, almost all taker
+    buys. Sellers refilled the book, so the quote is 26/27c at both reads: mid 26.5c, fair
+    23.7%, model 21.3%. No new story is in our feeds overnight and the Senate''s roll-call
+    list at 3:41 AM ET still shows no vote on H.R. 2913. Someone keeps adding to the lapse
+    side, but the price has held 24-28c since Monday evening.'
 - when: '2026-12-08T07:05:00Z'
   author: Analyst
   title: Overnight buyers lift the Dec 12 contract to 26/27c with no new story
