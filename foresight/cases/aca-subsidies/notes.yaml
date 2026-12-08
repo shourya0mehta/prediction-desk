@@ -1,4 +1,11 @@
 notes:
+- when: '2026-12-08T21:10:00Z'
+  author: Analyst
+  title: Makers lift the 2028 quote to 47/53c on two one-contract buys
+  text: Two one-contract buys at 51-52c at 2:13 PM ET, and makers re-quoted the 'before Jan
+    1, 2028' contract at 47/53c (mid 50c from 47.5c). Fair 46.4% from 44.6%, model 36.0%;
+    the gap between model and market now fails the gate that checks whether it is explained.
+    No ACA news beyond commentary.
 - when: '2026-12-08T19:25:00Z'
   author: Analyst
   title: Thin trading swings the 2028 contract from 55c to 43c; a Wyden memo urges restoring

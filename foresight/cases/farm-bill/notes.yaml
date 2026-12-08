@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-08T21:10:00Z'
+  author: Analyst
+  title: Makers cut the Jan 1 offer to 40c; the quote tightens to 39/40c
+  text: 'After the House stopgap''s one-year extension of the 2018 law, makers lowered the
+    ''law before Jan 1'' offer from 48c to 40c and sellers took 7 contracts at 40c at 3:08
+    PM ET. The quote is 39/40c (mid 39.5c from 44c), and the 1c spread passes the liquidity
+    gate. No new farm-bill news: the Senate still wants the negotiated bill in its package,
+    and an Iran deal would help that package. Model 48.4%, fair 43.3% from 45.2%.'
 - when: '2026-12-08T19:25:00Z'
   author: Analyst
   title: The House stopgap extends the 2018 law instead of carrying the farm bill; the Jan

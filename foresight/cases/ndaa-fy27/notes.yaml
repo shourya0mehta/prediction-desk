@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-08T21:10:00Z'
+  author: Analyst
+  title: 'WaPo: the U.S.-Israel integration provisions are likely cut from the final NDAA'
+  text: 'The Washington Post reports that the provisions to integrate the U.S. and Israeli
+    defense industries and expand intelligence sharing are expected to be stripped from the
+    final NDAA amid bipartisan opposition, a sign negotiators are closing the text, though
+    none is released. One 15-contract buy at 63c at 3:04 PM ET; ''before Dec 25'' quotes 55/64c
+    (mid 59.5c), fair 59.3%, model 66.5%. The package odds stay at 30%: the Senate wants the
+    NDAA in its bill, and the House left it out of its own.'
 - when: '2026-12-08T19:25:00Z'
   author: Analyst
   title: The House stopgap leaves out the NDAA; package odds drop to 30%
