@@ -1,4 +1,11 @@
 notes:
+- when: '2026-12-08T07:05:00Z'
+  author: Analyst
+  title: The model's chip odds slip to 62.1% as the NDAA route it rides loses a day
+  text: Most of this case's model paths run through the NDAA, and the NDAA model lost a day
+    of room when the date turned to Dec 8 with no final text, so 'law before Jan 1' falls
+    to 62.1% from 62.9%. The contract has not traded since 5:52 PM ET Monday and quotes 62/66c;
+    its fair is 63.1% from 63.3%.
 - when: '2026-12-07T21:15:00Z'
   author: Analyst
   title: Vance says Congress should strengthen chip export controls; NDAA odds 62% to 75%,
