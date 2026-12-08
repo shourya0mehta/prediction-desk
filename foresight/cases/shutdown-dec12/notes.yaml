@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-08T15:20:00Z'
+  author: Analyst
+  title: Two orders of about 20,000 Dec 12 contracts each lift the quote to 28/29c
+  text: 'Single taker orders bought about 19,900 contracts at 28c at 7:57 AM ET and about
+    21,200 at 29c at 8:51 AM ET; in all about 61,800 traded at 27-30c from 7:44 to 9:56 AM
+    ET, almost all taker buys. The quote went from 27/28c to 28/29c: mid 28.5c, fair 24.7%
+    from 24.2%, model 21.3%. No story in our feeds lines up with either order. Punchbowl''s
+    morning piece has the House GOP planning a clean stopgap while Thune briefs his senators
+    at lunch on the endgame. Makers keep refilling the offer, so the price has held 24-30c
+    since Monday evening.'
 - when: '2026-12-08T13:20:00Z'
   author: Analyst
   title: Buyers take most of 8,500 Dec 12 contracts, but a seller holds the quote at 27/28c

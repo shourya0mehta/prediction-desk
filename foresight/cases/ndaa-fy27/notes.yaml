@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-08T15:20:00Z'
+  author: Analyst
+  title: 'Punchbowl: the House GOP discusses a standalone NDAA-FISA vote on Thursday'
+  text: Punchbowl, as summarized on Bluesky, says House Republicans are discussing a combined
+    NDAA and FISA extension vote on Thursday, apart from a clean stopgap, and its reporters
+    say the STOP CSAM Act is in the final NDAA. A Thursday vote would need the final text
+    within days. The model's 'before Dec 25' is 66.1% if the text comes out Thursday and 12.8%
+    if none is out by Monday Dec 14. Nothing is released yet, so the model holds 68.3% and
+    the fair 59.9%. No NDAA contract has traded since 6:54 AM ET.
 - when: '2026-12-08T13:20:00Z'
   author: Analyst
   title: One buyer takes 'before Dec 25' at 59c and makers re-quote 55/63c

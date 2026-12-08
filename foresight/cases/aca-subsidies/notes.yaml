@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-08T15:20:00Z'
+  author: Analyst
+  title: One buyer takes the 2028 contract to 50c and makers widen the quote to 46/53c
+  text: A taker bought 525 'before Jan 1, 2028' contracts at 50c at 9:06 AM ET, clearing the
+    46c ask, and makers re-quoted 46/53c from 44/46c. The mid rises 4.5c to 49.5c and the
+    fair to 46.1% from 42.7%; the model holds 36.2%. The wider spread flips the liquidity
+    gate, and the larger gap to the model flips the explained-gap gate. Makers also lifted
+    the Apr 1 ask from 15c to 29c with no trade, so its mid moves 7c on the spread alone.
+    The only new ACA item near that time is a KFF explainer on four paths for the 2027 health
+    agenda (9:03 AM ET).
 - when: '2026-12-08T01:20:00Z'
   author: Analyst
   title: Makers narrow the Jul 1, 2027 quote to 26/30c, so its fair falls back from the 73c
