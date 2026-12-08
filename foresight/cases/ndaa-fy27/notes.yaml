@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-08T03:15:00Z'
+  author: Analyst
+  title: Makers lower the NDAA ladder 1-5c with no trades
+  text: 'No NDAA contract traded between the 7:56 and 9:52 PM ET reads, but makers lowered
+    every quote: ''before Dec 15'' 10/18c from 15/20c, Dec 25 50/59c from 54/63c, Jan 1 58/66c
+    from 60/68c, Feb 1 62/71c from 64/72c, May 1 78/87c from 79/88c. The Dec 25 mid falls
+    4c to 54.5c and its fair to 59.9% from 60.5%. The model holds 70.2%, since no final text
+    or package vote is seen. The Senate postponed the vote on the stopgap shell the NDAA may
+    ride, and Wicker''s office urged the Senate to pass the NDAA.'
 - when: '2026-12-07T21:15:00Z'
   author: Analyst
   title: Makers mark 'before Dec 25' down from 67/71c to 54/63c with no trades below 67c

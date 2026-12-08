@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-08T03:15:00Z'
+  author: Analyst
+  title: Buyers take about 40,000 Dec 12 contracts at 24-27c and sellers meet them; the quote
+    eases to 25/26c
+  text: 'From 7:57 to 10:00 PM ET about 47,400 contracts traded at 24-27c, about 40,300 of
+    them taker buys, including one buy of about 11,200 at 26c at 9:29 PM ET. Sellers met the
+    demand, and the quote went from 26/27c to 25/26c: mid 25.5c, fair 23.3% from 23.7%, model
+    21.3%. Thune called the Iran war funding limits ''the sticking point'', the Senate''s
+    roll-call list still showed no vote on H.R. 2913 at 9:41 PM ET, and no package text is
+    out. Next: the vote''s new time, the text, and whether the House moves its bare-bones
+    bill.'
 - when: '2026-12-08T01:20:00Z'
   author: Analyst
   title: The Senate postpones the shell vote; one seller dips the Dec 12 contract to 23c and
