@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-08T05:10:00Z'
+  author: Analyst
+  title: Buyers keep taking the Dec 12 contract at 24-26c as makers lower the offer to 25c
+  text: 'From 9:52 to 11:55 PM ET about 16,300 contracts traded at 24-26c, about 12,300 of
+    them taker buys, yet the quote slipped from 25/26c to 24/25c: mid 24.5c, fair 22.8% from
+    23.3%, model 21.3%. The Senate''s roll-call list at 11:42 PM ET still showed no vote on
+    H.R. 2913, and no new time or package text is seen; one more headline on the delay reads
+    ''Senate Postpones Stopgap Vote After Husted Secures Unanimous Consent''. The WSJ adds
+    that Hegseth''s memo is unsigned and would be signed immediately upon a lapse. Next: Tuesday''s
+    floor schedule, the text, and the House''s bare-bones bill.'
 - when: '2026-12-08T03:15:00Z'
   author: Analyst
   title: Buyers take about 40,000 Dec 12 contracts at 24-27c and sellers meet them; the quote
