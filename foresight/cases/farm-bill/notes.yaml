@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-08T01:20:00Z'
+  author: Analyst
+  title: Makers restore the Apr 1 and Jul 1 quotes; Jan 1 holds 45/50c as the shell vote is
+    postponed
+  text: '''Before Apr 1, 2027'' went from 27/75c to 57/66c, with one buy of 8.5 contracts
+    at 66c at 7:53 PM ET, and Jul 1 from 42/79c to 62/71c with no trades, as on Dec 4-5 when
+    evening pulls were restored. Apr 1''s fair moves from 69% (read off a print) to 63%. The
+    lead Jan 1 contract has not traded since 5:12 PM ET and quotes 45/50c; the model holds
+    53.0%. The Senate postponed its first vote on the package''s shell, so the farm bill''s
+    ride waits on a new time; a package that leaves it out is the playbook line that would
+    cut it.'
 - when: '2026-12-07T23:10:00Z'
   author: Analyst
   title: Makers pull the Apr 1 and Jul 1 quotes again; the Jan 1 contract eases to 45/50c

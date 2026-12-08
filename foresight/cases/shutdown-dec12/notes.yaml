@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-08T01:20:00Z'
+  author: Analyst
+  title: The Senate postpones the shell vote; one seller dips the Dec 12 contract to 23c and
+    buyers bring it back to 26/27c
+  text: 'The Senate held only the nominations vote at 5:30 PM ET; the cloture vote on taking
+    up H.R. 2913 is not on its roll-call list (read 7:41 PM ET) and posts say it was postponed
+    as Republicans split. No new time is seen. One seller sold about 28,800 Dec 12 contracts
+    at 23c at 5:56 PM ET, then buyers took about 41,800 at 24-27c from 6:40 PM ET: 26/27c
+    at the 7:56 PM ET read, mid 26.5c from 28.5c, fair 23.7% from 24.7%, model 21.3%. Makers
+    restored the through-2027 count quotes with no trades (''at least 1'' 77/82c from 52/82c,
+    ''at least 4'' 0/9c from 0/78c), so those mids move on the spread only. Next: the vote''s
+    new time, the package text, and whether the House moves its bare-bones bill, the playbook
+    line that would cut the package odds.'
 - when: '2026-12-07T23:10:00Z'
   author: Analyst
   title: About $15,000 of buying takes the Dec 12 contract from 25c to 32c before the cloture
