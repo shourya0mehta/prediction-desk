@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-09T19:03:00Z'
+  author: Analyst
+  title: The NDAA that carries the chip curbs now moves without the funding bill; model 60.1%,
+    fair 67.7%
+  text: CNBC (1:34 PM ET; headline only) says the chip export controls ride the defense bill.
+    With the House stopgap passed without the NDAA, the defense bill has to pass on its own,
+    and The Hill says its talks are on the rocks after the dueling texts. The curbs' odds
+    of making the final text stay at 98%; the odds that text is law by Jan 1 drop, so the
+    model falls from 67.6% to 60.1% and the fair value to 67.7% from 70.0%. 'Before Jan 1'
+    traded 154 contracts at 69-75c after 12:40 PM ET; quote 69/75c.
 - when: '2026-12-09T17:46:00Z'
   author: Analyst
   title: A headline says the defense bill caps AI chip sales to China at 50% of US shipments;

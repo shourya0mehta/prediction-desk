@@ -34,10 +34,10 @@ steps:
 
 params:
   p_package:
-    value: 0.30
+    value: 0.10
     label: "The NDAA rides the funding bill that ends the December fight"
     crux: true
-    range: [0.3, 0.8]
+    range: [0.02, 0.3]
     step: "Armed Services leaders release the final text"
     why: >
       Rogers told Punchbowl that House Republicans are weighing one bill with
@@ -71,7 +71,15 @@ params:
       11244, Rules Committee Wednesday) with FISA paired, per Johnson; the
       Senate could still fold it into its package, so the value holds; House
       passage of the stopgap is the playbook line that takes it to 10%.
-    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3); Politico (Dec 7); House floor schedule, NBC and Reuters (Dec 8)"
+      Dec 9: that line fires, 10%, and the range moves to 2% to 30%. The
+      House passed its stripped-down stopgap without the NDAA (The Hill,
+      1:40 PM ET), the Senate delayed the first vote on its package
+      (Politico, 1:14 PM ET), and Jamie Dupree says the House bill might be
+      senators' only option before Friday. The NDAA now most likely moves
+      as its own bill, which the Rules Committee took up today (Punchbowl,
+      'Rules meets on NDAA, FISA, sports', 1:36 PM ET). The Senate could
+      still fold it into a package, which keeps this above the floor.
+    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3); Politico (Dec 7); House floor schedule, NBC and Reuters (Dec 8); The Hill, Politico, Jamie Dupree and Punchbowl (Dec 9)"
   p_text:
     value: 0.9
     label: "A final text comes out before the Congress ends Jan 3"

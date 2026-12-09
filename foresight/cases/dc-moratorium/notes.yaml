@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-09T19:03:00Z'
+  author: Analyst
+  title: 'Bloomberg Government: Hawley presses for a federal pause; a Nevada county commissioner
+    wants a local one; state markets unchanged'
+  text: 'Bloomberg Government (1:30 PM ET; headline only) says Hawley presses for a moratorium
+    on AI data centers, the federal bill NBC said he would file. A Washoe County, Nevada commissioner
+    calls for a local moratorium (This Is Reno, 1:00 PM ET), and San José approved data center
+    standards instead of a pause (KQED). None is state law, which is what these contracts
+    count. New York''s A.11560 is still unsigned. Law: quote 55/61c, fair 57.0%; count of
+    at least 4: 33/40c.'
 - when: '2026-12-09T17:46:00Z'
   author: Analyst
   title: 'NBC: Hawley will propose a one-year federal moratorium on AI data centers; a federal

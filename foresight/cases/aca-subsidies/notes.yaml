@@ -1,4 +1,11 @@
 notes:
+- when: '2026-12-09T19:03:00Z'
+  author: Analyst
+  title: The Apr 1 rung's quote tightens to 8/13c; with no model on it, its fair value follows
+    to 10.5%; no news
+  text: Makers tightened the Apr 1, 2027 rung from 9/37c to 8/13c. That rung has no model,
+    so its fair value follows the quote, to 10.5% from 38%, set earlier by a 2.5-contract
+    buy; no ACA story is behind it. The Jan 1, 2028 lead holds at 47/50c, fair 45.2%.
 - when: '2026-12-09T14:57:00Z'
   author: Analyst
   title: A 2.5-contract buy at 38c sets the Apr 1 rung's fair value; no news; Jan 1, 2028
