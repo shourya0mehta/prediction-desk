@@ -64,9 +64,12 @@ def test_playbook_lines_move_the_right_way():
     collapse = _run(overrides={"farm-bill": {"p_deal": 0.0}})
     assert deal["KXFARMBILL-26MAY-JAN01"] >= base["KXFARMBILL-26MAY-JAN01"] > collapse["KXFARMBILL-26MAY-JAN01"]
     # A bare-bones House stopgap leaves the farm bill and the NDAA to move alone.
+    # The House passed one on Dec 9, so the base case already holds this line's
+    # values; check the line against the odds it replaced (40% and 30%).
+    before = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.4}, "ndaa-fy27": {"p_package": 0.3}})
     bare = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.2}, "ndaa-fy27": {"p_package": 0.1}})
-    assert bare["KXFARMBILL-26MAY-JAN01"] < base["KXFARMBILL-26MAY-JAN01"]
-    assert bare["KXNDAA-26JUL-26DEC25"] < base["KXNDAA-26JUL-26DEC25"]
+    assert bare["KXFARMBILL-26MAY-JAN01"] < before["KXFARMBILL-26MAY-JAN01"]
+    assert bare["KXNDAA-26JUL-26DEC25"] < before["KXNDAA-26JUL-26DEC25"]
     studies = _run(overrides={"chip-export": {"p_in_ndaa": 0.03}})
     assert studies["KXCHIPEXPORTLAW-26NOV-27JAN01"] < base["KXCHIPEXPORTLAW-26NOV-27JAN01"]
     # Chip limits ride the NDAA, so they can never beat the NDAA by Jan 1.
