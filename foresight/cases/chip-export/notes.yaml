@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-09T17:04:00Z'
+  author: Analyst
+  title: A headline says both NDAA texts carry the chip curbs; a 318-contract buy and a 300-lot
+    sale round-trip; fair 70.0%
+  text: 'SSBCrack (10:10 AM ET; an aggregator, headline only) says the House and Senate NDAA
+    drafts both include measures tightening US chip sales to China; if so, the chip law rides
+    on whichever text passes. At 10:29 AM ET a buyer took 318 ''before Jan 1'' contracts at
+    73-77c, and at 10:59 AM ET a seller sold 300 at 74c; quote 69/75c, a 6c spread. Semafor
+    (10:47 AM ET): incoming Senate Investigations chair Blumenthal floats subpoenaing Nvidia''s
+    board over its ballroom donation. Fair 70.0% from 69.4%, model 67.6%.'
 - when: '2026-12-09T14:57:00Z'
   author: Analyst
   title: Quartz says Congress is fast-tracking the chip curbs in the NDAA; no trades; fair
