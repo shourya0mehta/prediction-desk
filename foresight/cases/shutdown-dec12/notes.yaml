@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-09T12:57:00Z'
+  author: Analyst
+  title: The Dec 12 contract firms to 25/26c on about 6,500 contracts before the House vote;
+    fair 22.8%
+  text: Since 5:38 AM ET about 6,500 contracts traded at 21-26c, and makers now quote 25/26c,
+    up from 22/23c. No new story explains it. The Hill's 'Senate digs in against House plan'
+    and 'Senate zeroes in on deal to prevent shutdown, limit Iran war' are Tuesday-evening
+    stories its feed restamped as 6 AM (their story numbers sit below the 11:33 PM ET Senate-text
+    piece); the second says the Senate deal would carry a five-year farm bill and the NDAA,
+    with the Iran language still open. The House votes on its stopgap today. Fair 22.8% from
+    21.3%, model 21.3%.
 - when: '2026-12-09T11:03:00Z'
   author: Analyst
   title: '''Decision Day'': the House votes on its stopgap today; the Dec 12 contract trades
