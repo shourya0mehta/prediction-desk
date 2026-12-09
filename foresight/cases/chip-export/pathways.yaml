@@ -28,7 +28,7 @@ steps:
 
 params:
   p_in_ndaa:
-    value: 0.75
+    value: 0.90
     label: "Binding chip limits make the final NDAA text"
     crux: true
     range: [0.4, 0.9]
@@ -58,8 +58,14 @@ params:
       Bloomberg and others; headlines and summaries only). The main blocker's
       number two now urges Congress to act; which controls he means is not
       seen, and negotiators can still weaken the bills into studies, so not
-      higher.
-    source: "Export Compliance Daily (Nov 13); Puck; The Hill via ndaa.ai; Axios (2025); Semafor and Crypto Briefing (Dec 2); Politico (Dec 3); CNBC and Bloomberg (Dec 7)"
+      higher. Dec 8: raised to 0.90, the top of the range, after the final
+      NDAA text came out as H.R. 11244 and headline relays said the House's
+      defense bill would block Nvidia Blackwell sales to China for 18 months
+      (a TV-headline account at 6:47 PM ET; Global Eye 24, Hugging News and
+      The Herald Business by web search, dates not seen). An export ban
+      counts under Kalshi's rules. Not 0.98, the playbook line, until the bill
+      text or a major outlet confirms the provision and that it binds.
+    source: "Export Compliance Daily (Nov 13); Puck; The Hill via ndaa.ai; Axios (2025); Semafor and Crypto Briefing (Dec 2); Politico (Dec 3); CNBC and Bloomberg (Dec 7); headline relays and House pages (Dec 8)"
   p_funding_vehicle:
     value: 0.04
     label: "The chip bills ride a December funding package directly"

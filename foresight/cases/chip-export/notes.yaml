@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-09T01:25:00Z'
+  author: Analyst
+  title: Headline relays say the final NDAA would block Blackwell sales to China for 18 months;
+    chip-limit odds 75% to 90%
+  text: A TV-headline relay posted at 6:47 PM ET that the House NDAA would block Nvidia Blackwell
+    China sales for 18 months, and aggregators carry the same claim; the original outlet and
+    the bill section are not seen. An export ban counts under Kalshi's rules, so we raise
+    the odds that binding limits are in the final text from 75% to 90%, not to the playbook's
+    98% until the text or a major outlet confirms it. Makers moved 'law before Jan 1' to 66/76c
+    from 60/69c with no trades; buyers took about 900 contracts in the 2027 and 2028 rungs.
+    Model 78.5% from 61.3%, fair 73.2% from 63.2%.
 - when: '2026-12-08T23:10:00Z'
   author: Analyst
   title: Buyers take 178 contracts up to 68c; the wider quote fails the liquidity gate
