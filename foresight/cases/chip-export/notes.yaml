@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-09T04:57:00Z'
+  author: Analyst
+  title: Buyers take 296 'law before Jan 1' contracts at 75-77c, the first trades since 5
+    PM ET; quote 70/78c
+  text: 'At 10:07-10:08 PM ET buyers took 296 contracts at 75-77c after Politico''s and Bloomberg''s
+    reports of chip curbs in the final NDAA; makers now quote 70/78c, from 68/76c. Aggregators
+    (Wisevoter, bloomingbit) repeat the Nvidia and ASML curbs story. Nothing changes the path:
+    the ladder rides the NDAA''s House vote, 60 Senate votes and a signature before Jan 1.
+    Fair 77.7% from 76.6%, model 85.2%.'
 - when: '2026-12-09T03:10:00Z'
   author: Analyst
   title: Politico and Bloomberg confirm chip export curbs in the final NDAA; the playbook
