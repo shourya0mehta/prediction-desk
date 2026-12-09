@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-09T03:10:00Z'
+  author: Analyst
+  title: Politico and Bloomberg confirm chip export curbs in the final NDAA; the playbook
+    line fires and the 'law before Jan 1' model rises to 85.2%
+  text: 'Politico (8:41 PM ET) reports the final defense bill includes a crackdown on Nvidia
+    and other chip sales to China, and Bloomberg''s headline says export curbs on Nvidia chips
+    and ASML tools are set to pass Congress. That confirms the evening''s headline relays,
+    so the odds binding limits are in the final text go from 90% to the playbook''s 98%; the
+    bill sections themselves are not seen yet. The ladder now rides the NDAA: House passage,
+    60 Senate votes and the President''s signature before Jan 1. ''Law before Jan 1'' has
+    not traded since 5:01 PM ET and quotes 68/76c; a buyer took 305 ''before Jul 1, 2027''
+    contracts at 81-86c at 9:21 PM ET. Model 85.2% from 78.5%, fair 76.6% from 73.2%.'
 - when: '2026-12-09T01:25:00Z'
   author: Analyst
   title: Headline relays say the final NDAA would block Blackwell sales to China for 18 months;

@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-09T03:10:00Z'
+  author: Analyst
+  title: A two-minute sell-off takes the Dec 12 contract from 26c to 12c with no story behind
+    it; buyers bring it back to the mid-20s
+  text: At 9:36 PM ET a seller sold about 27,400 contracts in two minutes, from 26c down to
+    16c, and about 17,000 more traded down to 12c by 9:41 PM ET; buyers took it back to 23/24c
+    by 9:55 PM ET and 25/26c by 10:05 PM ET. Web searches found no story at that time. The
+    House floor schedule now lists the stopgap as 'H. Res. ___' under its short title, where
+    at noon it read as a House amendment to the Senate amendment to H.R. 1520. It was not
+    on Wednesday's Rules agenda as read at 7:43 PM ET, so passing it without a rule would
+    take two-thirds. About 72,900 contracts traded from 7:52 to 9:56 PM ET. Fair 22.5% from
+    23.7% on the 9:56 PM ET quote, model 21.3%. The 2027 count rungs moved only on wide spreads.
 - when: '2026-12-09T01:25:00Z'
   author: Analyst
   title: The House splits the NDAA and FISA off its funding track; the stopgap is not on Wednesday's

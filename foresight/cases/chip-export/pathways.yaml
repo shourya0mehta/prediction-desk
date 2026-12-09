@@ -28,10 +28,10 @@ steps:
 
 params:
   p_in_ndaa:
-    value: 0.90
+    value: 0.98
     label: "Binding chip limits make the final NDAA text"
     crux: true
-    range: [0.4, 0.9]
+    range: [0.8, 1.0]
     step: "Binding chip limits make the final NDAA text"
     blocker: "The White House; negotiators"
     why: >
@@ -65,7 +65,13 @@ params:
       The Herald Business by web search, dates not seen). An export ban
       counts under Kalshi's rules. Not 0.98, the playbook line, until the bill
       text or a major outlet confirms the provision and that it binds.
-    source: "Export Compliance Daily (Nov 13); Puck; The Hill via ndaa.ai; Axios (2025); Semafor and Crypto Briefing (Dec 2); Politico (Dec 3); CNBC and Bloomberg (Dec 7); headline relays and House pages (Dec 8)"
+      Later Dec 8: the playbook line fires, 0.98, and the range moves to 0.8
+      to 1.0, after Politico ('Defense bill includes crackdown on Nvidia,
+      other chip sales to China', 8:41 PM ET) and Bloomberg ('US Export Curbs
+      on Nvidia Chips, ASML Tools Set to Pass Congress', headline only)
+      reported the curbs in the final text. The rest of the risk sits in the
+      NDAA's own path: Senate passage, a veto, or the curbs stripped there.
+    source: "Export Compliance Daily (Nov 13); Puck; The Hill via ndaa.ai; Axios (2025); Semafor and Crypto Briefing (Dec 2); Politico (Dec 3); CNBC and Bloomberg (Dec 7); headline relays, House pages, Politico and Bloomberg (Dec 8)"
   p_funding_vehicle:
     value: 0.04
     label: "The chip bills ride a December funding package directly"
