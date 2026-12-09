@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-09T21:01:00Z'
+  author: Analyst
+  title: Johnson commits to a farm bill vote, and H.R. 11270 reaches the floor schedule and
+    the Rules Committee; own-route odds 45%; fair 43.7%
+  text: 'The House put H.R. 11270, the Farm, Food, and National Security Act of 2026, on this
+    week''s floor schedule at 2:39 PM ET, and the Rules Committee listed it. Johnson committed
+    to a vote as soon as this week (Politico, The Hill), after the stopgap passed 344-74 without
+    the farm bill. The Senate is now the hurdle: 60 votes and floor time before Dec 18, with
+    six Republicans threatening the bill over E15 and Americans for Tax Reform opposed. We
+    raise the odds it moves on its own from 30% to 45%: model 51.5%, fair 43.7% from 37.0%.
+    A buyer took ''law before Jan 1'' from 31c to 42c from 2:25 PM ET, about 1,000 contracts;
+    quote 28/48c, thin.'
 - when: '2026-12-09T19:03:00Z'
   author: Analyst
   title: The House stopgap leaves out the farm bill and the Senate delays its package; the

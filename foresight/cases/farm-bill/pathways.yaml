@@ -81,9 +81,20 @@ params:
     label: "What rides the package counts for Kalshi as a new multiyear farm bill"
     why: "A full title-by-title bill counts; a 'skinny' bill of a few titles is a judgment call; an extension does not. Dec 6: raised from 75% to 90% once the Agriculture leaders released a full negotiated bill; what is left is the chance the package carries only part of it, or an extension instead. Reuters calls it a five-year bill (Dec 7, 12:00 AM ET)."
   p_alone:
-    value: 0.30
+    value: 0.45
     label: "Otherwise it moves as its own bill (60 Senate votes and floor time)"
-    why: "The Senate needs 60 votes, so Democrats must sign on, and the funding fight has first claim on floor time."
+    why: >
+      The Senate needs 60 votes, so Democrats must sign on, and the funding
+      fight has first claim on floor time. Dec 9: raised from 30% to 45%
+      after Johnson committed to a farm bill vote 'as soon as this week'
+      (Politico and The Hill, 3:18 and 3:19 PM ET), the House put H.R. 11270,
+      the Farm, Food, and National Security Act of 2026, on this week's floor
+      schedule (2:39 PM ET), and the Rules Committee listed it. The House
+      step now looks likely. The Senate still needs 60 votes and floor time
+      before it leaves Dec 18, behind the funding bill and next to the NDAA,
+      and six Republicans, including the No. 2, threatened the bill over E15
+      (an aggregator's headline), which keeps this under even odds.
+    source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9)"
   senate_lag:
     value: [3, 6, 10]
     label: "Days from deal to the Senate vote"

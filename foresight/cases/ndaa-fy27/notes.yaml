@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-09T21:01:00Z'
+  author: Analyst
+  title: Makers pull the Dec 25 bids to 45/64c with no trades; the fair value's fall to 50.2%
+    follows the spread; model 41.2%
+  text: No rule for H.R. 11244 is seen yet; the Rules Committee page shows Meeting Announced
+    at 3:41 PM ET, now with the farm bill added. The Senate's text would bar military and
+    intelligence staff from insider trading on prediction markets (Washington Examiner), and
+    the US-Israel section is out (Al Jazeera). 'Before Dec 25' has not traded since 9:27 AM
+    ET; makers pulled the 66-67c bids and it quotes 45/64c, so the fair value falls to 50.2%
+    from 61.5% on the spread alone. Model 41.2%.
 - when: '2026-12-09T19:03:00Z'
   author: Analyst
   title: The House stopgap leaves out the NDAA, so it moves alone; The Hill says talks are
