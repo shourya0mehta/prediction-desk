@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-09T17:46:00Z'
+  author: Analyst
+  title: No Rules result yet; Bloomberg Government says the bill is in peril; a 2-contract
+    bid lifts the Dec 25 quote; fair 58.8%
+  text: 'As of our 12:34 PM ET read, the Rules Committee still lists H.R. 11244 and H.R. 11245
+    as ''Meeting Announced'', with no rule reported. Bloomberg Government (12:26 PM ET; headline
+    only): ''Defense Policy Bill in Peril After Dueling Releases, Priorities''. Jewish Insider
+    says the two texts also diverge on universities'' foreign-gift reporting. ''Before Dec
+    25'' has not traded since 9:27 AM ET; a 2-contract bid at 65c (next 52c) set this read''s
+    64/72c quote, so the fair value''s rise to 58.8% from 53.9% follows the spread, not news.
+    Model 52.4%.'
 - when: '2026-12-09T17:04:00Z'
   author: Analyst
   title: Khanna says Section 219 is out and files amendments with Massie; no Rules result

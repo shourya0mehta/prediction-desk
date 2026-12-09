@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-09T17:46:00Z'
+  author: Analyst
+  title: A headline says the defense bill caps AI chip sales to China at 50% of US shipments;
+    no trades; fair 70.0%
+  text: MLQ.ai (12:02 PM ET; headline only; we have not read the section) says the defense
+    bill text caps AI chip sales to China at 50% of US shipments. The chip law still rides
+    on whichever NDAA text passes, and Bloomberg Government now calls the defense bill in
+    peril. No 'before Jan 1' trades since 10:59 AM ET; quote 69/75c, fair 70.0%, model 67.6%.
 - when: '2026-12-09T17:04:00Z'
   author: Analyst
   title: A headline says both NDAA texts carry the chip curbs; a 318-contract buy and a 300-lot
