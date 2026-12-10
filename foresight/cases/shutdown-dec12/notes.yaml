@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-10T12:58:00Z'
+  author: Analyst
+  title: 'Reuters: Congress lurches toward a possible weekend shutdown; Dec 12 trades 12-17c
+    on about 41,600 contracts and quotes 13/14c; fair 15.6%'
+  text: Reuters says a divided Congress 'lurched toward a possible government shutdown' Thursday,
+    at loggerheads over extending funding past Friday midnight, with Iran war funding still
+    an obstacle; CNN calls Thune's move a key step toward averting one. No Senate vote is
+    reported (the runner's Senate vote list came back empty this pass); a relay of Politico's
+    newsletter puts it as soon as Friday. Between 5:52 and 7:48 AM ET about 41,600 Dec 12
+    contracts traded at 12-17c, about 36,900 of them buys, and it quotes 13/14c, so heavy
+    trading left the price where it was. The Hill's 'Iran, Pentagon talks falter' is Wednesday's
+    story, from before the 45-50 vote. Fair 15.6% from 16.5%; model 21.3%.
 - when: '2026-12-10T11:04:00Z'
   author: Analyst
   title: 'Politico: Thune tees up the Senate vote on the House stopgap; Dec 12 holds at 14-15c

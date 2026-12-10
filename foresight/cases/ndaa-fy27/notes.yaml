@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-10T12:58:00Z'
+  author: Analyst
+  title: The Dec 25 quote falls back to 35/43c after 6 contracts trade; the app reads a 39c
+    mid; fair 38.9%; the House takes up the NDAA today
+  text: At 6:36 AM ET sellers took 6 'before Dec 25' contracts at 47-50c, hitting the 50c
+    bid that appeared after 5:32 AM ET; by our 7:52 AM ET read it quoted 35/43c. The app now
+    reads the 39c midpoint, so fair falls to 38.9% from 48.7%, near the 36.4% before that
+    bid appeared; the model holds at 36.0%. 'Before Jan 1' quotes 41/46c with no trades (fair
+    47.9% from 53.0%). SpacePolicyOnline says the House takes up its NDAA today, the rule
+    bundled with FISA first, with first votes expected at 12:30 PM ET; the other new items
+    repeat known content.
 - when: '2026-12-10T11:04:00Z'
   author: Analyst
   title: The Dec 25 bid jumps to 50c after 208 contracts trade at 36-37c, so the app reads
