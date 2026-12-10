@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-10T06:58:00Z'
+  author: Analyst
+  title: '''Before Dec 25'' sells to 35c, and the model eases to 36.0% as Dec 10 begins without
+    agreed text; fair 35.6%'
+  text: 'A seller took 200 ''before Dec 25'' contracts at 35c at 1:30 AM ET; it quotes 33/37c,
+    from 36/43c, which flips the liquidity gate. The model eases to 36.0% from 37.3% because
+    it moves any agreed final text it expected before today to today, so each day without
+    one costs a little. No new story: the overnight items repeat that the House and Senate
+    released dueling texts (DC News Now) and argue over the FISA Section 702 renewal in the
+    Senate''s text (Brennan Center). Fair 35.6% from 39.7%; ''before Jan 1'' quotes 40/46c.'
 - when: '2026-12-10T04:55:00Z'
   author: Analyst
   title: A 250-contract sweep takes 'before Jan 1' from 51c to 44c with no story found; Dec
