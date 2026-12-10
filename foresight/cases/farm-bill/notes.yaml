@@ -2,15 +2,16 @@ notes:
 - when: '2026-12-10T17:03:00Z'
   author: Analyst
   title: The bid rises to 57c on 9 contracts as Thune says the farm bill may be stranded with
-    his megabill; fair 55.0%
+    his megabill; fair 54.1%
   text: 'The quote moved more than trading: ''law before Jan 1'' is 57/64c from 50/56c with
     9 contracts traded, at 56c at 10:17 AM ET, and the app reads the 60.5c mid. The news leans
     the other way on the Senate side: Thune says the package that would have carried the farm
     bill has ''gotten harder'', and The Hill says his hopes for it are fading, so the farm
     bill likely needs its own path through both chambers. The Washington Sun says House Agriculture
     Republicans are working with Democrats against a conservative rebellion, and FRAC''s call
-    suggests a House rule vote today. Buyers took 63 ''before Apr 1'' at 75-93c. Fair 55.0%
-    from 49.7%; model 45.4%.'
+    suggests a House rule vote today. Buyers took 63 ''before Apr 1'' at 75-93c. Fair 54.1%
+    from 49.7%; model 42.8% from 45.4%, as the shutdown model now gives Friday''s funding
+    bill a 2% chance of carrying other bills.'
 - when: '2026-12-10T15:01:00Z'
   author: Analyst
   title: Buyers take 183 at 51-53c; FRAC urges a yes vote on the farm bill's rule this morning;

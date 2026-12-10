@@ -55,9 +55,11 @@ def test_shutdown_counts_add_up():
 
 def test_playbook_lines_move_the_right_way():
     base = _run()
+    # Schumer backed the House's stopgap without Iran limits on Dec 10, so the base
+    # case no longer insists; bracket it between a revolt against him and passage.
     insist = _run(overrides={"shutdown-dec12": {"force_insist": True}})
-    fold = _run(overrides={"shutdown-dec12": {"force_insist": False}})
-    assert insist["KXGOVTSHUTDOWN-26DEC12"] > base["KXGOVTSHUTDOWN-26DEC12"] > fold["KXGOVTSHUTDOWN-26DEC12"]
+    passed = _run(overrides={"shutdown-dec12": {"force_stage1": "long"}})
+    assert insist["KXGOVTSHUTDOWN-26DEC12"] > base["KXGOVTSHUTDOWN-26DEC12"] > passed["KXGOVTSHUTDOWN-26DEC12"]
     # The farm deal is already struck (p_deal 1.0 since Dec 6), so bracket the
     # base case: a deal can only help, and no deal must hurt.
     deal = _run(overrides={"farm-bill": {"p_deal": 1.0}})
