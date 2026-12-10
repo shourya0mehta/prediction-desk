@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-10T22:59:00Z'
+  author: Analyst
+  title: Republicans plan a second NDAA rule try, reportedly Monday, so we move the House
+    vote later; fair 21.0%
+  text: 'The Clerk''s tallies confirm the defeat: the rule failed 197-224 (roll call 351),
+    with 14 Republicans joining every voting Democrat, after the previous question passed
+    212-210. Politico says Republicans will return to the Rules Committee to reconsider the
+    NDAA and FISA bills, and Fight for the Future hears Rules meets Monday, so a second House
+    vote looks like Dec 14 at the earliest; we moved the House-vote timing from [1, 4, 9]
+    to [3, 5, 9] days after the agreed-text date. Model ''before Dec 25'' 17.4% from 20.4%,
+    ''before Jan 1'' 34.0% from 36.0%; fair 21.0% from 21.2% and 37.7% from 38.6%. Punchbowl
+    asks whether the NDAA could ride with the farm bill; no such plan is reported yet. Chip
+    ''law before Jan 1'' model 33.7% from 35.6%.'
 - when: '2026-12-10T21:17:00Z'
   author: Analyst
   title: Conservatives sink the House's NDAA rule; we cut the House step to 75%, and 'before

@@ -130,9 +130,10 @@ params:
     why: "Compromise NDAAs pass the House by wide margins, and a failed vote is retried; the July bill's four-vote margin was a partisan House version. No final NDAA text has failed outright in the 16 years. Dec 10: conservative rebels defeated the rule for the House's NDAA, bundled with a FISA renewal, after the previous question cleared 212-210 (Jake Sherman's 3:24 PM ET post, found by web search; The Hill and Axios, 3:52-3:53 PM ET; Politico, CNBC and Reuters headlines). A second try needs a rule that wins back the holdouts, or two-thirds under suspension, which needs Democrats, before the House leaves Dec 18, so this goes from 98.5% to 75%."
     source: "The Hill, Axios, Politico, CNBC, Reuters and Jake Sherman (Dec 10)"
   house_lag:
-    value: [1, 4, 9]
+    value: [3, 5, 9]
     label: "Days from text to the House vote (p10, p50, p90)"
-    why: "The House has voted 0 to 5 days after the final text. Dec 10: after the failed rule, a second try needs a new rule or a suspension vote, which adds days; moved from [0, 2, 6]."
+    why: "The House has voted 0 to 5 days after the final text. Dec 10: after the failed rule, a second try needs a new rule or a suspension vote, which adds days; moved from [0, 2, 6]. Dec 10 evening: moved from [1, 4, 9] to [3, 5, 9] after Politico reported that Republicans are expected to return to the Rules Committee to reconsider the NDAA and FISA bills (quoted by a privacy group at 4:47 PM ET) and Fight for the Future said it hears Rules will meet Monday, so a second House vote looks like Monday, Dec 14, at the earliest."
+    source: "Politico, as quoted on Bluesky, and Fight for the Future (Dec 10)"
   p_senate:
     value: 0.985
     label: "The Senate reaches 60 votes"
