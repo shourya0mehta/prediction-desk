@@ -125,9 +125,16 @@ params:
       2018 still turns on the 10 AM rule. Was 0.6 before Nov 29, 2026.
     source: "foresight/backtest/data/episodes.json (late_days by deadline, FY2004 on)"
   p_short:
-    value: 0.25
+    value: 0.15
     label: "The on-time law is a short stopgap of days, to finish a bigger bill"
-    why: "The 2010, 2014, 2020 and 2022 lame ducks used short stopgaps; 2016 and 2024 went straight to a long one."
+    why: >
+      The 2010, 2014, 2020 and 2022 lame ducks used short stopgaps; 2016 and
+      2024 went straight to a long one. Dec 9 evening: lowered from 25% to
+      15% after the House passed a long stopgap through March 19 and Politico
+      reported that Senate GOP leaders are paving the way for its passage
+      (7:48 PM ET; summary only). A short stopgap now mostly needs Senate
+      Democrats to block that bill first.
+    source: "History of lame-duck funding laws; House roll call 343 and Politico (Dec 9)"
   short_until:
     value: [["2026-12-18", 0.5], ["2026-12-19", 0.2], ["2026-12-22", 0.15], ["2026-12-23", 0.15]]
     label: "Where a short stopgap would end"
@@ -143,7 +150,7 @@ params:
     value: 0.03
     label: "A reopened government shuts again before Dec 31"
   p_vehicle_on_time:
-    value: 0.10
+    value: 0.05
     label: "An on-time long stopgap carries other bills"
     why: >
       Lame-duck funding laws often carry other bills: the 2014, 2020 and 2022
@@ -183,7 +190,11 @@ params:
       bill. Thune could try again, which keeps this above zero; the
       playbook now holds both ends: the Senate passing the House bill
       unchanged (0%) and the package clearing cloture after all (40%).
-    source: "History of lame-duck funding laws; The Hill (Dec 3); Politico (Dec 7); House floor schedule, NBC, Bloomberg Government and Reuters (Dec 8); The Hill, Jamie Dupree and Politico (Dec 9); The Hill, the Senate's vote record and the Washington Sun (Dec 9 evening)"
+      Later that evening: lowered to 5% after Politico reported that Thune
+      readies a vote on the House's funding patch, with Senate GOP leaders
+      'paving the way for passage of a House-passed stopgap' (7:48 PM ET;
+      summary only). The vote's time and the Democrats' votes are not seen.
+    source: "History of lame-duck funding laws; The Hill (Dec 3); Politico (Dec 7); House floor schedule, NBC, Bloomberg Government and Reuters (Dec 8); The Hill, Jamie Dupree and Politico (Dec 9); The Hill, the Senate's vote record, the Washington Sun and Politico (Dec 9 evening)"
   p_vehicle_after_short:
     value: 0.75
     label: "The bill that follows a short stopgap carries other bills"

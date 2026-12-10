@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-10T03:04:00Z'
+  author: Analyst
+  title: No chip trades since 7:06 PM ET; the NDAA's funding-bill odds fall to 3%, so the
+    model eases to 57.1%; fair 52.4%
+  text: 'Politico (7:48 PM ET; summary only) says Senate GOP leaders are paving the way for
+    the House''s stopgap, which leaves out the NDAA that carries the chip curbs; we lowered
+    the odds the NDAA rides the funding bill from 5% to 3%, which moves the model to 57.1%
+    from 58.2%. No ''law before Jan 1'' trades since 7:06 PM ET; the quote widened to 46/56c
+    from 52/56c, and fair is 52.4% from 54.5%. Politico (9:24 PM ET; headline only): Lutnick
+    takes to social media to counter critics on chip exports. Lianhe Zaobao (headline only)
+    says Congress is set to pass three export control bills; we can''t tell which, and the
+    only chip bill on the House schedule is H.R. 6207, which we read as not counting.'
 - when: '2026-12-10T01:07:00Z'
   author: Analyst
   title: A 6:30 PM ET sweep takes 'before Jan 1' from 69c to 61c with no chip story found;

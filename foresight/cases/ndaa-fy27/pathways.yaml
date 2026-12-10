@@ -34,7 +34,7 @@ steps:
 
 params:
   p_package:
-    value: 0.05
+    value: 0.03
     label: "The NDAA rides the funding bill that ends the December fight"
     crux: true
     range: [0.02, 0.3]
@@ -85,7 +85,10 @@ params:
       rule for H.R. 11244 reached the floor schedule that evening, and an
       account summarizing it says the Senate gets H.R. 11244 as its own
       bill. A second try at the package keeps this above the floor.
-    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3); Politico (Dec 7); House floor schedule, NBC and Reuters (Dec 8); The Hill, Politico, Jamie Dupree and Punchbowl (Dec 9); The Hill, the Senate's vote record and the House floor schedule (Dec 9 evening)"
+      Later that evening: lowered to 3% after Politico reported that Thune
+      readies a vote on the House's funding patch, which leaves out the
+      NDAA (7:48 PM ET; summary only).
+    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3); Politico (Dec 7); House floor schedule, NBC and Reuters (Dec 8); The Hill, Politico, Jamie Dupree and Punchbowl (Dec 9); The Hill, the Senate's vote record, the House floor schedule and Politico (Dec 9 evening)"
   p_text:
     value: 0.9
     label: "A final text comes out before the Congress ends Jan 3"

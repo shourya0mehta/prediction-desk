@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-10T03:04:00Z'
+  author: Analyst
+  title: The Senate turns to the House's stopgap, which leaves out the farm bill; 'law before
+    Jan 1' slides to 38/45c; fair 43.2%
+  text: 'Politico (7:48 PM ET; summary only) says Senate GOP leaders are paving the way for
+    the House''s stopgap, which leaves out the farm bill, so it must move on its own: a House
+    vote under its rule, H. Res. 1693, then 60 Senate votes and floor time before Dec 18.
+    The Hill''s Alexander Bolton reports lawmakers agreed to delay SNAP cuts two years to
+    move it (relayed 7:59 PM ET; headline only). After buys at 48-49c at 7:53 PM ET, sellers
+    took ''law before Jan 1'' to 39-41c by 8:52 PM ET, about 450 contracts; it quotes 38/45c.
+    We lowered the odds of a short stopgap, whose follow-on bill often carries other bills,
+    from 25% to 15%, and of the on-time bill carrying the farm bill from 10% to 5%. Model
+    45.4% from 49.1%, fair 43.2% from 45.7%.'
 - when: '2026-12-10T01:07:00Z'
   author: Analyst
   title: Rules reports the farm bill rule; the Senate package fails, so the funding bill is
