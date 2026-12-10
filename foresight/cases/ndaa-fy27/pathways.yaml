@@ -34,7 +34,7 @@ steps:
 
 params:
   p_package:
-    value: 0.10
+    value: 0.05
     label: "The NDAA rides the funding bill that ends the December fight"
     crux: true
     range: [0.02, 0.3]
@@ -79,7 +79,13 @@ params:
       as its own bill, which the Rules Committee took up today (Punchbowl,
       'Rules meets on NDAA, FISA, sports', 1:36 PM ET). The Senate could
       still fold it into a package, which keeps this above the floor.
-    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3); Politico (Dec 7); House floor schedule, NBC and Reuters (Dec 8); The Hill, Politico, Jamie Dupree and Punchbowl (Dec 9)"
+      Dec 9 evening: lowered to 5% after Senate Democrats blocked the shell
+      bill for Thune's package, the vehicle he wanted the NDAA in, 45-50 on
+      cloture (The Hill, 6:58 PM ET; Senate roll call 300). The House's
+      rule for H.R. 11244 reached the floor schedule that evening, and an
+      account summarizing it says the Senate gets H.R. 11244 as its own
+      bill. A second try at the package keeps this above the floor.
+    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3); Politico (Dec 7); House floor schedule, NBC and Reuters (Dec 8); The Hill, Politico, Jamie Dupree and Punchbowl (Dec 9); The Hill, the Senate's vote record and the House floor schedule (Dec 9 evening)"
   p_text:
     value: 0.9
     label: "A final text comes out before the Congress ends Jan 3"

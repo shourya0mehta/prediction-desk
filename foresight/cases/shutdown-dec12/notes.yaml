@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-10T01:07:00Z'
+  author: Analyst
+  title: Senate Democrats block Thune's package 45-50; Dec 12 climbs to 23-24c; fair 21.9%
+  text: 'Senate Democrats blocked the shell bill for Thune''s package, 45-50 on cloture (The
+    Hill, 6:58 PM ET; roll call 300). That leaves the House''s bare stopgap, which needs 60
+    votes and an agreement on time to pass by Friday 11:59 PM ET; no Senate vote on it is
+    scheduled in our data. Dec 12 rose from 17c at 5:30 PM ET to 23-24c by 7:30 PM ET, quote
+    22/24c. Lapse model 21.3%, unchanged: the vote ends the package path, not the House bill,
+    which 160 House Democrats backed. We lowered the odds the on-time bill carries other bills
+    from 20% to 10%, and the playbook now shows both ends. Fair 21.9% from 18.6%. Count-ladder
+    rungs moved on thin quotes.'
 - when: '2026-12-09T23:03:00Z'
   author: Analyst
   title: Sellers take Dec 12 to 16-17c from 5:10 PM ET with no new story found; fair 18.6%

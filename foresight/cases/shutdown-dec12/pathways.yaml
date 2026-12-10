@@ -143,7 +143,7 @@ params:
     value: 0.03
     label: "A reopened government shuts again before Dec 31"
   p_vehicle_on_time:
-    value: 0.20
+    value: 0.10
     label: "An on-time long stopgap carries other bills"
     why: >
       Lame-duck funding laws often carry other bills: the 2014, 2020 and 2022
@@ -175,8 +175,15 @@ params:
       negotiated farm bill, while the Senate delayed the first vote on its
       package after Democrats objected (The Hill, 1:04 PM ET; Politico,
       1:14 PM ET). The Senate could still amend the House bill or revive
-      its package, which keeps this above zero.
-    source: "History of lame-duck funding laws; The Hill (Dec 3); Politico (Dec 7); House floor schedule, NBC, Bloomberg Government and Reuters (Dec 8); The Hill, Jamie Dupree and Politico (Dec 9)"
+      its package, which keeps this above zero. Dec 9 evening: lowered to
+      10% after Senate Democrats blocked the shell bill for Thune's package,
+      45-50 on cloture (The Hill, 6:58 PM ET; Senate roll call 300, listed
+      as rejected). The Washington Sun, an aggregator, says both chambers
+      will increasingly likely need to coalesce around the narrow House
+      bill. Thune could try again, which keeps this above zero; the
+      playbook now holds both ends: the Senate passing the House bill
+      unchanged (0%) and the package clearing cloture after all (40%).
+    source: "History of lame-duck funding laws; The Hill (Dec 3); Politico (Dec 7); House floor schedule, NBC, Bloomberg Government and Reuters (Dec 8); The Hill, Jamie Dupree and Politico (Dec 9); The Hill, the Senate's vote record and the Washington Sun (Dec 9 evening)"
   p_vehicle_after_short:
     value: 0.75
     label: "The bill that follows a short stopgap carries other bills"
@@ -232,7 +239,11 @@ playbook:
     set: {p_sign_limits: 0.15}
   - if: "A short stopgap to Dec 18 is signed before Dec 11"
     set: {force_stage1: short, force_d2: "2026-12-18"}
-  - if: "The House passes a bare-bones stopgap without the farm bill or the NDAA"
-    watch: "House floor schedule and Rules Committee; Politico's live updates"
-    set: {p_vehicle_on_time: 0.2, "ndaa-fy27:p_package": 0.1}
+  - if: "The Senate passes the House's bare-bones stopgap unchanged before Friday's deadline"
+    watch: "Senate vote menu: a vote to concur in the House amendment to H.R. 1520 (60 votes); Politico's live updates"
+    set: {force_stage1: long, p_vehicle_on_time: 0.0, "ndaa-fy27:p_package": 0.02}
+    also: [KXFARMBILL-26MAY-JAN01, KXNDAA-26JUL-26DEC25, KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "Thune's package clears a cloture vote on a second try"
+    watch: "Senate vote menu (H.R. 2913); The Hill and Politico"
+    set: {p_vehicle_on_time: 0.4, "ndaa-fy27:p_package": 0.3}
     also: [KXFARMBILL-26MAY-JAN01, KXNDAA-26JUL-26DEC25, KXCHIPEXPORTLAW-26NOV-27JAN01]

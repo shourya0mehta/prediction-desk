@@ -63,13 +63,15 @@ def test_playbook_lines_move_the_right_way():
     deal = _run(overrides={"farm-bill": {"p_deal": 1.0}})
     collapse = _run(overrides={"farm-bill": {"p_deal": 0.0}})
     assert deal["KXFARMBILL-26MAY-JAN01"] >= base["KXFARMBILL-26MAY-JAN01"] > collapse["KXFARMBILL-26MAY-JAN01"]
-    # A bare-bones House stopgap leaves the farm bill and the NDAA to move alone.
-    # The House passed one on Dec 9, so the base case already holds this line's
-    # values; check the line against the odds it replaced (40% and 30%).
-    before = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.4}, "ndaa-fy27": {"p_package": 0.3}})
-    bare = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.2}, "ndaa-fy27": {"p_package": 0.1}})
-    assert bare["KXFARMBILL-26MAY-JAN01"] < before["KXFARMBILL-26MAY-JAN01"]
-    assert bare["KXNDAA-26JUL-26DEC25"] < before["KXNDAA-26JUL-26DEC25"]
+    # A December funding bill that carries the farm bill and the NDAA helps both.
+    # The House passed a bare-bones stopgap on Dec 9 and Senate Democrats then
+    # blocked Thune's package, so the base case sits between the playbook's two
+    # lines: the Senate passing the House bill unchanged (0% and 2%) and the
+    # package clearing cloture after all (40% and 30%).
+    bare = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.0}, "ndaa-fy27": {"p_package": 0.02}})
+    revived = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.4}, "ndaa-fy27": {"p_package": 0.3}})
+    for t in ("KXFARMBILL-26MAY-JAN01", "KXNDAA-26JUL-26DEC25"):
+        assert bare[t] < base[t] < revived[t], t
     studies = _run(overrides={"chip-export": {"p_in_ndaa": 0.03}})
     assert studies["KXCHIPEXPORTLAW-26NOV-27JAN01"] < base["KXCHIPEXPORTLAW-26NOV-27JAN01"]
     # Chip limits ride the NDAA, so they can never beat the NDAA by Jan 1.
