@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-10T11:04:00Z'
+  author: Analyst
+  title: The Dec 25 bid jumps to 50c after 208 contracts trade at 36-37c, so the app reads
+    the 58.5c mid; fair 48.7% with no story
+  text: 'At 5:32 AM ET buyers took 208 ''before Dec 25'' contracts at 36-37c; by our 5:52
+    AM ET read the book showed a 50c bid and a 67c offer, from 33/65c. Nothing traded above
+    37c. With the spread now under the app''s 25c cutoff, it reads the 58.5c midpoint instead
+    of the 36c last trade, so fair jumps to 48.7% from 36.4% while the model holds at 36.0%.
+    ''Before Jan 1'' narrowed to 45/59c with no trades (fair 53.0% from 48.8%). We found no
+    story behind it: the new items repeat the dropped Israel sections and Pentagon rename,
+    China''s government objects to the bill''s China content, and Politico''s newsletter summary
+    covers only the stopgap.'
 - when: '2026-12-10T08:54:00Z'
   author: Analyst
   title: Overnight quotes widen to 33/65c with no trades, closing the liquidity gate again;

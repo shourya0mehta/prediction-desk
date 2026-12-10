@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-10T11:04:00Z'
+  author: Analyst
+  title: 'The quote returns to 48/54c with no trades; Reuters: Nvidia''s filings flag possible
+    export-control penalties; fair 52.1%'
+  text: '''Law before Jan 1'' quotes 48/54c, from the overnight 33/56c, with no trades, so
+    fair returns to 52.1% from 48.2%; model 56.4%. Reuters (4:02 AM ET, on Bluesky) says Nvidia
+    cut Jensen Huang''s salary to $1 a year and its filings list risks from government probes,
+    shareholder suits and possible export-control penalties. A trade site says the negotiated
+    NDAA carries the AI Overwatch Act, Chip Security Act and MATCH Act, and Clarín reports
+    the three bills, matching what we logged Dec 9.'
 - when: '2026-12-10T08:54:00Z'
   author: Analyst
   title: The bid drops to 33c overnight with no trades; fair 48.2% follows the wider quote
