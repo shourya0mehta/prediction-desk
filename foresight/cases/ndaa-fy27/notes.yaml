@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-10T04:55:00Z'
+  author: Analyst
+  title: A 250-contract sweep takes 'before Jan 1' from 51c to 44c with no story found; Dec
+    25 fair 39.7%
+  text: 'At 10:41 PM ET one seller swept 250 ''before Jan 1'' contracts from 51c to 44c; it
+    quotes 40/44c, and its fair is 47.5% from 50.8%, against a model of 57.9%. We found no
+    story behind it: the new items say the House and Senate agree on a 5-6% military pay raise
+    (Federal News Network, headline only) and that the Senate text drops changes to military
+    chaplaincy (headline only), and the Department of War rename stays out, as logged Dec
+    8. ''Before Dec 25'' did not trade; quote 36/43c, fair 39.7% from 39.3%. The House floor
+    schedule still lists the rule, H. Res. 1691, for this week with no day set.'
 - when: '2026-12-10T03:04:00Z'
   author: Analyst
   title: The Senate turns to the House's stopgap, which leaves out the NDAA; 'before Dec 25'
