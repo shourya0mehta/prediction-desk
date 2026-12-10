@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-10T19:05:00Z'
+  author: Analyst
+  title: Thune signals a shutdown is all but averted, yet the Dec 12 contract rebounds to
+    11/13c; fair 8.5%
+  text: 'The Dec 12 contract rose to 11/13c from 8/10c on about 173,400 contracts since 11:54
+    AM ET, takers buying on about 145,000, including about 41,100 within one minute at 12:34
+    PM ET. We found no story behind it: every report since says the Senate will pass the House''s
+    stopgap Friday (CBS, Deseret, the Washington Examiner, CNN), and ABC has Thune signaling
+    a shutdown is all but averted; his ''unless something gels'' only leaves room for a broader
+    bill. The model stays at 4.5%, since Schumer''s backing is already the base case, and
+    fair goes to 8.5% from 6.7% because the price rose. ''2 shutdowns in 2026'' fair 90.9%
+    from 90.1%. What would change it: enough Democrats breaking with Schumer to block cloture,
+    the open playbook line, which gives Dec 12 63.5% and ''2 shutdowns'' 36.1%.'
 - when: '2026-12-10T17:03:00Z'
   author: Analyst
   title: Schumer endorses the House stopgap, firing a playbook line; the Dec 12 contract falls
