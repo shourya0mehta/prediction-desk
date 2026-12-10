@@ -81,7 +81,7 @@ params:
     label: "What rides the package counts for Kalshi as a new multiyear farm bill"
     why: "A full title-by-title bill counts; a 'skinny' bill of a few titles is a judgment call; an extension does not. Dec 6: raised from 75% to 90% once the Agriculture leaders released a full negotiated bill; what is left is the chance the package carries only part of it, or an extension instead. Reuters calls it a five-year bill (Dec 7, 12:00 AM ET)."
   p_alone:
-    value: 0.45
+    value: 0.60
     label: "Otherwise it moves as its own bill (60 Senate votes and floor time)"
     why: >
       The Senate needs 60 votes, so Democrats must sign on, and the funding
@@ -93,8 +93,19 @@ params:
       step now looks likely. The Senate still needs 60 votes and floor time
       before it leaves Dec 18, behind the funding bill and next to the NDAA,
       and six Republicans, including the No. 2, threatened the bill over E15
-      (an aggregator's headline), which keeps this under even odds.
-    source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9)"
+      (an aggregator's headline), which keeps this under even odds. Dec 10:
+      raised from 45% to 60%. The House adopted the farm bill's rule with
+      Democratic votes after conservatives defeated two other rules; Jamie
+      Dupree called it an overwhelming bipartisan vote with all of the
+      minority voting for it (4:06 PM ET), and The Hill ran 'Democrats lend
+      rare help to GOP on farm bill hurdle in House' (headline only).
+      Schumer posted 'The Senate must pass the Farm Bill' (relayed at 2:41
+      PM ET) and Sen. Capito says she will vote for it (West Virginia
+      Watch), so 60 Senate votes look in reach. What is left is House
+      passage and Senate floor time before it leaves Dec 18, and Fox reports
+      Senate Republicans saying the House's clean stopgap derailed the farm
+      bill, which keeps this well short of certain.
+    source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9); Jamie Dupree, The Hill, Schumer's post, West Virginia Watch and Fox (Dec 10)"
   senate_lag:
     value: [3, 6, 10]
     label: "Days from deal to the Senate vote"
@@ -143,6 +154,10 @@ playbook:
     set: {p_ride_funding: 0.95}
   - if: "The funding package leaves the farm bill out"
     set: {p_ride_funding: 0.0}
+  - if: "The Senate passes the farm bill before it leaves Dec 18"
+    set: {p_alone: 1.0}
+  - if: "The Senate leaves the farm bill for the new Congress"
+    set: {p_alone: 0.0}
   - if: "The deal collapses before a floor vote"
     set: {p_deal: 0.40}
   - if: "The December funding law is a clean stopgap that carries nothing"

@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-10T21:17:00Z'
+  author: Analyst
+  title: The AP says the Senate is poised to pass the House stopgap, with the vote set for
+    Friday; Dec 12 eases to 7/8c; fair 5.9%
+  text: 'Reports since 3 PM ET point to passage: the AP says the Senate is poised to pass
+    the House''s stopgap before Friday''s midnight deadline, a news digest has the vote set
+    for Friday, and Hawley calls a shutdown ''highly unlikely''; Semafor says Trump suggested
+    this week that the House''s bill might ''have to be used''. Durbin blamed Republicans
+    for the risk that remains. About 200,000 Dec 12 contracts traded after 1:50 PM ET, with
+    a seller sweeping it to 4c at 3:06 PM ET, and it quoted 7/8c at 4:07 PM ET, from 11/13c.
+    The model stays at 4.5%, and fair goes to 5.9% from 8.5% because the price fell. The open
+    playbook line, Senate Democrats breaking with Schumer to block cloture, gives Dec 12 63.5%.'
 - when: '2026-12-10T19:05:00Z'
   author: Analyst
   title: Thune signals a shutdown is all but averted, yet the Dec 12 contract rebounds to

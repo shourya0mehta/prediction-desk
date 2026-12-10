@@ -91,9 +91,11 @@ params:
     why: "All eight off-year NDAAs since FY2012 became law by Dec 31 of their year; chip language would have to survive again."
 
 playbook:
-  - if: "The final NDAA text includes binding chip limits"
-    watch: "Location verification (Chip Security Act), license review (AI OVERWATCH) or equipment limits (MATCH) in the text, not only studies"
-    set: {p_in_ndaa: 0.98}
+  - if: "The House passes the NDAA on a second try before Dec 18"
+    set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_lag": [0, 1, 4]}
+    also: [KXNDAA-26JUL-27JAN01]
+  - if: "House leaders hold the NDAA for the new Congress"
+    set: {"ndaa-fy27:p_house": 0.0}
     also: [KXNDAA-26JUL-27JAN01]
   - if: "The final text has chip studies or reports only"
     set: {p_in_ndaa: 0.03}
@@ -101,6 +103,6 @@ playbook:
   - if: "The White House comes out against the chip bills"
     set: {p_in_ndaa: 0.3}
     also: [KXNDAA-26JUL-27JAN01]
-  - if: "The NDAA's final text slips past Dec 14"
+  - if: "No agreed House-Senate NDAA text by Monday Dec 14"
     set: {"ndaa-fy27:text_date": {p10: "2026-12-14", p50: "2026-12-16", p90: "2026-12-21"}, "ndaa-fy27:p_package": 0.02}
     also: [KXNDAA-26JUL-27JAN01]

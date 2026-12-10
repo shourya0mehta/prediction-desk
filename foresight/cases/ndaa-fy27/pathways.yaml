@@ -124,14 +124,15 @@ params:
       the other's text today and Dec 16 if they have to negotiate again.
     source: "Congress.gov; committee releases (case file); Politico and Aviation Week (Dec 9)"
   p_house:
-    value: 0.985
+    value: 0.75
     label: "The House passes the final text"
     step: "House passes it"
-    why: "Compromise NDAAs pass the House by wide margins, and a failed vote is retried; the July bill's four-vote margin was a partisan House version. No final NDAA text has failed outright in the 16 years."
+    why: "Compromise NDAAs pass the House by wide margins, and a failed vote is retried; the July bill's four-vote margin was a partisan House version. No final NDAA text has failed outright in the 16 years. Dec 10: conservative rebels defeated the rule for the House's NDAA, bundled with a FISA renewal, after the previous question cleared 212-210 (Jake Sherman's 3:24 PM ET post, found by web search; The Hill and Axios, 3:52-3:53 PM ET; Politico, CNBC and Reuters headlines). A second try needs a rule that wins back the holdouts, or two-thirds under suspension, which needs Democrats, before the House leaves Dec 18, so this goes from 98.5% to 75%."
+    source: "The Hill, Axios, Politico, CNBC, Reuters and Jake Sherman (Dec 10)"
   house_lag:
-    value: [0, 2, 6]
+    value: [1, 4, 9]
     label: "Days from text to the House vote (p10, p50, p90)"
-    why: "The House has voted 0 to 5 days after the final text."
+    why: "The House has voted 0 to 5 days after the final text. Dec 10: after the failed rule, a second try needs a new rule or a suspension vote, which adds days; moved from [0, 2, 6]."
   p_senate:
     value: 0.985
     label: "The Senate reaches 60 votes"
@@ -185,23 +186,14 @@ params:
       new Democratic majority rewrites it, which takes months.
 
 playbook:
-  - if: "Final text comes out by Tuesday Dec 1"
-    set: {p_text: 1.0, text_date: {p10: "2026-12-01", p50: "2026-12-01", p90: "2026-12-01"}}
+  - if: "The House passes the NDAA on a second try before Dec 18"
+    set: {p_house: 1.0, house_lag: [0, 1, 4]}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
-  - if: "Final text comes out Friday Dec 4, around the Reagan forum"
-    set: {p_text: 1.0, text_date: {p10: "2026-12-04", p50: "2026-12-04", p90: "2026-12-04"}}
+  - if: "House leaders hold the NDAA for the new Congress"
+    set: {p_house: 0.0}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
-  - if: "Final text comes out Monday Dec 7"
-    set: {p_text: 1.0, text_date: {p10: "2026-12-07", p50: "2026-12-07", p90: "2026-12-07"}}
-    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
-  - if: "Final text slips to Thursday Dec 10"
-    set: {p_text: 1.0, text_date: {p10: "2026-12-10", p50: "2026-12-10", p90: "2026-12-10"}}
-    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
-  - if: "No final text by Monday Dec 14"
+  - if: "No agreed House-Senate text by Monday Dec 14"
     set: {text_date: {p10: "2026-12-14", p50: "2026-12-16", p90: "2026-12-21"}, p_package: 0.02, p_text: 0.85}
-    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
-  - if: "House leaders put the NDAA in the funding bill"
-    set: {p_package: 1.0}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
   - if: "The White House threatens a veto"
     set: {p_veto: 0.4}
