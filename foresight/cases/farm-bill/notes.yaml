@@ -1,4 +1,11 @@
 notes:
+- when: '2026-12-10T08:54:00Z'
+  author: Analyst
+  title: Overnight quotes widen with no trades; the liquidity gate closes again on the spread;
+    fair 43.4%
+  text: '''Law before Jan 1'' quotes 38/46c, from 39/43c, and the April rung 25/75c. Nothing
+    traded, and the new items repeat the SNAP-delay terms (MS NOW, Hindustan Times). The liquidity
+    gate closes on the spread alone. Fair 43.4% from 43.0%.'
 - when: '2026-12-10T04:55:00Z'
   author: Analyst
   title: Rep. Chip Roy calls the farm bill 'garbage' (headline only); the quote narrows to

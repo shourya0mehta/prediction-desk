@@ -1,4 +1,11 @@
 notes:
+- when: '2026-12-10T08:54:00Z'
+  author: Analyst
+  title: The bid drops to 33c overnight with no trades; fair 48.2% follows the wider quote
+  text: Between 2 and 4 AM ET the best bid for 'law before Jan 1' fell to 33c from 46c while
+    the ask held at 56c. Nothing traded and we found no chip story, so the 6.5c fall in the
+    mid reflects a thinner book, not news. Model 56.4%; fair 48.2% from 52.1%, driven only
+    by the quote.
 - when: '2026-12-10T06:58:00Z'
   author: Analyst
   title: 'Correction: Lianhe Zaobao''s ''three export control bills'' are most likely the
