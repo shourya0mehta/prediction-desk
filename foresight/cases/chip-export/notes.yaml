@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-10T15:01:00Z'
+  author: Analyst
+  title: China vows retaliation over the NDAA's chip curbs; the quote tightens to 48/53c and
+    passes the liquidity gate; fair 51.8%
+  text: '''Law before Jan 1'' quotes 48/53c, 1c tighter than 48/54c, and now passes the app''s
+    liquidity gate; under one contract traded, at 53c at 8:31 AM ET. Bloomberg says China
+    vows retaliation over the chip and AI curbs in the defense bill, which the House may take
+    up today. Morning posts from Semafor and NBC on Nvidia''s ''material'' fines, its wider
+    probes and Rep. Abraham Hamadeh calling Huang a ''patriot'' repeat Wednesday evening''s
+    stories, already logged. Huang briefs House Intelligence in a classified session this
+    afternoon. Fair 51.8% from 52.1%; model 56.4%.'
 - when: '2026-12-10T12:58:00Z'
   author: Analyst
   title: Huang's classified House Intelligence briefing is this afternoon; Nvidia's filing
