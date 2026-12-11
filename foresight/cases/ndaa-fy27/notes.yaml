@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-11T03:03:00Z'
+  author: Analyst
+  title: Buyers lift 'before Dec 25' to 42/50c and 'before Jan 1' to 47/54c with no new story
+    found; fair 36.2%
+  text: 'Between 8:19 and 8:28 PM ET buyers took about 395 ''before Jan 1'' contracts at 41-48c
+    and about 935 ''before Dec 25'' at 26-44c, mostly in 200-contract lots, so the quotes
+    moved to 47/54c and 42/50c from 34/41c and 24/27c. We found no story behind it: the House
+    schedule has listed the NDAA for next week since 3:57 PM ET, and The Hill''s report that
+    the blockade forced leaders into concessions came about 5:50 PM ET. Fair: ''before Dec
+    25'' 36.2% from 21.0%, ''before Jan 1'' 45.5% from 36.9%. We keep the model at 17.4% and
+    34.0%, because no source puts a second House vote before Monday, Dec 14, and the Senate
+    still has to pass the bill after the House does.'
 - when: '2026-12-10T22:59:00Z'
   author: Analyst
   title: Republicans plan a second NDAA rule try, reportedly Monday, so we move the House
