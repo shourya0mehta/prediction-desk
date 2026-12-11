@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-11T01:08:00Z'
+  author: Analyst
+  title: Thin buying lifts the 2027 contracts to 73/81c and 76/84c with no story found; 'law
+    before Jan 1' fair 57.5% as its history table changes
+  text: 'Between 6:06 and 6:21 PM ET buyers took about 124 ''before Apr 1'' contracts at 69-85c
+    and 63 ''before Jul 1'' at 68-70c, and at 7:49 PM ET one order lifted ''law before Jan
+    1'' from 64c to 67c; quotes moved to 66/67c, 73/81c and 76/84c. We found no story behind
+    it, so we read it as thin-book trading; the House''s final vote on the farm bill is still
+    set for Friday. Fair: ''before Apr 1'' 73.2% from 65.4% and ''before Jul 1'' 77.9% from
+    67.6%, following the quotes. ''Law before Jan 1'' fair eases to 57.5% from 59.2% though
+    the price rose: the contract is now 21 days from its close, so its fair value uses the
+    14-day history table, where contracts near 65c resolved YES about 51% of the time.'
 - when: '2026-12-10T21:17:00Z'
   author: Analyst
   title: Democrats carry the farm bill's rule and Schumer says the Senate must pass it; stand-alone
