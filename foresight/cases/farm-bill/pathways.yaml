@@ -4,16 +4,16 @@
 title: "What it takes for a new farm bill to become law"
 summary: >
   The Agriculture leaders released a negotiated bill on Dec 6, settling SNAP
-  cost-sharing and leaving out the Prop 12 override. December now needs a
-  ride on the funding package, or 60 Senate votes and floor time before the
-  House leaves Dec 18. If that fails, the new Democratic
+  cost-sharing and leaving out the Prop 12 override. The House passed it
+  376-43 on Dec 11; it now needs 60 Senate votes and floor time before the
+  Senate leaves Dec 18. If that fails, the new Democratic
   Congress starts over, and no new Congress has enacted a farm bill within
   six months of starting: the fastest of the ten since 1973 took seven.
 primary: KXFARMBILL-26MAY-JAN01
 needs: law
 
 contracts:
-  - {ticker: KXFARMBILL-26MAY-JAN01, event: farm_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "The negotiated bill is out (Dec 6); it still needs a ride on the funding package or its own floor time by about Dec 18"}
+  - {ticker: KXFARMBILL-26MAY-JAN01, event: farm_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "The House passed it 376-43 on Dec 11; it still needs 60 Senate votes and floor time by about Dec 18"}
   - {ticker: KXFARMBILL-26MAY-27APR01, event: farm_law, before: "2027-04-01", label: "Before Apr 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill within six months; only a December deal carried over gets there"}
   - {ticker: KXFARMBILL-26MAY-27JUL01, event: farm_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill inside six months; the fastest took seven"}
 
@@ -24,7 +24,7 @@ routes:
 
 steps:
   - {step: "Agriculture leaders agree on SNAP cost-sharing and Prop 12", blockers: "Done Dec 6: the Agriculture leaders released the negotiated bill, with the Democrats' two-year SNAP delay and E15 and without Thompson's Prop 12 override"}
-  - {step: "Both chambers pass it, alone or in the funding package", blockers: "60 Senate votes means Democrats must agree, and they take both chambers Jan 3; the House plans to leave Dec 18"}
+  - {step: "Both chambers pass it, alone or in the funding package", blockers: "The House passed it 376-43 on Dec 11 (roll call 355); the Senate needs 60 votes, so Democrats must agree, and floor time before it leaves Dec 18"}
   - {step: "The President signs it", blockers: "None: he posted that Congress 'MUST PASS A NEW FARM BILL'"}
 
 params:
@@ -81,7 +81,7 @@ params:
     label: "What rides the package counts for Kalshi as a new multiyear farm bill"
     why: "A full title-by-title bill counts; a 'skinny' bill of a few titles is a judgment call; an extension does not. Dec 6: raised from 75% to 90% once the Agriculture leaders released a full negotiated bill; what is left is the chance the package carries only part of it, or an extension instead. Reuters calls it a five-year bill (Dec 7, 12:00 AM ET)."
   p_alone:
-    value: 0.60
+    value: 0.70
     label: "Otherwise it moves as its own bill (60 Senate votes and floor time)"
     why: >
       The Senate needs 60 votes, so Democrats must sign on, and the funding
@@ -104,14 +104,23 @@ params:
       Watch), so 60 Senate votes look in reach. What is left is House
       passage and Senate floor time before it leaves Dec 18, and Fox reports
       Senate Republicans saying the House's clean stopgap derailed the farm
-      bill, which keeps this well short of certain.
-    source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9); Jamie Dupree, The Hill, Schumer's post, West Virginia Watch and Fox (Dec 10)"
+      bill, which keeps this well short of certain. Dec 11: raised from 60%
+      to 70% after the House passed the bill 376-43 (roll call 355), with all
+      207 voting Democrats and 168 Republicans for it and Majority Leader
+      Scalise among the 43 Republicans against. The House step is done by a
+      wide margin, and Klobuchar, who negotiated the bill, hailed the vote.
+      What is left is 60 Senate votes and floor time before it leaves Dec 18,
+      with the stopgap first and possibly the NDAA competing; no Senate date
+      is reported yet.
+    source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9); Jamie Dupree, The Hill, Schumer's post, West Virginia Watch and Fox (Dec 10); House Clerk roll call 355, AP, Politico and Klobuchar's post (Dec 11)"
   senate_lag:
     value: [3, 6, 10]
     label: "Days from deal to the Senate vote"
   house_lag:
-    value: [1, 2, 5]
+    value: [0, 0, 0]
     label: "Days from the Senate vote to the House vote"
+    why: "Dec 11: set to zero from [1, 2, 5] days. The House passed the bill first (376-43, roll call 355), so a Senate vote on the same text sends it to the President with no further House vote; the engine still needs a House sitting day on or after the Senate vote, a small artifact if the Senate finishes Dec 18."
+    source: "House Clerk roll call 355 (Dec 11)"
   sign_lag:
     value: [1, 4, 10]
     label: "Days from final passage to signature"
@@ -158,8 +167,8 @@ playbook:
     set: {p_alone: 1.0}
   - if: "The Senate leaves the farm bill for the new Congress"
     set: {p_alone: 0.0}
-  - if: "The deal collapses before a floor vote"
-    set: {p_deal: 0.40}
+  - if: "The Senate changes the bill, so it must go back to the House before it leaves Dec 17"
+    set: {p_alone: 0.45}
   - if: "The December funding law is a clean stopgap that carries nothing"
     set: {"shutdown-dec12:p_vehicle_on_time": 0.0, "shutdown-dec12:p_vehicle_after_short": 0.0, "shutdown-dec12:p_vehicle_after_lapse": 0.0}
   - if: "Congress extends the 2018 law again instead"

@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-11T17:07:00Z'
+  author: Analyst
+  title: The House passes the farm bill 376-43; we raise the Senate step to 70% and drop the
+    extra House step; fair 82.7%
+  text: 'The House passed H.R. 11270 376-43 about 10:50 AM ET (roll call 355): all 207 voting
+    Democrats and 168 Republicans for it, 43 Republicans against, Majority Leader Scalise
+    among them. Buyers then took ''law before Jan 1'' from 72c to as high as 92c, about 5,750
+    contracts, and it quotes 85/91c. We raise the odds it passes on its own from 60% to 70%,
+    because the House step is done by a wide bipartisan margin, and set the House lag to zero,
+    since a Senate vote on the same text now sends it to the President. The Senate still needs
+    60 votes and floor time before it leaves Dec 18, and no date is set. We replaced the playbook''s
+    ''deal collapses before a floor vote'' line with a Senate-amendment line. Model 67.7%
+    from 53.7%; fair 82.7% from 65.4%.'
 - when: '2026-12-11T15:20:00Z'
   author: Analyst
   title: The farm bill's final House vote is on today's floor; a seller takes 'law before
