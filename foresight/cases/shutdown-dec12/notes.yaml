@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-11T19:01:00Z'
+  author: Analyst
+  title: The Senate invokes cloture on the stopgap 85-14, but the final vote's timing is open;
+    we raise the slip odds; fair 7.2%
+  text: The Senate invoked cloture on the House's stopgap 85-14 about 12:30 PM ET, so it now
+    needs only a majority. The final vote waits for the 30 hours of debate time unless every
+    senator agrees to vote sooner, and Politico and Reuters report a daylight-saving-time
+    dispute threatening that consent. Buyers took the Dec 12 contract from about 6c to as
+    high as 13c, about 197,000 contracts, and it quotes 9/10c. We raise the chance one senator
+    runs out the clock past Friday from 5% to 20%; the model still treats most short slips
+    as a technical lapse that resolves NO, so it moves only to 5.8%. We swapped the dead 'Democrats
+    block cloture' playbook line for a 'final vote waits into Saturday' line. Fair 7.2% from
+    4.5%.
 - when: '2026-12-11T15:20:00Z'
   author: Analyst
   title: The Senate votes on cloture on the House stopgap at 11:45 AM ET; sell sweeps take
