@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-11T15:20:00Z'
+  author: Analyst
+  title: The farm bill's final House vote is on today's floor; a seller takes 'law before
+    Jan 1' to 72c; fair 65.4%
+  text: 'The Majority Leader''s floor lookout lists H.R. 11270 for the House floor today,
+    as planned since its rule passed 404-17 on Thursday, and AP calls the buy-in from both
+    parties rare. At 9:15 and 9:18 AM ET sellers took about 185 ''law before Jan 1'' contracts
+    at 72c, and it quotes 72/75c, from 74/79c. Fair 65.4% from 68.7%. Our model holds at 53.7%:
+    it already expects the House to pass the bill today, and the open question is the Senate,
+    which needs 60 votes and floor time before it leaves Dec 18; no Senate date is reported
+    yet.'
 - when: '2026-12-11T04:59:00Z'
   author: Analyst
   title: One order lifts 'law before Jan 1' to 73/75c with no story found; fair 66.0%

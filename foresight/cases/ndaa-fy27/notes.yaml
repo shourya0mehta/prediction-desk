@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-11T15:20:00Z'
+  author: Analyst
+  title: Bids for 'before Dec 25' and 'before Jan 1' fall with no new story; fair 29.4% and
+    37.2%
+  text: 'Sellers took about 170 ''before Jan 1'' contracts from 46c to 42c between 8:02 and
+    8:54 AM ET, and the bids on both near contracts fell, to 28c and 30c, so their midpoints
+    dropped 8.5c and 10c on thin trading (''before Dec 25'' traded 2 contracts). We found
+    no new story: The Hill''s morning piece on Thursday''s turbulent day and other items repeat
+    the failed rule. Fair ''before Dec 25'' 29.4% from 35.3%, ''before Jan 1'' 37.2% from
+    43.9%. We keep the model at 15.7% and 32.4%: the House schedule lists the NDAA for next
+    week, the Rules Committee may meet Monday, and the Senate must still pass the bill after
+    the House.'
 - when: '2026-12-11T03:03:00Z'
   author: Analyst
   title: Buyers lift 'before Dec 25' to 42/50c and 'before Jan 1' to 47/54c with no new story

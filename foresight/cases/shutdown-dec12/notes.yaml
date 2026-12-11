@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-11T15:20:00Z'
+  author: Analyst
+  title: The Senate votes on cloture on the House stopgap at 11:45 AM ET; sell sweeps take
+    Dec 12 to 2c and it quotes 5/7c; fair 4.0%
+  text: The Senate Press Gallery set today's 11:45 AM ET cloture vote on concurring in the
+    House's H.R. 1520 package (MilCon-VA, Legislative Branch and the stopgap through March
+    19) on Thursday evening; we found the notice by web search, since our feeds missed it.
+    Cloture takes 60 votes, and Schumer backs the bill. After cloture the final vote can come
+    at once by consent or wait up to 30 hours, past midnight, and that wait is most of the
+    remaining risk of a lapse. This morning two sell orders took the Dec 12 contract to 4c
+    and 2c before buyers returned; it quotes 5/7c, from 7/8c. Fair 4.0% from 5.2%; the model
+    holds at 4.5%.
 - when: '2026-12-10T21:17:00Z'
   author: Analyst
   title: The AP says the Senate is poised to pass the House stopgap, with the vote set for
