@@ -8,7 +8,9 @@ summary: >
   signature), and the clock (one senator can drag out debate). On Dec 11 the
   Senate invoked cloture on the House's stopgap 85-14, so Democrats no longer
   block it; what is left is the clock, since a final vote before midnight
-  needs every senator's consent, and the President's signature.
+  needs every senator's consent, and the President's signature. Rick Scott,
+  who held up that consent for a vote on permanent daylight saving time,
+  lifted his objection Friday evening.
 primary: KXGOVTSHUTDOWN-26DEC12
 needs: vote
 
@@ -39,7 +41,7 @@ steps:
   - {step: "Leaders agree on a bill", blockers: "Length (White House: Mar 31; DeLauro: into February), the White House's add-ons (Golden Dome, hemp delay), and whether binding Iran war limits go in"}
   - {step: "House passes it", blockers: "A simple majority under a rule, or two-thirds under suspension with Democratic votes; Ralph Norman opposes any stopgap; Ansari and Khanna oppose one without Iran limits"}
   - {step: "Senate ends debate with 60 votes", blockers: "Done Dec 11: cloture on concurring in the House amendment to H.R. 1520 passed 85-14, with eleven Democrats and three Republicans against (Axios)"}
-  - {step: "Senate finishes by Friday night", blockers: "Needs unanimous consent to skip the 30 hours of post-cloture time; any one senator can push it into Saturday, and Politico and Reuters report a daylight-saving-time dispute threatening that consent (Dec 11)"}
+  - {step: "Senate finishes by Friday night", blockers: "Needs unanimous consent to skip the 30 hours of post-cloture time; any one senator can push it into Saturday. Rick Scott held it up for a vote on permanent daylight saving time, then lifted his objection Friday evening after speaking with Trump (The Hill's live updates; Florida Politics)"}
   - {step: "President signs before midnight", blockers: "He refused a stopgap in December 2018 over wall money; he vetoed war-powers limits on Yemen (2019) and Iran (2020)"}
 
 params:
@@ -124,7 +126,7 @@ params:
       asked for is something Democrats must block. In 2018 he refused over a
       wall demand the bill left out.
   p_slip:
-    value: 0.20
+    value: 0.05
     label: "Senate time runs out: one senator forces the full debate clock past Friday"
     why: >
       Finishing by Friday night needs unanimous consent to skip debate time.
@@ -137,8 +139,13 @@ params:
       report a dispute over daylight saving time threatening to delay the
       final vote, and a Washington Times headline says a temporary lapse is
       still possible. Holdouts usually settle for an amendment vote, so a
-      slip stays the less likely outcome.
-    source: "The Hill, Axios, Sahil Kapur, Politico, Reuters and the Washington Times (Dec 11)"
+      slip stays the less likely outcome. Dec 11 evening: back to 5% after
+      Rick Scott, who held out for a vote on permanent daylight saving time,
+      lifted his objection to a quick final vote, easing the path to passage
+      Friday night (The Hill's live updates; Florida Politics says he did so
+      after speaking with Trump; titles only). The Dec 12 contract fell from
+      15c to 2-5c within two minutes at 5:17 PM ET.
+    source: "The Hill, Axios, Sahil Kapur, Politico, Reuters and the Washington Times (Dec 11); The Hill's live updates and Florida Politics (Dec 11 evening)"
   p_technical:
     value: 0.9
     label: "A late finish is only a technical lapse (resolves NO)"

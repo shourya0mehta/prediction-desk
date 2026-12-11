@@ -5,7 +5,7 @@
 # conflict the entry says so.
 id: dc-moratorium
 title: State data center moratoriums
-vehicle: "Two markets. Moratorium law: a state legislature's bill pausing new data centers, signed before Jan 1; New York's S.10642/A.11560, passed in June and still unsigned, is the live one. State count: any binding state law, executive order or agency order pausing new data centers in 2026; three states so far"
+vehicle: "Two markets. Moratorium law: a state legislature's bill pausing new data centers, signed before Jan 1; New York's S.10642/A.11560, passed in June and delivered to Hochul on Dec 11, is the live one. State count: any binding state law, executive order or agency order pausing new data centers in 2026; three states so far"
 question: >
   Will a state enact a law pausing new data centers before Jan 1, 2027, and
   how many states will have adopted a binding pause of any kind in 2026?
@@ -71,7 +71,7 @@ stands:
       The governors-elect who promised pauses (Hinojosa, Acton) take office in
       January.
   - label: "New York's bill"
-    status: "Passed Jun 4; not delivered to the governor as of Nov 28 (Assembly action list)"
+    status: "Passed Jun 4; delivered to Hochul Dec 11 (Assembly action list), so her 10 days to act end about Dec 23"
     notes: >
       A.11560 (Barrett), substituted for Gonzalez's S.10642 in the Senate: a one-year stop on state
       environmental permits for new data centers of 20 MW or more, plus rate
@@ -79,13 +79,14 @@ stands:
       Hochul chose a narrower executive order instead and called the bill
       "complicated"; on Nov 9 her office said she "listened, acted." Gonzalez
       cites a 63% poll for extending the pause; a law firm expects a veto.
-      Leftover bills from a two-year session can be decided in January.
+      Delivered on Dec 11, it falls under the constitution's 10 days,
+      Sundays excepted, so her decision is due about Dec 23, not in January.
 
 path_title: "What has to happen for each market to pay"
 path:
   - {stage: "Moratorium law: New York's legislature passes its bill", status: done, date: "2026-06-04", note: "Senate 44-16, Assembly 102-39 (Resistbot)"}
-  - {stage: "The bill is sent to Hochul", status: next, note: "Not delivered as of Nov 28: the Assembly's action list ends with 'returned to Assembly' on Jun 4. In practice the governor asks for bills when ready, and contested ones often come in the last days of December"}
-  - {stage: "Hochul signs it by Dec 31", status: pending, note: "A signature with agreed amendments still counts. A veto, a pocket veto or a January signature leaves the Jan 1 contract at NO; a January signature would still pay Jul 1"}
+  - {stage: "The bill is sent to Hochul", status: done, date: "2026-12-11", note: "The Assembly's action list showed 'delivered to governor' at our runner's 5:42 PM ET read, not at its 3:43 PM ET read; the dated line falls past our 1,500-character excerpt"}
+  - {stage: "Hochul signs it by Dec 31", status: next, note: "She has 10 days, Sundays excepted, once a bill is presented (state constitution, Art. IV, Sec. 7), so about Dec 23. A signature with agreed amendments still counts; a veto leaves the Jan 1 contract at NO and the later contracts to 2027 sessions"}
   - {stage: "State count: a fourth state adopts a binding pause by Dec 31", status: pending, note: "No candidate found. The likeliest kinds: a governor's order in a state already writing data-center rules, or a utility commission halting large new hookups"}
 alternate_paths:
   - "New Jersey passes and signs A.5482 in its lame-duck session: no hearing yet, and Gov. Sherrill's May energy plan had no moratorium (SAVRN)."
@@ -94,6 +95,7 @@ alternate_paths:
 
 key_dates:
   - {date: "2026-12-10", what: "ERCOT's data center findings due (Texas; its pause already counts)"}
+  - {date: "2026-12-23", what: "About when Hochul's 10 days (Sundays excepted) to sign or veto A.11560 run out, counting from Dec 11"}
   - {date: "2026-12-31", what: "Law contract closes at 11:59 PM ET; New York's 2025-26 session ends"}
   - {date: "2027-01-01", what: "State-count contracts close at 9:59 AM ET"}
   - {date: "2027-01-12", what: "Texas Legislature convenes; Hinojosa takes office Jan 19"}
@@ -105,7 +107,7 @@ reference_class:
     note: "Only a bill signed into law counts for the law market. Red: failed."
     rows:
       - {when: "Maine LD 307", setup: "Statewide pause on data centers of 20 MW or more through November 2027, plus a study council; passed mid-April", outcome: "Vetoed Apr 24 over a missing exemption for a brownfield project in Jay; override failed 72-65 on Apr 29", flag: true}
-      - {when: "New York S.10642", setup: "One-year stop on state environmental permits for new data centers of 20 MW or more; passed Jun 4", outcome: "Governor issued her own, narrower order (50 MW) on Jul 14; the bill was still undelivered in mid-November"}
+      - {when: "New York S.10642", setup: "One-year stop on state environmental permits for new data centers of 20 MW or more; passed Jun 4", outcome: "Governor issued her own, narrower order (50 MW) on Jul 14; it was delivered to her Dec 11"}
       - {when: "Delaware SB 353", setup: "Statewide pause; needed a rules suspension to reach a vote on Jun 30", outcome: "Suspension failed; the bill died", flag: true}
     takeaway: "No state has enacted a moratorium law: Quorum counted moratorium bills in 11 states in 2025-26 and none became law. Both pause bills that reached a governor met one who wanted her own terms. A New York signature by Dec 31 is the clear route to the Jan 1 contract, and that governor has already chosen an executive order once."
   - title: "The statewide pauses so far, and how the count market took them"
@@ -128,7 +130,8 @@ sources:
   - {name: "Kalshi: Will any state enact data center moratorium legislation? (rules read Nov 28, 2026)", url: "https://kalshi.com/markets/kxdcmoratoriumlaw"}
   - {name: "Kalshi: How many states will impose data center moratoriums in 2026? (rules read Nov 28)", url: "https://kalshi.com/markets/kxmoratoriumcount"}
   - {name: "Brownstein: Data center moratoriums and executive action, New York and Maine's near miss (Sep 11)", url: "https://www.bhfs.com/insight/data-center-moratoriums-and-executive-action-new-york-and-maines-near-miss/"}
-  - {name: "New York Assembly: A.11560 summary and actions (read through the runner, Nov 28)", url: "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A11560&term=2025&Summary=Y&Actions=Y"}
+  - {name: "New York Assembly: A.11560 summary and actions (read through the runner, Nov 28; delivery to the governor listed Dec 11)", url: "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A11560&term=2025&Summary=Y&Actions=Y"}
+  - {name: "New York State Constitution, Article IV, Section 7: the governor has 10 days, Sundays excepted, to act on a presented bill (NY Senate Open Legislation)", url: "https://www.nysenate.gov/legislation/laws/CNS/A4S7"}
   - {name: "National Law Review: New York legislature passes data center moratorium bill (Jun 12)", url: "https://natlawreview.com/article/new-york-legislature-passes-data-center-moratorium-bill-awaits-governors-approval"}
   - {name: "Resistbot: New York told Big Tech no; now Hochul has to sign it (Jul 7; vote counts)", url: "https://resistbot.substack.com/p/new-york-told-big-tech-no-now-hochul"}
   - {name: "Route Fifty: New York governor signs nation's first moratorium on large data centers (Jul 14; the executive order)", url: "https://www.route-fifty.com/artificial-intelligence/2026/07/new-york-governor-signs-nations-first-moratorium-large-data-centers/414752/"}
