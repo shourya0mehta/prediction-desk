@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-12T16:57:00Z'
+  author: Analyst
+  title: 'Kalshi rules the Dec 12 contract NO; post-mortem: fair value and model beat the
+    price at T-7 and T-1'
+  text: 'Kalshi settled ''shutdown on Dec 12'' NO at 10:32 AM ET. Post-mortem T-11 (protocol
+    step 12): at the Dec 4 evening read (T-7) the market was 22c, fair value 19.5% and the
+    model 21.3% (Brier 0.0484, 0.0378, 0.0453); at the Dec 10 evening read (T-1) 9.5c, 6.6%
+    and 4.5% (0.0090, 0.0043, 0.0020). At T-7 the model agreed with the price, so fair value''s
+    lead came from calibration; at T-1 it came from the playbook line on Schumer''s endorsement,
+    which cut the model to 4.5% while the price held 7.5-12c. One event, so no weights change.
+    Our feeds had no report of the signing by 11:39 AM ET; one unverified post said he had
+    not yet signed. The count ladders stay open, and the next deadline is March 19.'
 - when: '2026-12-12T03:07:00Z'
   author: Analyst
   title: The Senate passes the stopgap 82-14 and sends it to Trump; Dec 12 at 0/1c; model

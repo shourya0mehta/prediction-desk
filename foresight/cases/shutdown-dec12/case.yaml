@@ -68,7 +68,7 @@ path:
   - {stage: "House passes it", status: done, date: "2026-12-09", note: "344-74 under suspension (roll call 343)"}
   - {stage: "Senate ends debate (60 votes)", status: done, date: "2026-12-11", note: "85-14 (Senate vote 303; Axios)"}
   - {stage: "Senate passes the House text unchanged", status: done, date: "2026-12-11", note: "82-14 by 8:57 PM ET (Senate votes 304 and 305; Politico, NPR, the Washington Examiner)"}
-  - {stage: "President signs before midnight", status: next, note: "The 2018 lapse began when the President refused a stopgap the Senate had passed. On Dec 11 he told Rick Scott not to shut down the government over daylight saving time; a signature before 10 AM ET Saturday still resolves NO"}
+  - {stage: "President signs", status: next, note: "Not reported in our feeds by 11:39 AM ET Saturday (one unverified post said he had not yet signed). Kalshi ruled the Dec 12 contract NO at 10:32 AM ET: no shutdown was in effect at the 10 AM check, signed or not"}
 alternate_paths:
   - "A stopgap of a few days or a week to finish a package (the 2010, 2014, 2020 and 2022 lame ducks all used them). NO if signed in time, but a later December lapse would still count on the 2026 shutdown ladder."
   - "Full-year bills or a package: Senate appropriators released drafts in November and Republican appropriators want some full-year bills first."

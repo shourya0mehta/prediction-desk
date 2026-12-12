@@ -417,6 +417,15 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-11
+    date: 2026-12-12
+    name: "Post-mortem: the Dec 12 shutdown contract"
+    window: "Kalshi's 'shutdown on Dec 12' contract, one read a day from Nov 28 (T-14), each taken by the first run after midnight UTC, about 7:50 PM ET the evening before. The House passed a stopgap through March 19 on Dec 9 (344-74), Schumer endorsed it on Dec 10, the Senate passed it 82-14 about 8:55 PM ET Dec 11 after Rick Scott lifted a hold, and Kalshi ruled the contract NO at 10:32 AM ET Dec 12."
+    bar: "Protocol step 12 (set Nov 28): Brier of fair value and market at T-7 and T-1. The first post-mortem with a T-7 read (7:51 PM ET Dec 4); T-1 is the read at 7:58 PM ET Dec 10."
+    result: "Paid NO. At T-7 the market was 22c (Brier 0.0484), fair value 19.5% (0.0378) and the path model 21.3% (0.0453). The model agreed with the price: its odds came from Democrats holding out for Iran limits (9.4 points), a veto of such limits (8.6), the President refusing a bill without them (2.9) and the clock (0.3). So fair value's lead at T-7 came from the history lab's calibration, which read 22c as 18.6%. At T-1 the market was 9.5c (0.0090), fair value 6.6% (0.0043) and the model 4.5% (0.0020): the playbook line on Schumer's endorsement fired at the next run, about half an hour after The Hill's 11:29 AM ET story on Dec 10, and took the model from 21.3% to 4.5% while the price held 7.5-12c through that evening. Over all 15 reads the market scored 0.0483, fair value 0.0390 and the model 0.0417 (14 reads). Fair value sat 0.5 to 3.8 points under the price at every read; the model sat above it on Dec 2-4 and on the last read. During Rick Scott's hold on Dec 11 the model's clock route rose from 0.5% to 1.9% while the price touched 16c."
+    verdict: passed
+    led_to: "One event, so no weights change. For the March 19 deadline, keep a named playbook line for each side's stated price, and give p_technical (0.9, measured on day-late signatures) a source for a slip that runs past the 10 AM check, the one live risk on Dec 11."
+    files: "ledger/calls.jsonl on foresight-data; analysis/build.py track_record; model/pathways.py; cases/shutdown-dec12/pathways.yaml and notes.yaml"
   - id: T-10
     date: 2026-12-03
     name: "Post-mortem: the permitting bill (6 contracts) and its data-center cost floor (2)"
