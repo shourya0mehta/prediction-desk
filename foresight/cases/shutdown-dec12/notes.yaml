@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-12T03:07:00Z'
+  author: Analyst
+  title: The Senate passes the stopgap 82-14 and sends it to Trump; Dec 12 at 0/1c; model
+    0.0%; fair 0.1%
+  text: 'The Senate agreed to the House''s stopgap through March 19, unchanged, 82-14, by
+    8:57 PM ET (Senate votes 304 and 305; Politico, NPR, The Hill, the Washington Examiner),
+    and AP says it went to Trump''s desk for signature. We found no report of his signing
+    by 10 PM ET. The playbook line for the Senate passing the House''s bill unchanged fires:
+    the model pins the long stopgap, the on-time law carries nothing, and the next deadline
+    is March 19, the first 2027 deadline in every run. A refusal to sign, or an OMB shutdown
+    order Saturday morning, is the one playbook line left. About 810,000 Dec 12 contracts
+    traded at 1-3c after 7:56 PM ET; it quotes 0/1c. Model 0.0% from 1.4%; fair 0.1% from
+    1.2%.'
 - when: '2026-12-12T01:00:00Z'
   author: Analyst
   title: Scott's hold confirmed lifted, Trump on record against a shutdown; Dec 12 slides

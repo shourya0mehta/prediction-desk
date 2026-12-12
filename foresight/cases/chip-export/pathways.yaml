@@ -104,5 +104,5 @@ playbook:
     set: {p_in_ndaa: 0.3}
     also: [KXNDAA-26JUL-27JAN01]
   - if: "No agreed House-Senate NDAA text by Monday Dec 14"
-    set: {"ndaa-fy27:text_date": {p10: "2026-12-14", p50: "2026-12-16", p90: "2026-12-21"}, "ndaa-fy27:p_package": 0.02}
+    set: {"ndaa-fy27:text_date": {p10: "2026-12-14", p50: "2026-12-16", p90: "2026-12-21"}}
     also: [KXNDAA-26JUL-27JAN01]

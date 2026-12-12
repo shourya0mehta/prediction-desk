@@ -34,10 +34,9 @@ steps:
 
 params:
   p_package:
-    value: 0.03
+    value: 0.0
     label: "The NDAA rides the funding bill that ends the December fight"
-    crux: true
-    range: [0.02, 0.3]
+    range: [0.0, 0.3]
     step: "Armed Services leaders release the final text"
     why: >
       Rogers told Punchbowl that House Republicans are weighing one bill with
@@ -88,7 +87,11 @@ params:
       Later that evening: lowered to 3% after Politico reported that Thune
       readies a vote on the House's funding patch, which leaves out the
       NDAA (7:48 PM ET; summary only).
-    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3); Politico (Dec 7); House floor schedule, NBC and Reuters (Dec 8); The Hill, Politico, Jamie Dupree and Punchbowl (Dec 9); The Hill, the Senate's vote record, the House floor schedule and Politico (Dec 9 evening)"
+      Dec 11: set to 0%, the range now starts at zero, and it is no longer a
+      crux. The Senate passed the House's stopgap through March 19 unchanged,
+      82-14, so the funding bill that ends the December fight carries no
+      NDAA, and the NDAA has to pass as its own bill.
+    source: "Military.com (Nov 24); Congress.gov; The Hill (Dec 3, 6:00 and 11:10 AM ET); The World Signal (Dec 3); Politico (Dec 7); House floor schedule, NBC and Reuters (Dec 8); The Hill, Politico, Jamie Dupree and Punchbowl (Dec 9); The Hill, the Senate's vote record, the House floor schedule and Politico (Dec 9 evening); Senate votes 304 and 305; Politico, NPR and The Hill (Dec 11, 8:57-8:58 PM ET); the Washington Examiner (Dec 11, 9:07 PM ET)"
   p_text:
     value: 0.9
     label: "A final text comes out before the Congress ends Jan 3"
@@ -194,7 +197,7 @@ playbook:
     set: {p_house: 0.0}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
   - if: "No agreed House-Senate text by Monday Dec 14"
-    set: {text_date: {p10: "2026-12-14", p50: "2026-12-16", p90: "2026-12-21"}, p_package: 0.02, p_text: 0.85}
+    set: {text_date: {p10: "2026-12-14", p50: "2026-12-16", p90: "2026-12-21"}, p_text: 0.85}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
   - if: "The White House threatens a veto"
     set: {p_veto: 0.4}

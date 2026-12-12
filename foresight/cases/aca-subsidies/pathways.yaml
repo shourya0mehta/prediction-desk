@@ -58,10 +58,6 @@ params:
     why: "Health changes in divided government have ridden year-end packages (surprise billing, December 2020)."
 
 playbook:
-  - if: "The December bill runs only to late January"
-    set: {"shutdown-dec12:next_deadline": [["2027-01-29", 1]]}
-  - if: "Congress passes full-year bills in December (no early-2027 deadline)"
-    set: {"shutdown-dec12:next_deadline": [["full_year", 1]]}
   - if: "The President says he would sign a scaled-back extension"
     set: {p_in_next_funding_law: 0.5, p_alone_2027: 0.25}
   - if: "The President promises to veto any extension"

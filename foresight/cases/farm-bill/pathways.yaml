@@ -72,10 +72,10 @@ params:
     value: {p10: "2026-12-06", p50: "2026-12-06", p90: "2026-12-06"}
     label: "When the deal came: the leaders released the negotiated bill on Dec 6"
   p_ride_funding:
-    value: 0.80
+    value: 0.0
     label: "A deal rides the December funding law, when that law is a package"
-    why: "DTN (Nov 9) lists the funding package as a vehicle; the 2024 farm bill extension rode the year-end stopgap; Grassley says the bill needs to ride along with another package (Brownfield, Dec 1). Dec 3: raised from 55% to 80% after The Hill's 'Thune takes step for Senate to take up stopgap with NDAA, farm bill next week' (11:10 AM ET, headline only), which names the farm bill next to the stopgap. Whether that is a new deal or another extension of the 2018 law is not seen, so the deal odds stay at 25%."
-    source: "DTN (Nov 9); Brownfield (Dec 1); The Hill (Dec 3)"
+    why: "DTN (Nov 9) lists the funding package as a vehicle; the 2024 farm bill extension rode the year-end stopgap; Grassley says the bill needs to ride along with another package (Brownfield, Dec 1). Dec 3: raised from 55% to 80% after The Hill's 'Thune takes step for Senate to take up stopgap with NDAA, farm bill next week' (11:10 AM ET, headline only), which names the farm bill next to the stopgap. Whether that is a new deal or another extension of the 2018 law is not seen, so the deal odds stay at 25%. Dec 11: set from 80% to 0%. The playbook lines 'The funding package leaves the farm bill out' and 'The December funding law is a clean stopgap that carries nothing' fire: the Senate passed the House's bare-bones stopgap 82-14 without it, so the farm bill, which the House passed 376-43 that morning, moves as its own bill."
+    source: "DTN (Nov 9); Brownfield (Dec 1); The Hill (Dec 3); Senate votes 304 and 305; Politico, NPR and The Hill (Dec 11, 8:57-8:58 PM ET); the Washington Examiner (Dec 11, 9:07 PM ET)"
   p_counts_in_package:
     value: 0.90
     label: "What rides the package counts for Kalshi as a new multiyear farm bill"
@@ -159,17 +159,11 @@ params:
     source: "CRS R45210"
 
 playbook:
-  - if: "The farm bill text is added to the funding package"
-    set: {p_ride_funding: 0.95}
-  - if: "The funding package leaves the farm bill out"
-    set: {p_ride_funding: 0.0}
   - if: "The Senate passes the farm bill before it leaves Dec 18"
     set: {p_alone: 1.0}
   - if: "The Senate leaves the farm bill for the new Congress"
     set: {p_alone: 0.0}
   - if: "The Senate changes the bill, so it must go back to the House before it leaves Dec 17"
     set: {p_alone: 0.45}
-  - if: "The December funding law is a clean stopgap that carries nothing"
-    set: {"shutdown-dec12:p_vehicle_on_time": 0.0, "shutdown-dec12:p_vehicle_after_short": 0.0, "shutdown-dec12:p_vehicle_after_lapse": 0.0}
   - if: "Congress extends the 2018 law again instead"
     set: {p_deal: 0.02}

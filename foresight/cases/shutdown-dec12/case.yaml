@@ -3,7 +3,7 @@
 # Researched Nov 28, 2026 from the sources listed below (and in timeline.yaml).
 id: shutdown-dec12
 title: Government shutdown after the Dec 11 funding deadline
-vehicle: "None yet. The current stopgap, H.R. 6500 (P.L. 119-103), runs out at 11:59 PM ET on Friday, Dec 11"
+vehicle: "H.R. 1520 as amended by the House: a bare-bones stopgap through March 19, 2027. Passed the House Dec 9 (344-74) and the Senate Dec 11 (82-14); awaiting the President's signature. The current stopgap, H.R. 6500 (P.L. 119-103), runs out at 11:59 PM ET on Friday, Dec 11"
 question: >
   Will the federal government be at least partly shut down for lack of
   appropriations at 10:00 AM ET on Saturday, Dec 12, 2026? Companion ladders
@@ -64,11 +64,11 @@ white_house:
 
 path_title: "What has to happen by 11:59 PM ET on Friday, Dec 11"
 path:
-  - {stage: "Leaders agree on a vehicle", status: next, note: "Length (White House: to Mar 31; Democrats: into early 2027), the White House's add-ons, and any Iran war-funding language"}
-  - {stage: "House passes it", status: pending, note: "Simple majority, or two-thirds under suspension with Democratic help; lame-duck attendance is thin"}
-  - {stage: "Senate ends debate (60 votes)", status: pending, note: "7+ Democrats needed; finishing by Friday night needs unanimous consent to skip debate time"}
-  - {stage: "Senate passes the House text unchanged", status: pending, note: "Any change sends it back to the House"}
-  - {stage: "President signs before midnight", status: pending, note: "The 2018 lapse began when the President refused a stopgap the Senate had passed"}
+  - {stage: "Leaders agree on a vehicle", status: done, date: "2026-12-09", note: "The House's bare-bones stopgap through March 19 (H.R. 1520 as amended), with no Iran limits, NDAA or farm bill"}
+  - {stage: "House passes it", status: done, date: "2026-12-09", note: "344-74 under suspension (roll call 343)"}
+  - {stage: "Senate ends debate (60 votes)", status: done, date: "2026-12-11", note: "85-14 (Senate vote 303; Axios)"}
+  - {stage: "Senate passes the House text unchanged", status: done, date: "2026-12-11", note: "82-14 by 8:57 PM ET (Senate votes 304 and 305; Politico, NPR, the Washington Examiner)"}
+  - {stage: "President signs before midnight", status: next, note: "The 2018 lapse began when the President refused a stopgap the Senate had passed. On Dec 11 he told Rick Scott not to shut down the government over daylight saving time; a signature before 10 AM ET Saturday still resolves NO"}
 alternate_paths:
   - "A stopgap of a few days or a week to finish a package (the 2010, 2014, 2020 and 2022 lame ducks all used them). NO if signed in time, but a later December lapse would still count on the 2026 shutdown ladder."
   - "Full-year bills or a package: Senate appropriators released drafts in November and Republican appropriators want some full-year bills first."
@@ -79,6 +79,7 @@ key_dates:
   - {date: "2026-11-30", what: "Congress returns from Thanksgiving (permitting bill on the House floor this week)"}
   - {date: "2026-12-11", what: "Stopgap (P.L. 119-103) runs out at 11:59 PM ET"}
   - {date: "2026-12-12", what: "Kalshi checks for a shutdown at 10:00 AM ET (a Saturday)"}
+  - {date: "2027-03-19", what: "The new stopgap runs out, once signed; Democrats will run both chambers"}
   - {date: "2027-01-03", what: "120th Congress convenes; Democrats control both chambers"}
 
 reference_class:

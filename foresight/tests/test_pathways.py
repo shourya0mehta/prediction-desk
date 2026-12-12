@@ -55,30 +55,36 @@ def test_shutdown_counts_add_up():
 
 def test_playbook_lines_move_the_right_way():
     base = _run()
-    # Schumer backed the House's stopgap without Iran limits on Dec 10, so the base
-    # case no longer insists; bracket it between a revolt against him and passage.
-    insist = _run(overrides={"shutdown-dec12": {"force_insist": True}})
-    passed = _run(overrides={"shutdown-dec12": {"force_stage1": "long"}})
-    assert insist["KXGOVTSHUTDOWN-26DEC12"] > base["KXGOVTSHUTDOWN-26DEC12"] > passed["KXGOVTSHUTDOWN-26DEC12"]
+    # The Senate passed the House's stopgap unchanged on Dec 11, so the base case
+    # pins the long stopgap; only a refusal to sign it can still shut the
+    # government on Dec 12.
+    refused = _run(overrides={"shutdown-dec12": {"force_stage1": "lapse"}})
+    assert refused["KXGOVTSHUTDOWN-26DEC12"] > base["KXGOVTSHUTDOWN-26DEC12"]
+    assert base["KXGOVTSHUTDOWN-26DEC12"] < 0.01
     # The farm deal is already struck (p_deal 1.0 since Dec 6), so bracket the
     # base case: a deal can only help, and no deal must hurt.
     deal = _run(overrides={"farm-bill": {"p_deal": 1.0}})
     collapse = _run(overrides={"farm-bill": {"p_deal": 0.0}})
     assert deal["KXFARMBILL-26MAY-JAN01"] >= base["KXFARMBILL-26MAY-JAN01"] > collapse["KXFARMBILL-26MAY-JAN01"]
-    # A December funding bill that carries the farm bill and the NDAA helps both.
-    # The House passed a bare-bones stopgap on Dec 9 and Senate Democrats then
-    # blocked Thune's package, so the base case sits between the playbook's two
-    # lines: the Senate passing the House bill unchanged (0% and 2%) and the
-    # package clearing cloture after all (40% and 30%).
-    bare = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.0}, "ndaa-fy27": {"p_package": 0.02}})
-    revived = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.4}, "ndaa-fy27": {"p_package": 0.3}})
+    # With the December law a clean stopgap, the farm bill and the NDAA move as
+    # their own bills: a Senate vote on the farm bill before it leaves, and a
+    # second House try at the NDAA, help; leaving either for the new Congress hurts.
+    farm_yes = _run(overrides={"farm-bill": {"p_alone": 1.0}})
+    farm_no = _run(overrides={"farm-bill": {"p_alone": 0.0}})
+    assert farm_yes["KXFARMBILL-26MAY-JAN01"] > base["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]
+    ndaa_yes = _run(overrides={"ndaa-fy27": {"p_house": 1.0, "house_lag": [0, 1, 4]}})
+    ndaa_no = _run(overrides={"ndaa-fy27": {"p_house": 0.0}})
+    assert ndaa_yes["KXNDAA-26JUL-26DEC25"] > base["KXNDAA-26JUL-26DEC25"] > ndaa_no["KXNDAA-26JUL-26DEC25"]
+    # The engine still links the cases: a December law that had carried the farm
+    # bill and the NDAA would have helped both.
+    carried = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.4}, "ndaa-fy27": {"p_package": 0.3},
+                              "farm-bill": {"p_ride_funding": 0.8}})
     for t in ("KXFARMBILL-26MAY-JAN01", "KXNDAA-26JUL-26DEC25"):
-        assert bare[t] < base[t] < revived[t], t
+        assert carried[t] > base[t], t
     studies = _run(overrides={"chip-export": {"p_in_ndaa": 0.03}})
     assert studies["KXCHIPEXPORTLAW-26NOV-27JAN01"] < base["KXCHIPEXPORTLAW-26NOV-27JAN01"]
     # Chip limits ride the NDAA, so they can never beat the NDAA by Jan 1.
     assert base["KXCHIPEXPORTLAW-26NOV-27JAN01"] <= base["KXNDAA-26JUL-27JAN01"] + 0.05
-
 
 def test_same_seed_same_odds():
     assert _run(n=1500) == _run(n=1500)
