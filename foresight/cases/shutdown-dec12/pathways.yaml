@@ -42,7 +42,7 @@ steps:
   - {step: "House passes it", blockers: "A simple majority under a rule, or two-thirds under suspension with Democratic votes; Ralph Norman opposes any stopgap; Ansari and Khanna oppose one without Iran limits"}
   - {step: "Senate ends debate with 60 votes", blockers: "Done Dec 11: cloture on concurring in the House amendment to H.R. 1520 passed 85-14, with eleven Democrats and three Republicans against (Axios)"}
   - {step: "Senate finishes by Friday night", blockers: "Needs unanimous consent to skip the 30 hours of post-cloture time; any one senator can push it into Saturday. Rick Scott held it up for a vote on permanent daylight saving time, then lifted his objection Friday evening after speaking with Trump (The Hill's live updates; Florida Politics)"}
-  - {step: "President signs before midnight", blockers: "He refused a stopgap in December 2018 over wall money; he vetoed war-powers limits on Yemen (2019) and Iran (2020)"}
+  - {step: "President signs before midnight", blockers: "He refused a stopgap in December 2018 over wall money; he vetoed war-powers limits on Yemen (2019) and Iran (2020). On Dec 11 he told Rick Scott not to shut down the government over daylight saving time (Politico)"}
 
 params:
   deadline: "2026-12-11"
@@ -118,13 +118,18 @@ params:
       midnight is a few-days stopgap both sides accept or one side folding;
       Democrats folded in March 2025 and held in October 2025.
   p_refuse_clean:
-    value: 0.04
+    value: 0.01
     label: "The President refuses a stopgap without the limits"
     why: >
       The White House wants a stopgap to Mar 31 plus Golden Dome money, and a
       Republican Congress is likely to give him most of it; nothing he has
       asked for is something Democrats must block. In 2018 he refused over a
-      wall demand the bill left out.
+      wall demand the bill left out. Dec 11 evening: cut from 4% to 1%. He
+      told Rick Scott not to shut down the government over daylight saving
+      time (Politico's live updates), and The Hill reports he backs Scott's
+      bill but opposes a shutdown over it, so he is on record for the House's
+      stopgap (headlines only).
+    source: "Politico live updates and The Hill (Dec 11)"
   p_slip:
     value: 0.05
     label: "Senate time runs out: one senator forces the full debate clock past Friday"

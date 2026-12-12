@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-12T01:00:00Z'
+  author: Analyst
+  title: Scott's hold confirmed lifted, Trump on record against a shutdown; Dec 12 slides
+    to 2/3c; model 1.4%; fair 1.2%
+  text: The Hill, First Coast News and AP now report that Rick Scott let the stopgap proceed
+    Friday evening, and The Hill says Trump backs Scott's daylight saving bill but opposes
+    a shutdown over it. The final vote had not happened by the Senate menu's 7:42 PM ET read,
+    and we found no report of it by 7:58 PM ET. About 623,000 Dec 12 contracts traded at 2-7c
+    since 5:50 PM ET; it quotes 2/3c. With the President on record, we cut the chance he refuses
+    a clean stopgap from 4% to 1%. Model 1.4% from 4.5%; fair 1.2% from 4.0%.
 - when: '2026-12-11T23:04:00Z'
   author: Analyst
   title: Rick Scott lifts his hold on the stopgap; the Dec 12 contract falls from 15c to 5c;
