@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-12T18:57:00Z'
+  author: Analyst
+  title: A 300-contract buy lifts 'before Jul 1, 2027' to 82/83c after Trump took chip-control
+    questions; Jan 1 holds at 32/33c
+  text: At 1:04 PM ET, a minute after the press pool said Trump had taken questions on chip
+    export controls (his answers not reported), one order bought 300 'before Jul 1, 2027'
+    contracts at 77c; makers requoted it at 82/83c from 74/77c, and 'before Mar 1, 2027' at
+    56/66c from 49/58c with no trade. 'Before Jan 1, 2027', which rides on the NDAA, held
+    at 32/33c; fair 30.3%. Jul 1 fair 73.5% from 67.7%.
 - when: '2026-12-12T03:07:00Z'
   author: Analyst
   title: The stopgap passes without the NDAA, so chip limits ride only its own bill; Jan 1

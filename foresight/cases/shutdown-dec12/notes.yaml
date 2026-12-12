@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-12T18:57:00Z'
+  author: Analyst
+  title: Trump signs the stopgap on Saturday, after the deadline; the late finish resolved
+    NO, as p_technical assumes
+  text: 'Trump told reporters Saturday he had signed the stopgap, and AP says he signed it
+    that day, so funding lapsed on paper after midnight Friday. Kalshi found no shutdown at
+    the 10 AM ET check and ruled the Dec 12 contract NO at 10:32 AM ET. That is the kind of
+    late finish p_technical (0.9) scores as NO, like Dec 21, 2024: a 21st day-late law since
+    2003 with no shutdown in effect the next morning. Post-mortem T-11 now records it. Most
+    agencies are funded through March 19; the count ladders did not move.'
 - when: '2026-12-12T16:57:00Z'
   author: Analyst
   title: 'Kalshi rules the Dec 12 contract NO; post-mortem: fair value and model beat the
