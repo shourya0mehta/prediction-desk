@@ -295,8 +295,12 @@ class World:
             elif u[S["fb_alone"]] < p["p_alone"]:
                 stay = u[S["fb_stay"]] < p["stay"]
                 s_ = cal.sit("senate", dd + timedelta(days=lag(z[S["fb_slag"]], p["senate_lag"])), f["ot"], stay, False)
-                h = cal.sit("house", s_ + timedelta(days=lag(z[S["fb_hlag"]], p["house_lag"])), f["ot"], stay, False) \
-                    if s_ else None
+                if s_ and p.get("house_done"):
+                    # The House passed the same text first, so the Senate's vote finishes it (X-16).
+                    h = s_
+                else:
+                    h = cal.sit("house", s_ + timedelta(days=lag(z[S["fb_hlag"]], p["house_lag"])), f["ot"], stay, False) \
+                        if s_ else None
                 if h:
                     law, route = h + timedelta(days=lag(z[S["fb_sign"]], p["sign_lag"])), "alone"
         if law is None or law >= date(2027, 4, 1):

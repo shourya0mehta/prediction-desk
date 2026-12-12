@@ -297,6 +297,13 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-16
+    date: '2026-12-11'
+    title: The farm bill's path model still wanted a House vote after the Senate's, though the House had passed first
+    cost: "From the Dec 11 morning run, the farm bill's own-bill route looked for a House sitting day on or after the Senate's vote, and the House has none after Dec 17, so a Senate vote on Friday Dec 18 counted as a miss in about 70% of runs (all but the 30% 'stay' draw). It cost little while the model put the Senate's vote by Dec 16. Once the Senate set a Monday Dec 14 cloture vote on taking up the bill, final passage moved to Dec 15-18, and the flaw would have put 'law before Jan 1' at 61.6% instead of 74.1%. Caught before publishing."
+    cause: "The route was written Senate first, then House, with house_lag counting days after the Senate's vote. Setting house_lag to zero on Dec 11, when the House passed the bill first, left the House's sitting-day check in place."
+    done: "A farm-bill param, house_done (set true with the House's 376-43 vote), makes the Senate's vote final in model/pathways.py; a test checks that a Dec 18 Senate vote still makes law before Jan 1 when the House is done. If the Senate changes the text, the playbook line for that takes over."
+    checked: "Rebuilt: 'law before Jan 1' model 74.1% with the Senate's new timing (61.6% with house_done off); the 7 path tests and the new one pass."
   - id: X-15
     date: '2026-11-30'
     title: The app listed analyst notes oldest first and dropped the newest leader-race note

@@ -86,6 +86,14 @@ def test_playbook_lines_move_the_right_way():
     # Chip limits ride the NDAA, so they can never beat the NDAA by Jan 1.
     assert base["KXCHIPEXPORTLAW-26NOV-27JAN01"] <= base["KXNDAA-26JUL-27JAN01"] + 0.05
 
+def test_farm_senate_vote_finishes_a_bill_the_house_passed():
+    # The House passed the farm bill first (Dec 11), so a Senate vote on Friday Dec 18,
+    # after the House's last scheduled day, still makes it law before Jan 1 (X-16).
+    late = {"senate_lag": [12, 12, 12], "stay": 0.0}
+    done = _run(overrides={"farm-bill": {**late, "house_done": True}})
+    needs_house = _run(overrides={"farm-bill": {**late, "house_done": False}})
+    assert done["KXFARMBILL-26MAY-JAN01"] > needs_house["KXFARMBILL-26MAY-JAN01"] + 0.3
+
 def test_same_seed_same_odds():
     assert _run(n=1500) == _run(n=1500)
 

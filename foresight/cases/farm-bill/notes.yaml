@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-12T05:03:00Z'
+  author: Analyst
+  title: The Senate sets a Monday 5:30 PM ET cloture vote on taking up the farm bill; Jan
+    1 at 92/95c; model 74.1%; fair 88.7%
+  text: The Senate Press Gallery says the Senate returns at 3 PM ET Monday Dec 14 and votes
+    at 5:30 PM ET on cloture on the motion to proceed to H.R. 11270, the farm bill the House
+    passed 376-43. Cloture needs 60; the motion, cloture on the bill and final passage can
+    run to Friday Dec 18 unless senators agree to go faster. We raised the chance the Senate
+    passes it unchanged on its own from 70% to 85%, moved its vote to Dec 15-18, and fixed
+    a flaw that scored a Dec 18 Senate vote as a miss because the model looked for a House
+    vote the bill no longer needs (X-16). The Jan 1 quote rose to 92/95c from 85/91c on three
+    contracts. Model 74.1% from 65.0%; fair 88.7% from 82.1%.
 - when: '2026-12-12T03:07:00Z'
   author: Analyst
   title: The stopgap passes without the farm bill; Klobuchar says it is next; Jan 1 at 85/91c;

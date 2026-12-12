@@ -4,7 +4,7 @@
 # bill actions come from Congress.gov through the runner probe (farm_bills).
 id: farm-bill
 title: Farm bill becomes law
-vehicle: "A new multiyear farm bill. The House passed H.R. 7567, the Farm, Food, and National Security Act of 2026, 224-200 on Apr 30; Senate Agriculture advanced S. 5526, the Agricultural Act of 2026, 12-11 on Sep 16. The Senate and House Agriculture leaders released a negotiated text on Dec 6; it could ride in the December funding package"
+vehicle: "H.R. 11270, the Farm, Food, and National Security Act of 2026: the negotiated text the Senate and House Agriculture leaders released Dec 6. The House passed it 376-43 on Dec 11 (roll call 355); the Senate votes at 5:30 PM ET Monday Dec 14 on cloture on the motion to proceed. Earlier: the House passed H.R. 7567 224-200 on Apr 30, and Senate Agriculture advanced S. 5526 12-11 on Sep 16"
 question: >
   Will a new omnibus, multiyear farm bill become law before Jan 1, 2027?
   Kalshi's ladder also asks before Apr 1 and Jul 1, 2027.
@@ -63,7 +63,8 @@ path:
   - {stage: "The House passes its farm bill", status: done, date: "2026-04-30", note: "H.R. 7567, 224-200"}
   - {stage: "Senate Agriculture reports its bill", status: done, date: "2026-09-16", note: "S. 5526, 12-11 on party lines once McConnell returned; the Aug 6 markup had failed without him"}
   - {stage: "A House-Senate deal on SNAP cost-sharing and Prop 12", status: done, date: "2026-12-06", note: "The Senate and House Agriculture leaders released the negotiated bill the night of Dec 6: the two-year SNAP delay and year-round E15 are in, Thompson's Prop 12 override is out"}
-  - {stage: "Both chambers pass it, alone or inside the funding package, by about Dec 18", status: next, note: "The House plans to adjourn Dec 18 (Beef). The Senate needs 60 votes, so Democrats must agree; it votes at 5:30 PM ET Dec 7 on taking up H.R. 2913, the stopgap's vehicle"}
+  - {stage: "The House passes the negotiated bill", status: done, date: "2026-12-11", note: "H.R. 11270, 376-43 (roll call 355); the December stopgap passed that night without it"}
+  - {stage: "The Senate passes it unchanged before it leaves about Dec 18", status: next, note: "Cloture vote on the motion to proceed at 5:30 PM ET Monday Dec 14 (Senate Press Gallery), then the motion, cloture on the bill and final passage; 60 votes needed, and any change sends it back to a House with no days after Dec 17"}
   - {stage: "Trump signs it by Dec 31", status: pending, note: "He has asked for it"}
 alternate_paths:
   - "Inside the Dec 11 funding package or a December omnibus, which would skip separate floor votes (DTN, Nov 9)."
@@ -72,6 +73,7 @@ alternate_paths:
 
 key_dates:
   - {date: "2026-12-11", what: "Government funding runs out at 11:59 PM ET"}
+  - {date: "2026-12-14", what: "Senate cloture vote on the motion to proceed to H.R. 11270, 5:30 PM ET (Senate Press Gallery)"}
   - {date: "2026-12-18", what: "Scheduled adjournment (Beef)"}
   - {date: "2027-01-01", what: "Dairy programs fall back to permanent law (CRS); Kalshi's Jan 1 contract closes at 10 AM ET"}
   - {date: "2027-01-03", what: "120th Congress begins; Democrats take control of both chambers"}
