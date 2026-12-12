@@ -3,15 +3,16 @@
 # argued with and tested. Facts come from case.yaml and its sources.
 title: "What it takes to shut the government on Dec 12"
 summary: >
-  A shutdown at 10 AM Saturday needs one blocker to hold past Friday midnight.
-  Three could: Senate Democrats (Republicans need 7 of them), the President
-  (his signature), and the clock (one senator can drag out debate). On Dec 11
+  A shutdown at 10 AM Saturday needed one blocker to hold past Friday
+  midnight: Senate Democrats (Republicans needed 7 of them), the President
+  (his signature), or the clock (one senator can drag out debate). On Dec 11
   the Senate invoked cloture on the House's stopgap 85-14, Rick Scott lifted
   his hold for a daylight-saving vote that evening, and by 8:57 PM ET the
-  Senate had passed the bill 82-14, unchanged, sending it to the President.
-  Only his signature is left, and he had told Scott not to shut down the
-  government over daylight saving time, so the model now takes the stopgap
-  through March 19 as the path and leaves a refusal to the playbook.
+  Senate had passed the bill 82-14, unchanged. Trump signed it on Saturday,
+  after the midnight deadline (AP), and Kalshi ruled the Dec 12 contract NO
+  at 10:32 AM ET. The live contracts now count shutdowns through 2027; they
+  ride on whether 2027 is a year of open war between the President and a
+  Democratic Congress, starting with the March 19 deadline.
 primary: KXGOVTSHUTDOWN-26DEC12
 needs: vote
 
@@ -43,7 +44,7 @@ steps:
   - {step: "House passes it", blockers: "A simple majority under a rule, or two-thirds under suspension with Democratic votes; Ralph Norman opposes any stopgap; Ansari and Khanna oppose one without Iran limits"}
   - {step: "Senate ends debate with 60 votes", blockers: "Done Dec 11: cloture on concurring in the House amendment to H.R. 1520 passed 85-14, with eleven Democrats and three Republicans against (Axios)"}
   - {step: "Senate finishes by Friday night", blockers: "Needs unanimous consent to skip the 30 hours of post-cloture time; any one senator can push it into Saturday. Rick Scott held it up for a vote on permanent daylight saving time, then lifted his objection Friday evening after speaking with Trump (The Hill's live updates; Florida Politics). Done Dec 11: the Senate passed it 82-14 by 8:57 PM ET (Senate votes 304 and 305; Politico, NPR, the Washington Examiner)"}
-  - {step: "President signs before midnight", blockers: "He refused a stopgap in December 2018 over wall money; he vetoed war-powers limits on Yemen (2019) and Iran (2020). On Dec 11 he told Rick Scott not to shut down the government over daylight saving time (Politico). The bill went to him Friday night (Federal News Network; AP's headline); we found no report of his signing by 10 PM ET. A signature before 10 AM ET Saturday still resolves NO"}
+  - {step: "President signs before midnight", blockers: "He refused a stopgap in December 2018 over wall money; he vetoed war-powers limits on Yemen (2019) and Iran (2020). On Dec 11 he told Rick Scott not to shut down the government over daylight saving time (Politico). The bill went to him Friday night (Federal News Network; AP's headline). He signed it Saturday, Dec 12, after the midnight deadline (AP); Kalshi found no shutdown at the 10 AM ET check and ruled the contract NO"}
 
 params:
   deadline: "2026-12-11"
@@ -312,6 +313,11 @@ params:
     label: "Extra short-stopgap deadlines in 2027"
 
 playbook:
-  - if: "The President refuses to sign the stopgap, or OMB orders agencies to shut down Saturday morning"
-    watch: "White House and OMB statements; the bill's status on Congress.gov; Kalshi's 10 AM ET check"
-    set: {force_stage1: lapse}
+  # The Dec 12 refusal-to-sign line retired when Trump signed the stopgap that
+  # day. These two open lines bracket p_fight, which sets the 2027 counts.
+  - if: "The President vows to veto any funding bill that limits Iran operations or extends ACA credits, and Democratic leaders say the March 19 bill will carry one of them"
+    watch: "White House statements and Democratic leaders' plans for the March 19 bill once the new Congress meets Jan 3"
+    set: {p_fight: 0.65}
+  - if: "Democratic leaders and the White House agree on full-year FY2027 funding levels before March 19"
+    watch: "Appropriations topline talks after Jan 3; a bill or stopgap that runs through Sep 30, 2027"
+    set: {p_fight: 0.2}

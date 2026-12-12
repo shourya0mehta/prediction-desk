@@ -55,12 +55,18 @@ def test_shutdown_counts_add_up():
 
 def test_playbook_lines_move_the_right_way():
     base = _run()
-    # The Senate passed the House's stopgap unchanged on Dec 11, so the base case
-    # pins the long stopgap; only a refusal to sign it can still shut the
-    # government on Dec 12.
+    # The base case pins the long stopgap (signed Dec 12; Kalshi ruled the Dec 12
+    # contract NO), and forcing a lapse must still raise it.
     refused = _run(overrides={"shutdown-dec12": {"force_stage1": "lapse"}})
     assert refused["KXGOVTSHUTDOWN-26DEC12"] > base["KXGOVTSHUTDOWN-26DEC12"]
     assert base["KXGOVTSHUTDOWN-26DEC12"] < 0.01
+    # The live shutdown contracts count lapses through 2027 and ride on p_fight:
+    # a veto threat over Iran limits or ACA credits raises them, a full-year
+    # funding deal lowers them (the two open playbook lines).
+    war = _run(overrides={"shutdown-dec12": {"p_fight": 0.65}})
+    calm = _run(overrides={"shutdown-dec12": {"p_fight": 0.2}})
+    for t in ("KXNUMSHUTDOWNS-27DEC31-AL1", "KXNUMSHUTDOWNS-27DEC31-AL2"):
+        assert war[t] > base[t] > calm[t], t
     # The farm deal is already struck (p_deal 1.0 since Dec 6), so bracket the
     # base case: a deal can only help, and no deal must hurt.
     deal = _run(overrides={"farm-bill": {"p_deal": 1.0}})
