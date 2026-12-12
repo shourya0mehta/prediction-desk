@@ -1,0 +1,1266 @@
+{
+ "as_of": {
+  "utc": "2026-12-12T17:03:02+00:00",
+  "ts": 1797094982
+ },
+ "rolls": [
+  {
+   "roll": 33,
+   "clerk_roll": "34",
+   "date": "2025-02-07",
+   "bill": "HR26",
+   "question": "On Motion to Recommit",
+   "desc": "Protecting American Energy Production Act",
+   "dtl": "",
+   "result": "Failed",
+   "yea": 205,
+   "nay": 207,
+   "mid1": -0.127,
+   "spread1": 0.533,
+   "by_party": {
+    "R": {
+     "N": 207,
+     "0": 9,
+     ".": 11,
+     "Y": 1
+    },
+    "D": {
+     "Y": 204,
+     "0": 11,
+     ".": 9
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 34,
+   "clerk_roll": "35",
+   "date": "2025-02-07",
+   "bill": "HR26",
+   "question": "On Passage",
+   "desc": "Protecting American Energy Production Act",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 226,
+   "nay": 188,
+   "mid1": 0.303,
+   "spread1": -0.478,
+   "by_party": {
+    "R": {
+     "Y": 210,
+     "0": 8,
+     ".": 10
+    },
+    "D": {
+     "N": 188,
+     "Y": 16,
+     "0": 11,
+     ".": 9
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 52,
+   "clerk_roll": "53",
+   "date": "2025-02-27",
+   "bill": "HJRES20",
+   "question": "On Passage",
+   "desc": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \u201cEnergy Conservation Program: Energy Conservation Standards for Consumer Gas-fired Instant",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 221,
+   "nay": 198,
+   "mid1": -0.164,
+   "spread1": -0.612,
+   "by_party": {
+    "R": {
+     "Y": 210,
+     "0": 6,
+     ".": 10,
+     "P": 2
+    },
+    "D": {
+     "N": 198,
+     "0": 6,
+     "Y": 11,
+     ".": 9
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 58,
+   "clerk_roll": "59",
+   "date": "2025-03-05",
+   "bill": "HJRES42",
+   "question": "On Passage",
+   "desc": "Providing for congressional disapproval of the rule submitted by the Department of Energy relating to \u201cEnergy Conservation Program for Appliance Standards: Certification Requirements, Labeling Requirements, and Enforcement Provisions for Ce",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 222,
+   "nay": 203,
+   "mid1": -0.076,
+   "spread1": -0.553,
+   "by_party": {
+    "R": {
+     "Y": 215,
+     "0": 3,
+     ".": 10
+    },
+    "D": {
+     "N": 203,
+     "0": 4,
+     "Y": 7,
+     ".": 10
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 60,
+   "clerk_roll": "61",
+   "date": "2025-03-06",
+   "bill": "SJRES11",
+   "question": "On Passage",
+   "desc": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Ocean Energy Management relating to \u201cProtection of Marine Archaeological Resources\u201d",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 221,
+   "nay": 202,
+   "mid1": 0.135,
+   "spread1": -0.491,
+   "by_party": {
+    "R": {
+     "Y": 212,
+     "0": 4,
+     "N": 1,
+     ".": 10,
+     "P": 1
+    },
+    "D": {
+     "N": 201,
+     "0": 4,
+     "Y": 9,
+     ".": 10
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 76,
+   "clerk_roll": "77",
+   "date": "2025-03-27",
+   "bill": "HJRES24",
+   "question": "On Passage",
+   "desc": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \u201cEnergy Conservation Program: Energy Conservation Standards for Walk-In Coolers and Walk-I",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 203,
+   "nay": 182,
+   "mid1": -0.068,
+   "spread1": -0.553,
+   "by_party": {
+    "R": {
+     "Y": 197,
+     "0": 20,
+     ".": 11
+    },
+    "D": {
+     "0": 25,
+     "N": 182,
+     ".": 11,
+     "Y": 6
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 77,
+   "clerk_roll": "78",
+   "date": "2025-03-27",
+   "bill": "HJRES75",
+   "question": "On Passage",
+   "desc": "Providing for congressional disapproval of the rule submitted by the Office of Energy Efficiency and Renewable Energy, Department of Energy relating to \u201cEnergy Conservation Program: Energy Conservation Standards for Commercial Refrigerators",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 214,
+   "nay": 193,
+   "mid1": -0.033,
+   "spread1": -0.55,
+   "by_party": {
+    "R": {
+     "Y": 209,
+     "0": 8,
+     ".": 11
+    },
+    "D": {
+     "N": 193,
+     "0": 15,
+     ".": 11,
+     "Y": 5
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 220,
+   "clerk_roll": "221",
+   "date": "2025-09-03",
+   "bill": "HRES672",
+   "question": "On Ordering the Previous Question",
+   "desc": "Providing for consideration of the bill H.R. 4553 the Energy and Water Development and Related Agencies Appropriations Act, 2026; providing for consideration of the joint resolutions H.J. Res. 104, H.J. Res. 105, and H.J. Res. 106; and for ",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 212,
+   "nay": 209,
+   "mid1": 0.028,
+   "spread1": -0.714,
+   "by_party": {
+    "R": {
+     "Y": 212,
+     "0": 7,
+     ".": 9
+    },
+    "D": {
+     "N": 209,
+     ".": 12,
+     "0": 3
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 221,
+   "clerk_roll": "222",
+   "date": "2025-09-03",
+   "bill": "HRES672",
+   "question": "On Agreeing to the Resolution",
+   "desc": "Providing for consideration of the bill H.R. 4553 the Energy and Water Development and Related Agencies Appropriations Act, 2026; providing for consideration of the joint resolutions H.J. Res. 104, H.J. Res. 105, and H.J. Res. 106; and for ",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 212,
+   "nay": 208,
+   "mid1": 0.027,
+   "spread1": -0.714,
+   "by_party": {
+    "R": {
+     "Y": 212,
+     "0": 6,
+     ".": 9,
+     "P": 1
+    },
+    "D": {
+     "N": 208,
+     ".": 12,
+     "0": 4
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 237,
+   "clerk_roll": "238",
+   "date": "2025-09-04",
+   "bill": "HR4553",
+   "question": "On Motion to Recommit",
+   "desc": "Energy and Water Development and Related Agencies Appropriations Act, 2026",
+   "dtl": "",
+   "result": "Failed",
+   "yea": 209,
+   "nay": 218,
+   "mid1": 0.028,
+   "spread1": 0.714,
+   "by_party": {
+    "R": {
+     "N": 218,
+     ".": 9,
+     "0": 1
+    },
+    "D": {
+     "Y": 209,
+     ".": 12,
+     "0": 3
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 238,
+   "clerk_roll": "239",
+   "date": "2025-09-04",
+   "bill": "HR4553",
+   "question": "On Passage",
+   "desc": "Energy and Water Development and Related Agencies Appropriations Act, 2026",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 214,
+   "nay": 213,
+   "mid1": -0.163,
+   "spread1": -0.583,
+   "by_party": {
+    "R": {
+     "Y": 214,
+     "N": 4,
+     ".": 9,
+     "0": 1
+    },
+    "D": {
+     "N": 209,
+     ".": 12,
+     "0": 3
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 241,
+   "clerk_roll": "242",
+   "date": "2025-09-09",
+   "bill": "HRES682",
+   "question": "On Ordering the Previous Question",
+   "desc": "Providing for consideration of the bill (H.R. 3838) Streamlining Procurement for Effective Execution and Delivery and National Defense Authorization Act for FY 2026, and providing for consideration of the bill (H.R. 3486) Stop Illegal Entry",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 213,
+   "nay": 207,
+   "mid1": 0.028,
+   "spread1": -0.714,
+   "by_party": {
+    "R": {
+     "Y": 213,
+     "0": 5,
+     ".": 10
+    },
+    "D": {
+     "N": 207,
+     ".": 12,
+     "0": 5
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 242,
+   "clerk_roll": "243",
+   "date": "2025-09-09",
+   "bill": "HRES682",
+   "question": "On Agreeing to the Resolution",
+   "desc": "Providing for consideration of the bill (H.R. 3838) Streamlining Procurement for Effective Execution and Delivery and National Defense Authorization Act for FY 2026, and providing for consideration of the bill (H.R. 3486) Stop Illegal Entry",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 210,
+   "nay": 207,
+   "mid1": -0.03,
+   "spread1": -0.668,
+   "by_party": {
+    "R": {
+     "Y": 210,
+     "0": 8,
+     ".": 9,
+     "N": 1
+    },
+    "D": {
+     "N": 206,
+     ".": 12,
+     "0": 6
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 260,
+   "clerk_roll": "261",
+   "date": "2025-09-10",
+   "bill": "HR3838",
+   "question": "On Motion to Recommit",
+   "desc": "Streamlining Procurement for Effective Execution and Delivery and National Defense Authorization Act for Fiscal Year 2026",
+   "dtl": "",
+   "result": "Failed",
+   "yea": 208,
+   "nay": 219,
+   "mid1": -0.068,
+   "spread1": 0.713,
+   "by_party": {
+    "R": {
+     "N": 218,
+     "0": 1,
+     ".": 9
+    },
+    "D": {
+     "Y": 208,
+     ".": 11,
+     "0": 4,
+     "N": 1
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 261,
+   "clerk_roll": "262",
+   "date": "2025-09-10",
+   "bill": "HR3838",
+   "question": "On Passage",
+   "desc": "Streamlining Procurement for Effective Execution and Delivery and National Defense Authorization Act for Fiscal Year 2026",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 231,
+   "nay": 196,
+   "mid1": -0.387,
+   "spread1": -0.604,
+   "by_party": {
+    "R": {
+     "Y": 214,
+     "0": 1,
+     "N": 4,
+     ".": 9
+    },
+    "D": {
+     "N": 192,
+     "Y": 17,
+     ".": 11,
+     "0": 4
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 276,
+   "clerk_roll": "277",
+   "date": "2025-09-18",
+   "bill": "HR3062",
+   "question": "On Passage",
+   "desc": "Promoting Cross-border Energy Infrastructure Act",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 224,
+   "nay": 203,
+   "mid1": 0.012,
+   "spread1": -0.54,
+   "by_party": {
+    "R": {
+     "Y": 217,
+     "0": 2,
+     ".": 9
+    },
+    "D": {
+     "N": 203,
+     ".": 11,
+     "Y": 7,
+     "0": 3
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 328,
+   "clerk_roll": "329",
+   "date": "2025-12-11",
+   "bill": "HR3898",
+   "question": "On Motion to Recommit",
+   "desc": "PERMIT Act",
+   "dtl": "",
+   "result": "Failed",
+   "yea": 210,
+   "nay": 216,
+   "mid1": 0.026,
+   "spread1": 0.714,
+   "by_party": {
+    "R": {
+     "N": 216,
+     "0": 4,
+     ".": 8
+    },
+    "D": {
+     "Y": 210,
+     ".": 11,
+     "0": 3
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 329,
+   "clerk_roll": "330",
+   "date": "2025-12-11",
+   "bill": "HR3898",
+   "question": "On Passage",
+   "desc": "PERMIT Act",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 221,
+   "nay": 205,
+   "mid1": -0.025,
+   "spread1": -0.528,
+   "by_party": {
+    "R": {
+     "Y": 215,
+     "N": 1,
+     "0": 4,
+     ".": 8
+    },
+    "D": {
+     "N": 204,
+     ".": 11,
+     "Y": 6,
+     "0": 3
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 332,
+   "clerk_roll": "333",
+   "date": "2025-12-12",
+   "bill": "HR3668",
+   "question": "On Motion to Recommit",
+   "desc": "Improving Interagency Coordination for Pipeline Reviews Act",
+   "dtl": "",
+   "result": "Failed",
+   "yea": 194,
+   "nay": 204,
+   "mid1": 0.028,
+   "spread1": 0.713,
+   "by_party": {
+    "R": {
+     "N": 204,
+     "0": 15,
+     ".": 9
+    },
+    "D": {
+     "Y": 194,
+     "0": 19,
+     ".": 11
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 333,
+   "clerk_roll": "334",
+   "date": "2025-12-12",
+   "bill": "HR3668",
+   "question": "On Passage",
+   "desc": "Improving Interagency Coordination for Pipeline Reviews Act",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 213,
+   "nay": 184,
+   "mid1": -0.076,
+   "spread1": -0.492,
+   "by_party": {
+    "R": {
+     "Y": 206,
+     "0": 12,
+     "N": 2,
+     ".": 8
+    },
+    "D": {
+     "N": 182,
+     "0": 24,
+     ".": 11,
+     "Y": 7
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 336,
+   "clerk_roll": "337",
+   "date": "2025-12-16",
+   "bill": "HRES951",
+   "question": "On Ordering the Previous Question",
+   "desc": "Providing for consideration of the bills (H.R. 4776) the SPEED Act; (H.R. 1366) the Mining Regulatory Clarity Act: (H.R. 845) the Pet and Livestock Protection Act; (H.R. 3616) the Reliable Power Act; (H.R. 3632) the Power Plant Reliability ",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 215,
+   "nay": 207,
+   "mid1": 0.028,
+   "spread1": -0.713,
+   "by_party": {
+    "R": {
+     "Y": 215,
+     "0": 5,
+     ".": 8
+    },
+    "D": {
+     "N": 207,
+     ".": 11,
+     "0": 6
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 337,
+   "clerk_roll": "338",
+   "date": "2025-12-16",
+   "bill": "HRES951",
+   "question": "On Agreeing to the Resolution",
+   "desc": "Providing for consideration of the bills (H.R. 4776) the SPEED Act; (H.R. 1366) the Mining Regulatory Clarity Act: (H.R. 845) the Pet and Livestock Protection Act; (H.R. 3616) the Reliable Power Act; (H.R. 3632) the Power Plant Reliability ",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 215,
+   "nay": 209,
+   "mid1": -0.094,
+   "spread1": -0.633,
+   "by_party": {
+    "R": {
+     "Y": 215,
+     "N": 2,
+     "0": 3,
+     ".": 8
+    },
+    "D": {
+     "N": 207,
+     ".": 11,
+     "0": 6
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 354,
+   "clerk_roll": "355",
+   "date": "2025-12-18",
+   "bill": "HR4776",
+   "question": "On Motion to Recommit",
+   "desc": "SPEED Act",
+   "dtl": "",
+   "result": "Failed",
+   "yea": 206,
+   "nay": 211,
+   "mid1": -0.036,
+   "spread1": 0.709,
+   "by_party": {
+    "R": {
+     "N": 210,
+     "0": 10,
+     ".": 8
+    },
+    "D": {
+     "Y": 206,
+     ".": 11,
+     "0": 6,
+     "N": 1
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 355,
+   "clerk_roll": "356",
+   "date": "2025-12-18",
+   "bill": "HR4776",
+   "question": "On Passage",
+   "desc": "SPEED Act",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 221,
+   "nay": 196,
+   "mid1": 0.121,
+   "spread1": -0.419,
+   "by_party": {
+    "R": {
+     "Y": 210,
+     "0": 9,
+     "N": 1,
+     ".": 8
+    },
+    "D": {
+     "N": 195,
+     ".": 11,
+     "Y": 11,
+     "0": 7
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 365,
+   "clerk_roll": "5",
+   "date": "2026-01-08",
+   "bill": "HR6938",
+   "question": "On Retaining Division A",
+   "desc": "Commerce, Justice, Science; Energy and Water Development; and Interior and Environment Appropriations Act, 2026",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 375,
+   "nay": 47,
+   "mid1": 0.846,
+   "spread1": 0.294,
+   "by_party": {
+    "R": {
+     "Y": 171,
+     "0": 7,
+     "N": 40,
+     ".": 10
+    },
+    "D": {
+     "Y": 204,
+     ".": 11,
+     "N": 7,
+     "0": 2
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 366,
+   "clerk_roll": "6",
+   "date": "2026-01-08",
+   "bill": "HR6938",
+   "question": "On Retaining Divisions B and C",
+   "desc": "Commerce, Justice, Science; Energy and Water Development; and Interior and Environment Appropriations Act, 2026",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 419,
+   "nay": 6,
+   "mid1": 0.0,
+   "spread1": 0.0,
+   "by_party": {
+    "R": {
+     "Y": 210,
+     "0": 5,
+     "N": 3,
+     ".": 10
+    },
+    "D": {
+     "Y": 209,
+     ".": 11,
+     "N": 3,
+     "0": 1
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 367,
+   "clerk_roll": "7",
+   "date": "2026-01-08",
+   "bill": "HR6938",
+   "question": "On Passage",
+   "desc": "Commerce, Justice, Science; Energy and Water Development; and Interior and Environment Appropriations Act, 2026",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 397,
+   "nay": 28,
+   "mid1": 0.67,
+   "spread1": 0.165,
+   "by_party": {
+    "R": {
+     "Y": 191,
+     "0": 5,
+     "N": 22,
+     ".": 10
+    },
+    "D": {
+     "Y": 206,
+     "0": 1,
+     ".": 11,
+     "N": 6
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 433,
+   "clerk_roll": "73",
+   "date": "2026-02-24",
+   "bill": "HRES1075",
+   "question": "On Ordering the Previous Question",
+   "desc": "Providing for consideration of the bill (H.R. 4626) the Don\u2019t Mess With My Home Appliances Act; and providing for consideration of the bill (H.R. 4758) the Homeowner Energy Freedom Act",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 208,
+   "nay": 189,
+   "mid1": 0.021,
+   "spread1": -0.715,
+   "by_party": {
+    "R": {
+     "Y": 208,
+     ".": 10,
+     "0": 10
+    },
+    "D": {
+     "N": 189,
+     "0": 25,
+     ".": 10
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 434,
+   "clerk_roll": "74",
+   "date": "2026-02-24",
+   "bill": "HRES1075",
+   "question": "On Agreeing to the Resolution",
+   "desc": "Providing for consideration of the bill (H.R. 4626) the Don\u2019t Mess With My Home Appliances Act; and providing for consideration of the bill (H.R. 4758) the Homeowner Energy Freedom Act",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 208,
+   "nay": 187,
+   "mid1": 0.021,
+   "spread1": -0.715,
+   "by_party": {
+    "R": {
+     "Y": 208,
+     ".": 10,
+     "0": 10
+    },
+    "D": {
+     "N": 187,
+     "0": 27,
+     ".": 10
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 437,
+   "clerk_roll": "77",
+   "date": "2026-02-25",
+   "bill": "HR4758",
+   "question": "On Motion to Recommit",
+   "desc": "Homeowner Energy Freedom Act",
+   "dtl": "",
+   "result": "Failed",
+   "yea": 198,
+   "nay": 208,
+   "mid1": 0.026,
+   "spread1": 0.713,
+   "by_party": {
+    "R": {
+     "N": 208,
+     "0": 10,
+     ".": 10
+    },
+    "D": {
+     "Y": 198,
+     ".": 10,
+     "0": 16
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 438,
+   "clerk_roll": "78",
+   "date": "2026-02-25",
+   "bill": "HR4758",
+   "question": "On Passage",
+   "desc": "Homeowner Energy Freedom Act",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 210,
+   "nay": 199,
+   "mid1": 0.09,
+   "spread1": -0.687,
+   "by_party": {
+    "R": {
+     "Y": 210,
+     "0": 7,
+     ".": 10,
+     "N": 1
+    },
+    "D": {
+     "N": 198,
+     ".": 10,
+     "0": 15,
+     "P": 1
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     ".": 1
+    }
+   }
+  },
+  {
+   "roll": 489,
+   "clerk_roll": "129",
+   "date": "2026-04-21",
+   "bill": "S1020",
+   "question": "On Motion to Suspend the Rules and Pass",
+   "desc": "To require the Federal Energy Regulatory Commission to extend the time period during which licensees are required to commence construction of certain hydropower projects",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 394,
+   "nay": 14,
+   "mid1": 0.447,
+   "spread1": 0.17,
+   "by_party": {
+    "R": {
+     "Y": 186,
+     "0": 16,
+     "N": 14,
+     ".": 12
+    },
+    "D": {
+     "Y": 207,
+     ".": 11,
+     "0": 6
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     "Y": 1
+    }
+   }
+  },
+  {
+   "roll": 492,
+   "clerk_roll": "132",
+   "date": "2026-04-22",
+   "bill": "HRES1182",
+   "question": "On Agreeing to the Resolution",
+   "desc": "Expressing support for rural communities across the United States as stewards of the environment, major suppliers of the United States energy resources, critical providers of food production and manufacturing capacity, and drivers of nation",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 220,
+   "nay": 196,
+   "mid1": -0.032,
+   "spread1": -0.563,
+   "by_party": {
+    "R": {
+     "Y": 212,
+     ".": 11,
+     "0": 5
+    },
+    "D": {
+     "N": 196,
+     "P": 2,
+     ".": 12,
+     "Y": 7,
+     "0": 7
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     "Y": 1
+    }
+   }
+  },
+  {
+   "roll": 637,
+   "clerk_roll": "277",
+   "date": "2026-07-22",
+   "bill": "HR8800",
+   "question": "On Motion to Recommit",
+   "desc": "National Defense Authorization Act for Fiscal Year 2027",
+   "dtl": "",
+   "result": "Failed",
+   "yea": 213,
+   "nay": 216,
+   "mid1": -0.157,
+   "spread1": 0.595,
+   "by_party": {
+    "R": {
+     "N": 215,
+     ".": 10,
+     "0": 1,
+     "Y": 2
+    },
+    "D": {
+     "Y": 211,
+     ".": 12,
+     "0": 1
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     "N": 1
+    }
+   }
+  },
+  {
+   "roll": 638,
+   "clerk_roll": "278",
+   "date": "2026-07-22",
+   "bill": "HR8800",
+   "question": "On Passage",
+   "desc": "National Defense Authorization Act for Fiscal Year 2027",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 216,
+   "nay": 212,
+   "mid1": -0.227,
+   "spread1": -0.472,
+   "by_party": {
+    "R": {
+     "Y": 209,
+     ".": 10,
+     "0": 2,
+     "N": 7
+    },
+    "D": {
+     "N": 205,
+     ".": 12,
+     "Y": 6,
+     "0": 1
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     "Y": 1
+    }
+   }
+  },
+  {
+   "roll": 672,
+   "clerk_roll": "312",
+   "date": "2026-09-16",
+   "bill": "HR9340",
+   "question": "On Motion to Suspend the Rules and Pass, as Amended",
+   "desc": "Ratepayer Protection Act",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 417,
+   "nay": 3,
+   "mid1": 0.0,
+   "spread1": 0.0,
+   "by_party": {
+    "R": {
+     "Y": 210,
+     "0": 7,
+     ".": 11
+    },
+    "D": {
+     "Y": 206,
+     ".": 10,
+     "0": 5,
+     "N": 3
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     "Y": 1
+    }
+   }
+  },
+  {
+   "roll": 710,
+   "clerk_roll": "350",
+   "date": "2026-12-10",
+   "bill": "HRES1691",
+   "question": "On Ordering the Previous Question",
+   "desc": "Providing for consideration of the bill (H.R. 11244) Michael D. Rogers National Defense Authorization Act for Fiscal Year 2027, and providing for consideration of the bill (H.R. 11245) Foreign Intelligence Accountability Act",
+   "dtl": "",
+   "result": "Passed",
+   "yea": 212,
+   "nay": 210,
+   "mid1": -0.136,
+   "spread1": -0.554,
+   "by_party": {
+    "R": {
+     "Y": 211,
+     "0": 6,
+     ".": 10,
+     "N": 1
+    },
+    "D": {
+     "N": 209,
+     ".": 11,
+     "0": 4
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     "Y": 1
+    }
+   }
+  },
+  {
+   "roll": 711,
+   "clerk_roll": "351",
+   "date": "2026-12-10",
+   "bill": "HRES1691",
+   "question": "On Agreeing to the Resolution",
+   "desc": "Providing for consideration of the bill (H.R. 11244) Michael D. Rogers National Defense Authorization Act for Fiscal Year 2027, and providing for consideration of the bill (H.R. 11245) Foreign Intelligence Accountability Act",
+   "dtl": "",
+   "result": "Failed",
+   "yea": 197,
+   "nay": 224,
+   "mid1": -0.26,
+   "spread1": -0.505,
+   "by_party": {
+    "R": {
+     "Y": 196,
+     "0": 8,
+     ".": 10,
+     "N": 14
+    },
+    "D": {
+     "N": 210,
+     ".": 11,
+     "0": 3
+    },
+    "?": {
+     ".": 1
+    },
+    "I": {
+     "Y": 1
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "as_of": {
+  "utc": "2026-12-12T17:03:00+00:00",
+  "ts": 1797094980
+ },
+ "items": [
+  {
+   "venue": "PredictIt",
+   "question": "Will the Senate pass the NDAA before 2027?: Will the Senate pass the NDAA before 2027?",
+   "p": 0.0,
+   "bid": 0.6,
+   "ask": 0.6,
+   "url": "https://www.predictit.org/markets/detail/9178/Will-the-Senate-pass-the-NDAA-before-2027"
+  },
+  {
+   "venue": "PredictIt",
+   "question": "Will the House pass the NDAA before 2027?: Will the House pass the NDAA before 2027?",
+   "p": 0.0,
+   "bid": null,
+   "ask": null,
+   "url": "https://www.predictit.org/markets/detail/9179/Will-the-House-pass-the-NDAA-before-2027"
+  }
+ ]
+}

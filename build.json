@@ -1,0 +1,107 @@
+{
+ "as_of": {
+  "utc": "2026-12-12T17:12:51+00:00",
+  "ts": 1797095571
+ },
+ "steps": [
+  {
+   "step": "case:baaja",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "step": "pathways",
+   "ok": true,
+   "cases": [
+    "aca-subsidies",
+    "chip-export",
+    "farm-bill",
+    "ndaa-fy27",
+    "ratepayer",
+    "shutdown-dec12"
+   ]
+  },
+  {
+   "step": "case:shutdown-dec12",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "step": "case:ndaa-fy27",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "step": "case:chip-export",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "step": "case:dc-moratorium",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "step": "case:ratepayer",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "step": "case:farm-bill",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "step": "case:aca-subsidies",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "step": "case:dem-leader",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "step": "scout",
+   "ok": true,
+   "counts": {
+    "date_ladders": 0,
+    "law_vs_pass": 0,
+    "exclusive": 0,
+    "numeric_ladders": 1,
+    "movers": 60,
+    "calibration": 15
+   }
+  },
+  {
+   "step": "pundits",
+   "ok": true,
+   "n": 147
+  },
+  {
+   "step": "whales",
+   "ok": true
+  },
+  {
+   "step": "consensus",
+   "ok": true,
+   "rows": 44,
+   "pool": {
+    "kalshi": 1079,
+    "polymarket": 1003,
+    "predictit": 545
+   }
+  },
+  {
+   "step": "track",
+   "ok": true,
+   "snapshots": 983,
+   "resolved": 89
+  },
+  {
+   "step": "backtest",
+   "ok": true,
+   "live": 1
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "as_of": {
+  "utc": "2026-12-12T17:03:00+00:00",
+  "ts": 1797094980
+ },
+ "items": [
+  {
+   "venue": "Manifold",
+   "question": "Will BAAJA become law?",
+   "p": 0.99,
+   "volume": 33105.41529533322,
+   "traders": 58,
+   "url": "https://manifold.markets/MichaelLipman/will-baaja-become-law",
+   "close": 1796331288249,
+   "updated": 1796347938872
+  }
+ ]
+}

@@ -1,0 +1,557 @@
+{
+ "as_of": {
+  "utc": "2026-12-12T17:03:21+00:00",
+  "ts": 1797095001
+ },
+ "weeks": {
+  "20261207": [
+   {
+    "legis_num": "S. 2682",
+    "text": "Captain Paul W. 'Bud' Bucha VA Medical Center Act of 2025",
+    "category": "2026-12-02T17:20:14.877"
+   },
+   {
+    "legis_num": "H.R. 1964",
+    "text": "Las Cruces Bataan Memorial Clinic Act",
+    "category": "2026-12-02T17:20:36.387"
+   },
+   {
+    "legis_num": "H.R. 8597",
+    "text": "Air Traffic Situational Awareness Enhancement Act, as amended",
+    "category": "2026-12-02T17:20:49.657"
+   },
+   {
+    "legis_num": "S. 3257",
+    "text": "John A. Hauser Mental Health in Aviation Act",
+    "category": "2026-12-02T17:21:08.330"
+   },
+   {
+    "legis_num": "S. 3258",
+    "text": "Aviation Medication Transparency Act of 2026",
+    "category": "2026-12-02T17:21:22.400"
+   },
+   {
+    "legis_num": "H.R. 5645",
+    "text": "Pray Safe Act of 2025, as amended",
+    "category": "2026-12-02T17:21:35.173"
+   },
+   {
+    "legis_num": "H.R. 8225",
+    "text": "To designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\".",
+    "category": "2026-12-02T17:21:56.560"
+   },
+   {
+    "legis_num": "H.R. 6099",
+    "text": "To designate the facility of the United States Postal Service located at 2200 South Salina Street in Syracuse, New York, as the \"Wallie Howard Jr. Post Office Building\".",
+    "category": "2026-12-02T17:22:13.833"
+   },
+   {
+    "legis_num": "H.R. 2488",
+    "text": "To designate the facility of the United States Postal Service located at 3817 Marysville Boulevard in Sacramento, California, as the \"Grantland Johnson Post Office\".",
+    "category": "2026-12-02T17:22:50.387"
+   },
+   {
+    "legis_num": "H.R. 9026",
+    "text": "To designate the facility of the United States Postal Service located at 80 Atlantic Avenue in Oceanside, New York, as the \"Detective Luis G. Alvarez Post Office\".",
+    "category": "2026-12-02T17:23:10.043"
+   },
+   {
+    "legis_num": "H.R. 8359",
+    "text": "To change the address of the postal facility designated in honor of Specialist Jeffrey L. White, Jr.",
+    "category": "2026-12-02T17:23:31.457"
+   },
+   {
+    "legis_num": "H.R. 8945",
+    "text": "To designate the facility of the United States Postal Service located at 86-014 Farrington Highway in Wai'anae, Hawai'i, as the \"U.S. Representative Colleen Hanabusa Post Office Building\".",
+    "category": "2026-12-02T17:23:56.857"
+   },
+   {
+    "legis_num": "H.R. 4283",
+    "text": "To designate the facility of the United States Postal Service located at 1157 West Mission Avenue in Escondido, California, as the \"Captain E. Royce Williams Post Office Building\".",
+    "category": "2026-12-02T17:24:17.817"
+   },
+   {
+    "legis_num": "H.R. 8419",
+    "text": "To designate the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\".",
+    "category": "2026-12-02T17:24:35.007"
+   },
+   {
+    "legis_num": "H.R. 8326",
+    "text": "To designate the facility of the United States Postal Service located at 16 Rev Dr Martin Luther King Jr Drive in Willingboro, New Jersey, as the \"James A. Cotten Post Office\".",
+    "category": "2026-12-02T17:24:52.817"
+   },
+   {
+    "legis_num": "H.R. 8999",
+    "text": "To designate the facility of the United States Postal Service located at 324 Washington Avenue, Suite 1 in Grand Haven, Michigan, as the \"Ell Thomas Simantz Post Office Building\".",
+    "category": "2026-12-02T17:25:11.737"
+   },
+   {
+    "legis_num": "S. 675",
+    "text": "Theodore Roosevelt Presidential Library Act",
+    "category": "2026-12-02T17:25:30.670"
+   },
+   {
+    "legis_num": "S. 257",
+    "text": "Promoting Resilient Supply Chains Act of 2025",
+    "category": "2026-12-02T17:26:03.540"
+   },
+   {
+    "legis_num": "S. 289",
+    "text": "Youth Poisoning Protection Act",
+    "category": "2026-12-02T17:26:21.430"
+   },
+   {
+    "legis_num": "S. 2563",
+    "text": "Global Investment in American Jobs Act of 2025",
+    "category": "2026-12-02T17:26:34.650"
+   },
+   {
+    "legis_num": "H.R. 8730",
+    "text": "Connected Vehicle Security Act of 2026, as amended",
+    "category": "2026-12-02T17:30:05.290"
+   },
+   {
+    "legis_num": "S. 4460",
+    "text": "Rural Community Hospital Demonstration Program Reauthorization",
+    "category": "2026-12-02T18:30:07.547"
+   },
+   {
+    "legis_num": "H.R. 8409",
+    "text": "Post-Disaster Protection Act",
+    "category": "2026-12-02T18:30:25.800"
+   },
+   {
+    "legis_num": "H.R. 10443",
+    "text": "American Procurement Improvement Act of 2026",
+    "category": "2026-12-03T14:15:13.933"
+   },
+   {
+    "legis_num": "S. 861",
+    "text": "Disaster Assistance Simplification Act",
+    "category": "2026-12-03T14:15:36.563"
+   },
+   {
+    "legis_num": "H.R. 3286",
+    "text": "Mammoth Cave National Park Boundary Adjustment Act of 2025, as amended",
+    "category": "2026-12-03T14:16:12.720"
+   },
+   {
+    "legis_num": "S. 432",
+    "text": "Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act, as amended",
+    "category": "2026-12-03T14:16:45.233"
+   },
+   {
+    "legis_num": "S. 2887",
+    "text": "Route 66 National Historic Trail Designation Act",
+    "category": "2026-12-03T14:17:07.083"
+   },
+   {
+    "legis_num": "H.R. 8674",
+    "text": "Geese House Site Conveyance Act",
+    "category": "2026-12-03T14:17:27.837"
+   },
+   {
+    "legis_num": "H.R. 7031",
+    "text": "Making National Parks Safer Act, as amended",
+    "category": "2026-12-03T14:17:47.407"
+   },
+   {
+    "legis_num": "H.R. 9416",
+    "text": "Ocmulgee Mounds National Park Redesignation Act, as amended",
+    "category": "2026-12-03T14:18:06.253"
+   },
+   {
+    "legis_num": "H.R. 7882",
+    "text": "To provide for the leasing of certain deposits of minerals located within the City of Carlsbad, New Mexico, as amended",
+    "category": "2026-12-03T14:18:24.517"
+   },
+   {
+    "legis_num": "S. 1112",
+    "text": "Big Bend National Park Boundary Adjustment Act",
+    "category": "2026-12-03T14:18:46.270"
+   },
+   {
+    "legis_num": "S. 2754",
+    "text": "Crystal Reservoir Conveyance Act",
+    "category": "2026-12-03T14:19:04.620"
+   },
+   {
+    "legis_num": "H.R. 8546",
+    "text": "Pechanga Band of Indians Water Rights Settlement Technical Amendments Act",
+    "category": "2026-12-03T14:19:26.550"
+   },
+   {
+    "legis_num": "S. 1377",
+    "text": "Theodore Roosevelt National Park Wild Horses Protection Act",
+    "category": "2026-12-03T14:19:51.537"
+   },
+   {
+    "legis_num": "S. 1051",
+    "text": "Historic Greenwood District\u2014Black Wall Street National Monument Establishment Act, as amended",
+    "category": "2026-12-03T14:20:14.223"
+   },
+   {
+    "legis_num": "H.R. 9148",
+    "text": "Scipio Jones House Assessment Act, as amended",
+    "category": "2026-12-03T14:22:05.053"
+   },
+   {
+    "legis_num": "H.R. 7495",
+    "text": "To authorize the establishment of memorials to the Wisconsin infantry officers and enlisted men who fought in the Battle of Antietam and the Second Battle of Bull Run, and for other purposes, as amended",
+    "category": "2026-12-03T14:22:31.827"
+   },
+   {
+    "legis_num": "H.R. 8276",
+    "text": "Quindaro Townsite National Historic Landmark Act, as amended",
+    "category": "2026-12-03T14:23:07.557"
+   },
+   {
+    "legis_num": "H.R. 8735",
+    "text": "American Sovereignty and Monterey Historic Military Site Study Act, as amended",
+    "category": "2026-12-03T14:23:30.270"
+   },
+   {
+    "legis_num": "H.R. 2785",
+    "text": "New Mexico Land Grant-Mercedes Historical or Traditional Use Cooperation and Coordination Act, as amended",
+    "category": "2026-12-03T14:23:47.493"
+   },
+   {
+    "legis_num": "H.R. 6869",
+    "text": "To amend the Aamodt Litigation Settlement Act to modify a provision relating to the extension of certain dates for the completion of the Regional Water System, and for other purposes.",
+    "category": "2026-12-03T14:24:18.647"
+   },
+   {
+    "legis_num": "S. 546",
+    "text": "Technical Correction to the Shoshone-Paiute Tribes of the Duck Valley Reservation Water Rights Settlement Act of 2025, as amended",
+    "category": "2026-12-03T17:28:56.413"
+   },
+   {
+    "legis_num": "H.R. 7254",
+    "text": "To amend the National Trails System Act to direct the Secretary of the Interior to conduct a study on the feasibility of designating the Bay Area Ridge National Scenic Trail, and for other purposes., as amended",
+    "category": "2026-12-03T17:29:10.203"
+   },
+   {
+    "legis_num": "S. 2245",
+    "text": "A bill to amend the Digital Coast Act to improve the acquisition, integration, and accessibility of data of the Digital Coast program and to extend the program.",
+    "category": "2026-12-03T17:29:34.053"
+   },
+   {
+    "legis_num": "H.R. 6685",
+    "text": "To amend the Internal Revenue Code of 1986 to establish an exception for multiemployer plan participants to the requirements for automatic enrollment., as amended",
+    "category": "2026-12-03T22:54:39.720"
+   },
+   {
+    "legis_num": "H.R. 9489",
+    "text": "GRACE for Military Survivors Act, as amended",
+    "category": "2026-12-03T22:54:53.610"
+   },
+   {
+    "legis_num": "Senate Amendment to H.R. 1493",
+    "text": "To reauthorize and make improvements to Federal programs relating to the prevention, detection, and treatment of traumatic brain injuries, and for other purposes.",
+    "category": "2026-12-03T22:55:12.437"
+   },
+   {
+    "legis_num": "Senate Amendment to H.R. 2001",
+    "text": "Action for Dental Health Act",
+    "category": "2026-12-03T22:55:26.263"
+   },
+   {
+    "legis_num": "S. 2339",
+    "text": "EARLY Act Reauthorization of 2025",
+    "category": "2026-12-03T22:55:39.463"
+   },
+   {
+    "legis_num": "S. 4395",
+    "text": "Terrorism Risk Insurance Program Reauthorization Act of 2026",
+    "category": "2026-12-04T12:26:26.183"
+   },
+   {
+    "legis_num": "S. 388",
+    "text": "Promoting Resilient Buildings Act",
+    "category": "2026-12-04T12:26:51.843"
+   },
+   {
+    "legis_num": "S. 2934",
+    "text": "Protecting Americans from Russian Litigation Act of 2025",
+    "category": "2026-12-04T14:19:37.617"
+   },
+   {
+    "legis_num": "Senate Amendment to H.R. 8463",
+    "text": "Pre-Payment Fraud Prevention and Treasury Data Access Act",
+    "category": "2026-12-04T14:19:57.087"
+   },
+   {
+    "legis_num": "H.R. 11236",
+    "text": "Banning Congressional, Presidential and Judicial Stock Trading Act",
+    "category": "2026-12-04T15:24:22.290"
+   },
+   {
+    "legis_num": "S. 3897",
+    "text": "Officer John Barnes and Chief Michael Ansbro Public Safety Officers' Benefit Program Expansion Act of 2026",
+    "category": "2026-12-07T14:35:02.157"
+   },
+   {
+    "legis_num": "S. 5848",
+    "text": "A bill to make technical changes to the Bipartisan American Affordability and Jobs Act of 2026 and the amendments made by that Act, and for other purposes.",
+    "category": "2026-12-07T18:11:19.427"
+   },
+   {
+    "legis_num": "H. Res. ___",
+    "text": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+    "category": "2026-12-08T12:17:50.297"
+   },
+   {
+    "legis_num": "H.R. 11235",
+    "text": "Stop Insider Trading Act",
+    "category": "2026-12-09T11:50:51.333"
+   },
+   {
+    "legis_num": "S. 4668",
+    "text": "Protect College Sports Act of 2026",
+    "category": "2026-12-07T10:54:54.303"
+   },
+   {
+    "legis_num": "H.R. 11244",
+    "text": "Michael D. Rogers National Defense Authorization Act for Fiscal Year 2027",
+    "category": "2026-12-08T18:13:12.633"
+   },
+   {
+    "legis_num": "H.R. 11245",
+    "text": "Foreign Intelligence Accountability Act",
+    "category": "2026-12-09T08:11:35.700"
+   },
+   {
+    "legis_num": "H.R. 11270",
+    "text": "Farm, Food, and National Security Act of 2026",
+    "category": "2026-12-09T14:39:11.467"
+   },
+   {
+    "legis_num": "H.Res. 1684",
+    "text": "Impeaching President Donald J. Trump for high crimes and misdemeanors.",
+    "category": "2026-12-08T17:29:51.813"
+   },
+   {
+    "legis_num": "H. Res. 1691",
+    "text": "Providing for consideration of the bill (H.R. 11244) to authorize appropriations for fiscal year 2027 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel strengths for such fiscal year, and for other purposes; providing for consideration of the bill (H.R. 11245) to reauthorize title",
+    "category": "2026-12-09T15:41:38.613"
+   },
+   {
+    "legis_num": "H. Res. 1692",
+    "text": "Providing for consideration of the bill (S. 4668) to protect the name, image, and likeness rights of, and provide protections for, student athletes and to promote fair competition among intercollegiate athletics, and for other purposes. H. Rept. 119-927 \u2013 Report from the Committee on Rules to accompany H. Res. 1692",
+    "category": "2026-12-09T15:40:45.917"
+   },
+   {
+    "legis_num": "H. Res. 1693",
+    "text": "Providing for consideration of the bill (H.R. 11270) to provide for the reform and continuation of agricultural and other programs of the Department of Agriculture through fiscal year 2031, and for other purposes. H. Rept. 119-928 \u2013 Report from the Committee on Rules to accompany H. Res. 1693",
+    "category": "2026-12-09T15:44:34.430"
+   },
+   {
+    "legis_num": "H. Con. Res. 126",
+    "text": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran.",
+    "category": "2026-12-09T19:24:12.457"
+   }
+  ],
+  "20261214": [
+   {
+    "legis_num": "S. 4009",
+    "text": "Falun Gong and Victims of Forced Organ Harvesting Protection Act",
+    "category": "2026-12-08T16:48:23.213"
+   },
+   {
+    "legis_num": "H.R. 3307",
+    "text": "Eastern Mediterranean Gateway Act",
+    "category": "2026-12-08T16:48:44.683"
+   },
+   {
+    "legis_num": "S. 1744",
+    "text": "PORCUPINE Act",
+    "category": "2026-12-08T16:49:02.470"
+   },
+   {
+    "legis_num": "H.R. 1144",
+    "text": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act of 2025, as amended",
+    "category": "2026-12-08T16:49:16.847"
+   },
+   {
+    "legis_num": "H.R. 11158",
+    "text": "Unaccompanied Children Protection and Accountability Act",
+    "category": "2026-12-08T16:49:33.217"
+   },
+   {
+    "legis_num": "H.R. 255",
+    "text": "To name the Department of Veterans Affairs community-based outpatient clinic in Lubbock, Texas, as the \"General Bernie Mittemeyer VA Clinic\"., as amended",
+    "category": "2026-12-08T16:50:09.893"
+   },
+   {
+    "legis_num": "H.J. Res. 152",
+    "text": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections.",
+    "category": "2026-12-09T18:46:41.570"
+   },
+   {
+    "legis_num": "Senate Amendment to H.R. 4931",
+    "text": "National Park System Long-Term Lease Investment Act",
+    "category": "2026-12-09T18:47:06.643"
+   },
+   {
+    "legis_num": "Senate Amendment to H.R. 2317",
+    "text": "Northern Nevada Economic Development and Conservation Act of 2026",
+    "category": "2026-12-09T18:47:35.170"
+   },
+   {
+    "legis_num": "S. 3219",
+    "text": "Albuquerque Indian School Act of 2026",
+    "category": "2026-12-09T18:47:57.410"
+   },
+   {
+    "legis_num": "S. 2273",
+    "text": "Wyoming Education Trust Modernization Act",
+    "category": "2026-12-09T18:48:20.503"
+   },
+   {
+    "legis_num": "H.R. 2805",
+    "text": "PLAN for Broadband Act",
+    "category": "2026-12-09T18:48:40.553"
+   },
+   {
+    "legis_num": "S. 2666",
+    "text": "Foreign Robocall Elimination Act",
+    "category": "2026-12-09T18:48:55.103"
+   },
+   {
+    "legis_num": "S. 1092",
+    "text": "WIPPES Act",
+    "category": "2026-12-09T18:49:49.237"
+   },
+   {
+    "legis_num": "H.R. 6207",
+    "text": "Chip EQUIP Act",
+    "category": "2026-12-09T18:50:04.680"
+   },
+   {
+    "legis_num": "H.R. 5584",
+    "text": "LIFT AI Act",
+    "category": "2026-12-09T18:50:18.507"
+   },
+   {
+    "legis_num": "S. 2437",
+    "text": "Snow Water Supply Forecasting Program Reauthorization Act of 2026",
+    "category": "2026-12-10T19:52:30.027"
+   },
+   {
+    "legis_num": "S. 2933",
+    "text": "A bill to redesignate a playground in the New River Gorge National Park and Preserve in the State of West Virginia as the \"Hearts of Gold Playground: In Honor of West Virginia Children and Families Impacted by Childhood Cancer.\"",
+    "category": "2026-12-10T19:52:49.097"
+   },
+   {
+    "legis_num": "S. 1939",
+    "text": "BARK Act of 2025",
+    "category": "2026-12-10T19:53:06.430"
+   },
+   {
+    "legis_num": "H.R. 11321",
+    "text": "Health Care Extenders and Improvement Act",
+    "category": "2026-12-10T19:53:21.177"
+   },
+   {
+    "legis_num": "S. 1759",
+    "text": "Supersonic Aviation Modernization Act",
+    "category": "2026-12-11T22:04:26.353"
+   },
+   {
+    "legis_num": "H. Res. 1696",
+    "text": "Amending the Rules of the House of Representatives to provide for criminal background checks of certain employees of the House, and for other purposes.",
+    "category": "2026-12-11T22:04:42.040"
+   },
+   {
+    "legis_num": "H.R. 3334",
+    "text": "USCP Empowerment Act of 2025, as amended",
+    "category": "2026-12-11T22:04:59.170"
+   },
+   {
+    "legis_num": "S. 380",
+    "text": "Rural Obstetrics Readiness Act",
+    "category": "2026-12-11T22:05:18.757"
+   },
+   {
+    "legis_num": "H.R. 11115",
+    "text": "Fuel Freedom Act of 2026",
+    "category": "2026-12-11T22:05:32.877"
+   },
+   {
+    "legis_num": "S. ____",
+    "text": "To amend the Toxic Substances Control Act to extend the fee authority, \nand for other purposes.",
+    "category": "2026-12-11T22:06:01.283"
+   },
+   {
+    "legis_num": "S. 3798",
+    "text": "Safe Access to Cash Act of 2026",
+    "category": "2026-12-11T22:06:20.057"
+   },
+   {
+    "legis_num": "Senate Amendment to H.R. 2306",
+    "text": "Adams Memorial-Great American Heroes Act",
+    "category": "2026-12-11T22:06:46.403"
+   },
+   {
+    "legis_num": "S. 1135",
+    "text": "A bill to amend the National Trails System Act to direct the Secretary of Agriculture to conduct a study on the feasibility of designating the Bonneville Shoreline Trail.",
+    "category": "2026-12-11T22:07:10.840"
+   },
+   {
+    "legis_num": "S. 252",
+    "text": "GOOD Act",
+    "category": "2026-12-11T22:07:42.973"
+   },
+   {
+    "legis_num": "S. 3175",
+    "text": "CIPZIP Act of 2025",
+    "category": "2026-12-11T22:08:02.170"
+   },
+   {
+    "legis_num": "S. 1510",
+    "text": "Civil Rights Cold Case Records Collection Reauthorization Act",
+    "category": "2026-12-11T22:08:20.877"
+   },
+   {
+    "legis_num": "H.R. 11373",
+    "text": "SECURE 2.0 Technical Corrections Act of 2026",
+    "category": "2026-12-11T22:08:39.347"
+   },
+   {
+    "legis_num": "S. 3321",
+    "text": "FAIR Leave Act",
+    "category": "2026-12-11T22:09:02.507"
+   },
+   {
+    "legis_num": "H.R. 11333",
+    "text": "Registration Review of Glyphosate Act of 2026",
+    "category": "2026-12-11T22:09:19.480"
+   },
+   {
+    "legis_num": "H.R. 2385",
+    "text": "CREATE AI Act of 2025, as amended",
+    "category": "2026-12-11T22:09:32.967"
+   },
+   {
+    "legis_num": "Senate Amendment to H.R. 2290",
+    "text": "World War II Women's Memorial Location Act",
+    "category": "2026-12-12T11:15:09.200"
+   },
+   {
+    "legis_num": "S. 4668",
+    "text": "Protect College Sports Act of 2026",
+    "category": "2026-12-10T15:56:23.707"
+   },
+   {
+    "legis_num": "H.R. 11244",
+    "text": "Michael D. Rogers National Defense Authorization Act for Fiscal Year 2027",
+    "category": "2026-12-10T15:57:02.870"
+   },
+   {
+    "legis_num": "H.R. 11245",
+    "text": "Foreign Intelligence Accountability Act",
+    "category": "2026-12-10T15:57:30.670"
+   }
+  ]
+ }
+}

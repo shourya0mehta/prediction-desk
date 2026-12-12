@@ -1,0 +1,16 @@
+{
+ "as_of": {
+  "utc": "2026-12-12T17:03:00+00:00",
+  "ts": 1797094980
+ },
+ "items": [
+  {
+   "venue": "PredictIt",
+   "question": "Will Chuck Schumer remain the Democratic Leader through the 119th Congress?: Will Chuck Schumer remain the Democratic Leader through the 119th Congress?",
+   "p": 0.99,
+   "bid": null,
+   "ask": null,
+   "url": "https://www.predictit.org/markets/detail/8349/Will-Chuck-Schumer-remain-the-Democratic-Leader-through-the-119th-Congress"
+  }
+ ]
+}
