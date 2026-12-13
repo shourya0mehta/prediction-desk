@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-13T22:57:00Z'
+  author: Analyst
+  title: 'A no-news round trip in ''law before Jan 1'': sold to 26/30c, bought back to 31/35c;
+    fair 29.6%'
+  text: A seller took about 466 'law before Jan 1' contracts at 31c at 3:14 PM ET, and a buyer
+    took about 420 back at 30-33c at 4:31 PM ET; it quotes 31/35c, against 31/32c at noon.
+    No story moved either way, so we treat it as thin-book trading. The bill still rides the
+    NDAA, whose next test is Monday's 4 PM ET Rules meeting. Fair 29.6%, from 25.4% two hours
+    ago and 28.3% at noon, as the price moved.
 - when: '2026-12-12T18:57:00Z'
   author: Analyst
   title: A 300-contract buy lifts 'before Jul 1, 2027' to 82/83c after Trump took chip-control
