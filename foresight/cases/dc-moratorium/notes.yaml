@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-13T04:55:00Z'
+  author: Analyst
+  title: A maker cuts 'at least 4 states' to 1/8c with no trade; fair 3.0%
+  text: 'With no trade since the afternoon''s selling (about 1,770 contracts from 20c to 6c),
+    a maker cut the ''at least 4 states'' ask to 8c from 19c, so the quote is 1/8c, its mid
+    4.5c and its fair 3.0% from 8.1%. That follows the spread, not news: we still know of
+    no fourth state with a pause. ''Law before Jan 1'' holds at 80/82c; Hochul''s decision
+    on A.11560 is due about Dec 23.'
 - when: '2026-12-12T22:53:00Z'
   author: Analyst
   title: '''Law before Jan 1'' rises to 83/86c and ''at least 4 states'' falls to 2/26c with
