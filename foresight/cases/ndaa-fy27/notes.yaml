@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-13T02:57:00Z'
+  author: Analyst
+  title: A buyer lifts 'before Dec 25' to 40c and 'before Jan 1' to 45c with no new story;
+    model held; fair 28.1% and 40.4%
+  text: 'At 9:13 PM ET one buyer took about 480 ''before Dec 25'' contracts at 37-40c and
+    about 370 ''before Jan 1'' at 41-45c; they quote 36/44c and 42/48c, from 32/37c and 36/42c.
+    Our 9:39 PM ET news pass and two web searches found no new story on the bill''s path.
+    The Rules Committee takes up H.R. 11244 again Monday at 4 PM ET, and the rule still needs
+    Republican votes alone. We keep the model at 10.5% and 27.5% until that meeting; fair
+    28.1% and 40.4%, from 24.3% and 35.8%, as the price moved. The wider Dec 25 spread fails
+    the Liquidity gate. A note, not an alert: a 5.5c move with no story behind it.'
 - when: '2026-12-12T03:07:00Z'
   author: Analyst
   title: The stopgap passes without the NDAA; Dec 25 drops 5c to 38/43c; model 13.1%; fair
