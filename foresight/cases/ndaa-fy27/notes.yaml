@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-14T22:58:00Z'
+  author: Analyst
+  title: 'Rules advances the NDAA for a Tuesday rule vote; the model moves the House vote
+    to Tuesday: ''before Dec 25'' 3.3% to 15.0%'
+  text: 'The House Rules Committee advanced the NDAA on a party-line vote, setting up Tuesday''s
+    vote on the rule (The Hill, 5:37 PM ET); a post quoting the Washington Sun puts the House
+    votes in Tuesday''s 9 PM hour. The model still counted the House vote three to nine days
+    from today, so house_lag goes to one day, three if the rule needs another try. Model:
+    ''before Dec 25'' 3.3% to 15.0%, ''before Jan 1'' 14.3% to 32.9%; fair 19.1% to 29.1%
+    and 29.0% to 37.0%; quotes 35/40c and 36/40c, little changed. The Dec 10 rule failed 197-224,
+    so the floor vote is the test; if it passes, the second-try line fires. The ''no agreed
+    text by Monday'' line is dropped, since the House is moving its own text, and a Senate
+    line replaces it, after Punchbowl''s 4:16 PM ET headline on the Senate''s NDAA math.'
 - when: '2026-12-14T02:57:00Z'
   author: Analyst
   title: Trump says he may veto the NDAA over Iran limits; the veto-threat line fires; Jan

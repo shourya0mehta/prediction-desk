@@ -103,8 +103,8 @@ playbook:
   - if: "The White House comes out against the chip bills"
     set: {p_in_ndaa: 0.3}
     also: [KXNDAA-26JUL-27JAN01]
-  - if: "No agreed House-Senate NDAA text by Monday Dec 14"
-    set: {"ndaa-fy27:text_date": {p10: "2026-12-14", p50: "2026-12-16", p90: "2026-12-21"}}
+  - if: "Enough Senate Democrats vow to block the House NDAA without Iran limits"
+    set: {"ndaa-fy27:p_senate": 0.4}
     also: [KXNDAA-26JUL-27JAN01]
   # Dec 13: the President said he may veto an NDAA that limits money for the
   # Iran war (NDAA p_veto 0.4). These lines bracket that from the chip side.
