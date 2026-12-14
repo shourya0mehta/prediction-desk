@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-14T12:55:00Z'
+  author: Analyst
+  title: One order takes 'law before Jan 1' to 95/97c ahead of the Senate's 5:30 PM ET vote,
+    with no new story; fair 91.5%
+  text: 'At 6:30 AM ET one order took about 5,970 ''law before Jan 1'' contracts at 92-94c,
+    and it quoted 95/97c at the 7:50 AM ET read, from 90/92c. We found no new story behind
+    it: the morning''s items restate the week ahead, and La Voce di New York''s headline has
+    Johnson moving to bar China from buying US farmland, which fits a stand-alone fix that
+    leaves H.R. 11270 as passed (headline only). No playbook line fires before tonight''s
+    cloture vote on taking it up: success sets p_alone to 0.95, failure to 0.25. Model 74.1%;
+    fair 91.5% from 86.1%.'
 - when: '2026-12-13T20:58:00Z'
   author: Analyst
   title: Johnson plans House votes this week to 'fix problems' in the farm bill; the Senate's
