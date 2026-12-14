@@ -83,7 +83,7 @@ params:
     label: "What rides the package counts for Kalshi as a new multiyear farm bill"
     why: "A full title-by-title bill counts; a 'skinny' bill of a few titles is a judgment call; an extension does not. Dec 6: raised from 75% to 90% once the Agriculture leaders released a full negotiated bill; what is left is the chance the package carries only part of it, or an extension instead. Reuters calls it a five-year bill (Dec 7, 12:00 AM ET)."
   p_alone:
-    value: 0.85
+    value: 0.95
     label: "Otherwise it moves as its own bill (60 Senate votes and floor time)"
     why: >
       The Senate needs 60 votes, so Democrats must sign on, and the funding
@@ -120,7 +120,16 @@ params:
       What is left is 60 votes on cloture, passing the text unchanged (a
       change sends it back to a House with no days after Dec 17), and
       finishing before the Senate leaves, against the NDAA and nominations.
-    source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9); Jamie Dupree, The Hill, Schumer's post, West Virginia Watch and Fox (Dec 10); House Clerk roll call 355, AP, Politico and Klobuchar's post (Dec 11); the Senate Press Gallery (Dec 11, 11:17 PM ET)"
+      Dec 14: raised from 85% to 95%, the playbook line for cloture on the
+      motion to proceed, on Mid-West Farm Report's headline 'Farm Bill
+      Update: Senate Takes Step Forward Monday Night' (found by web search;
+      headline only, and the Senate had not printed the tally by our 6:19 PM
+      ET read). Schumer posted at 5:58 PM ET that the Senate must pass it,
+      and one order took about 5,400 'law before Jan 1' contracts at 96-98c at
+      6:15 PM ET. What is left is passing the text unchanged before the
+      Senate leaves; a clip quotes Thune saying there is not floor time to do
+      everything.
+    source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9); Jamie Dupree, The Hill, Schumer's post, West Virginia Watch and Fox (Dec 10); House Clerk roll call 355, AP, Politico and Klobuchar's post (Dec 11); the Senate Press Gallery (Dec 11, 11:17 PM ET); Mid-West Farm Report's headline, Schumer's post and Kalshi trades (Dec 14)"
   senate_lag:
     value: [9, 11, 12]
     label: "Days from deal to the Senate vote"
@@ -174,11 +183,8 @@ params:
     source: "CRS R45210"
 
 playbook:
-  - if: "The Senate invokes cloture on the motion to proceed Monday (60 votes)"
-    watch: "Senate floor, Monday Dec 14 at 5:30 PM ET; the Senate Press Gallery"
-    set: {p_alone: 0.95}
-  - if: "Cloture on the motion to proceed fails Monday"
-    set: {p_alone: 0.25}
+  # Dec 14: the cloture line fired (p_alone 0.95) on a headline; the failure
+  # line went with it. If the printed tally shows cloture failed, set 0.25.
   - if: "The Senate passes the farm bill before it leaves Dec 18"
     set: {p_alone: 1.0}
   - if: "The Senate leaves the farm bill for the new Congress"

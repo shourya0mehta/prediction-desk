@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-14T23:32:00Z'
+  author: Analyst
+  title: 'The Senate advances the farm bill Monday night, per a headline; the cloture line
+    fires: Jan 1 model 74.1% to 83.1%'
+  text: 'Mid-West Farm Report''s headline ''Farm Bill Update: Senate Takes Step Forward Monday
+    Night'' (found by web search; headline only) says the 5:30 PM ET cloture vote on taking
+    up H.R. 11270 went forward; the Senate had not printed the tally by our 6:19 PM ET read,
+    so the next run checks it. Schumer posted at 5:58 PM ET that the Senate must pass the
+    bill, and one order took about 5,400 ''law before Jan 1'' contracts at 96-98c at 6:15
+    PM ET (quote 94/98c). The playbook''s cloture line fires: p_alone 85% to 95%. Model: Jan
+    1 74.1% to 83.1%, Apr 1 83.4% to 90.4%; fair 90.4% to 92.8%. What is left is passing the
+    text unchanged before the Senate leaves; if the tally shows cloture failed, p_alone goes
+    to 25%.'
 - when: '2026-12-14T12:55:00Z'
   author: Analyst
   title: One order takes 'law before Jan 1' to 95/97c ahead of the Senate's 5:30 PM ET vote,
