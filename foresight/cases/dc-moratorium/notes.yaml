@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-14T18:57:00Z'
+  author: Analyst
+  title: Buyers lift 'law before Jan 1' to 82/86c with no New York story; fair 84.8%
+  text: 'Between 1:23 and 1:30 PM ET buyers took about 845 ''law before Jan 1'' contracts
+    from 77c to 85c. A 1:36 PM ET sell order of about 1,910 contracts down to 73c was absorbed
+    within seconds, and it quotes 82/86c, from 73/77c at 11:51 AM ET. We found no New York
+    story: the A.11560 page still ends at ''delivered to governor'', and Hochul''s decision
+    is due about Dec 23. A Republican senator''s federal pause bill does not count, since
+    the contract needs a state law. Logged as a note, not an alert, because no story was behind
+    it. Fair 84.8% from 73.1%.'
 - when: '2026-12-13T04:55:00Z'
   author: Analyst
   title: A maker cuts 'at least 4 states' to 1/8c with no trade; fair 3.0%
