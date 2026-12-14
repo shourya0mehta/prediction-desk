@@ -30,7 +30,7 @@ steps:
   - {step: "Armed Services leaders release the final text", blockers: "Iran war language (Duckworth), Israel provisions (47 members asked to drop them), Ukraine (Johnson and Mast want it out), right-to-repair, buyback limits, chip export bills"}
   - {step: "House passes it", blockers: "H.R. 8800 passed by four votes in July; under suspension it needs two-thirds; lame-duck attendance is thin"}
   - {step: "Senate passes it with 60 votes", blockers: "Floor time against the Dec 11 funding fight; the Senate is scheduled out from Dec 19; Duckworth vowed to vote it down without her Iran amendment"}
-  - {step: "The President signs it", blockers: "He vetoed the FY2021 NDAA; signing has taken him 1 to 26 days from final passage"}
+  - {step: "The President signs it", blockers: "He vetoed the FY2021 NDAA; on Dec 13 he said he may veto this one if it restricts money for the Iran war; signing has taken him 1 to 26 days from final passage"}
 
 params:
   p_package:
@@ -165,12 +165,25 @@ params:
       signed before Christmas; the five before that were not.
   sign_cap: 16
   p_veto:
-    value: 0.04
+    value: 0.4
     label: "The President vetoes it"
     crux: true
-    range: [0.01, 0.2]
+    range: [0.05, 0.8]
     step: "The President signs it"
-    why: "He vetoed the FY2021 NDAA over Section 230 and base names. No veto threat so far this year; binding Iran limits in the text would raise it."
+    why: >
+      He vetoed the FY2021 NDAA over Section 230 and base names. Until Dec 13
+      there was no veto threat this year, so this sat at 4%. On Sunday, Dec
+      13, he said he may veto a defense authorization bill that restricts the
+      use of money for the war against Iran (Bloomberg, 8:32 PM ET, headline
+      only; Reuters, 9:20 PM ET). That is the playbook line for a White House
+      veto threat, so the value goes to 40% and the range to 5% to 80%. The
+      threat is conditional, but it lands where the bill is stuck: Jeffries
+      said on Dec 11 it goes nowhere this year without tough Iran limits, and
+      conservatives sank the House rule on Dec 10. A text passed with
+      Republican votes alone, without binding limits, he would likely sign.
+      The 60% override value comes from FY2021, when the veto was over
+      unrelated provisions; an Iran veto may be harder to override.
+    source: "Bloomberg and Reuters (Dec 13)"
   p_override:
     value: 0.6
     label: "A veto is overridden before Jan 3"
@@ -199,6 +212,13 @@ playbook:
   - if: "No agreed House-Senate text by Monday Dec 14"
     set: {text_date: {p10: "2026-12-14", p50: "2026-12-16", p90: "2026-12-21"}, p_text: 0.85}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
-  - if: "The White House threatens a veto"
-    set: {p_veto: 0.4}
+  # The White House veto-threat line fired Dec 13 (p_veto 0.4). These two open
+  # lines bracket it.
+  - if: "The White House says the President will sign the House text, which has no binding Iran limits"
+    watch: "White House statements; a Statement of Administration Policy on H.R. 11244"
+    set: {p_veto: 0.05}
+    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "Binding Iran limits go into the text, or the President says he will veto the bill as written"
+    watch: "Any manager's amendment or new rule for H.R. 11244; Democratic leaders' terms for their votes"
+    set: {p_veto: 0.8}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]

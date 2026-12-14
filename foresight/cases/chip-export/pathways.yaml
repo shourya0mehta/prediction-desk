@@ -106,3 +106,11 @@ playbook:
   - if: "No agreed House-Senate NDAA text by Monday Dec 14"
     set: {"ndaa-fy27:text_date": {p10: "2026-12-14", p50: "2026-12-16", p90: "2026-12-21"}}
     also: [KXNDAA-26JUL-27JAN01]
+  # Dec 13: the President said he may veto an NDAA that limits money for the
+  # Iran war (NDAA p_veto 0.4). These lines bracket that from the chip side.
+  - if: "The White House says the President will sign the NDAA without binding Iran limits"
+    set: {"ndaa-fy27:p_veto": 0.05}
+    also: [KXNDAA-26JUL-27JAN01]
+  - if: "Binding Iran limits go into the NDAA, or the President vows to veto it as written"
+    set: {"ndaa-fy27:p_veto": 0.8}
+    also: [KXNDAA-26JUL-27JAN01]

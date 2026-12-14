@@ -81,6 +81,12 @@ def test_playbook_lines_move_the_right_way():
     ndaa_yes = _run(overrides={"ndaa-fy27": {"p_house": 1.0, "house_lag": [0, 1, 4]}})
     ndaa_no = _run(overrides={"ndaa-fy27": {"p_house": 0.0}})
     assert ndaa_yes["KXNDAA-26JUL-26DEC25"] > base["KXNDAA-26JUL-26DEC25"] > ndaa_no["KXNDAA-26JUL-26DEC25"]
+    # Dec 13: the President said he may veto an NDAA that limits money for the
+    # Iran war (p_veto 0.4). A pledge to sign the House text helps; binding Iran
+    # limits or a firm veto vow hurt (the two open lines).
+    sign = _run(overrides={"ndaa-fy27": {"p_veto": 0.05}})
+    vow = _run(overrides={"ndaa-fy27": {"p_veto": 0.8}})
+    assert sign["KXNDAA-26JUL-27JAN01"] > base["KXNDAA-26JUL-27JAN01"] > vow["KXNDAA-26JUL-27JAN01"]
     # The engine still links the cases: a December law that had carried the farm
     # bill and the NDAA would have helped both.
     carried = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.4}, "ndaa-fy27": {"p_package": 0.3},
