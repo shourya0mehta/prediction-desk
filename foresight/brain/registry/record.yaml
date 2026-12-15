@@ -297,6 +297,13 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-17
+    date: '2026-12-15'
+    title: The NDAA's House vote, and the Senate's after it, drifted a day later with each night's build once the text date had passed
+    cost: "From Dec 9, with the final text's date in the past, the NDAA route counted house_lag from each build's date, so the expected House vote slid later every night until the lag was re-anchored. Published runs from Dec 11 to Dec 14 carried some of this drift: on Dec 14 the Dec 25 model read 3.3% before house_lag was re-anchored with that day's news (15.0% after), and the first build after midnight on Dec 15 moved the House vote from Tuesday to Wednesday before it was re-anchored again. After the House votes, the same flaw would have moved the Senate's vote a day later every night: about 4 points off 'before Dec 25' per night in a test."
+    cause: "ndaa() starts the House clock at max(today, text_date), so once the text date has passed every build restarts it at today, and the Senate's lag counts from that moving House date."
+    done: "A new NDAA param, house_done, takes the day the House passes H.R. 11244: the House step is then done, the Senate's lag counts from that day, and a Senate vote still to come is never placed before today (model/pathways.py). The second-try playbook line and its chip mirror now set house_done. Until the House votes, house_lag still needs re-anchoring after midnight."
+    checked: "Rebuilt on the 9:38 AM ET Dec 15 bundle: with house_done blank the NDAA model is unchanged (Dec 25 14.1%, Jan 1 30.9%), and the second-try line shows +4.3 points for Dec 25 and +7.6 for Jan 1. A new test checks that the odds are the same on the next night's build once house_done is set and drift without it; the 9 path tests pass."
   - id: X-16
     date: '2026-12-11'
     title: The farm bill's path model still wanted a House vote after the Senate's, though the House had passed first

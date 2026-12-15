@@ -241,10 +241,17 @@ class World:
             ot = f["ot"]
             stay, back = u[S["n_stay"]] < p["stay"], u[S["n_back"]] < p["come_back"]
             h = s_ = None
-            if u[S["n_hok"]] < p["p_house"]:
+            hd = p.get("house_done")
+            if hd:
+                # The House passed the final text that day, so the Senate's lag
+                # counts from it, not from each night's build date (X-17).
+                h = D(hd)
+            elif u[S["n_hok"]] < p["p_house"]:
                 h = cal.sit("house", t + timedelta(days=lag(z[S["n_hlag"]], p["house_lag"])), ot, stay, back)
             if h and u[S["n_sok"]] < p["p_senate"]:
-                s_ = cal.sit("senate", h + timedelta(days=lag(z[S["n_slag"]], p["senate_lag"])), ot, stay, back)
+                # A Senate vote that has not happened yet cannot fall before today.
+                sd = max(self.today, h + timedelta(days=lag(z[S["n_slag"]], p["senate_lag"])))
+                s_ = cal.sit("senate", sd, ot, stay, back)
             if s_:
                 sign = min(lag(z[S["n_sign"]], p["sign_lag"]), int(p.get("sign_cap", 16)))
                 if u[S["n_veto"]] < p["p_veto"]:

@@ -106,6 +106,29 @@ def test_farm_senate_vote_finishes_a_bill_the_house_passed():
     needs_house = _run(overrides={"farm-bill": {**late, "house_done": False}})
     assert done["KXFARMBILL-26MAY-JAN01"] > needs_house["KXFARMBILL-26MAY-JAN01"] + 0.3
 
+def test_ndaa_senate_clock_starts_at_the_house_vote():
+    # Once the House passes the NDAA (house_done), the Senate's lag counts from
+    # that day, so the next night's build gives the same odds; counting house_lag
+    # from the build date moved the House and Senate votes a day later each
+    # night (X-17).
+    specs = pw.load_specs(ROOT)
+    tickers = [c["ticker"] for c in specs["ndaa-fy27"]["contracts"]]
+
+    def at(day, ov):
+        return pw.simulate(_cal(), specs, CTX, day, 3000, overrides={"ndaa-fy27": ov})["p"]
+
+    done = {"house_done": "2026-12-15", "senate_lag": [3, 6, 9]}
+    a, b = at(date(2026, 12, 15), done), at(date(2026, 12, 16), done)
+    assert all(abs(a[t] - b[t]) < 1e-9 for t in tickers)
+    drift = {"p_house": 1.0, "house_lag": [0, 0, 2], "senate_lag": [3, 6, 9]}
+    a2, b2 = at(date(2026, 12, 15), drift), at(date(2026, 12, 16), drift)
+    assert b2["KXNDAA-26JUL-26DEC25"] < a2["KXNDAA-26JUL-26DEC25"]
+    # A Senate vote still to come is never placed before today.
+    late = at(date(2026, 12, 21), {"house_done": "2026-12-15", "senate_lag": [0, 0, 0], "stay": 0.0,
+                                   "come_back": 0.0})
+    assert late["KXNDAA-26JUL-26DEC25"] < 1e-9
+
+
 def test_same_seed_same_odds():
     assert _run(n=1500) == _run(n=1500)
 
