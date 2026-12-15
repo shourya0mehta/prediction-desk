@@ -74,7 +74,8 @@ def test_playbook_lines_move_the_right_way():
     assert deal["KXFARMBILL-26MAY-JAN01"] >= base["KXFARMBILL-26MAY-JAN01"] > collapse["KXFARMBILL-26MAY-JAN01"]
     # With the December law a clean stopgap, the farm bill and the NDAA move as
     # their own bills: a Senate vote on the farm bill before it leaves, and a
-    # second House try at the NDAA, help; leaving either for the new Congress hurts.
+    # third House try at the NDAA (the second failed Dec 15), help; leaving either
+    # for the new Congress hurts.
     farm_yes = _run(overrides={"farm-bill": {"p_alone": 1.0}})
     farm_no = _run(overrides={"farm-bill": {"p_alone": 0.0}})
     assert farm_yes["KXFARMBILL-26MAY-JAN01"] > base["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]

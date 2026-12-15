@@ -28,7 +28,7 @@ routes:
 
 steps:
   - {step: "Armed Services leaders release the final text", blockers: "Iran war language (Duckworth), Israel provisions (47 members asked to drop them), Ukraine (Johnson and Mast want it out), right-to-repair, buyback limits, chip export bills"}
-  - {step: "House passes it", blockers: "H.R. 8800 passed by four votes in July; under suspension it needs two-thirds; lame-duck attendance is thin"}
+  - {step: "House passes it", blockers: "The rule failed twice, Dec 10 (14 Republicans against) and Dec 15 (four); H.R. 8800 passed by four votes in July; under suspension it needs two-thirds, so Democrats, who want Iran limits; lame-duck attendance is thin; the House is set to leave Dec 18"}
   - {step: "Senate passes it with 60 votes", blockers: "Floor time against the Dec 11 funding fight; the Senate is scheduled out from Dec 19; Duckworth vowed to vote it down without her Iran amendment"}
   - {step: "The President signs it", blockers: "He vetoed the FY2021 NDAA; on Dec 13 he said he may veto this one if it restricts money for the Iran war; signing has taken him 1 to 26 days from final passage"}
 
@@ -127,16 +127,16 @@ params:
       the other's text today and Dec 16 if they have to negotiate again.
     source: "Congress.gov; committee releases (case file); Politico and Aviation Week (Dec 9)"
   p_house:
-    value: 0.85
+    value: 0.5
     label: "The House passes the final text"
     step: "House passes it"
-    why: "Compromise NDAAs pass the House by wide margins, and a failed vote is retried; the July bill's four-vote margin was a partisan House version. No final NDAA text has failed outright in the 16 years. Dec 10: conservative rebels defeated the rule for the House's NDAA, bundled with a FISA renewal, after the previous question cleared 212-210 (Jake Sherman's 3:24 PM ET post, found by web search; The Hill and Axios, 3:52-3:53 PM ET; Politico, CNBC and Reuters headlines). A second try needs a rule that wins back the holdouts, or two-thirds under suspension, which needs Democrats, before the House leaves Dec 18, so this goes from 98.5% to 75%. Dec 14: raised to 85%. The Rules Committee reported the NDAA again on a party-line vote (The Hill, 5:37 PM ET), and SpacePolicyOnline (7:01 PM ET) says the rule that failed was bundled with FISA and the two will be separate this time, which removes the conservatives' stated objection. Not higher: Democrats are against it without Iran limits (Jeffries), so Republicans can lose only a few votes on the rule and on passage."
-    source: "The Hill, Axios, Politico, CNBC, Reuters and Jake Sherman (Dec 10); The Hill and SpacePolicyOnline (Dec 14)"
+    why: "Compromise NDAAs pass the House by wide margins, and a failed vote is retried; the July bill's four-vote margin was a partisan House version. No final NDAA text has failed outright in the 16 years. Dec 10: conservative rebels defeated the rule for the House's NDAA, bundled with a FISA renewal, after the previous question cleared 212-210 (Jake Sherman's 3:24 PM ET post, found by web search; The Hill and Axios, 3:52-3:53 PM ET; Politico, CNBC and Reuters headlines). A second try needs a rule that wins back the holdouts, or two-thirds under suspension, which needs Democrats, before the House leaves Dec 18, so this goes from 98.5% to 75%. Dec 14: raised to 85%. The Rules Committee reported the NDAA again on a party-line vote (The Hill, 5:37 PM ET), and SpacePolicyOnline (7:01 PM ET) says the rule that failed was bundled with FISA and the two will be separate this time, which removes the conservatives' stated objection. Dec 15: cut from 85% to 50%. The rule failed a second time, with four Republicans voting no (Washington Examiner, Daily Caller and Particle headlines; Axios: a GOP revolt; The Hill: conservative rebels), while the college sports rule passed and leaders had canceled the FISA rule vote over Freedom Caucus opposition (Washington Times, Daily Caller). A third try needs those four back, or Democrats, who refuse without Iran limits that the President says he would veto, before the House leaves Dec 18; the Republican majority ends Jan 3. Not lower: only four Republicans balked, down from 14 on Dec 10, and failed rules are often passed days later after a deal."
+    source: "The Hill, Axios, Politico, CNBC, Reuters and Jake Sherman (Dec 10); The Hill and SpacePolicyOnline (Dec 14); Washington Examiner, Axios, The Hill, Daily Caller, Inside Defense and Particle (Dec 15; headlines only, found by web search)"
   house_lag:
-    value: [0, 0, 2]
+    value: [1, 2, 6]
     label: "Days from text to the House vote (p10, p50, p90)"
-    why: "The House has voted 0 to 5 days after the final text. Dec 10: after the failed rule, a second try needs a new rule or a suspension vote, which adds days; moved from [0, 2, 6]. Dec 10 evening: moved from [1, 4, 9] to [3, 5, 9] after Politico reported that Republicans are expected to return to the Rules Committee to reconsider the NDAA and FISA bills (quoted by a privacy group at 4:47 PM ET) and Fight for the Future said it hears Rules will meet Monday, so a second House vote looks like Monday, Dec 14, at the earliest. Dec 14: the Rules Committee advanced the NDAA on a party-line vote, setting up Tuesday's vote on the rule (The Hill, 5:37 PM ET), and a post quoting the Washington Sun (10:54 AM ET) puts the House's NDAA, FISA and college sports votes in Tuesday's 9 PM hour. Once the text date has passed the engine counts these days from today, so the House vote moves to Tuesday, Dec 15, at the median and Thursday, Dec 17, if the rule needs another try; moved from [3, 5, 9]. Dec 15, after midnight: the build's clock rolled to Dec 15, so [1, 1, 3] had moved the House vote to Wednesday; re-anchored to [0, 0, 2] to keep it on Tuesday, when the rule vote is set (SpacePolicyOnline: the House will try to pass it Tuesday)."
-    source: "Politico, as quoted on Bluesky, and Fight for the Future (Dec 10); The Hill, the Washington Sun and SpacePolicyOnline (Dec 14)"
+    why: "The House has voted 0 to 5 days after the final text. Dec 10: after the failed rule, a second try needs a new rule or a suspension vote, which adds days; moved from [0, 2, 6]. Dec 10 evening: moved from [1, 4, 9] to [3, 5, 9] after Politico reported that Republicans are expected to return to the Rules Committee to reconsider the NDAA and FISA bills (quoted by a privacy group at 4:47 PM ET) and Fight for the Future said it hears Rules will meet Monday, so a second House vote looks like Monday, Dec 14, at the earliest. Dec 14: the Rules Committee advanced the NDAA on a party-line vote, setting up Tuesday's vote on the rule (The Hill, 5:37 PM ET), and a post quoting the Washington Sun (10:54 AM ET) puts the House's NDAA, FISA and college sports votes in Tuesday's 9 PM hour. Once the text date has passed the engine counts these days from today, so the House vote moves to Tuesday, Dec 15, at the median and Thursday, Dec 17, if the rule needs another try; moved from [3, 5, 9]. Dec 15, after midnight: the build's clock rolled to Dec 15, so [1, 1, 3] had moved the House vote to Wednesday; re-anchored to [0, 0, 2] to keep it on Tuesday, when the rule vote is set (SpacePolicyOnline: the House will try to pass it Tuesday). Dec 15 evening: the rule failed again, so a third try needs a new rule from the Rules Committee or a suspension vote, Wednesday at the earliest, and the House is set to leave Dec 18 unless it stays; moved to [1, 2, 6], which puts the House vote on Dec 16, Dec 17 and Dec 21. Re-anchor after midnight until the House votes."
+    source: "Politico, as quoted on Bluesky, and Fight for the Future (Dec 10); The Hill, the Washington Sun and SpacePolicyOnline (Dec 14); Washington Examiner, Axios and The Hill (Dec 15; headlines only)"
   house_done:
     value: null
     label: "The day the House passed the final text (blank until it does)"
@@ -209,8 +209,15 @@ params:
 
 playbook:
   # When this line fires, set house_done to the day the House actually voted (X-17).
-  - if: "The House passes the NDAA on a second try before Dec 18"
-    set: {p_house: 1.0, house_done: "2026-12-15"}
+  # Dec 15: the second try failed (four Republicans against), so this line now
+  # names a third try; its date is a placeholder for Thursday, Dec 17.
+  - if: "The House passes the NDAA on a third try, under a new rule or suspension, before it leaves for the year"
+    watch: "House floor votes on H.R. 11244 or a message on H.R. 2306; the Clerk's roll calls"
+    set: {p_house: 1.0, house_done: "2026-12-17"}
+    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "House leaders schedule a third NDAA vote, under a new rule or suspension, before Dec 18"
+    watch: "The majority leader's floor schedule; Rules Committee meeting notices; suspension notices"
+    set: {p_house: 0.7}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
   - if: "House leaders hold the NDAA for the new Congress"
     set: {p_house: 0.0}

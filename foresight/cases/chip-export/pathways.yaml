@@ -91,8 +91,13 @@ params:
     why: "All eight off-year NDAAs since FY2012 became law by Dec 31 of their year; chip language would have to survive again."
 
 playbook:
-  - if: "The House passes the NDAA on a second try before Dec 18"
-    set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_done": "2026-12-15"}
+  # Dec 15: the NDAA's second rule vote failed; these mirror the NDAA case's
+  # third-try and schedule lines.
+  - if: "The House passes the NDAA on a third try, under a new rule or suspension, before it leaves for the year"
+    set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_done": "2026-12-17"}
+    also: [KXNDAA-26JUL-27JAN01]
+  - if: "House leaders schedule a third NDAA vote, under a new rule or suspension, before Dec 18"
+    set: {"ndaa-fy27:p_house": 0.7}
     also: [KXNDAA-26JUL-27JAN01]
   - if: "House leaders hold the NDAA for the new Congress"
     set: {"ndaa-fy27:p_house": 0.0}
