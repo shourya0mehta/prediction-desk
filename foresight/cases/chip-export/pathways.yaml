@@ -100,7 +100,10 @@ playbook:
   - if: "The final text has chip studies or reports only"
     set: {p_in_ndaa: 0.03}
     also: [KXNDAA-26JUL-27JAN01]
-  - if: "The White House comes out against the chip bills"
+  # Dec 14: Trump called himself "a free-market person" on chip sales to China
+  # (G-20 remarks), but asked for no change to the NDAA, so this line now names
+  # the concrete step that would fire it.
+  - if: "The White House asks Congress to strip the chip curbs from the NDAA, or threatens a veto over them"
     set: {p_in_ndaa: 0.3}
     also: [KXNDAA-26JUL-27JAN01]
   - if: "Enough Senate Democrats vow to block the House NDAA without Iran limits"
