@@ -92,7 +92,7 @@ params:
 
 playbook:
   - if: "The House passes the NDAA on a second try before Dec 18"
-    set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_lag": [0, 1, 4]}
+    set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_lag": [0, 0, 2]}
     also: [KXNDAA-26JUL-27JAN01]
   - if: "House leaders hold the NDAA for the new Congress"
     set: {"ndaa-fy27:p_house": 0.0}

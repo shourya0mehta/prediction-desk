@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-15T07:02:00Z'
+  author: Analyst
+  title: The NDAA's Senate odds cut lowers the chip model to 30.2%; Reuters says Nvidia halts
+    China shipments of compliant chips
+  text: 'The chip limits ride the NDAA, so cutting the Senate''s 60-vote odds from 98.5% to
+    80% (Politico: ''Stalled Iran talks threaten Congress'' year-end laundry list'') lowers
+    the chip model: Jan 1 36.6% to 30.2%, Jul 1 53.9% to 47.5%; fair Jan 1 31.3% to 27.1%.
+    Reuters (12:40 AM ET) says Nvidia is suspending China shipments of several AI chips that
+    comply with US export rules, a company step that does not count. A seller took 200 ''law
+    before Jan 1'' contracts at 29c four minutes later; it quotes 25/30c. p_in_ndaa stays
+    98%.'
 - when: '2026-12-14T22:58:00Z'
   author: Analyst
   title: 'The NDAA''s Tuesday House vote lifts the chip model: ''before Jan 1'' 14.0% to 32.2%'

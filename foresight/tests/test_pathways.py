@@ -78,7 +78,7 @@ def test_playbook_lines_move_the_right_way():
     farm_yes = _run(overrides={"farm-bill": {"p_alone": 1.0}})
     farm_no = _run(overrides={"farm-bill": {"p_alone": 0.0}})
     assert farm_yes["KXFARMBILL-26MAY-JAN01"] > base["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]
-    ndaa_yes = _run(overrides={"ndaa-fy27": {"p_house": 1.0, "house_lag": [0, 1, 4]}})
+    ndaa_yes = _run(overrides={"ndaa-fy27": {"p_house": 1.0, "house_lag": [0, 0, 2]}})
     ndaa_no = _run(overrides={"ndaa-fy27": {"p_house": 0.0}})
     assert ndaa_yes["KXNDAA-26JUL-26DEC25"] > base["KXNDAA-26JUL-26DEC25"] > ndaa_no["KXNDAA-26JUL-26DEC25"]
     # Dec 13: the President said he may veto an NDAA that limits money for the
