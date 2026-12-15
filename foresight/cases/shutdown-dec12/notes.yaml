@@ -1,4 +1,11 @@
 notes:
+- when: '2026-12-15T16:58:00Z'
+  author: Analyst
+  title: '''Shutdown on Mar 20'' quotes fall to 18/25c with no trades'
+  text: 'The new contract, which asks whether the government is shut at 10 AM ET on Mar 20,
+    the morning after the stopgap runs out, has still not traded; makers moved it to 18/25c
+    from 26/33c this morning, back near their 20/30c opening quote. No story was found, and
+    the count ladders barely moved. Not posted: quote moves with no trades.'
 - when: '2026-12-12T18:57:00Z'
   author: Analyst
   title: Trump signs the stopgap on Saturday, after the deadline; the late finish resolved

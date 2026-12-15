@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-15T16:58:00Z'
+  author: Analyst
+  title: NDAA quotes fall on almost no trading before tonight's House votes; fair 'before
+    Dec 25' 33.8% to 30.6%
+  text: 'Makers moved ''before Dec 25'' to 37/47c from 45/51c, ''before Feb 1'' to 44/55c
+    and ''before May 1'' to 43/56c, with only about 37 contracts trading. No new story was
+    found: Punchbowl''s ''what if the NDAA fails'' piece was already logged, and a shared
+    headline quoting Trump on a veto over Iran limits (''I think you''d have to'') fits his
+    Dec 13 remark, which set p_veto at 0.4. A schedule post puts the House''s rule votes about
+    3:45 PM ET and, if they pass, the bills about 8:15 PM ET. If the House passes it, the
+    second-try line fires with house_done set to the vote day (X-17). Not posted: quote moves
+    with no story.'
 - when: '2026-12-15T07:02:00Z'
   author: Analyst
   title: Politico's 'stalled Iran talks' headline cuts the Senate's 60-vote odds to 80%; the
