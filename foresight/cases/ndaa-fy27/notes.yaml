@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-15T19:00:00Z'
+  author: Analyst
+  title: '''Before Dec 25'' swings 37c to 25c to 48c around a Democrats'' news conference;
+    Feb 1 and May 1 bids jump without trades'
+  text: 'Sellers took ''before Dec 25'' to 25c at 12:12 PM ET, as House Democrats held a news
+    conference on the NDAA and FISA, and buyers took it back to 48c by 12:32 PM ET, about
+    375 contracts in all; it quotes 33/47c. Makers lifted the untraded ''before Feb 1'' and
+    ''before May 1'' bids 10-13c, so those fair values rose 11 and 14 points on quotes alone.
+    We found no new story behind either: a summary has Aguilar restating opposition to the
+    Iran war, and the day''s other items preview tonight''s votes. The rule votes stay set
+    for about 3:45 PM ET; if the House passes the bill, the second-try line fires with house_done
+    (X-17). Not posted: thin-book quotes and no new story. Model Dec 25 14.1%, Jan 1 30.9%;
+    fair Dec 25 29.5%.'
 - when: '2026-12-15T16:58:00Z'
   author: Analyst
   title: NDAA quotes fall on almost no trading before tonight's House votes; fair 'before
