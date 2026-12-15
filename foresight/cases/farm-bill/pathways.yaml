@@ -123,13 +123,13 @@ params:
       Dec 14: raised from 85% to 95%, the playbook line for cloture on the
       motion to proceed, on Mid-West Farm Report's headline 'Farm Bill
       Update: Senate Takes Step Forward Monday Night' (found by web search;
-      headline only, and the Senate had not printed the tally by our 6:19 PM
-      ET read). Schumer posted at 5:58 PM ET that the Senate must pass it,
+      headline only); the Senate Press Gallery then posted the tally, 83-6
+      (6:37 PM ET; roll call 307), with six Republicans against. Schumer posted at 5:58 PM ET that the Senate must pass it,
       and one order took about 5,400 'law before Jan 1' contracts at 96-98c at
       6:15 PM ET. What is left is passing the text unchanged before the
       Senate leaves; a clip quotes Thune saying there is not floor time to do
       everything.
-    source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9); Jamie Dupree, The Hill, Schumer's post, West Virginia Watch and Fox (Dec 10); House Clerk roll call 355, AP, Politico and Klobuchar's post (Dec 11); the Senate Press Gallery (Dec 11, 11:17 PM ET); Mid-West Farm Report's headline, Schumer's post and Kalshi trades (Dec 14)"
+    source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9); Jamie Dupree, The Hill, Schumer's post, West Virginia Watch and Fox (Dec 10); House Clerk roll call 355, AP, Politico and Klobuchar's post (Dec 11); the Senate Press Gallery (Dec 11, 11:17 PM ET); Mid-West Farm Report's headline, the Senate Press Gallery, roll call 307, Schumer's post and Kalshi trades (Dec 14)"
   senate_lag:
     value: [9, 11, 12]
     label: "Days from deal to the Senate vote"

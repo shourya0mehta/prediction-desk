@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-15T00:58:00Z'
+  author: Analyst
+  title: 'Confirmed: the Senate invoked cloture on taking up the farm bill 83-6 (roll call
+    307)'
+  text: 'The Senate Press Gallery posted the tally at 6:37 PM ET: cloture on the motion to
+    proceed to H.R. 11270 passed 83-6, with Barrasso, Lee, Lummis, Paul, Moody and Scott (Fla.)
+    against and 11 not voting; the Senate''s vote list shows roll call 307, Agreed to. This
+    confirms the headline the 6:33 PM ET check fired on, so p_alone stays 95% and the model
+    83.1%. A post says final passage could come this week. ''Law before Jan 1'' is 95/98c.'
 - when: '2026-12-14T23:32:00Z'
   author: Analyst
   title: 'The Senate advances the farm bill Monday night, per a headline; the cloture line

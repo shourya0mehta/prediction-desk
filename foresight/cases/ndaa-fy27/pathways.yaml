@@ -127,11 +127,11 @@ params:
       the other's text today and Dec 16 if they have to negotiate again.
     source: "Congress.gov; committee releases (case file); Politico and Aviation Week (Dec 9)"
   p_house:
-    value: 0.75
+    value: 0.85
     label: "The House passes the final text"
     step: "House passes it"
-    why: "Compromise NDAAs pass the House by wide margins, and a failed vote is retried; the July bill's four-vote margin was a partisan House version. No final NDAA text has failed outright in the 16 years. Dec 10: conservative rebels defeated the rule for the House's NDAA, bundled with a FISA renewal, after the previous question cleared 212-210 (Jake Sherman's 3:24 PM ET post, found by web search; The Hill and Axios, 3:52-3:53 PM ET; Politico, CNBC and Reuters headlines). A second try needs a rule that wins back the holdouts, or two-thirds under suspension, which needs Democrats, before the House leaves Dec 18, so this goes from 98.5% to 75%."
-    source: "The Hill, Axios, Politico, CNBC, Reuters and Jake Sherman (Dec 10)"
+    why: "Compromise NDAAs pass the House by wide margins, and a failed vote is retried; the July bill's four-vote margin was a partisan House version. No final NDAA text has failed outright in the 16 years. Dec 10: conservative rebels defeated the rule for the House's NDAA, bundled with a FISA renewal, after the previous question cleared 212-210 (Jake Sherman's 3:24 PM ET post, found by web search; The Hill and Axios, 3:52-3:53 PM ET; Politico, CNBC and Reuters headlines). A second try needs a rule that wins back the holdouts, or two-thirds under suspension, which needs Democrats, before the House leaves Dec 18, so this goes from 98.5% to 75%. Dec 14: raised to 85%. The Rules Committee reported the NDAA again on a party-line vote (The Hill, 5:37 PM ET), and SpacePolicyOnline (7:01 PM ET) says the rule that failed was bundled with FISA and the two will be separate this time, which removes the conservatives' stated objection. Not higher: Democrats are against it without Iran limits (Jeffries), so Republicans can lose only a few votes on the rule and on passage."
+    source: "The Hill, Axios, Politico, CNBC, Reuters and Jake Sherman (Dec 10); The Hill and SpacePolicyOnline (Dec 14)"
   house_lag:
     value: [1, 1, 3]
     label: "Days from text to the House vote (p10, p50, p90)"
