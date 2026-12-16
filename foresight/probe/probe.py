@@ -33,6 +33,9 @@ Read-only. Pick the checks to run in CHECKS.
              replacements, with each account's permanent DID, follower count,
              Bluesky verification and latest post; then an actor search for
              Hill and energy reporters worth following
+  floor_xml  this week's House floor schedule XML (docs.house.gov): each
+             floor item with the section it sits in (suspension or rule),
+             which the collector's parser does not keep
   social_routes  keyless social reads: Arctic Shift (free public Reddit
              archive) post and comment searches with and without a subreddit,
              how fresh its newest rows are; Reddit's own RSS and JSON feeds;
@@ -46,7 +49,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["social_routes"]
+CHECKS = ["floor_xml"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -387,10 +390,31 @@ def social_routes():
                           "likes": (tw or {}).get("likes"), "keys": sorted((tw or {}).keys())[:30]}), flush=True)
 
 
+def floor_xml():
+    import xml.etree.ElementTree as ET
+    for tag in ("20261214",):
+        url = f"https://docs.house.gov/billsthisweek/{tag}/{tag}.xml"
+        x = fx.get(url, kind="text", tries=2)
+        section(f"Floor schedule {tag}: ok={x is not None} len={len(x or '')}")
+        if not x:
+            continue
+        root = ET.fromstring(x.encode("utf-8"))
+        print(json.dumps({"root": root.tag, "attrs": root.attrib}), flush=True)
+        for cat in root.iter():
+            if not cat.tag.lower().endswith("category"):
+                continue
+            print(json.dumps({"category": cat.attrib}), flush=True)
+            for item in cat.iter():
+                if item.tag.lower().endswith("floor-item"):
+                    num = " ".join((e.text or "").strip() for e in item.iter() if e.tag.lower().endswith("legis-num"))
+                    text = " ".join((e.text or "").strip() for e in item.iter() if e.tag.lower().endswith("floor-text"))
+                    print("   ", json.dumps({"num": num, "text": text[:90], "attrs": item.attrib}), flush=True)
+
+
 for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
      "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky,
-     "social_routes": social_routes}[name]()
+     "social_routes": social_routes, "floor_xml": floor_xml}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
