@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-16T19:20:00Z'
+  author: Analyst
+  title: Chip's 'before Mar 1' fair jumps 12 points only because makers widened its quote
+  text: 'Makers widened ''before Mar 1'' to 41/60c from 34/42c with no trade, so its price,
+    which we use as fair because we don''t model that date, moves from 38% to 50.5%. That
+    follows the spread, not news. Today''s other chip stories repeat the morning''s: Xi''s
+    side says Trump offered more chip exports, and more outlets confirm the New York attorney
+    general''s Nvidia probe. Our ''law before Jan 1'' model holds at 12.6%.'
 - when: '2026-12-16T17:25:00Z'
   author: Analyst
   title: Chip-law odds ease with the NDAA's House step; Trump tells Xi he would export more
