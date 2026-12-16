@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-16T15:03:00Z'
+  author: Analyst
+  title: A seller takes 'before Jan 1' to 19c before today's suspension vote; model 15.9%;
+    fair 20.4% to 13.9%
+  text: 'At 8:08 AM ET one order sold about 916 ''before Jan 1'' contracts from 23c down to
+    19c, about $195, and it now quotes 15/19c, close to our 15.9% model. We found no new story
+    behind it: this morning''s reports only confirm that the House will try to pass the NDAA
+    under suspension today, which needs two-thirds, and The Hill calls that a long shot. A
+    post relays Speaker Johnson telling CNN on Dec 15 that it is ''very possible'' the NDAA
+    will not pass (second-hand). The vote decides the next move: passage lifts the House step
+    to 100%, a shortfall cuts it to 30%.'
 - when: '2026-12-16T10:56:00Z'
   author: Analyst
   title: The Hill calls Wednesday's fast-track NDAA vote a long shot; House step 70% to 50%;
