@@ -92,12 +92,14 @@ params:
 
 playbook:
   # Dec 15: the NDAA's second rule vote failed; these mirror the NDAA case's
-  # third-try and schedule lines.
+  # third-try and schedule lines. Dec 16: the schedule line fired (the NDAA was
+  # listed under suspension; NDAA p_house 0.7), so a failed suspension vote
+  # replaces it.
   - if: "The House passes the NDAA on a third try, under a new rule or suspension, before it leaves for the year"
     set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_done": "2026-12-17"}
     also: [KXNDAA-26JUL-27JAN01]
-  - if: "House leaders schedule a third NDAA vote, under a new rule or suspension, before Dec 18"
-    set: {"ndaa-fy27:p_house": 0.7}
+  - if: "The NDAA falls short of two-thirds under suspension, or leaders pull it, with no new rule set before the House leaves"
+    set: {"ndaa-fy27:p_house": 0.3}
     also: [KXNDAA-26JUL-27JAN01]
   - if: "House leaders hold the NDAA for the new Congress"
     set: {"ndaa-fy27:p_house": 0.0}

@@ -75,13 +75,16 @@ def test_playbook_lines_move_the_right_way():
     # With the December law a clean stopgap, the farm bill and the NDAA move as
     # their own bills: a Senate vote on the farm bill before it leaves, and a
     # third House try at the NDAA (the second failed Dec 15), help; leaving either
-    # for the new Congress hurts.
+    # for the new Congress hurts. Dec 16: the NDAA is listed under suspension
+    # (p_house 0.7), so a failed suspension vote (0.3) must hurt too.
     farm_yes = _run(overrides={"farm-bill": {"p_alone": 1.0}})
     farm_no = _run(overrides={"farm-bill": {"p_alone": 0.0}})
     assert farm_yes["KXFARMBILL-26MAY-JAN01"] > base["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]
     ndaa_yes = _run(overrides={"ndaa-fy27": {"p_house": 1.0, "house_lag": [0, 0, 2]}})
     ndaa_no = _run(overrides={"ndaa-fy27": {"p_house": 0.0}})
     assert ndaa_yes["KXNDAA-26JUL-26DEC25"] > base["KXNDAA-26JUL-26DEC25"] > ndaa_no["KXNDAA-26JUL-26DEC25"]
+    ndaa_short = _run(overrides={"ndaa-fy27": {"p_house": 0.3}})
+    assert base["KXNDAA-26JUL-27JAN01"] > ndaa_short["KXNDAA-26JUL-27JAN01"]
     # Dec 13: the President said he may veto an NDAA that limits money for the
     # Iran war (p_veto 0.4). A pledge to sign the House text helps; binding Iran
     # limits or a firm veto vow hurt (the two open lines).
