@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-16T10:56:00Z'
+  author: Analyst
+  title: The Hill calls Wednesday's fast-track NDAA vote a long shot; House step 70% to 50%;
+    Jan 1 model 15.9%
+  text: 'The Hill says leaders will make a ''long-shot attempt'' today to pass the NDAA and
+    the FISA bill under the fast-track (suspension) process, which needs two-thirds, so about
+    73 Democrats if the four GOP holdouts vote no. We cut the House step from 70% to 50%:
+    about a three-in-ten chance it clears today, plus the 30% open line if it fails and leaders
+    try a rule later. The vote day moves up to today (house_lag [0, 0, 2]), which offsets
+    part of the cut: ''before Jan 1'' 17.6% to 15.9%, ''before Feb 1'' 25.1% to 21.4%; fair
+    22.7% to 22.4%. Kalshi ''before Jan 1'' quotes 25/31c.'
 - when: '2026-12-16T06:59:00Z'
   author: Analyst
   title: Leaders list the NDAA under suspension for this week; House step 50% to 70%; Jan
