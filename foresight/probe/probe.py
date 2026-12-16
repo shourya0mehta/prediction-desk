@@ -36,6 +36,12 @@ Read-only. Pick the checks to run in CHECKS.
   floor_xml  this week's House floor schedule XML (docs.house.gov): each
              floor item with the section it sits in (suspension or rule),
              which the collector's parser does not keep
+  senate_floor  the Senate's floor record for the farm bill (H.R. 11270) and
+             the NDAA: the Senate Press Gallery's Bluesky posts since Dec 15,
+             the Senate Daily Press pages for Dec 15 and 16 (lines naming the
+             bills, amendments or cloture), and Congress.gov's actions and
+             amendments on H.R. 11270: is a Thune amendment pending that would
+             send the farm bill back to the House?
   social_routes  keyless social reads: Arctic Shift (free public Reddit
              archive) post and comment searches with and without a subreddit,
              how fresh its newest rows are; Reddit's own RSS and JSON feeds;
@@ -49,7 +55,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["floor_xml"]
+CHECKS = ["senate_floor"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -411,10 +417,48 @@ def floor_xml():
                     print("   ", json.dumps({"num": num, "text": text[:90], "attrs": item.attrib}), flush=True)
 
 
+def senate_floor():
+    import re
+    section("Senate Press Gallery on Bluesky, posts since Dec 15 15:00 UTC")
+    f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed",
+               {"actor": "senatepress.bsky.social", "limit": 60, "filter": "posts_no_replies"}, tries=2) or {}
+    for it in f.get("feed") or []:
+        rec = (it.get("post") or {}).get("record") or {}
+        when = rec.get("createdAt", "")
+        if when >= "2026-12-15T15:00":
+            print(json.dumps({"at": when, "text": (rec.get("text") or "")[:700]}), flush=True)
+    for day in ("tuesday-december-15-2026", "wednesday-december-16-2026"):
+        url = f"https://www.dailypress.senate.gov/{day}/"
+        x = fx.get(url, kind="text", tries=2)
+        section(f"Senate Daily Press {day}: ok={x is not None} len={len(x or '')}")
+        if not x:
+            continue
+        body = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
+        body = re.sub(r"<[^>]+>", "\n", body)
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in body.split("\n")]
+        keep = [ln for ln in lines if ln and re.search(
+            r"11270|farm|amdt|amendment|cloture|thune|11244|defense authorization|NDAA|convene|adjourn|vote", ln, re.I)]
+        for ln in keep[:80]:
+            print("   ", ln[:300], flush=True)
+    for what in ("actions", "amendments"):
+        section(f"Congress.gov H.R. 11270 (119th) {what}")
+        d = fx.get(f"{CONGRESS}bill/119/hr/11270/{what}", {**KEY, "limit": 60}, tries=2) or {}
+        rows = d.get(what) or []
+        print(f"   {len(rows)} {what}", flush=True)
+        for a in rows[:40]:
+            if what == "actions":
+                print(json.dumps({"date": a.get("actionDate"), "chamber": (a.get("sourceSystem") or {}).get("name"),
+                                  "text": (a.get("text") or "")[:240]}), flush=True)
+            else:
+                print(json.dumps({"number": a.get("number"), "type": a.get("type"), "date": a.get("updateDate"),
+                                  "purpose": (a.get("purpose") or a.get("description") or "")[:240],
+                                  "latest": (a.get("latestAction") or {}).get("text", "")[:200]}), flush=True)
+
+
 for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
      "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky,
-     "social_routes": social_routes, "floor_xml": floor_xml}[name]()
+     "social_routes": social_routes, "floor_xml": floor_xml, "senate_floor": senate_floor}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
