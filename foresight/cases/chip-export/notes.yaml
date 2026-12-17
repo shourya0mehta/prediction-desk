@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-17T03:15:00Z'
+  author: Analyst
+  title: A seller undoes most of the evening's chip buying; 'law before Jan 1' quotes 10/28c;
+    model 12.6%
+  text: One order at 9:49 PM ET sold about 3,950 'law before Jan 1' contracts from 27c down
+    to 5c, so it quotes 10/28c and our fair falls from 24.1% to 14.3%. We found no chip-law
+    story behind either the 6:48 PM ET buying or this sale. The NDAA, which carries the curbs,
+    was debated at midday and its recorded vote was still pending at 9:21 PM ET, so our model
+    holds at 12.6% until the House votes.
 - when: '2026-12-17T01:15:00Z'
   author: Analyst
   title: A buyer lifts chip's 'law before Jan 1' from 11c to 32c with no chip-law story; model
