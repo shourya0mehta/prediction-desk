@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-17T07:15:00Z'
+  author: Analyst
+  title: The Clerk confirms the 205-216 vote; a thin-book seller drags 'before Feb 1' to 25c
+  text: 'The Clerk''s roll call matches the reports: 15 Republicans voted no, including all
+    four who sank Tuesday''s rule, and four Democrats voted yes. With full attendance, a rule
+    vote on the same text would need about nine of those 15 back, so the House step stays
+    at 15%. Lawmakers are looking for a way to revive the bill, but no fourth vote is set.
+    Overnight one order sold 18 ''before Feb 1'' contracts from 55c to 25c; in a 25/71c book
+    the price reads that trade, so its fair falls from 40.7% to 16.4%, nearer our 6.4% model.
+    ''Before Jan 1'' quotes 5/7c; fair 3.9%.'
 - when: '2026-12-17T05:20:00Z'
   author: Analyst
   title: The House rejected the NDAA 205-216; we cut the House step from 40% to 15%
