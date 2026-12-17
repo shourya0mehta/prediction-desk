@@ -483,7 +483,10 @@ def house_floor():
         if not rx:
             print(f"    roll {roll}: none", flush=True)
             break
-        grab = {k: (re.search(rf"<{k}>(.*?)</{k}>", rx, re.S) or [None, ""])[1].strip()
+        if "<rollcall-vote" not in rx:
+            print(f"    roll {roll}: not posted (no rollcall-vote XML)", flush=True)
+            break
+        grab = {k: (re.search(rf"<{k}[^>]*>(.*?)</{k}>", rx, re.S) or [None, ""])[1].strip()
                 for k in ("legis-num", "vote-question", "vote-result", "action-time", "vote-desc")}
         tot = re.search(r"<yea-total>(\d+)</yea-total>.*?<nay-total>(\d+)</nay-total>", rx, re.S)
         print(f"    roll {roll}:", json.dumps({**grab, "yea": tot and tot[1], "nay": tot and tot[2]})[:300], flush=True)
