@@ -103,9 +103,10 @@ def test_playbook_lines_move_the_right_way():
     assert base["KXCHIPEXPORTLAW-26NOV-27JAN01"] <= base["KXNDAA-26JUL-27JAN01"] + 0.05
 
 def test_farm_senate_vote_finishes_a_bill_the_house_passed():
-    # The House passed the farm bill first (Dec 11), so a Senate vote on Friday Dec 18,
-    # after the House's last scheduled day, still makes it law before Jan 1 (X-16).
-    late = {"senate_lag": [12, 12, 12], "stay": 0.0}
+    # The House passed the farm bill first (Dec 11), so a Senate vote on Friday Dec 18
+    # still makes it law before Jan 1 even when a House vote would have to come after
+    # the House's last sitting day (Monday Dec 21, added Dec 17) (X-16).
+    late = {"senate_lag": [12, 12, 12], "house_lag": [5, 5, 5], "stay": 0.0}
     done = _run(overrides={"farm-bill": {**late, "house_done": True}})
     needs_house = _run(overrides={"farm-bill": {**late, "house_done": False}})
     assert done["KXFARMBILL-26MAY-JAN01"] > needs_house["KXFARMBILL-26MAY-JAN01"] + 0.3
@@ -139,10 +140,12 @@ def test_same_seed_same_odds():
 
 def test_calendar_sitting_days():
     cal = _cal()
-    assert cal.sit("house", date(2026, 12, 20)) is None  # no scheduled House day left this Congress
+    assert cal.sit("house", date(2026, 12, 18)) == date(2026, 12, 21)  # the voting day added Dec 17
+    assert cal.sit("house", date(2026, 12, 22)) is None  # no scheduled House day left this Congress
     assert cal.sit("house", date(2026, 12, 24), ot_until=date(2026, 12, 27)) not in (date(2026, 12, 24), date(2026, 12, 25))
     assert cal.sit("house", date(2026, 12, 24), back=True) == date(2026, 12, 28)
-    assert cal.sitting_days("house", date(2026, 12, 20), date(2027, 1, 3)) == 0
+    assert cal.sitting_days("house", date(2026, 12, 20), date(2027, 1, 3)) == 1
+    assert cal.sitting_days("house", date(2026, 12, 22), date(2027, 1, 3)) == 0
     assert cal.sitting_days("senate", date(2026, 11, 30), date(2026, 12, 5)) == 5
 
 

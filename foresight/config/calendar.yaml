@@ -14,9 +14,14 @@ last_sitting_day: "2027-01-02"
 house:
   # Majority Leader's 2026 calendar (Sep 16 version): votes Nov 30 to Dec 3,
   # Dec 8 to 11 and Dec 14 to 17; no votes Dec 4, Dec 7 or Dec 18 to 31.
+  # Dec 17, 2026: the House added a voting day on Monday, Dec 21. It finished
+  # its business at 11:23 AM ET and adjourned at 2:23 PM ET to meet at 9 AM
+  # Monday (the Clerk's floor log); The Hill: "House adds voting day week of
+  # Christmas as GOP scrambles to pass bills" (headline only).
   scheduled: ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03",
               "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11",
-              "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"]
+              "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17",
+              "2026-12-21"]
 senate:
   # Senate 2026 schedule: in session Nov 30 to Dec 4, Dec 7 to 11 and Dec 14
   # to 18; state work period Dec 21 to 31; Jan 1 and 2 are holidays.
@@ -37,3 +42,5 @@ sources:
   - {name: "House Majority Leader: 2026 House calendar (Sep 16 version)", url: "https://www.majorityleader.gov/uploadedfiles/2026calendar_sept16.pdf"}
   - {name: "U.S. Senate: 2026 legislative schedule", url: "https://www.senate.gov/legislative/2026_schedule.htm"}
   - {name: "Congress Countdown: congressional calendar", url: "https://www.congresscountdown.com/info/congressional-calendar"}
+  - {name: "House Clerk: floor actions for Dec 17, 2026 (adjourned to 9 AM Monday, Dec 21)", url: "https://clerk.house.gov/FloorSummary"}
+  - {name: "The Hill: House adds voting day week of Christmas as GOP scrambles to pass bills (Dec 17, 2026)", url: "https://thehill.com/homenews/house/6288545-house-scheduled-monday-vote/"}

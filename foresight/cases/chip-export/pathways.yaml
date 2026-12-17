@@ -93,9 +93,10 @@ params:
 playbook:
   # Dec 16 night: the third try failed under suspension, 205-216 (roll call
   # 366); the NDAA case's short-of-two-thirds line fired (p_house 0.15), so
-  # these mirror its fourth-try lines.
+  # these mirror its fourth-try lines. Dec 17: the pass line's date is now
+  # Monday, Dec 21, the House's added voting day.
   - if: "The House passes the NDAA on a fourth try before the Congress ends Jan 3"
-    set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_done": "2026-12-18"}
+    set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_done": "2026-12-21"}
     also: [KXNDAA-26JUL-27JAN01]
   - if: "House leaders set a fourth NDAA vote, under a new rule or with a deal that brings Democrats on board"
     set: {"ndaa-fy27:p_house": 0.4}
