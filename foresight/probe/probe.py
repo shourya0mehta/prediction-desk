@@ -460,33 +460,29 @@ def senate_floor():
 
 
 def house_floor():
+    import html
     import re
-    for day in ("12/16/2026", "12/17/2026"):
-        x = fx.get("https://clerk.house.gov/Home/ViewFloorActions", {"date": day}, kind="text", tries=2)
-        section(f"Clerk floor actions {day}: ok={x is not None} len={len(x or '')}")
-        if not x:
-            continue
-        body = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
-        body = re.sub(r"<[^>]+>", "\n", body)
-        lines = [re.sub(r"\s+", " ", ln).strip() for ln in body.split("\n")]
-        lines = [ln for ln in lines if ln]
-        keep = [ln for ln in lines if re.search(
-            r"11244|defense authorization|1353|foreign intelligence|8730|connected vehicle|postpon|suspend|"
-            r"adjourn|recess|roll|yeas|nays|two-thirds|vote", ln, re.I)]
-        for ln in keep[:90]:
-            print("   ", ln[:300], flush=True)
-        print("    last lines:", json.dumps(lines[-30:])[:3500], flush=True)
-    section("Bluesky search, latest posts since 00:30 UTC Dec 17")
-    for q in ("NDAA", "defense bill vote", "suspension vote House"):
-        d = fx.get(APPVIEW + "app.bsky.feed.searchPosts", {"q": q, "sort": "latest", "limit": 50}, tries=1) or {}
-        print(json.dumps({"q": q, "ok": bool(d), "status": fx.log[-1].get("status"),
-                          "n": len(d.get("posts") or [])}), flush=True)
-        for post in d.get("posts") or []:
-            rec = post.get("record") or {}
-            when = rec.get("createdAt", "")
-            if when >= "2026-12-17T00:30":
-                print(json.dumps({"at": when, "by": (post.get("author") or {}).get("handle"),
-                                  "text": (rec.get("text") or "")[:400]}), flush=True)
+    x = fx.get("https://clerk.house.gov/Home/ViewFloorActions", {"date": "12/16/2026"}, kind="text", tries=2)
+    section(f"Clerk floor actions 12/16/2026, newest first: ok={x is not None} len={len(x or '')}")
+    if not x:
+        return
+    body = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
+    body = re.sub(r"<[^>]+>", "\n", body)
+    body = re.sub(r"<[^>]+>", " ", html.unescape(body))
+    lines = []
+    for ln in body.split("\n"):
+        ln = re.sub(r"\s+", " ", ln).strip()
+        if ln and not (lines and (ln == lines[-1] or lines[-1].startswith(ln))):
+            lines.append(ln)
+    first = next((i for i, ln in enumerate(lines) if re.match(r"\d{1,2}/\d{1,2}/2026 \d", ln)), 0)
+    for ln in lines[first:first + 140]:
+        print("   ", ln[:260], flush=True)
+    section("Every line naming the NDAA (H.R. 11244), with the four lines before it")
+    for i, ln in enumerate(lines):
+        if re.search(r"11244|National Defense Authorization", ln):
+            for c in lines[max(0, i - 4):i + 2]:
+                print("   ", c[:260], flush=True)
+            print("    ---", flush=True)
 
 
 for name in CHECKS:
