@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-17T19:04:00Z'
+  author: Analyst
+  title: A buyer lifts 'law before Jan 1' chip contracts to 14/15c with no path news
+  text: 'At 1:33 PM ET one order took about 5,300 ''law before Jan 1'' contracts at 11-15c
+    (about $790), four minutes after Axios''s wrap of Lutnick''s hearing. Nothing in the hearing''s
+    aftermath sets a House vote on the chip curbs: Attorney General Blanche said he did not
+    authorize Lutnick''s claim that Alice Huang will be indicted soon, and Raskin accused
+    Blanche and Patel of ''turning a blind eye''. The NDAA, which carries the curbs, has no
+    fourth House vote set. The quote moved from 8/11c to 14/15c, so the fair rises from 5.6%
+    to 7.1%; our model stays 3.1%. A minute later a seller took 437 ''before Jul 1'' at 67-71c.'
 - when: '2026-12-17T05:20:00Z'
   author: Analyst
   title: With the NDAA defeated, our chip model falls from 12.6% to 3.1%
