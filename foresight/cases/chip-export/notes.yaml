@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-17T01:15:00Z'
+  author: Analyst
+  title: A buyer lifts chip's 'law before Jan 1' from 11c to 32c with no chip-law story; model
+    holds 12.6%
+  text: 'About $3,850 of buying from 6:48 to 7:07 PM ET took ''law before Jan 1'' from 10/13c
+    to 29/36c, and makers lifted the later contracts with no trades. We found no story that
+    moves the chip curbs closer to law: they still ride the NDAA, whose own ''before Jan 1''
+    fell to 4/6c before tonight''s 8:30 PM ET suspension vote, and the fill sizes match Tuesday''s
+    buyer before the failed rule vote. Our model holds at 12.6% until the vote; the fair moves
+    from 9.9% to 24.1% because the price moved.'
 - when: '2026-12-16T19:20:00Z'
   author: Analyst
   title: Chip's 'before Mar 1' fair jumps 12 points only because makers widened its quote
