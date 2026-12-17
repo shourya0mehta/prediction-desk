@@ -477,8 +477,8 @@ def house_floor():
     first = next((i for i, ln in enumerate(lines) if re.match(r"\d{1,2}/\d{1,2}/2026 \d", ln)), 0)
     for ln in lines[first:first + 140]:
         print("   ", ln[:260], flush=True)
-    section("Clerk roll calls 365-372 (question, bill, result)")
-    for roll in range(365, 373):
+    section("Clerk roll calls 365-380 (question, bill, result)")
+    for roll in range(365, 381):
         rx = fx.get(f"https://clerk.house.gov/evs/2026/roll{roll:03d}.xml", kind="text", tries=1)
         if not rx:
             print(f"    roll {roll}: none", flush=True)
