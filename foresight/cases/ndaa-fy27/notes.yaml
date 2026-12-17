@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-17T05:20:00Z'
+  author: Analyst
+  title: The House rejected the NDAA 205-216; we cut the House step from 40% to 15%
+  text: 'The third try failed at 10:38 PM ET Wednesday under suspension, which needed two-thirds,
+    and it did not even win a majority. Four Democrats voted yes and 15 Republicans no, so
+    the same text would fail under a rule as well. We fired the playbook line for a vote short
+    of two-thirds (30%) and went on to 15%: a fourth try needs changed text before the House
+    leaves Friday, and The Hill calls it the bill''s near-certain death in the House. The
+    Senate keeps it above zero: senators were told to stay through the weekend, and staffers
+    say passage hinges on Iran language. Model: ''before Jan 1'' 12.9% to 3.1%, ''before Feb
+    1'' 17.7% to 6.4%. Kalshi''s ''before Jan 1'' only slipped from 5/9c to 4/5c, since traders
+    had priced the defeat.'
 - when: '2026-12-17T03:15:00Z'
   author: Analyst
   title: 'The NDAA vote hasn''t happened yet: debated at midday, recorded vote postponed;

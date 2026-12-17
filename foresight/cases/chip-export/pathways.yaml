@@ -91,17 +91,16 @@ params:
     why: "All eight off-year NDAAs since FY2012 became law by Dec 31 of their year; chip language would have to survive again."
 
 playbook:
-  # Dec 15: the NDAA's second rule vote failed; these mirror the NDAA case's
-  # third-try and schedule lines. Dec 16: the schedule line fired (the NDAA was
-  # listed under suspension; NDAA p_house 0.7), so a failed suspension vote
-  # replaces it.
-  - if: "The House passes the NDAA on a third try, under a new rule or suspension, before it leaves for the year"
-    set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_done": "2026-12-16"}
+  # Dec 16 night: the third try failed under suspension, 205-216 (roll call
+  # 366); the NDAA case's short-of-two-thirds line fired (p_house 0.15), so
+  # these mirror its fourth-try lines.
+  - if: "The House passes the NDAA on a fourth try before the Congress ends Jan 3"
+    set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_done": "2026-12-18"}
     also: [KXNDAA-26JUL-27JAN01]
-  - if: "The NDAA falls short of two-thirds under suspension, or leaders pull it, with no new rule set before the House leaves"
-    set: {"ndaa-fy27:p_house": 0.3}
+  - if: "House leaders set a fourth NDAA vote, under a new rule or with a deal that brings Democrats on board"
+    set: {"ndaa-fy27:p_house": 0.4}
     also: [KXNDAA-26JUL-27JAN01]
-  - if: "House leaders hold the NDAA for the new Congress"
+  - if: "House leaders hold the NDAA for the new Congress, or the House leaves for the year with no NDAA vote set"
     set: {"ndaa-fy27:p_house": 0.0}
     also: [KXNDAA-26JUL-27JAN01]
   - if: "The final text has chip studies or reports only"
