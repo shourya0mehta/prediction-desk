@@ -37,12 +37,12 @@ Read-only. Pick the checks to run in CHECKS.
              floor item with the section it sits in (suspension or rule),
              which the collector's parser does not keep
   senate_floor  the Senate's floor record for the farm bill (H.R. 11270) and
-             the NDAA: the Senate Press Gallery's Bluesky posts since Dec 15,
-             the Senate Daily Press pages for Dec 15 and 16 (lines naming the
+             the NDAA: the Senate Press Gallery's Bluesky posts since Dec 17,
+             the Senate Daily Press page for Dec 17 (lines naming the
              bills, amendments or cloture), and Congress.gov's actions and
              amendments on H.R. 11270: is a Thune amendment pending that would
              send the farm bill back to the House?
-  house_floor  the House Clerk's floor actions for Dec 16 and 17 (lines naming
+  house_floor  the House Clerk's floor actions for Dec 17 (lines naming
              the NDAA, the FISA bill, suspension motions, postponed or recorded
              votes, adjournment) and the latest Bluesky posts that mention
              the NDAA: did tonight's suspension vote happen?
@@ -59,7 +59,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["house_floor"]
+CHECKS = ["senate_floor", "house_floor"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -423,15 +423,15 @@ def floor_xml():
 
 def senate_floor():
     import re
-    section("Senate Press Gallery on Bluesky, posts since Dec 15 15:00 UTC")
+    section("Senate Press Gallery on Bluesky, posts since Dec 17 15:00 UTC")
     f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed",
                {"actor": "senatepress.bsky.social", "limit": 60, "filter": "posts_no_replies"}, tries=2) or {}
     for it in f.get("feed") or []:
         rec = (it.get("post") or {}).get("record") or {}
         when = rec.get("createdAt", "")
-        if when >= "2026-12-15T15:00":
+        if when >= "2026-12-17T15:00":
             print(json.dumps({"at": when, "text": (rec.get("text") or "")[:700]}), flush=True)
-    for day in ("tuesday-december-15-2026", "wednesday-december-16-2026"):
+    for day in ("thursday-december-17-2026",):
         url = f"https://www.dailypress.senate.gov/{day}/"
         x = fx.get(url, kind="text", tries=2)
         section(f"Senate Daily Press {day}: ok={x is not None} len={len(x or '')}")
@@ -462,8 +462,8 @@ def senate_floor():
 def house_floor():
     import html
     import re
-    x = fx.get("https://clerk.house.gov/Home/ViewFloorActions", {"date": "12/16/2026"}, kind="text", tries=2)
-    section(f"Clerk floor actions 12/16/2026, newest first: ok={x is not None} len={len(x or '')}")
+    x = fx.get("https://clerk.house.gov/Home/ViewFloorActions", {"date": "12/17/2026"}, kind="text", tries=2)
+    section(f"Clerk floor actions 12/17/2026, newest first: ok={x is not None} len={len(x or '')}")
     if not x:
         return
     body = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
@@ -477,8 +477,8 @@ def house_floor():
     first = next((i for i, ln in enumerate(lines) if re.match(r"\d{1,2}/\d{1,2}/2026 \d", ln)), 0)
     for ln in lines[first:first + 140]:
         print("   ", ln[:260], flush=True)
-    section("Clerk roll calls 365-380 (question, bill, result)")
-    for roll in range(365, 381):
+    section("Clerk roll calls 366-385 (question, bill, result)")
+    for roll in range(366, 386):
         rx = fx.get(f"https://clerk.house.gov/evs/2026/roll{roll:03d}.xml", kind="text", tries=1)
         if not rx:
             print(f"    roll {roll}: none", flush=True)
