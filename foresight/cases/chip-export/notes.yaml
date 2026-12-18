@@ -1,5 +1,5 @@
 notes:
-- when: Dec 18, 2026, 8:03 AM ET
+- when: '2026-12-18T13:03:00Z'
   author: Analyst
   title: Makers lower 'before Jan 1' to 19/23c as GOP senators turn on Lutnick
   text: Chip 'law before Jan 1' has not traded since our last update; makers moved it to 19/23c
@@ -8,7 +8,7 @@ notes:
     House is struggling with the fallout. That is pressure on Commerce, not a step for the
     three chip bills, which still ride on an NDAA the House has not passed. Our model, which
     follows the NDAA's, is 4.2%.
-- when: Dec 18, 2026, 5:59 AM ET
+- when: '2026-12-18T10:59:00Z'
   author: Analyst
   title: 'Semafor: the export-control bills need another path; ''before Jan 1'' falls back
     to 23/25c'
@@ -19,7 +19,7 @@ notes:
     1'' back to 23/25c from 28/30c with almost no trading, undoing the overnight lift (fair
     15.6% to 12.7%). Not posted: the story does not change the path, and the quote is back
     where it stood before the no-news buying.'
-- when: Dec 18, 2026, 4:05 AM ET
+- when: '2026-12-18T09:05:00Z'
   author: Analyst
   title: Overnight buyers lift 'before Jan 1' to 28/30c
   text: 'Buyers took about 1,500 ''before Jan 1'' contracts at 24-27c from 2:08 to 3:38 AM
@@ -28,7 +28,7 @@ notes:
     Lutnick''s testimony, and a rule is not a law. The curbs ride the NDAA, whose own ''before
     Jan 1'' quotes 10/12c, so the chip price sits at about two and a half times it; our chip
     model holds at 4.2%.'
-- when: Dec 18, 2026, 1:57 AM ET
+- when: '2026-12-18T06:57:00Z'
   author: Analyst
   title: '''Before Mar 1'' returns to a 62/64c quote; a seller sweeps ''before Jan 1'' bids'
   text: 'Makers requoted ''before Mar 1'' at 62/64c with no trade, so its fair takes the mid
@@ -38,7 +38,7 @@ notes:
     still about twice the NDAA''s own Jan 1 price, while our model holds at 4.2%. A NewsBytes
     headline on a draft chip tracking rule follows Lutnick''s Dec 17 testimony; a rule is
     not a law.'
-- when: Dec 18, 2026, 12:04 AM ET
+- when: '2026-12-18T05:04:00Z'
   author: Analyst
   title: A fraction-of-a-contract trade moves 'before Mar 1'; 'before Jan 1' eases
   text: 'Quiet late evening: ''before Jan 1'' eased to 22/26c (fair 15.2% to 12.7%) on about
@@ -46,7 +46,7 @@ notes:
     its quote is too wide for a mid and its last trade, under one contract, printed at 42c;
     that follows the spread, not news. The build''s day rolled to Friday, so our ''before
     Jan 1'' model eases from 4.6% to 4.2%.'
-- when: Dec 17, 2026, 10:00 PM ET
+- when: '2026-12-18T03:00:00Z'
   author: Analyst
   title: Buyers lift 'law before Jan 1' to 25/30c with no chip-law story
   text: 'From 8:43 to 8:52 PM ET buyers took about 10,100 ''law before Jan 1'' contracts at
@@ -57,7 +57,7 @@ notes:
     The curbs still ride the NDAA, which has no House vote listed for Monday and quotes 11/13c
     for Jan 1, so Kalshi now prices a chip law by Jan 1 at about twice the NDAA itself. Our
     model stays 4.6%.'
-- when: Dec 17, 2026, 6:05 PM ET
+- when: '2026-12-17T23:05:00Z'
   author: Analyst
   title: The NDAA's Monday House date lifts the Jan 1 model
   text: 'No chip-specific law step today: Trump says Lutnick needs no pardon, senators stopped

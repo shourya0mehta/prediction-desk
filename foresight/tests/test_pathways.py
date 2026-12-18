@@ -72,13 +72,17 @@ def test_playbook_lines_move_the_right_way():
     deal = _run(overrides={"farm-bill": {"p_deal": 1.0}})
     collapse = _run(overrides={"farm-bill": {"p_deal": 0.0}})
     assert deal["KXFARMBILL-26MAY-JAN01"] >= base["KXFARMBILL-26MAY-JAN01"] > collapse["KXFARMBILL-26MAY-JAN01"]
-    # With the December law a clean stopgap, the farm bill and the NDAA move as
-    # their own bills: a Senate vote on the farm bill before it leaves, and a
-    # fourth House try at the NDAA (the third failed under suspension Dec 16,
-    # 205-216), help; leaving either for the new Congress hurts.
-    farm_yes = _run(overrides={"farm-bill": {"p_alone": 1.0}})
+    # Dec 18: the Senate passed the farm bill 88-9, unchanged (p_alone 1.0), so its
+    # open lines are about the signature: a signing set before Dec 31 helps, one
+    # that slips past New Year's hurts, and closing the Senate route still hurts.
+    farm_soon = _run(overrides={"farm-bill": {"sign_lag": [2, 4, 6]}})
+    farm_late = _run(overrides={"farm-bill": {"sign_lag": [16, 20, 30]}})
     farm_no = _run(overrides={"farm-bill": {"p_alone": 0.0}})
-    assert farm_yes["KXFARMBILL-26MAY-JAN01"] > base["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]
+    assert farm_soon["KXFARMBILL-26MAY-JAN01"] > base["KXFARMBILL-26MAY-JAN01"] > farm_late["KXFARMBILL-26MAY-JAN01"]
+    assert base["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]
+    # With the December law a clean stopgap, the NDAA moves as its own bill: a
+    # fourth House try (the third failed under suspension Dec 16, 205-216)
+    # helps; leaving it for the new Congress hurts.
     ndaa_yes = _run(overrides={"ndaa-fy27": {"p_house": 1.0, "house_lag": [0, 0, 2]}})
     ndaa_no = _run(overrides={"ndaa-fy27": {"p_house": 0.0}})
     assert ndaa_yes["KXNDAA-26JUL-26DEC25"] > base["KXNDAA-26JUL-26DEC25"] > ndaa_no["KXNDAA-26JUL-26DEC25"]
@@ -93,8 +97,8 @@ def test_playbook_lines_move_the_right_way():
     assert sign["KXNDAA-26JUL-27JAN01"] > base["KXNDAA-26JUL-27JAN01"] > vow["KXNDAA-26JUL-27JAN01"]
     # The engine still links the cases: a December law that had carried the farm
     # bill and the NDAA would have helped both. Since Dec 18 the farm bill's own
-    # Senate route is near certain (stay 0.95), so the farm link is checked with
-    # that route closed, where only the funding law can carry it.
+    # Senate route is done (passed 88-9), so the farm link is checked with that
+    # route closed, where only the funding law can carry it.
     carried = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.4}, "ndaa-fy27": {"p_package": 0.3},
                               "farm-bill": {"p_ride_funding": 0.8}})
     assert carried["KXNDAA-26JUL-26DEC25"] > base["KXNDAA-26JUL-26DEC25"]

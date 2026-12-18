@@ -1,5 +1,17 @@
 notes:
-- when: Dec 18, 2026, 4:05 AM ET
+- when: '2026-12-18T16:08:00Z'
+  author: Analyst
+  title: The Senate passes the farm bill 88-9; only the President's signature is left
+  text: 'The Senate passed H.R. 11270 88-9 right after it convened (Senate Press Gallery,
+    10:48 AM ET). It was the House''s text, unchanged, so Congress is done and the bill goes
+    to the President; nine Republicans voted no. The playbook line fired: p_alone goes to
+    100%, and ''law before Jan 1'' rises from 93.5% to 94.4% in our model. What is left is
+    his signature by Dec 31. He asked Congress for the bill in November, and the 2018 farm
+    bill was signed eight days after its final vote; our signing lag puts nine runs in ten
+    by Dec 28. Kalshi had already priced this: ''law before Jan 1'' still quotes 98/99c. The
+    open lines are now a signing date set before Dec 31 (up) and a signing that slips past
+    New Year''s (down).'
+- when: '2026-12-18T09:05:00Z'
   author: Analyst
   title: The Senate votes on passage first thing Friday
   text: 'The Senate Democrats'' floor schedule for Friday sets the vote on passage of H.R.
@@ -9,7 +21,7 @@ notes:
     Friday, and ''law before Jan 1'' goes from 93.2% to 93.5% in our model; the gap is mostly
     signing time. Kalshi quotes 97/99c (fair 96.3%) after about 2,000 contracts were bought
     at 97c just after midnight. The passage line (100%) fires once the vote is in.'
-- when: Dec 18, 2026, 12:04 AM ET
+- when: '2026-12-18T05:04:00Z'
   author: Analyst
   title: Weekend-stay step raised as the passage vote waits for Friday or later
   text: 'The Senate adjourned at 11:01 PM ET Thursday until 10 AM Friday with the vote on

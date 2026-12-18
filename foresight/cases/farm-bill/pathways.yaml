@@ -6,17 +6,17 @@ summary: >
   The Agriculture leaders released a negotiated bill on Dec 6, settling SNAP
   cost-sharing and leaving out the Prop 12 override. The House passed it
   376-43 on Dec 11, the December stopgap passed that night without it, and
-  the Senate took it up 83-6 on Dec 14 and cut off debate on it 92-7 on
-  Dec 17; its vote on passage is set for right after the Senate convenes
-  at 10 AM ET Friday, Dec 18. It must pass unchanged and be signed by
-  Dec 31. If it stalls, the new Democratic
-  Congress starts over, and no new Congress has enacted a farm bill within
-  six months of starting: the fastest of the ten since 1973 took seven.
+  the Senate took it up 83-6 on Dec 14, cut off debate on it 92-7 on Dec 17
+  and passed it unchanged 88-9 on Dec 18, so it goes to the President. What
+  is left is his signature by Dec 31; the 2018 farm bill was signed eight
+  days after its final vote. Had it stalled, the new Democratic Congress
+  would have started over, and no new Congress has enacted a farm bill
+  within six months of starting: the fastest of the ten since 1973 took seven.
 primary: KXFARMBILL-26MAY-JAN01
 needs: law
 
 contracts:
-  - {ticker: KXFARMBILL-26MAY-JAN01, event: farm_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "The House passed it 376-43 on Dec 11 and the Senate cut off debate 92-7 on Dec 17; the vote on passage is set for Friday morning, Dec 18, then the President must sign by Dec 31"}
+  - {ticker: KXFARMBILL-26MAY-JAN01, event: farm_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: high, confidence_why: "Both chambers have passed it, the House 376-43 on Dec 11 and the Senate 88-9 on Dec 18; only the President's signature by Dec 31 is left"}
   - {ticker: KXFARMBILL-26MAY-27APR01, event: farm_law, before: "2027-04-01", label: "Before Apr 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill within six months; only a December deal carried over gets there"}
   - {ticker: KXFARMBILL-26MAY-27JUL01, event: farm_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill inside six months; the fastest took seven"}
 
@@ -27,8 +27,8 @@ routes:
 
 steps:
   - {step: "Agriculture leaders agree on SNAP cost-sharing and Prop 12", blockers: "Done Dec 6: the Agriculture leaders released the negotiated bill, with the Democrats' two-year SNAP delay and E15 and without Thompson's Prop 12 override"}
-  - {step: "Both chambers pass it, alone or in the funding package", blockers: "The House passed it 376-43 on Dec 11 (roll call 355); the Senate took it up 83-6 on Dec 14 (roll call 307) and cut off debate 92-7 on Dec 17, so only the vote on passage, set for Friday morning, Dec 18, is left; a change to the text would send it back to the House, which sits again on Monday, Dec 21"}
-  - {step: "The President signs it", blockers: "None: he posted that Congress 'MUST PASS A NEW FARM BILL'"}
+  - {step: "Both chambers pass it, alone or in the funding package", blockers: "Done: the House passed it 376-43 on Dec 11 (roll call 355) and the Senate passed the same text 88-9 on Dec 18, after taking it up 83-6 on Dec 14 and cutting off debate 92-7 on Dec 17"}
+  - {step: "The President signs it", blockers: "Not yet: the enrolled bill goes to him once the Speaker and the Senate's presiding officer sign it, and he then has ten days, Sundays excepted. He posted on Nov 19 that Congress 'MUST PASS A NEW FARM BILL'"}
 
 params:
   p_deal:
@@ -84,7 +84,7 @@ params:
     label: "What rides the package counts for Kalshi as a new multiyear farm bill"
     why: "A full title-by-title bill counts; a 'skinny' bill of a few titles is a judgment call; an extension does not. Dec 6: raised from 75% to 90% once the Agriculture leaders released a full negotiated bill; what is left is the chance the package carries only part of it, or an extension instead. Reuters calls it a five-year bill (Dec 7, 12:00 AM ET)."
   p_alone:
-    value: 0.99
+    value: 1.0
     label: "Otherwise it moves as its own bill (60 Senate votes and floor time)"
     why: >
       The Senate needs 60 votes, so Democrats must sign on, and the funding
@@ -139,8 +139,14 @@ params:
       to a House that leaves Dec 18 (it later added a voting day on Monday,
       Dec 21). Dec 18: held at 99%. The Senate Democrats' floor schedule for
       Friday sets the vote on passage right after the Senate convenes at 10
-      AM ET, with no amendment vote listed before it.
-    source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9); Jamie Dupree, The Hill, Schumer's post, West Virginia Watch and Fox (Dec 10); House Clerk roll call 355, AP, Politico and Klobuchar's post (Dec 11); the Senate Press Gallery (Dec 11, 11:17 PM ET); Mid-West Farm Report's headline, the Senate Press Gallery, roll call 307, Schumer's post and Kalshi trades (Dec 14); posts relaying the Senate Press Gallery's cloture tally and Bloomberg Government (Dec 17)"
+      AM ET, with no amendment vote listed before it. Dec 18: set to 100%,
+      the playbook line 'The Senate passes the farm bill' fired. The Senate
+      passed H.R. 11270 88-9 right after it convened (Senate Press Gallery,
+      10:48 AM ET), with Republicans Barrasso, Johnson, Kennedy, Lee, Lummis,
+      Moody, Paul, Schmitt and Scott (FL) against and Alsobrooks, Blackburn
+      and Murphy not voting. It was the House's text, unchanged, so it goes
+      to the President (NBC News: 'sending measure to Trump').
+    source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9); Jamie Dupree, The Hill, Schumer's post, West Virginia Watch and Fox (Dec 10); House Clerk roll call 355, AP, Politico and Klobuchar's post (Dec 11); the Senate Press Gallery (Dec 11, 11:17 PM ET); Mid-West Farm Report's headline, the Senate Press Gallery, roll call 307, Schumer's post and Kalshi trades (Dec 14); posts relaying the Senate Press Gallery's cloture tally and Bloomberg Government (Dec 17); the Senate Press Gallery's 88-9 tally (read by our probe) and NBC News's headline (Dec 18)"
   senate_lag:
     value: [12, 12, 12]
     label: "Days from deal to the Senate vote"
@@ -159,6 +165,8 @@ params:
   sign_lag:
     value: [1, 4, 10]
     label: "Days from final passage to signature"
+    why: "Dec 18: kept at [1, 4, 10] days once the Senate passed the bill, so nine runs in ten have a signature by Dec 28. The 2018 farm bill was signed eight days after its final vote (House Dec 12, signed Dec 20, P.L. 115-334). The enrolled bill goes to the President once the Speaker and the Senate's presiding officer sign it, and he then has ten days, Sundays excepted. About 5% of runs still land after Dec 31, now the only way for 'law before Jan 1' to miss."
+    source: "The case file's 2018 reference (Congress.gov, P.L. 115-334); U.S. Constitution, Art. I, sec. 7"
   stay:
     value: 0.95
     label: "Congress stays past its schedule to finish a farm bill"
@@ -197,14 +205,10 @@ params:
 
 playbook:
   # Dec 14: the cloture line fired (p_alone 0.95); Dec 17: cloture on the bill
-  # passed 92-7 (p_alone 0.99). Next is the vote on passage, set for right
-  # after the Senate convenes at 10 AM ET Friday Dec 18 (Senate Democrats'
-  # schedule; senate_lag [12, 12, 12]; stay 0.95 covers a slip).
-  - if: "The Senate passes the farm bill, Friday or over the weekend"
-    set: {p_alone: 1.0}
-  - if: "The Senate leaves the farm bill for the new Congress"
-    set: {p_alone: 0.0}
-  - if: "The Senate changes the bill, so it must go back to the House, which sits again only on Monday, Dec 21"
-    set: {p_alone: 0.45}
-  - if: "Congress extends the 2018 law again instead"
-    set: {p_deal: 0.02}
+  # passed 92-7 (p_alone 0.99); Dec 18: the Senate passed it 88-9, unchanged
+  # (p_alone 1.0). What is left is the President's signature by Dec 31
+  # (sign_lag [1, 4, 10]).
+  - if: "The White House sets a signing date before Dec 31"
+    set: {sign_lag: [2, 4, 6]}
+  - if: "The signing slips past New Year's, or the President holds the bill"
+    set: {sign_lag: [16, 20, 30]}

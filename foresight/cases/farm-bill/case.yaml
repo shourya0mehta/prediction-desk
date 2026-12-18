@@ -4,7 +4,7 @@
 # bill actions come from Congress.gov through the runner probe (farm_bills).
 id: farm-bill
 title: Farm bill becomes law
-vehicle: "H.R. 11270, the Farm, Food, and National Security Act of 2026: the negotiated text the Senate and House Agriculture leaders released Dec 6. The House passed it 376-43 on Dec 11 (roll call 355); the Senate votes at 5:30 PM ET Monday Dec 14 on cloture on the motion to proceed. Earlier: the House passed H.R. 7567 224-200 on Apr 30, and Senate Agriculture advanced S. 5526 12-11 on Sep 16"
+vehicle: "H.R. 11270, the Farm, Food, and National Security Act of 2026: the negotiated text the Senate and House Agriculture leaders released Dec 6. The House passed it 376-43 on Dec 11 (roll call 355); the Senate passed it unchanged 88-9 on Dec 18, sending it to the President. Earlier: the House passed H.R. 7567 224-200 on Apr 30, and Senate Agriculture advanced S. 5526 12-11 on Sep 16"
 question: >
   Will a new omnibus, multiyear farm bill become law before Jan 1, 2027?
   Kalshi's ladder also asks before Apr 1 and Jul 1, 2027.
@@ -64,8 +64,8 @@ path:
   - {stage: "Senate Agriculture reports its bill", status: done, date: "2026-09-16", note: "S. 5526, 12-11 on party lines once McConnell returned; the Aug 6 markup had failed without him"}
   - {stage: "A House-Senate deal on SNAP cost-sharing and Prop 12", status: done, date: "2026-12-06", note: "The Senate and House Agriculture leaders released the negotiated bill the night of Dec 6: the two-year SNAP delay and year-round E15 are in, Thompson's Prop 12 override is out"}
   - {stage: "The House passes the negotiated bill", status: done, date: "2026-12-11", note: "H.R. 11270, 376-43 (roll call 355); the December stopgap passed that night without it"}
-  - {stage: "The Senate passes it unchanged before it leaves about Dec 18", status: next, note: "Cloture on taking it up passed 83-6 (Dec 14) and cloture on the bill 92-7 (Dec 17); the vote on passage is set for right after the Senate convenes at 10 AM ET Friday Dec 18 (the Senate Democrats' floor schedule); any change sends it back to the House, which sits again Monday Dec 21"}
-  - {stage: "Trump signs it by Dec 31", status: pending, note: "He has asked for it"}
+  - {stage: "The Senate passes it unchanged before it leaves about Dec 18", status: done, date: "2026-12-18", note: "88-9 right after it convened Friday (Senate Press Gallery, 10:48 AM ET), the House's text unchanged; cloture on taking it up passed 83-6 (Dec 14) and cloture on the bill 92-7 (Dec 17)"}
+  - {stage: "Trump signs it by Dec 31", status: next, note: "He asked for it (Nov 19 post). The enrolled bill goes to him once the Speaker and the Senate's presiding officer sign it; he then has ten days, Sundays excepted. The 2018 bill was signed eight days after its final vote"}
 alternate_paths:
   - "Inside the Dec 11 funding package or a December omnibus, which would skip separate floor votes (DTN, Nov 9)."
   - "Another extension of the 2018 law instead: would not count for this market."
