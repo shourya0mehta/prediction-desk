@@ -37,8 +37,8 @@ Read-only. Pick the checks to run in CHECKS.
              floor item with the section it sits in (suspension or rule),
              which the collector's parser does not keep
   senate_floor  the Senate's floor record for the farm bill (H.R. 11270) and
-             the NDAA: the Senate Press Gallery's Bluesky posts since Dec 17,
-             the Senate Daily Press page for Dec 17 (lines naming the
+             the NDAA: the Senate Press Gallery's Bluesky posts since Dec 17
+             evening, the Senate Daily Press pages for Dec 17-18 (lines naming the
              bills, amendments or cloture), and Congress.gov's actions and
              amendments on H.R. 11270: is a Thune amendment pending that would
              send the farm bill back to the House?
@@ -59,7 +59,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["senate_floor", "house_floor"]
+CHECKS = ["senate_floor"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -423,15 +423,15 @@ def floor_xml():
 
 def senate_floor():
     import re
-    section("Senate Press Gallery on Bluesky, posts since Dec 17 15:00 UTC")
+    section("Senate Press Gallery on Bluesky, posts since Dec 17 22:00 UTC")
     f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed",
                {"actor": "senatepress.bsky.social", "limit": 60, "filter": "posts_no_replies"}, tries=2) or {}
     for it in f.get("feed") or []:
         rec = (it.get("post") or {}).get("record") or {}
         when = rec.get("createdAt", "")
-        if when >= "2026-12-17T15:00":
+        if when >= "2026-12-17T22:00":
             print(json.dumps({"at": when, "text": (rec.get("text") or "")[:700]}), flush=True)
-    for day in ("thursday-december-17-2026",):
+    for day in ("thursday-december-17-2026", "friday-december-18-2026"):
         url = f"https://www.dailypress.senate.gov/{day}/"
         x = fx.get(url, kind="text", tries=2)
         section(f"Senate Daily Press {day}: ok={x is not None} len={len(x or '')}")
