@@ -64,7 +64,7 @@ path:
   - {stage: "Senate Agriculture reports its bill", status: done, date: "2026-09-16", note: "S. 5526, 12-11 on party lines once McConnell returned; the Aug 6 markup had failed without him"}
   - {stage: "A House-Senate deal on SNAP cost-sharing and Prop 12", status: done, date: "2026-12-06", note: "The Senate and House Agriculture leaders released the negotiated bill the night of Dec 6: the two-year SNAP delay and year-round E15 are in, Thompson's Prop 12 override is out"}
   - {stage: "The House passes the negotiated bill", status: done, date: "2026-12-11", note: "H.R. 11270, 376-43 (roll call 355); the December stopgap passed that night without it"}
-  - {stage: "The Senate passes it unchanged before it leaves about Dec 18", status: next, note: "Cloture vote on the motion to proceed at 5:30 PM ET Monday Dec 14 (Senate Press Gallery), then the motion, cloture on the bill and final passage; 60 votes needed, and any change sends it back to a House with no days after Dec 17"}
+  - {stage: "The Senate passes it unchanged before it leaves about Dec 18", status: next, note: "Cloture on taking it up passed 83-6 (Dec 14) and cloture on the bill 92-7 (Dec 17); the vote on passage is set for right after the Senate convenes at 10 AM ET Friday Dec 18 (the Senate Democrats' floor schedule); any change sends it back to the House, which sits again Monday Dec 21"}
   - {stage: "Trump signs it by Dec 31", status: pending, note: "He has asked for it"}
 alternate_paths:
   - "Inside the Dec 11 funding package or a December omnibus, which would skip separate floor votes (DTN, Nov 9)."

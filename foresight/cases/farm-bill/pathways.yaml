@@ -7,8 +7,8 @@ summary: >
   cost-sharing and leaving out the Prop 12 override. The House passed it
   376-43 on Dec 11, the December stopgap passed that night without it, and
   the Senate took it up 83-6 on Dec 14 and cut off debate on it 92-7 on
-  Dec 17, so its vote on passage comes by Friday evening, Dec 18, unless
-  senators agree to vote sooner. It must pass unchanged and be signed by
+  Dec 17; its vote on passage is set for right after the Senate convenes
+  at 10 AM ET Friday, Dec 18. It must pass unchanged and be signed by
   Dec 31. If it stalls, the new Democratic
   Congress starts over, and no new Congress has enacted a farm bill within
   six months of starting: the fastest of the ten since 1973 took seven.
@@ -16,7 +16,7 @@ primary: KXFARMBILL-26MAY-JAN01
 needs: law
 
 contracts:
-  - {ticker: KXFARMBILL-26MAY-JAN01, event: farm_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "The House passed it 376-43 on Dec 11 and the Senate cut off debate 92-7 on Dec 17; the vote on passage is due by Friday Dec 18, then the President must sign by Dec 31"}
+  - {ticker: KXFARMBILL-26MAY-JAN01, event: farm_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "The House passed it 376-43 on Dec 11 and the Senate cut off debate 92-7 on Dec 17; the vote on passage is set for Friday morning, Dec 18, then the President must sign by Dec 31"}
   - {ticker: KXFARMBILL-26MAY-27APR01, event: farm_law, before: "2027-04-01", label: "Before Apr 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill within six months; only a December deal carried over gets there"}
   - {ticker: KXFARMBILL-26MAY-27JUL01, event: farm_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: high, confidence_why: "No new Congress has enacted a farm bill inside six months; the fastest took seven"}
 
@@ -27,7 +27,7 @@ routes:
 
 steps:
   - {step: "Agriculture leaders agree on SNAP cost-sharing and Prop 12", blockers: "Done Dec 6: the Agriculture leaders released the negotiated bill, with the Democrats' two-year SNAP delay and E15 and without Thompson's Prop 12 override"}
-  - {step: "Both chambers pass it, alone or in the funding package", blockers: "The House passed it 376-43 on Dec 11 (roll call 355); the Senate took it up 83-6 on Dec 14 (roll call 307) and cut off debate 92-7 on Dec 17, so only the vote on passage, due by Friday Dec 18, is left; a change to the text would send it back to a House that leaves Dec 18"}
+  - {step: "Both chambers pass it, alone or in the funding package", blockers: "The House passed it 376-43 on Dec 11 (roll call 355); the Senate took it up 83-6 on Dec 14 (roll call 307) and cut off debate 92-7 on Dec 17, so only the vote on passage, set for Friday morning, Dec 18, is left; a change to the text would send it back to the House, which sits again on Monday, Dec 21"}
   - {step: "The President signs it", blockers: "None: he posted that Congress 'MUST PASS A NEW FARM BILL'"}
 
 params:
@@ -136,13 +136,16 @@ params:
       comes when the 30 hours run out, about 6 PM ET Friday Dec 18, and it
       needs only a majority. What is left is Thune's tree-filling amendments,
       which leaders normally withdraw; adopting one would send the bill back
-      to a House that leaves Dec 18.
+      to a House that leaves Dec 18 (it later added a voting day on Monday,
+      Dec 21). Dec 18: held at 99%. The Senate Democrats' floor schedule for
+      Friday sets the vote on passage right after the Senate convenes at 10
+      AM ET, with no amendment vote listed before it.
     source: "House floor schedule and Rules Committee (Dec 9); Politico and The Hill (Dec 9); an aggregator's E15 headline (Dec 9); Jamie Dupree, The Hill, Schumer's post, West Virginia Watch and Fox (Dec 10); House Clerk roll call 355, AP, Politico and Klobuchar's post (Dec 11); the Senate Press Gallery (Dec 11, 11:17 PM ET); Mid-West Farm Report's headline, the Senate Press Gallery, roll call 307, Schumer's post and Kalshi trades (Dec 14); posts relaying the Senate Press Gallery's cloture tally and Bloomberg Government (Dec 17)"
   senate_lag:
-    value: [11, 12, 12]
+    value: [12, 12, 12]
     label: "Days from deal to the Senate vote"
-    why: "Counted from the Dec 6 deal. Dec 11, late: set from [3, 6, 10] to [9, 11, 12] days, a final Senate vote from Dec 15 to Dec 18 with Dec 17 likeliest. The Senate votes at 5:30 PM ET Monday Dec 14 on cloture on the motion to proceed; the motion itself, cloture on the bill (voted the second day after it is filed) and up to 30 hours after each cloture vote reach Friday Dec 18 unless senators agree to go faster. A vote that slips into the weekend needs the Senate to stay (stay, below). Dec 17: set to [11, 12, 12], a vote on passage Thursday night at the earliest (if senators yield back time) and Friday Dec 18 most likely: cloture on the bill was invoked about 11:57 AM ET Dec 17, and absent an agreement the vote on passage comes 30 hours after the cloture vote ends (Senate Press Gallery). About a tenth of draws still land past Friday and then need the Senate to stay."
-    source: "the Senate Press Gallery (Dec 11, 11:17 PM ET; Dec 17, 1:21 AM ET) and posts relaying its Dec 17 cloture tally; Senate Rule XXII"
+    why: "Counted from the Dec 6 deal. Dec 11, late: set from [3, 6, 10] to [9, 11, 12] days, a final Senate vote from Dec 15 to Dec 18 with Dec 17 likeliest. The Senate votes at 5:30 PM ET Monday Dec 14 on cloture on the motion to proceed; the motion itself, cloture on the bill (voted the second day after it is filed) and up to 30 hours after each cloture vote reach Friday Dec 18 unless senators agree to go faster. A vote that slips into the weekend needs the Senate to stay (stay, below). Dec 17: set to [11, 12, 12], a vote on passage Thursday night at the earliest (if senators yield back time) and Friday Dec 18 most likely: cloture on the bill was invoked about 11:57 AM ET Dec 17, and absent an agreement the vote on passage comes 30 hours after the cloture vote ends (Senate Press Gallery). About a tenth of draws still land past Friday and then need the Senate to stay. Dec 18: set to [12, 12, 12], Friday Dec 18: the Senate Democrats' floor schedule for Friday (posted Dec 17) says that once the Senate convenes at 10:00 AM ET, 'following the prayer and pledge, the Senate will vote on passage of H.R.11270'."
+    source: "the Senate Press Gallery (Dec 11, 11:17 PM ET; Dec 17, 1:21 AM ET) and posts relaying its Dec 17 cloture tally; Senate Rule XXII; the Senate Democrats' floor schedule for Friday, Dec 18 (read by our probe at 3:43 AM ET Dec 18)"
   house_lag:
     value: [0, 0, 0]
     label: "Days from the Senate vote to the House vote"
@@ -194,8 +197,9 @@ params:
 
 playbook:
   # Dec 14: the cloture line fired (p_alone 0.95); Dec 17: cloture on the bill
-  # passed 92-7 (p_alone 0.99). Next is the vote on passage, unscheduled when
-  # the Senate adjourned Dec 17 to 10 AM Friday (stay 0.30 to 0.95, Dec 18).
+  # passed 92-7 (p_alone 0.99). Next is the vote on passage, set for right
+  # after the Senate convenes at 10 AM ET Friday Dec 18 (Senate Democrats'
+  # schedule; senate_lag [12, 12, 12]; stay 0.95 covers a slip).
   - if: "The Senate passes the farm bill, Friday or over the weekend"
     set: {p_alone: 1.0}
   - if: "The Senate leaves the farm bill for the new Congress"
