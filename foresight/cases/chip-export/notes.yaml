@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-18T21:44:00Z'
+  author: Analyst
+  title: Makers cut chip's later dates with no trade or story; 'before Jan 1' whipsaws
+  text: Between our 1:51 and 3:51 PM ET reads makers moved 'before Mar 1, 2027' from 59/61c
+    to 30/38c and 'before Jan 1, 2028' from 74/83c to 66/75c, with no trades in either and
+    no chip-law story in our feeds, so their fair values fall from 60% to 34% and from 74%
+    to 67%. Mar 1 now sits closer to the Jan 1 contract. 'Law before Jan 1' swung between
+    9c and 24c around 2:19 PM ET, when one order bought about 6,850 contracts (about $1,570);
+    it now quotes 17/22c, and our model stays 4.2%, since a chip law before Jan 3 still needs
+    the NDAA, which the House returns to Monday with no vote set.
 - when: '2026-12-18T13:03:00Z'
   author: Analyst
   title: Makers lower 'before Jan 1' to 19/23c as GOP senators turn on Lutnick
