@@ -423,16 +423,24 @@ def floor_xml():
 
 def senate_floor():
     import re
-    section("Senate Press Gallery on Bluesky, posts since Dec 18 14:30 UTC")
+    section("Senate Press Gallery on Bluesky, posts since Dec 18 15:45 UTC")
     f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed",
                {"actor": "senatepress.bsky.social", "limit": 60, "filter": "posts_no_replies"}, tries=2) or {}
     for it in f.get("feed") or []:
         rec = (it.get("post") or {}).get("record") or {}
         when = rec.get("createdAt", "")
-        if when >= "2026-12-18T14:30":
+        if when >= "2026-12-18T15:45":
             print(json.dumps({"at": when, "text": (rec.get("text") or "")[:700]}), flush=True)
     pages = [("Senate Daily Press friday-december-18-2026", "https://www.dailypress.senate.gov/friday-december-18-2026/")]
     full = []
+    section("Trump's Truth Social posts as mirrored by @trumpreposter on Bluesky, since Dec 18 16:30 UTC")
+    f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed",
+               {"actor": "trumpreposter.bsky.social", "limit": 40}, tries=2) or {}
+    for it in reversed(f.get("feed") or []):
+        rec = (it.get("post") or {}).get("record") or {}
+        when = rec.get("createdAt", "")
+        if when >= "2026-12-18T16:30":
+            print(json.dumps({"at": when, "text": (rec.get("text") or "")[:700]}), flush=True)
     section("Senate vote menu, 119th Congress session 2 (latest votes)")
     vm = fx.get("https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.xml", kind="text", tries=2)
     print(f"   ok={vm is not None} len={len(vm or '')}", flush=True)
