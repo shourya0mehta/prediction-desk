@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-18T17:05:00Z'
+  author: Analyst
+  title: Trump says the farm bill is 'soon to be signed'; no date yet
+  text: Trump posted after the vote (mirrored on Bluesky at 11:34 AM ET) that the bill passed
+    88-9 after the House's 376-43 and is 'soon to be signed', calling it a strong bipartisan
+    victory. He names no signing date, so the signing-date line does not fire and 'law before
+    Jan 1' stays at 94.4% in our model; what is left is the chance the signing slips past
+    Dec 31, not a veto. Three minutes after the post, one order bought about 16,840 'law before
+    Jan 1' contracts at 98-99c (about $16,670); the quote is 97/100c and fair value stays
+    96.7%. A White House signing date before Dec 31 would lift our model to about 99.8%; a
+    signing that slips past New Year's would cut it to about 5%.
 - when: '2026-12-18T16:08:00Z'
   author: Analyst
   title: The Senate passes the farm bill 88-9; only the President's signature is left
