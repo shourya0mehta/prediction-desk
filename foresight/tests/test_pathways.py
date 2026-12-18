@@ -92,11 +92,15 @@ def test_playbook_lines_move_the_right_way():
     vow = _run(overrides={"ndaa-fy27": {"p_veto": 0.8}})
     assert sign["KXNDAA-26JUL-27JAN01"] > base["KXNDAA-26JUL-27JAN01"] > vow["KXNDAA-26JUL-27JAN01"]
     # The engine still links the cases: a December law that had carried the farm
-    # bill and the NDAA would have helped both.
+    # bill and the NDAA would have helped both. Since Dec 18 the farm bill's own
+    # Senate route is near certain (stay 0.95), so the farm link is checked with
+    # that route closed, where only the funding law can carry it.
     carried = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.4}, "ndaa-fy27": {"p_package": 0.3},
                               "farm-bill": {"p_ride_funding": 0.8}})
-    for t in ("KXFARMBILL-26MAY-JAN01", "KXNDAA-26JUL-26DEC25"):
-        assert carried[t] > base[t], t
+    assert carried["KXNDAA-26JUL-26DEC25"] > base["KXNDAA-26JUL-26DEC25"]
+    carried_farm = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.4},
+                                   "farm-bill": {"p_ride_funding": 0.8, "p_alone": 0.0}})
+    assert carried_farm["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]
     studies = _run(overrides={"chip-export": {"p_in_ndaa": 0.03}})
     assert studies["KXCHIPEXPORTLAW-26NOV-27JAN01"] < base["KXCHIPEXPORTLAW-26NOV-27JAN01"]
     # Chip limits ride the NDAA, so they can never beat the NDAA by Jan 1.

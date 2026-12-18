@@ -157,8 +157,10 @@ params:
     value: [1, 4, 10]
     label: "Days from final passage to signature"
   stay:
-    value: 0.30
+    value: 0.95
     label: "Congress stays past its schedule to finish a farm bill"
+    why: "Dec 18, after midnight ET: 0.30 to 0.95. The Senate adjourned at 11:01 PM ET Dec 17 until 10 AM Friday with the vote on passage unscheduled ('Next vote: TBD', Senate Daily Press), so if the overnight hours don't count toward the 30 post-cloture hours the vote can slip into the weekend, which is where this step matters. The Senate was told it would sit through the weekend for nominees and the farm bill (a Dec 15 post; AgWeb's Dec 15 headline: 'We Are Not Going Home Until We Pass It'), and cloture on its queue of other business ripens only once the farm bill is disposed of, so a vote that slips past Friday still comes before senators leave."
+    source: "Senate Daily Press floor log, Dec 17 (read by our probe at 11:55 PM ET); @monaburns on Bluesky (Dec 15); AgWeb (Dec 15, headline only)"
   p_carryover_by_apr:
     value: 0.25
     label: "A December deal that ran out of floor time is law by Apr 1"
@@ -192,12 +194,13 @@ params:
 
 playbook:
   # Dec 14: the cloture line fired (p_alone 0.95); Dec 17: cloture on the bill
-  # passed 92-7 (p_alone 0.99). Next is the vote on passage.
-  - if: "The Senate passes the farm bill before it leaves Dec 18"
+  # passed 92-7 (p_alone 0.99). Next is the vote on passage, unscheduled when
+  # the Senate adjourned Dec 17 to 10 AM Friday (stay 0.30 to 0.95, Dec 18).
+  - if: "The Senate passes the farm bill, Friday or over the weekend"
     set: {p_alone: 1.0}
   - if: "The Senate leaves the farm bill for the new Congress"
     set: {p_alone: 0.0}
-  - if: "The Senate changes the bill, so it must go back to the House before it leaves Dec 17"
+  - if: "The Senate changes the bill, so it must go back to the House, which sits again only on Monday, Dec 21"
     set: {p_alone: 0.45}
   - if: "Congress extends the 2018 law again instead"
     set: {p_deal: 0.02}
