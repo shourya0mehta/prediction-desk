@@ -37,11 +37,11 @@ Read-only. Pick the checks to run in CHECKS.
              floor item with the section it sits in (suspension or rule),
              which the collector's parser does not keep
   senate_floor  the Senate's floor record for the farm bill (H.R. 11270) and
-             the NDAA: the Senate Press Gallery's Bluesky posts since Dec 17
-             evening, the Senate Daily Press pages for Dec 17-18 (lines naming the
-             bills, amendments or cloture), and Congress.gov's actions and
-             amendments on H.R. 11270: is a Thune amendment pending that would
-             send the farm bill back to the House?
+             the NDAA: the Senate Press Gallery's Bluesky posts since the Senate
+             adjourned late Dec 17, the Senate Daily Press page for Friday Dec 18,
+             the Senate Democrats' wrap-up for Thursday and schedule for Friday
+             (lines naming the bills, votes or cloture), and Congress.gov's
+             actions on H.R. 11270: is a time set for the vote on passage?
   house_floor  the House Clerk's floor actions for Dec 17 (lines naming
              the NDAA, the FISA bill, suspension motions, postponed or recorded
              votes, adjournment) and the latest Bluesky posts that mention
@@ -423,28 +423,35 @@ def floor_xml():
 
 def senate_floor():
     import re
-    section("Senate Press Gallery on Bluesky, posts since Dec 17 22:00 UTC")
+    section("Senate Press Gallery on Bluesky, posts since Dec 18 03:30 UTC")
     f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed",
                {"actor": "senatepress.bsky.social", "limit": 60, "filter": "posts_no_replies"}, tries=2) or {}
     for it in f.get("feed") or []:
         rec = (it.get("post") or {}).get("record") or {}
         when = rec.get("createdAt", "")
-        if when >= "2026-12-17T22:00":
+        if when >= "2026-12-18T03:30":
             print(json.dumps({"at": when, "text": (rec.get("text") or "")[:700]}), flush=True)
-    for day in ("thursday-december-17-2026", "friday-december-18-2026"):
-        url = f"https://www.dailypress.senate.gov/{day}/"
+    pages = [("Senate Daily Press friday-december-18-2026", "https://www.dailypress.senate.gov/friday-december-18-2026/")]
+    for day in ("17", "18"):
+        pages.append((f"Senate Democrats wrap-up for Thursday (posted Dec {day})",
+                      f"https://www.democrats.senate.gov/2026/12/{day}/wrap-up-for-thursday-december-17-2026"))
+    pages.append(("Senate Democrats schedule for Friday",
+                  "https://www.democrats.senate.gov/2026/12/18/schedule-for-friday-december-18-2026"))
+    pages.append(("Senate Democrats floor schedule page", "https://www.democrats.senate.gov/floor/senate-schedule"))
+    for name, url in pages:
         x = fx.get(url, kind="text", tries=2)
-        section(f"Senate Daily Press {day}: ok={x is not None} len={len(x or '')}")
+        section(f"{name}: ok={x is not None} len={len(x or '')}")
         if not x:
             continue
         body = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
         body = re.sub(r"<[^>]+>", "\n", body)
         lines = [re.sub(r"\s+", " ", ln).strip() for ln in body.split("\n")]
         keep = [ln for ln in lines if ln and re.search(
-            r"11270|farm|amdt|amendment|cloture|thune|11244|defense authorization|NDAA|convene|adjourn|vote", ln, re.I)]
+            r"11270|farm|amdt|amendment|cloture|thune|11244|defense authorization|NDAA|convene|adjourn|vote|"
+            r"passage|consent|wrap|schedule|friday|saturday", ln, re.I)]
         for ln in keep[:80]:
             print("   ", ln[:300], flush=True)
-    for what in ("actions", "amendments"):
+    for what in ("actions",):
         section(f"Congress.gov H.R. 11270 (119th) {what}")
         d = fx.get(f"{CONGRESS}bill/119/hr/11270/{what}", {**KEY, "limit": 60}, tries=2) or {}
         rows = d.get(what) or []
