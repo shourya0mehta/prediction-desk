@@ -432,12 +432,26 @@ def senate_floor():
         if when >= "2026-12-18T03:30":
             print(json.dumps({"at": when, "text": (rec.get("text") or "")[:700]}), flush=True)
     pages = [("Senate Daily Press friday-december-18-2026", "https://www.dailypress.senate.gov/friday-december-18-2026/")]
-    for day in ("17", "18"):
-        pages.append((f"Senate Democrats wrap-up for Thursday (posted Dec {day})",
-                      f"https://www.democrats.senate.gov/2026/12/{day}/wrap-up-for-thursday-december-17-2026"))
-    pages.append(("Senate Democrats schedule for Friday",
-                  "https://www.democrats.senate.gov/2026/12/18/schedule-for-friday-december-18-2026"))
-    pages.append(("Senate Democrats floor schedule page", "https://www.democrats.senate.gov/floor/senate-schedule"))
+    full = [("Senate Democrats wrap-up for Thursday, full text",
+             "https://www.democrats.senate.gov/2026/12/17/wrap-up-for-thursday-december-17-2026",
+             "Wrap Up for Thursday, December 17, 2026"),
+            ("Senate Democrats schedule for Friday, full text",
+             "https://www.democrats.senate.gov/2026/12/17/schedule-for-friday-december-18-2026",
+             "Schedule for Friday, December 18, 2026")]
+    for name, url, start in full:
+        x = fx.get(url, kind="text", tries=2)
+        section(f"{name}: ok={x is not None} len={len(x or '')}")
+        if not x:
+            continue
+        body = re.sub(r"<script.*?</script>|<style.*?</style>|<nav.*?</nav>|<header.*?</header>", " ", x,
+                      flags=re.S | re.I)
+        body = re.sub(r"<[^>]+>", "\n", body).replace("&nbsp;", " ").replace("&#8217;", "'")
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in body.split("\n")]
+        lines = [ln for ln in lines if ln]
+        idx = [i for i, ln in enumerate(lines) if ln.startswith(start)]
+        i0 = idx[1] if len(idx) > 1 else (idx[0] if idx else 0)
+        for ln in lines[i0:i0 + 90]:
+            print("   ", ln[:400], flush=True)
     for name, url in pages:
         x = fx.get(url, kind="text", tries=2)
         section(f"{name}: ok={x is not None} len={len(x or '')}")
