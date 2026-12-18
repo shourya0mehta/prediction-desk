@@ -423,21 +423,22 @@ def floor_xml():
 
 def senate_floor():
     import re
-    section("Senate Press Gallery on Bluesky, posts since Dec 18 03:30 UTC")
+    section("Senate Press Gallery on Bluesky, posts since Dec 18 14:30 UTC")
     f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed",
                {"actor": "senatepress.bsky.social", "limit": 60, "filter": "posts_no_replies"}, tries=2) or {}
     for it in f.get("feed") or []:
         rec = (it.get("post") or {}).get("record") or {}
         when = rec.get("createdAt", "")
-        if when >= "2026-12-18T03:30":
+        if when >= "2026-12-18T14:30":
             print(json.dumps({"at": when, "text": (rec.get("text") or "")[:700]}), flush=True)
     pages = [("Senate Daily Press friday-december-18-2026", "https://www.dailypress.senate.gov/friday-december-18-2026/")]
-    full = [("Senate Democrats wrap-up for Thursday, full text",
-             "https://www.democrats.senate.gov/2026/12/17/wrap-up-for-thursday-december-17-2026",
-             "Wrap Up for Thursday, December 17, 2026"),
-            ("Senate Democrats schedule for Friday, full text",
-             "https://www.democrats.senate.gov/2026/12/17/schedule-for-friday-december-18-2026",
-             "Schedule for Friday, December 18, 2026")]
+    full = []
+    section("Senate vote menu, 119th Congress session 2 (latest votes)")
+    vm = fx.get("https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.xml", kind="text", tries=2)
+    print(f"   ok={vm is not None} len={len(vm or '')}", flush=True)
+    for blk in re.findall(r"<vote>(.*?)</vote>", vm or "", flags=re.S)[:6]:
+        get = lambda tag: (re.search(f"<{tag}>(.*?)</{tag}>", blk, flags=re.S) or [None, ""])[1].strip()
+        print("   ", json.dumps({k: get(k) for k in ("vote_number", "vote_date", "issue", "question", "result", "title")})[:400], flush=True)
     for name, url, start in full:
         x = fx.get(url, kind="text", tries=2)
         section(f"{name}: ok={x is not None} len={len(x or '')}")
