@@ -1,0 +1,29 @@
+# Analyst ledger: qualitative judgments, written down so they can be scored.
+# Each entry shifts the model by a stated number of log-odds (0.4 log-odds is
+# roughly +/-10 points near 50%). The total shift on any fair value is capped
+# (config/model.yaml blend.ledger_cap). Every entry needs evidence, a date
+# added, and an expiry; the post-mortem asks whether each one helped.
+#   scope: fair -> shifts the fair value of `market` (ticker or all)
+entries:
+  - id: standalone-chip-bills-monday
+    added: "2026-12-18"
+    expires: "2026-12-22"
+    scope: fair
+    market: KXCHIPEXPORTLAW-26NOV-27JAN01
+    logodds: 0.4
+    why: >
+      The House put five export-control bills that were in the NDAA drafts on
+      its schedule for Monday, Dec 21 (posted about 6:47 PM ET Dec 18): the
+      Chip Security Act (H.R. 3447), the AI OVERWATCH Act (H.R. 6875), the
+      MATCH Act (H.R. 8170), higher export-control penalties (H.R. 5853) and
+      an AI model theft bill (H.R. 8283). The path model prices chip law only
+      through the NDAA (about 4% by Jan 1), so it has no standalone route. A
+      standalone law by Dec 31 needs two-thirds in the House Monday (about
+      0.85: committee votes 42-0, 42-2 and 36-8), Senate passage before it
+      leaves (about 0.35: unanimous consent or floor time), a signature by Dec
+      31 (about 0.4: the White House fought binding chip rules last year) and
+      a binding bill among those enacted (about 0.9), about 11 points on top
+      of the NDAA route. Through a model weight of one third that is about
+      0.4 log-odds on the fair value. Expires after Monday's votes, when the
+      House result replaces the first factor.
+    evidence: [HFS1221, POLCHIP1]

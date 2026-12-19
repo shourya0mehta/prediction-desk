@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-19T03:02:00Z'
+  author: Analyst
+  title: The House schedules Monday votes on five chip export bills; a ledger line adds the
+    standalone route
+  text: 'The House schedule for the week of Dec 21, posted about 6:47 PM ET, lists five export-control
+    bills that were in the NDAA drafts, including the Chip Security Act, the AI OVERWATCH
+    Act and the MATCH Act (Politico, 9:05 PM ET: votes Monday). Our path model prices chip
+    law only through the NDAA (4.2% by Jan 1), so it misses this route: two-thirds in the
+    House Monday (we put it near 85%), Senate passage before it leaves (near 35%), a signature
+    by Dec 31 (near 40%) and a binding bill among them (near 90%) add about 11 points. A ledger
+    line adds 0.4 log-odds to ''before Jan 1'' until Monday''s votes, taking fair from 10.3%
+    to 14.7%; the market quotes 18/21c. Watch Monday''s roll calls, any Senate hotline and
+    the White House''s stance.'
 - when: '2026-12-19T01:02:00Z'
   author: Analyst
   title: A slimmed-down NDAA could leave the chip curbs out; the studies-only line now covers
