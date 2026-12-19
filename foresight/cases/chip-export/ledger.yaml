@@ -25,5 +25,8 @@ entries:
       a binding bill among those enacted (about 0.9), about 11 points on top
       of the NDAA route. Through a model weight of one third that is about
       0.4 log-odds on the fair value. Expires after Monday's votes, when the
-      House result replaces the first factor.
-    evidence: [HFS1221, POLCHIP1]
+      House result replaces the first factor. Dec 19: The Hill (6:00 AM ET)
+      says senators are pushing three chip export bills by unanimous consent,
+      which any one senator can block; that is the Senate step the 0.35
+      already counts, so the shift stays at 0.4.
+    evidence: [HFS1221, POLCHIP1, THSCUC1]
