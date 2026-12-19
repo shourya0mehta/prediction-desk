@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-19T01:02:00Z'
+  author: Analyst
+  title: A slimmed-down NDAA could leave the chip curbs out; the studies-only line now covers
+    it
+  text: 'The Hill (7:46 PM ET; summary only) says a ''skinny'' NDAA limited to items such
+    as pay is gaining some traction in the Senate. The chip curbs ride on the NDAA, and p_in_ndaa
+    0.98 assumes the full text carries them; a limited bill may not. So the line ''The final
+    text has chip studies or reports only'' now also fires if leaders move a slimmed-down
+    NDAA without the curbs. Either sets p_in_ndaa to 0.03, which takes our ''law before Jan
+    1'' model from 4.2% to about 0.1% and ''before Jan 1, 2028'' from 57% to 55%. Nothing
+    has fired: no text or vote is set. A buyer took 700 ''before Jan 1'' at 18-19c at 7:43
+    PM ET; it quotes 16/19c, fair 9.3%.'
 - when: '2026-12-18T21:44:00Z'
   author: Analyst
   title: Makers cut chip's later dates with no trade or story; 'before Jan 1' whipsaws

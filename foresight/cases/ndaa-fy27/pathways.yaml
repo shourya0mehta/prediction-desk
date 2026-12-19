@@ -219,11 +219,11 @@ playbook:
     set: {p_house: 1.0, house_done: "2026-12-21"}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
   - if: "House leaders set a fourth NDAA vote, under a new rule or with a deal that brings Democrats on board"
-    watch: "The floor schedule and the Rules Committee; Democratic leaders' terms; any changed text for H.R. 11244"
+    watch: "The floor schedule and the Rules Committee; Democratic leaders' terms; any changed text for H.R. 11244, including a slimmed-down ('skinny') NDAA"
     set: {p_house: 0.4}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
   - if: "House leaders hold the NDAA for the new Congress, or the House leaves for the year with no NDAA vote set"
-    watch: "Leaders' statements; the House's last votes of the year"
+    watch: "Leaders' statements; the House's last votes of the year; a plan to move a slimmed-down NDAA in January"
     set: {p_house: 0.0}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
   # Dec 14: the "no agreed House-Senate text by Monday" line was dropped. The

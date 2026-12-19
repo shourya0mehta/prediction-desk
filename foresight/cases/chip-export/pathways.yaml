@@ -104,7 +104,9 @@ playbook:
   - if: "House leaders hold the NDAA for the new Congress, or the House leaves for the year with no NDAA vote set"
     set: {"ndaa-fy27:p_house": 0.0}
     also: [KXNDAA-26JUL-27JAN01]
-  - if: "The final text has chip studies or reports only"
+  # Dec 18 evening: widened to a slimmed-down NDAA after The Hill reported one
+  # gaining some traction in the Senate (7:46 PM ET; summary only).
+  - if: "The final text has chip studies or reports only, or leaders move a slimmed-down ('skinny') NDAA that leaves the chip curbs out"
     set: {p_in_ndaa: 0.03}
     also: [KXNDAA-26JUL-27JAN01]
   # Dec 14: Trump called himself "a free-market person" on chip sales to China

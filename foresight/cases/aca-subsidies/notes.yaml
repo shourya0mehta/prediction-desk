@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-19T01:02:00Z'
+  author: Analyst
+  title: A thin-book sweep lifts the ACA ladder with no story
+  text: 'At 5:53 PM ET one order bought 900 ''before Apr 1'' contracts at 20c and about 216
+    more at 60-62c (about $311), clearing an empty stretch of the book. Makers then lifted
+    every date: ''before Apr 1'' 13/20c to 19/28c, ''before Jul 1'' 26/32c to 30/38c, ''before
+    Jan 1, 2028'' 43/48c to 47/53c. Fair values follow the mids (Apr 1 16.5% to 23.5%; Jan
+    1, 2028 43.6% to 46.9%); the model is unchanged. The only new headline has Kasich, a former
+    governor, urging Republicans to go along on the subsidies (Breitbart, 5:50 PM ET), and
+    Schumer''s 100-day list (Roll Call) was expected, so no line fires. What would move us:
+    the President saying he would sign an extension, or a funding bill set to carry the credits.'
 - when: '2026-12-12T03:07:00Z'
   author: Analyst
   title: The December law runs to March 19, so the credits' next vehicle is the March bill;

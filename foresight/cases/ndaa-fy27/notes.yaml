@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-19T01:02:00Z'
+  author: Analyst
+  title: A slimmed-down NDAA gains some traction in the Senate; no line fires
+  text: 'The Hill (7:46 PM ET; summary only) says a ''skinny'' NDAA, a limited bill that would
+    include pay, is gaining some traction in the Senate, while defense hawks want a floor
+    vote on the full $1.15 trillion bill; Armed Services Chairman Wicker urged passage before
+    the Congress ends. No text, vote or timing is set, and Punchbowl had Democrats weighing
+    a slimmed-down bill for January. On our reading of the rules a slimmed-down bill authorizing
+    FY2027 defense programs still counts, so the open lines cover it: a House vote set on
+    one fires the fourth-vote line (p_house 0.4), passage fires the pass line, and a January
+    plan fires the hold line (0). Our model stays about 4% for ''before Jan 1''; the market
+    quotes 10/12c.'
 - when: '2026-12-18T14:53:00Z'
   author: Analyst
   title: A buyer lifts 'before Jan 1' back to 7/11c with no new story
