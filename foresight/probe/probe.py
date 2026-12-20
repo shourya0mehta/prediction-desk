@@ -473,6 +473,17 @@ def senate_floor():
         section(f"{name}: ok={x is not None} len={len(x or '')}")
         if not x:
             continue
+        if "floor_activity" in url:
+            # Print the whole legislative-business list: every bill line and its action.
+            body = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
+            body = re.sub(r"<[^>]+>", "\n", body).replace("&nbsp;", " ")
+            lines = [re.sub(r"\s+", " ", ln).strip() for ln in body.split("\n")]
+            lines = [ln for ln in lines if ln]
+            i0 = next((i for i, ln in enumerate(lines) if ln.startswith("Legislative Business")), 0)
+            i1 = next((i for i, ln in enumerate(lines) if ln.startswith("Executive Business")), len(lines))
+            for ln in lines[i0:min(i1, i0 + 400)]:
+                print("    |", ln[:300], flush=True)
+            continue
         body = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
         body = re.sub(r"<[^>]+>", "\n", body)
         lines = [re.sub(r"\s+", " ", ln).strip() for ln in body.split("\n")]
