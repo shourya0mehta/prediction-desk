@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-20T11:40:00Z'
+  author: analyst
+  title: The Senate is gone for the year, so its NDAA step goes to zero
+  text: 'The Senate adjourned at 4:24 AM ET Sunday and holds only pro forma sessions, with
+    no business expected, until the new Congress meets Jan 3 (Senate Press Gallery; Senate
+    Daily Press). That fires the line for the Senate leaving with no NDAA vote set: the Senate
+    step goes from 5% to 0, so the model''s ''before Jan 1'' is 0 and ''before Feb 1'' rests
+    on the new Congress moving a bill in January (2.1%). The vote it lost was cloture, upon
+    reconsideration, on taking up S. 4784, the Senate''s own FY2027 NDAA (vote 340). ''Before
+    Feb 1'' slipped from 43/62c to 19/33c on about a dozen contracts, a quote shift with no
+    news; its fair value falls from 23% to 12% with it. The House and veto lines now matter
+    only if the Senate is recalled or passes a bill in a pro forma session.'
 - when: '2026-12-20T09:02:00Z'
   author: Analyst
   title: The Senate rejects the NDAA 56-42; we cut the Senate step from 80% to 5%

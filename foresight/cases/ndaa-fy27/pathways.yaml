@@ -142,11 +142,11 @@ params:
     label: "The day the House passed the final text (blank until it does)"
     why: "Once the text date has passed, the engine counts house_lag from the build's date, so the House vote, and the Senate's after it, moved a day later with each night's build until house_lag was re-anchored (Dec 14 and Dec 15). Set this to the day the House passes H.R. 11244: the House step is then done, the Senate's lag counts from that day, and a Senate vote is never placed before today (X-17)."
   p_senate:
-    value: 0.05
+    value: 0.0
     label: "The Senate reaches 60 votes"
     step: "Senate passes it with 60 votes"
-    why: "Final NDAAs usually clear the Senate with 80 or more votes. Dec 15: cut from 98.5% to 80%. The House text has no Iran limits, and Senate Democrats, whose votes the 60 needs, want them: Politico's Dec 14 evening story is headlined 'Stalled Iran talks threaten Congress' year-end laundry list' (found by web search; headline only), Punchbowl's Dec 14 item is 'The Senate's NDAA math problem', The Hill (Dec 13) says Democrats eye punting the bill to January, and Duckworth vowed to vote no without her Iran amendment. Not lower: a relayed Hill report (Dec 14) says Democrats have an Iran-language agreement with the White House if the Pentagon gets its priorities, and the Washington Examiner says Congress inches toward a deal; the 40% line waits for Senate Democrats to vow to block it. Dec 20: cut from 80% to 5%, below the playbook's 40% line, because the news goes past a vow: in an overnight vote series a procedural vote to advance the $1.15 trillion NDAA failed 56-42 early Sunday, short of the 60 needed (The Hill, 3:38 AM ET, which calls it the legislation's near-certain death in Congress this year; Bloomberg Tax, 3:42 AM ET: 'Senate Rejects Last-Minute Push to Advance Defense Policy Bill'; a Reuters headline via StreetInsider, 3:48 AM ET: 'US Senate blocks defense policy bill; approves FISA renewal'; headlines and The Hill's summary only). Not zero: a slimmed-down NDAA, which counts under Kalshi's rules, had support in both parties (The Hill, Dec 18), the House returns Monday, Dec 21, and none of our sources says the Senate has left for the year. The vote was on the full bill that Wicker and other hawks wanted, not a slimmed-down one."
-    source: "Politico, Punchbowl and the Washington Examiner (Dec 14); The Hill (Dec 13 and 14); The Hill, Bloomberg Tax and Reuters via StreetInsider (Dec 20, 3:38-3:48 AM ET)"
+    why: "Final NDAAs usually clear the Senate with 80 or more votes. Dec 15: cut from 98.5% to 80%. The House text has no Iran limits, and Senate Democrats, whose votes the 60 needs, want them: Politico's Dec 14 evening story is headlined 'Stalled Iran talks threaten Congress' year-end laundry list' (found by web search; headline only), Punchbowl's Dec 14 item is 'The Senate's NDAA math problem', The Hill (Dec 13) says Democrats eye punting the bill to January, and Duckworth vowed to vote no without her Iran amendment. Not lower: a relayed Hill report (Dec 14) says Democrats have an Iran-language agreement with the White House if the Pentagon gets its priorities, and the Washington Examiner says Congress inches toward a deal; the 40% line waits for Senate Democrats to vow to block it. Dec 20: cut from 80% to 5%, below the playbook's 40% line, because the news goes past a vow: in an overnight vote series a procedural vote to advance the $1.15 trillion NDAA failed 56-42 early Sunday, short of the 60 needed (The Hill, 3:38 AM ET, which calls it the legislation's near-certain death in Congress this year; Bloomberg Tax, 3:42 AM ET: 'Senate Rejects Last-Minute Push to Advance Defense Policy Bill'; a Reuters headline via StreetInsider, 3:48 AM ET: 'US Senate blocks defense policy bill; approves FISA renewal'; headlines and The Hill's summary only). Not zero: a slimmed-down NDAA, which counts under Kalshi's rules, had support in both parties (The Hill, Dec 18), the House returns Monday, Dec 21, and none of our sources says the Senate has left for the year. The vote was on the full bill that Wicker and other hawks wanted, not a slimmed-down one. Dec 20, 6 AM ET: cut from 5% to 0, the playbook's line for the Senate leaving for the year with no NDAA vote set: it adjourned at 4:24 AM ET and, other than pro forma sessions with no business expected (Dec 21, 24, 28 and 31, and Jan 3), stands adjourned until the 120th Congress convenes at noon Jan 3 (Senate Press Gallery on Bluesky, 4:51 AM ET; Senate Daily Press). The rejected vote was cloture, upon reconsideration, on the motion to proceed to S. 4784, the Senate's own FY2027 NDAA (vote 340). A bill can still pass by unanimous consent in a pro forma session, but not one that just failed 56-42; the lines below bracket a recall or such a pass."
+    source: "Politico, Punchbowl and the Washington Examiner (Dec 14); The Hill (Dec 13 and 14); The Hill, Bloomberg Tax and Reuters via StreetInsider (Dec 20, 3:38-3:48 AM ET); Senate Press Gallery, Senate Daily Press and the Senate's vote list (Dec 20, 4:51-6:03 AM ET)"
   senate_lag:
     value: [0, 2, 7]
     label: "Days from the House vote to the Senate's (p10, p50, p90)"
@@ -229,19 +229,18 @@ playbook:
   # Dec 20: the line for Senate Democrats vowing to block the text was dropped:
   # the Senate went further and rejected a procedural vote on the $1.15 trillion
   # bill, 56-42 (The Hill), so p_senate went from 0.8 to 0.05, below that line's
-  # 0.4. These lines bracket what is left before Jan 3, a slimmed-down bill, and
-  # the new Congress's route.
-  - if: "The Senate passes an NDAA text, full or slimmed-down, before the Congress ends Jan 3"
-    watch: "Senate floor votes and unanimous-consent requests on a defense bill; the Senate Press Gallery"
+  # 0.4. At 4:24 AM ET the Senate left for the year with pro forma sessions only,
+  # so the line for that fired (p_senate 0.0) and was dropped. These lines
+  # bracket what is left before Jan 3: a pass in a pro forma session or a recall.
+  # While p_senate is 0 the House and veto lines above move nothing before Jan 3;
+  # they matter again only if one of these fires.
+  - if: "The Senate passes an NDAA text, full or slimmed-down, before the Congress ends Jan 3 (by unanimous consent in a pro forma session, or after a recall)"
+    watch: "The pro forma sessions (Dec 21, 24, 28 and 31, Jan 3) and any unanimous-consent request on a defense bill; the Senate Press Gallery"
     set: {p_senate: 1.0}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
-  - if: "Senate leaders set a vote on a slimmed-down ('skinny') NDAA before Jan 3"
-    watch: "Thune's and Schumer's floor remarks; the Senate's schedule and any time agreement"
+  - if: "Senate leaders call the Senate back before Jan 3 to vote on an NDAA"
+    watch: "Thune's and Schumer's statements; a changed adjournment order"
     set: {p_senate: 0.4}
-    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
-  - if: "The Senate leaves for the year with no NDAA vote set"
-    watch: "The Senate's last session of the year and its adjournment order (pro forma sessions only)"
-    set: {p_senate: 0.0}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
   - if: "Leaders of the new Congress set an early-January vote on a slimmed-down NDAA"
     watch: "The incoming majority's January plans (Punchbowl had Democrats weighing a slimmed-down bill for January)"

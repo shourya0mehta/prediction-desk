@@ -2,28 +2,34 @@
 # model/pathways.py. It rides the NDAA draws, so the two ladders stay consistent.
 title: "What it takes for a chip export limit to become law"
 summary: >
-  The chip limits have no vehicle of their own this year: they become law by
-  Dec 31 only if binding language survives into the final NDAA and the NDAA is
-  signed in time. So the Jan 1 price is the NDAA's Jan 1 odds times the chance
-  binding chip language makes the final text. Last year the White House got a
-  chip provision stripped from the final NDAA.
+  Since Dec 20 the chip limits have a vehicle of their own: minutes before
+  leaving for the year, the Senate passed S. 6088, the Export Controls
+  Modernization Act, by unanimous consent. It becomes law by Dec 31 only if the
+  House passes the same text on its last voting day (Monday, Dec 21), the text
+  carries a binding chip limit (it is not public yet), and the President signs
+  it. The NDAA route closed when the Senate rejected that bill and left. Last
+  year the White House got a chip provision stripped from the final NDAA.
 primary: KXCHIPEXPORTLAW-26NOV-27JAN01
 needs: law
 
 contracts:
-  - {ticker: KXCHIPEXPORTLAW-26NOV-27JAN01, event: chip_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "One crux: whether binding chip language survives the final NDAA text"}
-  - {ticker: KXCHIPEXPORTLAW-26NOV-27JUL01, event: chip_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: medium, confidence_why: "Turns on whether binding chip limits survive the final NDAA, plus what a new Congress does"}
+  - {ticker: KXCHIPEXPORTLAW-26NOV-27JAN01, event: chip_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "Three steps: the House passing S. 6088 Monday, whether its unseen text counts, and the President's signature"}
+  - {ticker: KXCHIPEXPORTLAW-26NOV-27JUL01, event: chip_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: medium, confidence_why: "The Senate's S. 6088 route, then what a new Congress does"}
   - {ticker: KXCHIPEXPORTLAW-26NOV-28JAN01, event: chip_law, before: "2028-01-01", label: "Before Jan 1, 2028", confidence: low, confidence_why: "A year out; mostly the FY2028 NDAA"}
 
 routes:
+  - {id: standalone, title: "S. 6088, which the Senate passed Dec 20, clears the House and is signed"}
   - {id: ndaa, title: "Binding language rides the FY2027 NDAA"}
   - {id: funding, title: "The chip bills ride the December funding law"}
   - {id: next_congress, title: "The new Congress passes them in 2027"}
   - {id: fy2028_ndaa, title: "They ride the FY2028 NDAA in December 2027"}
 
 steps:
+  - {step: "The House passes S. 6088 unchanged", blockers: "Monday, Dec 21 is the House's last voting day; leaders would have to add the Senate's bill to the suspension list, which needs two-thirds"}
+  - {step: "S. 6088 carries a binding chip limit under Kalshi's rule", blockers: "Its text is not public yet; studies, penalties or general entity rules alone would not count"}
+  - {step: "The President signs S. 6088 by Dec 31", blockers: "The White House fought binding chip rules last year; an unsigned bill dies by pocket veto when the Congress ends Jan 3"}
   - {step: "Binding chip limits make the final NDAA text", blockers: "The White House (it got the GAIN AI Act stripped last year; the President defended Nvidia's Huang); negotiators may weaken the bills into studies, which don't count"}
-  - {step: "The NDAA passes both chambers", blockers: "See the NDAA paths"}
+  - {step: "The NDAA passes both chambers", blockers: "The Senate rejected it 56-42 on Dec 20 and left for the year (see the NDAA paths)"}
   - {step: "The President signs the NDAA by Dec 31", blockers: "A veto over chip language would push past the Jan 1 contract"}
 
 params:
@@ -72,6 +78,59 @@ params:
       reported the curbs in the final text. The rest of the risk sits in the
       NDAA's own path: Senate passage, a veto, or the curbs stripped there.
     source: "Export Compliance Daily (Nov 13); Puck; The Hill via ndaa.ai; Axios (2025); Semafor and Crypto Briefing (Dec 2); Politico (Dec 3); CNBC and Bloomberg (Dec 7); headline relays, House pages, Politico and Bloomberg (Dec 8)"
+  p_alone_house:
+    value: 0.55
+    label: "The House passes S. 6088, the Senate's export-controls bill, unchanged before it leaves"
+    crux: true
+    range: [0.2, 0.9]
+    step: "The House passes S. 6088 unchanged"
+    blocker: "House leaders; Monday's suspension list"
+    why: >
+      Dec 20: the Senate passed S. 6088, the Export Controls Modernization Act,
+      by unanimous consent in its 4:12 AM ET wrap-up, then left for the year
+      (Senate Daily Press), so a chip bill now needs only the House and the
+      President to become law this Congress. The House's last voting day is
+      Monday, Dec 21, when it already has five export-control bills set under
+      suspension, which needs two-thirds; they passed committee 42-0, 42-2 and
+      36-8. For: with the Senate gone, passing the Senate's text is the only
+      way any of them becomes law before Jan 3, and leaders already gave the
+      topic floor time. Against: leaders would have to add a bill whose text is
+      not yet public to Monday's list, House chairs may prefer their own
+      bills, and the House sits no more voting days this Congress.
+    source: "Senate Daily Press (Dec 20, 4:12-4:24 AM ET entries); House floor schedule for the week of Dec 21"
+  p_alone_counts:
+    value: 0.65
+    label: "S. 6088 carries a binding chip export limit under Kalshi's rule"
+    range: [0.3, 0.95]
+    step: "S. 6088 carries a binding chip limit under Kalshi's rule"
+    blocker: "Its text, not yet public"
+    why: >
+      Congress.gov had no record of S. 6088 at 6 AM ET Dec 20, so its text is
+      unseen. For: The Hill (Dec 19) reported senators pushing three chip export
+      bills by unanimous consent before leaving, and Kalshi's 'congressional
+      review of chip export licenses law before Jan 1' rose from 2c to 15-19c
+      within an hour of the wrap-up, so traders read the bill as carrying that
+      review. Against: the title is a general one, and export-control bills
+      before Senate Banking include some that only raise penalties or widen
+      entity rules, which Kalshi's rules would not count.
+    source: "Congress.gov API (our probe, 6:12 AM ET Dec 20); The Hill (Dec 19); Kalshi trades (Dec 20)"
+  p_alone_sign:
+    value: 0.5
+    label: "The President signs a standalone chip bill before the Congress ends Jan 3"
+    range: [0.2, 0.8]
+    step: "The President signs S. 6088 by Dec 31"
+    blocker: "The White House"
+    why: >
+      Against: the White House fought binding chip rules last year (it got the
+      GAIN AI Act stripped from the final NDAA), and the President called
+      himself 'a free-market person' on chip sales to China (Dec 14). For: Vice
+      President Vance urged Congress to strengthen export controls (Dec 7), the
+      Nvidia smuggling case has the administration on the defensive, and no
+      senator objected to passing S. 6088. A bill he neither signs nor vetoes
+      dies by pocket veto when the Congress ends Jan 3. The engine spreads the
+      signing day over Dec 22 to Jan 2, so about 10 in 12 signings land before
+      Jan 1.
+    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20)"
   p_funding_vehicle:
     value: 0.04
     label: "The chip bills ride a December funding package directly"
@@ -116,17 +175,33 @@ playbook:
     set: {p_in_ndaa: 0.3}
     also: [KXNDAA-26JUL-27JAN01]
   # Dec 20: the Senate rejected a procedural vote on the $1.15 trillion NDAA,
-  # 56-42, so the NDAA case cut p_senate from 0.8 to 0.05 and dropped its vow
-  # line; these mirror its new Senate lines.
-  - if: "The Senate passes an NDAA text, full or slimmed-down, before the Congress ends Jan 3"
+  # 56-42, then left for the year (pro forma sessions only), so the NDAA case's
+  # Senate step is 0; these mirror its two lines that would reopen it.
+  - if: "The Senate passes an NDAA text, full or slimmed-down, before the Congress ends Jan 3 (by unanimous consent in a pro forma session, or after a recall)"
     set: {"ndaa-fy27:p_senate": 1.0}
     also: [KXNDAA-26JUL-27JAN01]
-  - if: "Senate leaders set a vote on a slimmed-down ('skinny') NDAA before Jan 3"
+  - if: "Senate leaders call the Senate back before Jan 3 to vote on an NDAA"
     set: {"ndaa-fy27:p_senate": 0.4}
     also: [KXNDAA-26JUL-27JAN01]
-  - if: "The Senate leaves for the year with no NDAA vote set"
-    set: {"ndaa-fy27:p_senate": 0.0}
-    also: [KXNDAA-26JUL-27JAN01]
+  # Dec 20: the Senate passed S. 6088, the Export Controls Modernization Act, by
+  # unanimous consent in its 4:12 AM ET wrap-up before leaving (Senate Daily
+  # Press), so a chip law can now come on its own (X-18). These lines bracket
+  # that route's three steps.
+  - if: "The House passes S. 6088 unchanged before it leaves"
+    watch: "The House's Monday, Dec 21 suspension list and the Clerk's roll calls; Congress.gov actions on S. 6088"
+    set: {p_alone_house: 1.0}
+  - if: "The House leaves for the year without passing S. 6088"
+    watch: "The House's last votes and its adjournment order"
+    set: {p_alone_house: 0.0}
+  - if: "S. 6088's text shows a binding chip export limit (location checks, license review, or controls on chips or chipmaking tools)"
+    watch: "The text on Congress.gov or in the Congressional Record; the sponsors' releases"
+    set: {p_alone_counts: 1.0}
+  - if: "S. 6088's text has no binding chip export limit (studies, penalties or general entity rules only)"
+    set: {p_alone_counts: 0.0}
+  - if: "The White House says the President will sign S. 6088"
+    set: {p_alone_sign: 0.85}
+  - if: "The White House opposes S. 6088 or threatens a veto"
+    set: {p_alone_sign: 0.1}
   # Dec 13: the President said he may veto an NDAA that limits money for the
   # Iran war (NDAA p_veto 0.4). These lines bracket that from the chip side.
   - if: "The White House says the President will sign the NDAA without binding Iran limits"

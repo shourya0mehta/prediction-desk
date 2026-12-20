@@ -80,21 +80,32 @@ def test_playbook_lines_move_the_right_way():
     farm_no = _run(overrides={"farm-bill": {"p_alone": 0.0}})
     assert farm_soon["KXFARMBILL-26MAY-JAN01"] > base["KXFARMBILL-26MAY-JAN01"] > farm_late["KXFARMBILL-26MAY-JAN01"]
     assert base["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]
-    # With the December law a clean stopgap, the NDAA moves as its own bill: a
-    # fourth House try (the third failed under suspension Dec 16, 205-216)
+    # With the December law a clean stopgap, the NDAA moves as its own bill.
+    # Dec 20: the Senate rejected it 56-42 and left for the year (pro forma
+    # sessions only), so p_senate is 0 and nothing reaches Jan 1; the two open
+    # Senate lines (a pass in a pro forma session or after a recall, 1.0; a
+    # recall vote set, 0.4) reopen it. The House and veto lines move odds only
+    # inside that reopened case, so they are bracketed there.
+    J1, D25 = "KXNDAA-26JUL-27JAN01", "KXNDAA-26JUL-26DEC25"
+    assert base[J1] < 0.005
+    sen = {"p_senate": 1.0}
+    reopen = _run(overrides={"ndaa-fy27": sen})
+    recall = _run(overrides={"ndaa-fy27": {"p_senate": 0.4}})
+    assert reopen[J1] > recall[J1] > base[J1]
+    # A fourth House try (the third failed under suspension Dec 16, 205-216)
     # helps; leaving it for the new Congress hurts.
-    ndaa_yes = _run(overrides={"ndaa-fy27": {"p_house": 1.0, "house_lag": [0, 0, 2]}})
-    ndaa_no = _run(overrides={"ndaa-fy27": {"p_house": 0.0}})
-    assert ndaa_yes["KXNDAA-26JUL-26DEC25"] > base["KXNDAA-26JUL-26DEC25"] > ndaa_no["KXNDAA-26JUL-26DEC25"]
+    ndaa_yes = _run(overrides={"ndaa-fy27": {**sen, "p_house": 1.0, "house_lag": [0, 0, 2]}})
+    ndaa_no = _run(overrides={"ndaa-fy27": {**sen, "p_house": 0.0}})
+    assert ndaa_yes[D25] > reopen[D25] > ndaa_no[D25]
     # A fourth vote set under a new rule or a deal with Democrats (0.4) helps.
-    ndaa_fourth = _run(overrides={"ndaa-fy27": {"p_house": 0.4}})
-    assert ndaa_fourth["KXNDAA-26JUL-27JAN01"] > base["KXNDAA-26JUL-27JAN01"]
+    ndaa_fourth = _run(overrides={"ndaa-fy27": {**sen, "p_house": 0.4}})
+    assert ndaa_fourth[J1] > reopen[J1]
     # Dec 13: the President said he may veto an NDAA that limits money for the
     # Iran war (p_veto 0.4). A pledge to sign the House text helps; binding Iran
     # limits or a firm veto vow hurt (the two open lines).
-    sign = _run(overrides={"ndaa-fy27": {"p_veto": 0.05}})
-    vow = _run(overrides={"ndaa-fy27": {"p_veto": 0.8}})
-    assert sign["KXNDAA-26JUL-27JAN01"] > base["KXNDAA-26JUL-27JAN01"] > vow["KXNDAA-26JUL-27JAN01"]
+    sign = _run(overrides={"ndaa-fy27": {**sen, "p_veto": 0.05}})
+    vow = _run(overrides={"ndaa-fy27": {**sen, "p_veto": 0.8}})
+    assert sign[J1] > reopen[J1] > vow[J1]
     # The engine still links the cases: a December law that had carried the farm
     # bill and the NDAA would have helped both. Since Dec 18 the farm bill's own
     # Senate route is done (passed 88-9), so the farm link is checked with that
@@ -105,10 +116,23 @@ def test_playbook_lines_move_the_right_way():
     carried_farm = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.4},
                                    "farm-bill": {"p_ride_funding": 0.8, "p_alone": 0.0}})
     assert carried_farm["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]
-    studies = _run(overrides={"chip-export": {"p_in_ndaa": 0.03}})
-    assert studies["KXCHIPEXPORTLAW-26NOV-27JAN01"] < base["KXCHIPEXPORTLAW-26NOV-27JAN01"]
-    # Chip limits ride the NDAA, so they can never beat the NDAA by Jan 1.
-    assert base["KXCHIPEXPORTLAW-26NOV-27JAN01"] <= base["KXNDAA-26JUL-27JAN01"] + 0.05
+    # The chip curbs ride the NDAA only if the Senate line reopens it.
+    C1 = "KXCHIPEXPORTLAW-26NOV-27JAN01"
+    studies = _run(overrides={"ndaa-fy27": sen, "chip-export": {"p_in_ndaa": 0.03}})
+    assert studies[C1] < reopen[C1]
+    # Dec 20: the Senate passed S. 6088, an export-controls bill, by unanimous
+    # consent before leaving, so a chip law can come on its own (X-18). Each of
+    # its three steps brackets the base case: the House passing it, its text
+    # counting, and a signature help; their opposites hurt.
+    for name, hi, lo in (("p_alone_house", 1.0, 0.0), ("p_alone_counts", 1.0, 0.0), ("p_alone_sign", 0.85, 0.1)):
+        up = _run(overrides={"chip-export": {name: hi}})
+        down = _run(overrides={"chip-export": {name: lo}})
+        assert up[C1] > base[C1] > down[C1], name
+    # Without that route, chip limits ride the NDAA, so they can never beat the
+    # NDAA by Jan 1, in the base case or with the Senate reopened.
+    for ov in ({}, {"ndaa-fy27": sen}):
+        r = _run(overrides={**ov, "chip-export": {"p_alone_house": 0.0}})
+        assert r[C1] <= r[J1] + 0.05, ov
 
 def test_farm_senate_vote_finishes_a_bill_the_house_passed():
     # The House passed the farm bill first (Dec 11), so a Senate vote on Friday Dec 18
@@ -130,10 +154,12 @@ def test_ndaa_senate_clock_starts_at_the_house_vote():
     def at(day, ov):
         return pw.simulate(_cal(), specs, CTX, day, 3000, overrides={"ndaa-fy27": ov})["p"]
 
-    done = {"house_done": "2026-12-15", "senate_lag": [3, 6, 9]}
+    # Since Dec 20 the Senate step is 0 (it left for the year), so the clock is
+    # checked with the Senate passing.
+    done = {"house_done": "2026-12-15", "senate_lag": [3, 6, 9], "p_senate": 1.0}
     a, b = at(date(2026, 12, 15), done), at(date(2026, 12, 16), done)
     assert all(abs(a[t] - b[t]) < 1e-9 for t in tickers)
-    drift = {"p_house": 1.0, "house_lag": [0, 0, 2], "senate_lag": [3, 6, 9]}
+    drift = {"p_house": 1.0, "house_lag": [0, 0, 2], "senate_lag": [3, 6, 9], "p_senate": 1.0}
     a2, b2 = at(date(2026, 12, 15), drift), at(date(2026, 12, 16), drift)
     assert b2["KXNDAA-26JUL-26DEC25"] < a2["KXNDAA-26JUL-26DEC25"]
     # A Senate vote still to come is never placed before today.

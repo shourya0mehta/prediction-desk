@@ -10,7 +10,7 @@ entries:
     expires: "2026-12-22"
     scope: fair
     market: KXCHIPEXPORTLAW-26NOV-27JAN01
-    logodds: 0.4
+    logodds: 0.0
     why: >
       The House put five export-control bills that were in the NDAA drafts on
       its schedule for Monday, Dec 21 (posted about 6:47 PM ET Dec 18): the
@@ -28,5 +28,9 @@ entries:
       House result replaces the first factor. Dec 19: The Hill (6:00 AM ET)
       says senators are pushing three chip export bills by unanimous consent,
       which any one senator can block; that is the Senate step the 0.35
-      already counts, so the shift stays at 0.4.
-    evidence: [HFS1221, POLCHIP1, THSCUC1]
+      already counts, so the shift stays at 0.4. Dec 20: set to 0 (from 0.4):
+      the Senate passed S. 6088, an export-controls bill, by unanimous consent
+      before leaving for the year, and the path model now prices the
+      standalone route itself (X-18), so keeping this shift would count it
+      twice.
+    evidence: [HFS1221, POLCHIP1, THSCUC1, DPS1220]

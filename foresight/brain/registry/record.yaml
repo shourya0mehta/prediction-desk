@@ -297,6 +297,13 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-18
+    date: '2026-12-20'
+    title: The chip model had no route for a chip bill passed on its own, so it read near zero once the NDAA died, even after the Senate passed an export-controls bill
+    cost: "From Dec 18, when the House set Monday votes on five standalone export bills, the chip model priced chip law only through the NDAA, the funding law, the new Congress and the FY2028 NDAA, and a ledger line (+0.4 log-odds) stood in for the standalone route. On Dec 20, after the Senate rejected the NDAA and left for the year, the model's 'before Jan 1' was 0.25% (fair 3.5%), though the Senate had passed S. 6088, an export-controls bill, by unanimous consent in its 4:12 AM ET wrap-up and the market rose from 5/13c to 32/39c. Caught before publishing."
+    cause: "chip() in model/pathways.py had no standalone route; the case file assumed the chip limits had no vehicle of their own this year, and the ledger's log-odds cap could not stand in for a route the model priced at zero."
+    done: "A standalone route in chip(): the House passes the Senate's bill unchanged (p_alone_house), its text carries a binding chip limit under Kalshi's rule (p_alone_counts), and the President signs before the Congress ends (p_alone_sign), on a signing day spread over Dec 22 to Jan 2. Its three draws come after the fixed slot block (EXTRA_SLOTS), so no other case's draws change. Six playbook lines bracket the three params, and the Monday-bills ledger line goes to 0 so the route is not counted twice."
+    checked: "Rebuilt on the 10:52 UTC Dec 20 bundle: chip 'before Jan 1' model 0.25% to 14.6% (fair 3.5% to 27.4%), Jul 1 18.2% to 32.4%, Jan 1, 2028 55.2% to 62.8%; every other case's model is unchanged. A test brackets each new param and checks that, without the route, chip law still cannot beat the NDAA by Jan 1; the 9 path tests pass."
   - id: X-17
     date: '2026-12-15'
     title: The NDAA's House vote, and the Senate's after it, drifted a day later with each night's build once the text date had passed

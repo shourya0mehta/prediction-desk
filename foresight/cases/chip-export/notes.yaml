@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-20T11:40:00Z'
+  author: analyst
+  title: The Senate passed an export-controls bill on its way out; the House has one day to
+    finish it
+  text: 'In its 4:12 AM ET wrap-up the Senate passed S. 6088, the Export Controls Modernization
+    Act, by unanimous consent, then left until Jan 3 (Senate Daily Press). Its text is not
+    public, so whether it carries binding chip limits is unverified. Buyers took ''before
+    Jan 1'' from 5/13c to 32/39c within the hour (about $3,600), and the license-review market
+    rose from 2c to 15-19c. The path model now has a standalone route (X-18): the House passes
+    S. 6088 unchanged on Monday, its last voting day (55%), the text counts under Kalshi''s
+    rule (65%), and the President signs before the Congress ends (50%, about 10 in 12 signings
+    before Jan 1). Model ''before Jan 1'' 0.25% to 14.6%, fair 3.5% to 27.4%. The Monday-bills
+    ledger line goes to 0 so the route isn''t counted twice.'
 - when: '2026-12-20T09:02:00Z'
   author: Analyst
   title: The NDAA route for the chip curbs closes; fair value falls from 13.5% to 3.5%

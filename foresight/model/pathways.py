@@ -54,7 +54,18 @@ SLOTS = (
     # ratepayer floor
     "r_perm", "r_229", "r_alone", "r_alone27",
 )
-S = {k: i for i, k in enumerate(SLOTS)}
+# Slots added after the fixed block above. They are drawn after it, so every
+# older draw stays the same (X-18): the chip case's standalone-bill route.
+EXTRA_SLOTS = ("c_alone", "c_alone_sign", "c_alone_date")
+S = {k: i for i, k in enumerate(SLOTS + EXTRA_SLOTS)}
+
+
+def _draws(rng, n):
+    """Uniform and normal draws for n runs; the extra slots come last, from the same stream."""
+    U = rng.random((n, len(SLOTS))).tolist()
+    Z = rng.standard_normal((n, len(SLOTS))).tolist()
+    X = rng.random((n, len(EXTRA_SLOTS))).tolist()
+    return [a + b for a, b in zip(U, X)], Z
 END_119 = date(2027, 1, 3)
 
 
@@ -280,6 +291,16 @@ class World:
         if (law is None or law >= date(2027, 1, 1)) and f["carries"] and f["final"] < date(2027, 1, 1) \
                 and u[S["c_fund"]] < p["p_funding_vehicle"]:
             law, route = f["final"], "funding"
+        # A chip bill passed on its own (X-18). Dec 20, 2026: the Senate passed S. 6088
+        # by unanimous consent before leaving, so the House must pass the same text,
+        # the text must carry a binding chip limit, and the President must sign it
+        # before the Congress ends Jan 3 (a signing day spread over Dec 22 to Jan 2).
+        if (law is None or law >= date(2027, 1, 1)) and p.get("p_alone_house", 0) > 0 \
+                and u[S["c_alone"]] < p["p_alone_house"] * p["p_alone_counts"] \
+                and u[S["c_alone_sign"]] < p["p_alone_sign"]:
+            d = date(2026, 12, 22) + timedelta(days=int(u[S["c_alone_date"]] * 12))
+            if law is None or d < law:
+                law, route = d, "standalone"
         if (law is None or law >= date(2027, 7, 1)) and u[S["c_jul"]] < p["p_new_congress_by_jul"]:
             d = date(2027, 1, 20) + timedelta(days=int(u[S["c_jul_date"]] * 160))
             if law is None or d < law:
@@ -408,9 +429,7 @@ def simulate(cal: Cal, specs: dict, ctx: dict, today: date, n: int, seed: int = 
     for cid, ov in (overrides or {}).items():
         P.setdefault(cid, {}).update(ov)
     if U is None:
-        rng = np.random.default_rng(seed)
-        U = rng.random((n, len(SLOTS))).tolist()
-        Z = rng.standard_normal((n, len(SLOTS))).tolist()
+        U, Z = _draws(np.random.default_rng(seed), n)
     w = World(cal, P, ctx, today)
     contracts = [(cid, c) for cid, sp in specs.items() for c in sp.get("contracts") or []]
     yes = {c["ticker"]: 0 for _, c in contracts}
@@ -478,9 +497,7 @@ def run_all(root: Path, ctx: dict, today: date, n: int = 20000, n_side: int = 80
     cal = Cal(yaml.safe_load((root / "config" / "calendar.yaml").read_text()))
     specs = load_specs(root)
     base = simulate(cal, specs, ctx, today, n, keep_routes=True)
-    rng = np.random.default_rng(7)
-    U = rng.random((n_side, len(SLOTS))).tolist()
-    Z = rng.standard_normal((n_side, len(SLOTS))).tolist()
+    U, Z = _draws(np.random.default_rng(7), n_side)
     side_base = simulate(cal, specs, ctx, today, n_side, U=U, Z=Z)["p"]
     out: dict[str, dict] = {}
     for cid, sp in specs.items():
