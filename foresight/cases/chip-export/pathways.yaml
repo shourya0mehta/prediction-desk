@@ -98,7 +98,12 @@ params:
       topic floor time. Against: leaders would have to add a bill whose text is
       not yet public to Monday's list, House chairs may prefer their own
       bills, and the House sits no more voting days this Congress.
-    source: "Senate Daily Press (Dec 20, 4:12-4:24 AM ET entries); House floor schedule for the week of Dec 21"
+      Dec 20, 10 AM ET: held at 0.55. Bloomberg (relayed on Bluesky; summary
+      only) says the Senate's package carries the AI OVERWATCH, Chip Security
+      and MATCH Acts and the House expects to take up the bills Monday under a
+      two-thirds vote, but the House's Monday list at 9:39 AM ET still shows
+      its own five bills, not S. 6088.
+    source: "Senate Daily Press (Dec 20, 4:12-4:24 AM ET entries); House floor schedule for the week of Dec 21 (runner's read, 9:39 AM ET Dec 20); Bloomberg via a Bluesky relay (9:17 AM ET Dec 20)"
   p_alone_counts:
     value: 1.0
     label: "S. 6088 carries a binding chip export limit under Kalshi's rule"
@@ -202,6 +207,9 @@ playbook:
   - if: "The House passes S. 6088 unchanged before it leaves"
     watch: "The House's Monday, Dec 21 suspension list and the Clerk's roll calls; Congress.gov actions on S. 6088"
     set: {p_alone_house: 1.0}
+  - if: "House leaders add S. 6088 to Monday's vote list"
+    watch: "The House floor schedule for the week of Dec 21 (diff_signals' FLOOR CHANGED flag) and the Majority Leader's floor updates"
+    set: {p_alone_house: 0.8}
   - if: "The House leaves for the year without passing S. 6088"
     watch: "The House's last votes and its adjournment order"
     set: {p_alone_house: 0.0}

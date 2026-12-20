@@ -131,6 +131,10 @@ def test_playbook_lines_move_the_right_way():
         down = _run(overrides={"chip-export": {name: lo}})
         assert up[C1] > base[C1] > down[C1], name
     assert _run(overrides={"chip-export": {"p_alone_counts": 0.0}})[C1] < base[C1]
+    # Leaders listing S. 6088 for Monday helps, but less than its passing.
+    listed = _run(overrides={"chip-export": {"p_alone_house": 0.8}})
+    passed = _run(overrides={"chip-export": {"p_alone_house": 1.0}})
+    assert passed[C1] > listed[C1] > base[C1]
     # Without that route, chip limits ride the NDAA, so they can never beat the
     # NDAA by Jan 1, in the base case or with the Senate reopened.
     for ov in ({}, {"ndaa-fy27": sen}):
