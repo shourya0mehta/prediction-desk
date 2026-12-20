@@ -36,12 +36,14 @@ Read-only. Pick the checks to run in CHECKS.
   floor_xml  this week's House floor schedule XML (docs.house.gov): each
              floor item with the section it sits in (suspension or rule),
              which the collector's parser does not keep
-  senate_floor  the Senate's floor record for the farm bill (H.R. 11270) and
-             the NDAA: the Senate Press Gallery's Bluesky posts since the Senate
-             adjourned late Dec 17, the Senate Daily Press page for Friday Dec 18,
-             the Senate Democrats' wrap-up for Thursday and schedule for Friday
-             (lines naming the bills, votes or cloture), and Congress.gov's
-             actions on H.R. 11270: is a time set for the vote on passage?
+  senate_floor  the Senate's floor record after the overnight Dec 19-20 votes:
+             the Senate Press Gallery's Bluesky posts since 11:30 PM ET Dec 19,
+             the Senate Daily Press pages for Saturday Dec 19 and Sunday Dec 20,
+             the Senate Democrats' wrap-up and schedule pages (lines naming the
+             NDAA, the chip bills, votes, cloture, adjournment or the next
+             session), the vote menu, and Congress.gov's actions on H.R. 11244
+             (the NDAA) and H.R. 11270 (the farm bill): did the Senate leave for
+             the year, and has the farm bill been presented or signed?
   house_floor  the House Clerk's floor actions for Dec 17 (lines naming
              the NDAA, the FISA bill, suspension motions, postponed or recorded
              votes, adjournment) and the latest Bluesky posts that mention
@@ -423,28 +425,31 @@ def floor_xml():
 
 def senate_floor():
     import re
-    section("Senate Press Gallery on Bluesky, posts since Dec 18 15:45 UTC")
+    section("Senate Press Gallery on Bluesky, posts since Dec 20 04:30 UTC")
     f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed",
                {"actor": "senatepress.bsky.social", "limit": 60, "filter": "posts_no_replies"}, tries=2) or {}
     for it in f.get("feed") or []:
         rec = (it.get("post") or {}).get("record") or {}
         when = rec.get("createdAt", "")
-        if when >= "2026-12-18T15:45":
+        if when >= "2026-12-20T04:30":
             print(json.dumps({"at": when, "text": (rec.get("text") or "")[:700]}), flush=True)
-    pages = [("Senate Daily Press friday-december-18-2026", "https://www.dailypress.senate.gov/friday-december-18-2026/")]
+    pages = [("Senate Daily Press saturday-december-19-2026", "https://www.dailypress.senate.gov/saturday-december-19-2026/"),
+             ("Senate Daily Press sunday-december-20-2026", "https://www.dailypress.senate.gov/sunday-december-20-2026/"),
+             ("Senate Democrats wrap-up", "https://www.democrats.senate.gov/floor/wrap-up"),
+             ("Senate Democrats schedule", "https://www.democrats.senate.gov/floor/senate-schedule")]
     full = []
-    section("Trump's Truth Social posts as mirrored by @trumpreposter on Bluesky, since Dec 18 16:30 UTC")
+    section("Trump's Truth Social posts as mirrored by @trumpreposter on Bluesky, since Dec 20 04:30 UTC")
     f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed",
                {"actor": "trumpreposter.bsky.social", "limit": 40}, tries=2) or {}
     for it in reversed(f.get("feed") or []):
         rec = (it.get("post") or {}).get("record") or {}
         when = rec.get("createdAt", "")
-        if when >= "2026-12-18T16:30":
+        if when >= "2026-12-20T04:30":
             print(json.dumps({"at": when, "text": (rec.get("text") or "")[:700]}), flush=True)
     section("Senate vote menu, 119th Congress session 2 (latest votes)")
     vm = fx.get("https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.xml", kind="text", tries=2)
     print(f"   ok={vm is not None} len={len(vm or '')}", flush=True)
-    for blk in re.findall(r"<vote>(.*?)</vote>", vm or "", flags=re.S)[:6]:
+    for blk in re.findall(r"<vote>(.*?)</vote>", vm or "", flags=re.S)[:14]:
         get = lambda tag: (re.search(f"<{tag}>(.*?)</{tag}>", blk, flags=re.S) or [None, ""])[1].strip()
         print("   ", json.dumps({k: get(k) for k in ("vote_number", "vote_date", "issue", "question", "result", "title")})[:400], flush=True)
     for name, url, start in full:
@@ -471,12 +476,12 @@ def senate_floor():
         lines = [re.sub(r"\s+", " ", ln).strip() for ln in body.split("\n")]
         keep = [ln for ln in lines if ln and re.search(
             r"11270|farm|amdt|amendment|cloture|thune|11244|defense authorization|NDAA|convene|adjourn|vote|"
-            r"passage|consent|wrap|schedule|friday|saturday", ln, re.I)]
-        for ln in keep[:80]:
+            r"passage|consent|wrap|schedule|saturday|sunday|pro forma|sine die|january|chip|export|4668|FISA", ln, re.I)]
+        for ln in keep[:120]:
             print("   ", ln[:300], flush=True)
-    for what in ("actions",):
-        section(f"Congress.gov H.R. 11270 (119th) {what}")
-        d = fx.get(f"{CONGRESS}bill/119/hr/11270/{what}", {**KEY, "limit": 60}, tries=2) or {}
+    for bill, what in (("11270", "actions"), ("11244", "actions")):
+        section(f"Congress.gov H.R. {bill} (119th) {what}")
+        d = fx.get(f"{CONGRESS}bill/119/hr/{bill}/{what}", {**KEY, "limit": 60}, tries=2) or {}
         rows = d.get(what) or []
         print(f"   {len(rows)} {what}", flush=True)
         for a in rows[:40]:
