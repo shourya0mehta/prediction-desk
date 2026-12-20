@@ -61,7 +61,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["senate_floor"]
+CHECKS = ["senate_wrapup"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -523,6 +523,97 @@ def senate_floor():
                 print(json.dumps({"number": a.get("number"), "type": a.get("type"), "date": a.get("updateDate"),
                                   "purpose": (a.get("purpose") or a.get("description") or "")[:240],
                                   "latest": (a.get("latestAction") or {}).get("text", "")[:200]}), flush=True)
+
+
+def senate_wrapup():
+    import re
+    since = "2026-12-20T04:30"
+    section("Senate Press Gallery on Bluesky, posts and own threads since Dec 20 04:30 UTC")
+    f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed",
+               {"actor": "senatepress.bsky.social", "limit": 80, "filter": "posts_and_author_threads"}, tries=2) or {}
+    for it in reversed(f.get("feed") or []):
+        rec = (it.get("post") or {}).get("record") or {}
+        when = rec.get("createdAt", "")
+        if when >= since:
+            print(json.dumps({"at": when, "reply": bool(rec.get("reply")), "text": (rec.get("text") or "")[:1500]}),
+                  flush=True)
+    section("Other Senate floor accounts on Bluesky (search), posts since Dec 20 04:30 UTC")
+    handles = []
+    for q in ("Senate Cloakroom", "Senate Periodical Press Gallery", "Senate floor updates", "Senate Republicans",
+              "Senate Democrats"):
+        r = fx.get(APPVIEW + "app.bsky.actor.searchActors", {"q": q, "limit": 5}, tries=1) or {}
+        for a in r.get("actors") or []:
+            h = a.get("handle")
+            if h and h not in handles and h != "senatepress.bsky.social":
+                handles.append(h)
+                print(json.dumps({"q": q, "handle": h, "name": a.get("displayName")}), flush=True)
+    for h in handles[:10]:
+        f = fx.get(APPVIEW + "app.bsky.feed.getAuthorFeed",
+                   {"actor": h, "limit": 30, "filter": "posts_and_author_threads"}, tries=1) or {}
+        for it in reversed(f.get("feed") or []):
+            rec = (it.get("post") or {}).get("record") or {}
+            when = rec.get("createdAt", "")
+            if when >= since:
+                print(json.dumps({"by": h, "at": when, "text": (rec.get("text") or "")[:900]}), flush=True)
+    section("Bluesky search for chip bills and the Senate wrap-up, since Dec 20 08:00 UTC")
+    for q in ("Chip Security Act", "chip bills Senate", "unanimous consent chip", "AI OVERWATCH", "GAIN AI",
+              "MATCH Act chip", "Stop Stealing our Chips", "Senate wrap up", "Senate adjourned pro forma",
+              "chip export Senate passed", "Cotton chip"):
+        r = fx.get(APPVIEW + "app.bsky.feed.searchPosts",
+                   {"q": q, "sort": "latest", "since": "2026-12-20T08:00:00Z", "limit": 25}, tries=1)
+        posts = (r or {}).get("posts") or []
+        print(f"--- {q!r}: ok={r is not None} {len(posts)} posts", flush=True)
+        for po in posts[:25]:
+            rec = po.get("record") or {}
+            print("   ", json.dumps({"by": (po.get("author") or {}).get("handle"), "at": rec.get("createdAt"),
+                                     "text": (rec.get("text") or "")[:500]}), flush=True)
+    pages = [("Senate Daily Press saturday-december-19-2026", "https://www.dailypress.senate.gov/saturday-december-19-2026/"),
+             ("Senate Daily Press sunday-december-20-2026", "https://www.dailypress.senate.gov/sunday-december-20-2026/"),
+             ("Senate Daily Press home", "https://www.dailypress.senate.gov/"),
+             ("Senate floor activity 12_19_2026", "https://www.senate.gov/legislative/LIS/floor_activity/12_19_2026_Senate_Floor.htm"),
+             ("Senate Democrats wrap-up", "https://www.democrats.senate.gov/floor/wrap-up")]
+    for name, url in pages:
+        x = fx.get(url, kind="text", tries=2)
+        section(f"{name}: ok={x is not None} len={len(x or '')}")
+        if not x:
+            continue
+        body = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
+        body = re.sub(r"<[^>]+>", "\n", body).replace("&nbsp;", " ").replace("&#8217;", "'")
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in body.split("\n")]
+        lines = [ln for ln in lines if ln]
+        if "floor_activity" in url:
+            i0 = next((i for i, ln in enumerate(lines) if ln.startswith("Legislative Business")), 0)
+            i1 = next((i for i, ln in enumerate(lines) if ln.startswith("Executive Business")), len(lines))
+            for ln in lines[i0:min(i1, i0 + 400)]:
+                print("    |", ln[:300], flush=True)
+            continue
+        if "wrap-up" in url:
+            i0 = next((i for i, ln in enumerate(lines) if ln.startswith("Wrap Up for")), 0)
+            for ln in lines[i0:i0 + 60]:
+                print("    |", ln[:400], flush=True)
+            continue
+        keep = [ln for ln in lines if re.search(
+            r"a\.m\.|p\.m\.|consent|passed|adjourn|pro forma|chip|export|wrap|S\. ?\d|H\.R\. ?\d", ln, re.I)]
+        for ln in keep[:120]:
+            print("   ", ln[:400], flush=True)
+    section("Congress.gov: bills updated since Dec 20 05:00 UTC whose latest action is in the Senate on Dec 19-20")
+    for off in (0, 250):
+        d = fx.get(f"{CONGRESS}bill", {**KEY, "fromDateTime": "2026-12-20T05:00:00Z", "sort": "updateDate desc",
+                                       "limit": 250, "offset": off}, tries=2) or {}
+        rows = d.get("bills") or []
+        for b in rows:
+            la = b.get("latestAction") or {}
+            if (la.get("actionDate") or "") >= "2026-12-19":
+                print(json.dumps({"bill": f"{b.get('type')} {b.get('number')}", "title": (b.get("title") or "")[:160],
+                                  "latest": (la.get("text") or "")[:200], "date": la.get("actionDate")}), flush=True)
+        if len(rows) < 250:
+            break
+    for kind, num in (("s", "1705"), ("s", "1473"), ("hr", "6207"), ("s", "2960")):
+        section(f"Congress.gov {kind.upper()} {num} (119th) actions, newest first")
+        d = fx.get(f"{CONGRESS}bill/119/{kind}/{num}/actions", {**KEY, "limit": 12}, tries=2) or {}
+        for a in (d.get("actions") or [])[:8]:
+            print(json.dumps({"date": a.get("actionDate"), "chamber": (a.get("sourceSystem") or {}).get("name"),
+                              "text": (a.get("text") or "")[:240]}), flush=True)
 
 
 def house_floor():
