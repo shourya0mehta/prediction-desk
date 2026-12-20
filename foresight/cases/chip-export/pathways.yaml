@@ -115,8 +115,17 @@ playbook:
   - if: "The White House asks Congress to strip the chip curbs from the NDAA, or threatens a veto over them"
     set: {p_in_ndaa: 0.3}
     also: [KXNDAA-26JUL-27JAN01]
-  - if: "Enough Senate Democrats vow to block the House NDAA without Iran limits"
+  # Dec 20: the Senate rejected a procedural vote on the $1.15 trillion NDAA,
+  # 56-42, so the NDAA case cut p_senate from 0.8 to 0.05 and dropped its vow
+  # line; these mirror its new Senate lines.
+  - if: "The Senate passes an NDAA text, full or slimmed-down, before the Congress ends Jan 3"
+    set: {"ndaa-fy27:p_senate": 1.0}
+    also: [KXNDAA-26JUL-27JAN01]
+  - if: "Senate leaders set a vote on a slimmed-down ('skinny') NDAA before Jan 3"
     set: {"ndaa-fy27:p_senate": 0.4}
+    also: [KXNDAA-26JUL-27JAN01]
+  - if: "The Senate leaves for the year with no NDAA vote set"
+    set: {"ndaa-fy27:p_senate": 0.0}
     also: [KXNDAA-26JUL-27JAN01]
   # Dec 13: the President said he may veto an NDAA that limits money for the
   # Iran war (NDAA p_veto 0.4). These lines bracket that from the chip side.

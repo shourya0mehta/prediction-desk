@@ -29,7 +29,7 @@ routes:
 steps:
   - {step: "Armed Services leaders release the final text", blockers: "Iran war language (Duckworth), Israel provisions (47 members asked to drop them), Ukraine (Johnson and Mast want it out), right-to-repair, buyback limits, chip export bills"}
   - {step: "House passes it", blockers: "The rule failed twice, Dec 10 (14 Republicans against) and Dec 15 (four), and on Dec 16 the bill fell 205-216 under suspension, short even of a majority; Democrats want Iran limits the President says he would veto; the House left Dec 17 with no fourth vote and returns for one added voting day, Monday, Dec 21; the Republican majority ends Jan 3"}
-  - {step: "Senate passes it with 60 votes", blockers: "Floor time against the Dec 11 funding fight; the Senate is scheduled out from Dec 19; Duckworth vowed to vote it down without her Iran amendment"}
+  - {step: "Senate passes it with 60 votes", blockers: "Democrats want Iran limits the President says he would veto; early Dec 20 a procedural vote to advance the $1.15 trillion bill failed 56-42, which The Hill calls its near-certain death this year; a slimmed-down bill is the one idea left"}
   - {step: "The President signs it", blockers: "He vetoed the FY2021 NDAA; on Dec 13 he said he may veto this one if it restricts money for the Iran war; signing has taken him 1 to 26 days from final passage"}
 
 params:
@@ -142,11 +142,11 @@ params:
     label: "The day the House passed the final text (blank until it does)"
     why: "Once the text date has passed, the engine counts house_lag from the build's date, so the House vote, and the Senate's after it, moved a day later with each night's build until house_lag was re-anchored (Dec 14 and Dec 15). Set this to the day the House passes H.R. 11244: the House step is then done, the Senate's lag counts from that day, and a Senate vote is never placed before today (X-17)."
   p_senate:
-    value: 0.8
+    value: 0.05
     label: "The Senate reaches 60 votes"
     step: "Senate passes it with 60 votes"
-    why: "Final NDAAs usually clear the Senate with 80 or more votes. Dec 15: cut from 98.5% to 80%. The House text has no Iran limits, and Senate Democrats, whose votes the 60 needs, want them: Politico's Dec 14 evening story is headlined 'Stalled Iran talks threaten Congress' year-end laundry list' (found by web search; headline only), Punchbowl's Dec 14 item is 'The Senate's NDAA math problem', The Hill (Dec 13) says Democrats eye punting the bill to January, and Duckworth vowed to vote no without her Iran amendment. Not lower: a relayed Hill report (Dec 14) says Democrats have an Iran-language agreement with the White House if the Pentagon gets its priorities, and the Washington Examiner says Congress inches toward a deal; the 40% line waits for Senate Democrats to vow to block it."
-    source: "Politico, Punchbowl and the Washington Examiner (Dec 14); The Hill (Dec 13 and 14)"
+    why: "Final NDAAs usually clear the Senate with 80 or more votes. Dec 15: cut from 98.5% to 80%. The House text has no Iran limits, and Senate Democrats, whose votes the 60 needs, want them: Politico's Dec 14 evening story is headlined 'Stalled Iran talks threaten Congress' year-end laundry list' (found by web search; headline only), Punchbowl's Dec 14 item is 'The Senate's NDAA math problem', The Hill (Dec 13) says Democrats eye punting the bill to January, and Duckworth vowed to vote no without her Iran amendment. Not lower: a relayed Hill report (Dec 14) says Democrats have an Iran-language agreement with the White House if the Pentagon gets its priorities, and the Washington Examiner says Congress inches toward a deal; the 40% line waits for Senate Democrats to vow to block it. Dec 20: cut from 80% to 5%, below the playbook's 40% line, because the news goes past a vow: in an overnight vote series a procedural vote to advance the $1.15 trillion NDAA failed 56-42 early Sunday, short of the 60 needed (The Hill, 3:38 AM ET, which calls it the legislation's near-certain death in Congress this year; Bloomberg Tax, 3:42 AM ET: 'Senate Rejects Last-Minute Push to Advance Defense Policy Bill'; a Reuters headline via StreetInsider, 3:48 AM ET: 'US Senate blocks defense policy bill; approves FISA renewal'; headlines and The Hill's summary only). Not zero: a slimmed-down NDAA, which counts under Kalshi's rules, had support in both parties (The Hill, Dec 18), the House returns Monday, Dec 21, and none of our sources says the Senate has left for the year. The vote was on the full bill that Wicker and other hawks wanted, not a slimmed-down one."
+    source: "Politico, Punchbowl and the Washington Examiner (Dec 14); The Hill (Dec 13 and 14); The Hill, Bloomberg Tax and Reuters via StreetInsider (Dec 20, 3:38-3:48 AM ET)"
   senate_lag:
     value: [0, 2, 7]
     label: "Days from the House vote to the Senate's (p10, p50, p90)"
@@ -226,14 +226,26 @@ playbook:
     watch: "Leaders' statements; the House's last votes of the year; a plan to move a slimmed-down NDAA in January"
     set: {p_house: 0.0}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
-  # Dec 14: the "no agreed House-Senate text by Monday" line was dropped. The
-  # House is voting on its own text instead of waiting for an agreed one, so
-  # its later text dates would misplace the House vote. The Senate is the next
-  # test (Punchbowl, Dec 14: "The Senate's NDAA math problem").
-  - if: "Enough Senate Democrats vow to block the House text without Iran limits"
-    watch: "Schumer's and Senate Democrats' statements on H.R. 11244 once the House passes it"
+  # Dec 20: the line for Senate Democrats vowing to block the text was dropped:
+  # the Senate went further and rejected a procedural vote on the $1.15 trillion
+  # bill, 56-42 (The Hill), so p_senate went from 0.8 to 0.05, below that line's
+  # 0.4. These lines bracket what is left before Jan 3, a slimmed-down bill, and
+  # the new Congress's route.
+  - if: "The Senate passes an NDAA text, full or slimmed-down, before the Congress ends Jan 3"
+    watch: "Senate floor votes and unanimous-consent requests on a defense bill; the Senate Press Gallery"
+    set: {p_senate: 1.0}
+    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "Senate leaders set a vote on a slimmed-down ('skinny') NDAA before Jan 3"
+    watch: "Thune's and Schumer's floor remarks; the Senate's schedule and any time agreement"
     set: {p_senate: 0.4}
     also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "The Senate leaves for the year with no NDAA vote set"
+    watch: "The Senate's last session of the year and its adjournment order (pro forma sessions only)"
+    set: {p_senate: 0.0}
+    also: [KXCHIPEXPORTLAW-26NOV-27JAN01]
+  - if: "Leaders of the new Congress set an early-January vote on a slimmed-down NDAA"
+    watch: "The incoming majority's January plans (Punchbowl had Democrats weighing a slimmed-down bill for January)"
+    set: {p_next_by_feb: 0.3}
   # The White House veto-threat line fired Dec 13 (p_veto 0.4). These two open
   # lines bracket it.
   - if: "The White House says the President will sign the House text, which has no binding Iran limits"

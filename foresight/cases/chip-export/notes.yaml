@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-20T09:02:00Z'
+  author: Analyst
+  title: The NDAA route for the chip curbs closes; fair value falls from 13.5% to 3.5%
+  text: The Senate rejected a procedural vote on the NDAA, which carries the chip curbs, 56-42
+    early Sunday, and The Hill calls it the bill's near-certain death this year. With the
+    NDAA case's Senate step cut to 5%, the model's chip 'before Jan 1' falls from 3.8% to
+    0.25%; sellers took the market from 16/21c to 5/13c at 3:32-3:36 AM ET. The fair value,
+    3.5%, still carries the +0.4 ledger line for Monday's House votes on five standalone export
+    bills. That line expires Dec 22 and is re-judged on the House result; those bills would
+    still need the Senate before Dec 31, and our sources don't say whether it will sit again
+    this year.
 - when: '2026-12-19T03:02:00Z'
   author: Analyst
   title: The House schedules Monday votes on five chip export bills; a ledger line adds the

@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-20T09:02:00Z'
+  author: Analyst
+  title: The Senate rejects the NDAA 56-42; we cut the Senate step from 80% to 5%
+  text: A procedural vote to advance the $1.15 trillion NDAA failed 56-42 early Sunday, short
+    of 60, and The Hill (3:38 AM ET) calls it the bill's near-certain death in Congress this
+    year. That goes past the playbook's line for a Democratic vow to block (40%), so the Senate
+    step falls to 5%; not zero, since a slimmed-down bill had support in both parties and
+    the House returns Monday. Model Jan 1 falls from 3.9% to 0.25%; 'before Jan 1' quotes
+    0/3c and its fair is 0.5%. 'Before Feb 1' rose to 43/62c on one $345 buy, which prices
+    a quick law in the new Congress; our model puts that near 2%, since a new Democratic majority
+    would likely rewrite the bill. A January vote set on a slimmed-down bill is the new line
+    that would raise it to 30%.
 - when: '2026-12-20T06:55:00Z'
   author: Analyst
   title: The Senate sets an overnight NDAA cloture vote; 'before Jan 1' falls back to 10/15c
