@@ -61,7 +61,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["s6088"]
+CHECKS = ["cotton_release"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -661,6 +661,56 @@ def s6088():
                 print("   ", ln[:300], flush=True)
 
 
+def cotton_release():
+    import re
+    section("Bluesky post by forth.news relaying Sen. Cotton's release (record and embed)")
+    r = fx.get(APPVIEW + "app.bsky.feed.getPostThread",
+               {"uri": "at://forth.news/app.bsky.feed.post/3n542lffk4r2s", "depth": 0}, tries=2) or {}
+    post = (r.get("thread") or {}).get("post") or {}
+    rec = post.get("record") or {}
+    print(json.dumps({"at": rec.get("createdAt"), "text": rec.get("text"), "embed": rec.get("embed"),
+                      "view_embed": post.get("embed"), "facets": rec.get("facets")}, default=str)[:3000], flush=True)
+    urls = re.findall(r"https?://[^\s\"'<>]+", json.dumps(post))
+    urls = [u for u in dict.fromkeys(urls) if "cotton.senate.gov" in u or "senate.gov" in u]
+    print("senate urls:", urls[:10], flush=True)
+    pages = urls[:3] + ["https://www.cotton.senate.gov/news/press-releases"]
+    for url in pages:
+        x = fx.get(url, kind="text", tries=2)
+        section(f"{url}: ok={x is not None} len={len(x or '')}")
+        if not x:
+            continue
+        t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
+        t = re.sub(r"<[^>]+>", "\n", t).replace("&nbsp;", " ").replace("&#8217;", "'").replace("&rsquo;", "'")
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in t.split("\n")]
+        lines = [ln for ln in lines if len(ln) > 2]
+        if url.endswith("press-releases"):
+            for ln in lines:
+                if re.search(r"chip|export|semiconductor|Senate|passes", ln, re.I):
+                    print("   ", ln[:300], flush=True)
+            hrefs = re.findall(r'href="([^"]+)"', x)
+            for h in dict.fromkeys(hrefs):
+                if re.search(r"chip|export", h, re.I):
+                    print("    href:", h[:200], flush=True)
+            continue
+        i0 = next((i for i, ln in enumerate(lines) if re.search(r"Chip Export|Passes Senate", ln, re.I)), 0)
+        for ln in lines[i0:i0 + 80]:
+            print("    |", ln[:600], flush=True)
+    for h in ("https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate",):
+        x = fx.get(h, kind="text", tries=1)
+        section(f"{h}: ok={x is not None} len={len(x or '')}")
+        if x:
+            t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
+            t = re.sub(r"<[^>]+>", "\n", t).replace("&nbsp;", " ").replace("&#8217;", "'").replace("&rsquo;", "'")
+            lines = [re.sub(r"\s+", " ", ln).strip() for ln in t.split("\n")]
+            lines = [ln for ln in lines if len(ln) > 2]
+            i0 = next((i for i, ln in enumerate(lines) if re.search(r"Chip Export|Passes Senate", ln, re.I)), 0)
+            for ln in lines[i0:i0 + 80]:
+                print("    |", ln[:600], flush=True)
+    section("Congress.gov S. 6088 (retry)")
+    d = fx.get(f"{CONGRESS}bill/119/s/6088", KEY, tries=2) or {}
+    print(json.dumps(d, default=str)[:1500], flush=True)
+
+
 def house_floor():
     import html
     import re
@@ -704,7 +754,7 @@ for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
      "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky,
      "social_routes": social_routes, "floor_xml": floor_xml, "senate_floor": senate_floor,
-     "senate_wrapup": senate_wrapup, "s6088": s6088, "house_floor": house_floor}[name]()
+     "senate_wrapup": senate_wrapup, "s6088": s6088, "cotton_release": cotton_release, "house_floor": house_floor}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
