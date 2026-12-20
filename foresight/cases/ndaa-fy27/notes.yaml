@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-20T15:00:00Z'
+  author: analyst
+  title: Makers narrow the NDAA's 2027 quotes with no trades; no new path news
+  text: 'With no trades in the later contracts, makers moved ''before Mar 1'' from 40/78c
+    to 10/17c and ''before Jul 1'' from 60/99c to 52/62c, so their fair values, which follow
+    the quotes, fall from 37% to 13.5% and from 79.5% to 57%. ''Before Feb 1'' traded a few
+    contracts at 10-14c and quotes 10/12c. Politico (9:23 AM ET; headline only) says the Senate
+    killed the Pentagon bill as Democrats rebuffed a last-minute push. Nothing changes the
+    path: the model stays at 0 for ''before Jan 1'' and 2.1% for ''before Feb 1''. Noted,
+    not posted.'
 - when: '2026-12-20T13:05:00Z'
   author: analyst
   title: '''Before Feb 1'' quote falls to 7/15c with no trades and no news'

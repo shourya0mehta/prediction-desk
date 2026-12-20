@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-20T14:59:00Z'
+  author: analyst
+  title: Bloomberg says the House expects to take up the chip bills Monday; buyers lift 'before
+    Jan 1' to 42c; the model holds
+  text: 'Bloomberg (relayed on Bluesky; summary only) says the Senate''s package carries the
+    AI OVERWATCH, Chip Security and MATCH Acts, and that the House expects to take up the
+    bills Monday under a two-thirds vote. Buyers took ''before Jan 1'' from 25c to 33c at
+    8:41 AM ET (about $3,100) and to 42c by 9:29 AM ET; it quotes 34/50c. We hold the model
+    at 22.7%. The House''s Monday list still shows its own five bills, not S. 6088 (9:39 AM
+    ET), and only the Senate''s text can become law in time, so the House step stays 55%.
+    The signature stays 50%: the AI OVERWATCH part lets Congress block chip export licenses,
+    a check on the President''s own chip deals. Fair value 22.0% to 36.2%.'
 - when: '2026-12-20T13:05:00Z'
   author: analyst
   title: 'S. 6088 would count: it carries the Chip Security Act and a chip export license
