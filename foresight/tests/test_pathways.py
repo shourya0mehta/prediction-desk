@@ -121,13 +121,16 @@ def test_playbook_lines_move_the_right_way():
     studies = _run(overrides={"ndaa-fy27": sen, "chip-export": {"p_in_ndaa": 0.03}})
     assert studies[C1] < reopen[C1]
     # Dec 20: the Senate passed S. 6088, an export-controls bill, by unanimous
-    # consent before leaving, so a chip law can come on its own (X-18). Each of
-    # its three steps brackets the base case: the House passing it, its text
-    # counting, and a signature help; their opposites hurt.
-    for name, hi, lo in (("p_alone_house", 1.0, 0.0), ("p_alone_counts", 1.0, 0.0), ("p_alone_sign", 0.85, 0.1)):
+    # consent before leaving, so a chip law can come on its own (X-18). Its two
+    # open steps bracket the base case: the House passing it and a signature
+    # help; their opposites hurt. Its counts step is settled (1.0: its title
+    # requires a chip export license and it carries the Chip Security Act), so
+    # only a text that didn't count could move it, and that would hurt.
+    for name, hi, lo in (("p_alone_house", 1.0, 0.0), ("p_alone_sign", 0.85, 0.1)):
         up = _run(overrides={"chip-export": {name: hi}})
         down = _run(overrides={"chip-export": {name: lo}})
         assert up[C1] > base[C1] > down[C1], name
+    assert _run(overrides={"chip-export": {"p_alone_counts": 0.0}})[C1] < base[C1]
     # Without that route, chip limits ride the NDAA, so they can never beat the
     # NDAA by Jan 1, in the base case or with the Senate reopened.
     for ov in ({}, {"ndaa-fy27": sen}):

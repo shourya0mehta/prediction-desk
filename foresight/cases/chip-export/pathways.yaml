@@ -6,14 +6,15 @@ summary: >
   leaving for the year, the Senate passed S. 6088, the Export Controls
   Modernization Act, by unanimous consent. It becomes law by Dec 31 only if the
   House passes the same text on its last voting day (Monday, Dec 21), the text
-  carries a binding chip limit (it is not public yet), and the President signs
-  it. The NDAA route closed when the Senate rejected that bill and left. Last
+  carries a binding chip limit (its official title requires a license to
+  export certain chips, and its sponsor says it carries the Chip Security
+  Act's location checks), and the President signs it. The NDAA route closed when the Senate rejected that bill and left. Last
   year the White House got a chip provision stripped from the final NDAA.
 primary: KXCHIPEXPORTLAW-26NOV-27JAN01
 needs: law
 
 contracts:
-  - {ticker: KXCHIPEXPORTLAW-26NOV-27JAN01, event: chip_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "Three steps: the House passing S. 6088 Monday, whether its unseen text counts, and the President's signature"}
+  - {ticker: KXCHIPEXPORTLAW-26NOV-27JAN01, event: chip_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "Two steps left: the House passing S. 6088 Monday and the President's signature"}
   - {ticker: KXCHIPEXPORTLAW-26NOV-27JUL01, event: chip_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: medium, confidence_why: "The Senate's S. 6088 route, then what a new Congress does"}
   - {ticker: KXCHIPEXPORTLAW-26NOV-28JAN01, event: chip_law, before: "2028-01-01", label: "Before Jan 1, 2028", confidence: low, confidence_why: "A year out; mostly the FY2028 NDAA"}
 
@@ -26,7 +27,7 @@ routes:
 
 steps:
   - {step: "The House passes S. 6088 unchanged", blockers: "Monday, Dec 21 is the House's last voting day; leaders would have to add the Senate's bill to the suspension list, which needs two-thirds"}
-  - {step: "S. 6088 carries a binding chip limit under Kalshi's rule", blockers: "Its text is not public yet; studies, penalties or general entity rules alone would not count"}
+  - {step: "S. 6088 carries a binding chip limit under Kalshi's rule", blockers: "Settled Dec 20: its title requires a license to export certain chips, and Sen. Cotton says it carries the Chip Security Act's location checks"}
   - {step: "The President signs S. 6088 by Dec 31", blockers: "The White House fought binding chip rules last year; an unsigned bill dies by pocket veto when the Congress ends Jan 3"}
   - {step: "Binding chip limits make the final NDAA text", blockers: "The White House (it got the GAIN AI Act stripped last year; the President defended Nvidia's Huang); negotiators may weaken the bills into studies, which don't count"}
   - {step: "The NDAA passes both chambers", blockers: "The Senate rejected it 56-42 on Dec 20 and left for the year (see the NDAA paths)"}
@@ -99,9 +100,9 @@ params:
       bills, and the House sits no more voting days this Congress.
     source: "Senate Daily Press (Dec 20, 4:12-4:24 AM ET entries); House floor schedule for the week of Dec 21"
   p_alone_counts:
-    value: 0.65
+    value: 1.0
     label: "S. 6088 carries a binding chip export limit under Kalshi's rule"
-    range: [0.3, 0.95]
+    range: [0.3, 1.0]
     step: "S. 6088 carries a binding chip limit under Kalshi's rule"
     blocker: "Its text, not yet public"
     why: >
@@ -112,8 +113,19 @@ params:
       within an hour of the wrap-up, so traders read the bill as carrying that
       review. Against: the title is a general one, and export-control bills
       before Senate Banking include some that only raise penalties or widen
-      entity rules, which Kalshi's rules would not count.
-    source: "Congress.gov API (our probe, 6:12 AM ET Dec 20); The Hill (Dec 19); Kalshi trades (Dec 20)"
+      entity rules, which Kalshi's rules would not count. Dec 20, 8 AM ET: set
+      to 1.0, the playbook line for the text showing a binding chip limit,
+      above the old 0.95 top of the range because the news goes past it.
+      Congress.gov's record (updated 6:56 AM ET) gives the bill's official
+      title: to require the Under Secretary of Commerce for Industry and
+      Security to require a license for the export, reexport, or in-country
+      transfer of certain integrated circuits. Its sponsor, Sen. Cotton, says
+      the Senate passed his Chip Security Act as part of it, requiring chip
+      security mechanisms such as location verification on exports of
+      controlled chips (release, 7:46 AM ET). Kalshi's rules name license
+      requirements and location verification as qualifying, with the Chip
+      Security Act as their example.
+    source: "Congress.gov API (our probe, 6:12 and 7:55 AM ET Dec 20); Sen. Cotton's release (Dec 20); The Hill (Dec 19); Kalshi trades and rules (Dec 20)"
   p_alone_sign:
     value: 0.5
     label: "The President signs a standalone chip bill before the Congress ends Jan 3"
@@ -193,11 +205,9 @@ playbook:
   - if: "The House leaves for the year without passing S. 6088"
     watch: "The House's last votes and its adjournment order"
     set: {p_alone_house: 0.0}
-  - if: "S. 6088's text shows a binding chip export limit (location checks, license review, or controls on chips or chipmaking tools)"
-    watch: "The text on Congress.gov or in the Congressional Record; the sponsors' releases"
-    set: {p_alone_counts: 1.0}
-  - if: "S. 6088's text has no binding chip export limit (studies, penalties or general entity rules only)"
-    set: {p_alone_counts: 0.0}
+  # Dec 20, 8 AM ET: the line for the text showing a binding chip limit fired
+  # (p_alone_counts 1.0; Congress.gov's title and Sen. Cotton's release), so both
+  # counts lines were dropped. The House and signature lines remain.
   - if: "The White House says the President will sign S. 6088"
     set: {p_alone_sign: 0.85}
   - if: "The White House opposes S. 6088 or threatens a veto"

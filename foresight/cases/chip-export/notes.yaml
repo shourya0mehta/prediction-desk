@@ -1,4 +1,18 @@
 notes:
+- when: '2026-12-20T13:05:00Z'
+  author: analyst
+  title: 'S. 6088 would count: it carries the Chip Security Act and a chip export license
+    requirement'
+  text: 'Congress.gov now lists S. 6088 (sponsor Sen. Cotton), passed without amendment by
+    unanimous consent, with the official title: a bill to require a license for the export,
+    reexport, or in-country transfer of certain integrated circuits. Cotton''s release says
+    it includes his Chip Security Act, which requires location verification or similar security
+    mechanisms on exports of controlled chips. Kalshi''s rules name both license requirements
+    and location verification as qualifying, so the counts line fired (65% to 100%). Two steps
+    remain: the House passing S. 6088 unchanged on Monday, its last voting day (55%), and
+    the President signing it before the Congress ends (50%). Model ''before Jan 1'' 14.6%
+    to 22.7%. The price eased from 32/39c to 24/25c on about $95 of selling before the release;
+    fair value 27.4% to 22.0%.'
 - when: '2026-12-20T11:40:00Z'
   author: analyst
   title: The Senate passed an export-controls bill on its way out; the House has one day to
