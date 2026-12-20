@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-20T22:58:00Z'
+  author: analyst
+  title: House leaders put S. 6088 on Monday's list; our House step rises to 0.8 while one
+    seller takes 'before Jan 1' to 51/53c
+  text: 'The House''s Bills This Week page added S. 6088, the Senate''s Export Controls Modernization
+    Act, to Monday''s list at 3:46 PM ET and dropped the House''s own five export bills, so
+    Monday''s vote is on the only text that can become law this Congress. The Hill says votes
+    start at 4 PM ET Monday. Our listing line fired: the House step goes from 0.55 to 0.8,
+    and the ''before Jan 1'' model from 22.7% to 32.6%; fair is 45.6%. The model stays below
+    the price because a fast-track vote needs two-thirds and the President''s signature is
+    a coin flip in our model. Kalshi went the other way: one order sold ''before Jan 1'' from
+    56c to 50c at 5:11 PM ET (about 374 contracts) with no story in our feeds; it quotes 51/53c.
+    ''Before Jul 1'' quotes 89/90c, fair 80.7%.'
 - when: '2026-12-20T20:53:00Z'
   author: analyst
   title: Buyers lift chip's 2027 contracts as coverage spreads; 'before Jan 1' steady at 59/60c

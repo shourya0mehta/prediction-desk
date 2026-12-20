@@ -131,10 +131,11 @@ def test_playbook_lines_move_the_right_way():
         down = _run(overrides={"chip-export": {name: lo}})
         assert up[C1] > base[C1] > down[C1], name
     assert _run(overrides={"chip-export": {"p_alone_counts": 0.0}})[C1] < base[C1]
-    # Leaders listing S. 6088 for Monday helps, but less than its passing.
-    listed = _run(overrides={"chip-export": {"p_alone_house": 0.8}})
-    passed = _run(overrides={"chip-export": {"p_alone_house": 1.0}})
-    assert passed[C1] > listed[C1] > base[C1]
+    # S. 6088 is on Monday's list (base 0.8). Its being pulled, or failing short
+    # of two-thirds, leaves a sliver above the House leaving without it.
+    pulled = _run(overrides={"chip-export": {"p_alone_house": 0.05}})
+    gone = _run(overrides={"chip-export": {"p_alone_house": 0.0}})
+    assert base[C1] > pulled[C1] > gone[C1]
     # Without that route, chip limits ride the NDAA, so they can never beat the
     # NDAA by Jan 1, in the base case or with the Senate reopened.
     for ov in ({}, {"ndaa-fy27": sen}):
