@@ -61,7 +61,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["senate_wrapup"]
+CHECKS = ["s6088"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -616,6 +616,51 @@ def senate_wrapup():
                               "text": (a.get("text") or "")[:240]}), flush=True)
 
 
+def s6088():
+    import re
+    base = f"{CONGRESS}bill/119/s/6088"
+    section("Congress.gov S. 6088 (119th): bill record")
+    d = fx.get(base, KEY, tries=2) or {}
+    b = d.get("bill") or {}
+    print(json.dumps({k: b.get(k) for k in ("title", "introducedDate", "originChamber", "policyArea", "sponsors",
+                                            "cosponsors", "latestAction", "updateDate", "updateDateIncludingText",
+                                            "textVersions", "summaries", "relatedBills", "committees")},
+                     default=str)[:3000], flush=True)
+    for what in ("actions", "titles", "summaries", "text", "cosponsors", "relatedbills", "committees"):
+        section(f"Congress.gov S. 6088 {what}")
+        d = fx.get(f"{base}/{what}", {**KEY, "limit": 60}, tries=2) or {}
+        key = {"relatedbills": "relatedBills", "text": "textVersions"}.get(what, what)
+        rows = d.get(key) or []
+        print(f"   {len(rows)} {what}", flush=True)
+        for r in rows[:40]:
+            print("   ", json.dumps(r, default=str)[:900], flush=True)
+        if what == "text":
+            for r in rows:
+                for f in r.get("formats") or []:
+                    u = f.get("url") or ""
+                    if u.endswith(".htm") or u.endswith(".xml"):
+                        x = fx.get(u, kind="text", tries=2)
+                        section(f"Text {r.get('type')} {u}: ok={x is not None} len={len(x or '')}")
+                        if x:
+                            t = re.sub(r"<[^>]+>", " ", x)
+                            t = re.sub(r"[ \t]+", " ", t)
+                            for ln in [ln.strip() for ln in t.split("\n") if ln.strip()][:700]:
+                                print("    |", ln[:300], flush=True)
+                        break
+    section("Senate Banking Committee newsroom pages naming export controls")
+    for url in ("https://www.banking.senate.gov/newsroom/majority", "https://www.banking.senate.gov/newsroom/minority",
+                "https://www.banking.senate.gov/legislation"):
+        x = fx.get(url, kind="text", tries=1)
+        print(f"--- {url}: ok={x is not None} len={len(x or '')}", flush=True)
+        if not x:
+            continue
+        t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
+        t = re.sub(r"<[^>]+>", "\n", t)
+        for ln in [re.sub(r"\s+", " ", ln).strip() for ln in t.split("\n")]:
+            if ln and re.search(r"export|chip|semiconductor|6088|Modernization|OVERWATCH|Security Act|MATCH", ln, re.I):
+                print("   ", ln[:300], flush=True)
+
+
 def house_floor():
     import html
     import re
@@ -659,7 +704,7 @@ for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
      "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky,
      "social_routes": social_routes, "floor_xml": floor_xml, "senate_floor": senate_floor,
-     "senate_wrapup": senate_wrapup, "house_floor": house_floor}[name]()
+     "senate_wrapup": senate_wrapup, "s6088": s6088, "house_floor": house_floor}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
