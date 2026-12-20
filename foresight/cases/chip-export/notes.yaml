@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-20T16:55:00Z'
+  author: analyst
+  title: Wider coverage of the Senate's package lifts 'before Jan 1' to 54/62c; no new step,
+    so the model holds
+  text: '''Before Jan 1'' dipped to 27c at 9:58 AM ET, then buyers took it from 38c to 68c
+    at 10:25 AM ET, the minute Mario Nawfal''s widely followed account posted that the Senate
+    passed new chip export controls (about 865 contracts, some $470). It quotes 54/62c. Reuters
+    and others now carry the Senate''s passage; headlines say the package goes to the House,
+    which votes Monday. Nothing here is a new step: Monday''s House list at 11:39 AM ET still
+    shows its own five bills, not S. 6088, and no White House word. Model 22.7% (House 55%,
+    signature 50%); fair value 36.2% to 43.3%.'
 - when: '2026-12-20T14:59:00Z'
   author: analyst
   title: Bloomberg says the House expects to take up the chip bills Monday; buyers lift 'before

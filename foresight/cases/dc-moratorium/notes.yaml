@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-20T16:55:00Z'
+  author: analyst
+  title: Makers lower 'law before Jul 1' to 84/87c on five contracts; local pauses don't count
+  text: With five contracts traded, makers moved 'law before Jul 1, 2027' from 90/94c to 84/87c,
+    so its fair value, which follows the quote, falls from 92% to 85.5%. 'Law before Jan 1'
+    is steady at 82/84c. New stories cover town and county pauses (Union, Ohio; Yukon, Oklahoma;
+    Augusta), which are local ordinances and count for neither market. Hochul's sign-or-veto
+    deadline on A.11560 is still about the end of Dec 23. Noted, not posted.
 - when: '2026-12-16T23:10:00Z'
   author: Analyst
   title: A $1,590 sale at 77-78c leaves 'law before Jan 1' at 78/80c; no new story on Hochul's

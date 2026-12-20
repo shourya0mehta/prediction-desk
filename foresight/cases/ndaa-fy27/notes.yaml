@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-20T16:55:00Z'
+  author: analyst
+  title: '''Before Mar 1'' quote moves to 16/24c with no trades; no news'
+  text: 'Makers moved ''before Mar 1'' from 10/17c to 16/24c with no trades, so its fair value
+    follows from 13.5% to 20%. One order bought about 5,280 ''before Jan 1'' contracts at
+    1c (about $53) at 9:57 AM ET. No new path news: the Senate holds only pro forma sessions
+    until Jan 3, so the model stays at 0 for ''before Jan 1'' and 2.1% for ''before Feb 1''.
+    Noted, not posted.'
 - when: '2026-12-20T15:00:00Z'
   author: analyst
   title: Makers narrow the NDAA's 2027 quotes with no trades; no new path news
