@@ -659,7 +659,7 @@ for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
      "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky,
      "social_routes": social_routes, "floor_xml": floor_xml, "senate_floor": senate_floor,
-     "house_floor": house_floor}[name]()
+     "senate_wrapup": senate_wrapup, "house_floor": house_floor}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
