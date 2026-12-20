@@ -435,6 +435,8 @@ def senate_floor():
             print(json.dumps({"at": when, "text": (rec.get("text") or "")[:700]}), flush=True)
     pages = [("Senate Daily Press saturday-december-19-2026", "https://www.dailypress.senate.gov/saturday-december-19-2026/"),
              ("Senate Daily Press sunday-december-20-2026", "https://www.dailypress.senate.gov/sunday-december-20-2026/"),
+             ("Senate floor activity 12_19_2026", "https://www.senate.gov/legislative/LIS/floor_activity/12_19_2026_Senate_Floor.htm"),
+             ("Senate floor activity 12_20_2026", "https://www.senate.gov/legislative/LIS/floor_activity/12_20_2026_Senate_Floor.htm"),
              ("Senate Democrats wrap-up", "https://www.democrats.senate.gov/floor/wrap-up"),
              ("Senate Democrats schedule", "https://www.democrats.senate.gov/floor/senate-schedule")]
     full = []
@@ -476,15 +478,33 @@ def senate_floor():
         lines = [re.sub(r"\s+", " ", ln).strip() for ln in body.split("\n")]
         keep = [ln for ln in lines if ln and re.search(
             r"11270|farm|amdt|amendment|cloture|thune|11244|defense authorization|NDAA|convene|adjourn|vote|"
-            r"passage|consent|wrap|schedule|saturday|sunday|pro forma|sine die|january|chip|export|4668|FISA", ln, re.I)]
-        for ln in keep[:120]:
+            r"passage|consent|wrap|schedule|saturday|sunday|pro forma|sine die|january|chip|export|4668|FISA|"
+            r"semiconductor|artificial intelligence|OVERWATCH|GAIN|Security Act|MATCH|Nvidia|passed", ln, re.I)]
+        for ln in keep[:160]:
             print("   ", ln[:300], flush=True)
-    for bill, what in (("11270", "actions"), ("11244", "actions")):
+    section("Congress.gov bills updated since Dec 20 05:00 UTC whose titles name chips, export controls or AI")
+    seen_b = 0
+    for off in (0, 250):
+        d = fx.get(f"{CONGRESS}bill", {**KEY, "fromDateTime": "2026-12-20T05:00:00Z", "sort": "updateDate desc",
+                                       "limit": 250, "offset": off}, tries=2) or {}
+        rows = d.get("bills") or []
+        seen_b += len(rows)
+        for b in rows:
+            t = b.get("title") or ""
+            if re.search(r"chip|semiconductor|export|artificial intelligence|\bAI\b|OVERWATCH|GAIN|MATCH", t, re.I):
+                print(json.dumps({"bill": f"{b.get('type')} {b.get('number')}", "title": t[:200],
+                                  "latest": (b.get("latestAction") or {}).get("text", "")[:240],
+                                  "date": (b.get("latestAction") or {}).get("actionDate"),
+                                  "updated": b.get("updateDateIncludingText") or b.get("updateDate")}), flush=True)
+        if len(rows) < 250:
+            break
+    print(f"   {seen_b} bills scanned", flush=True)
+    for bill, what in (("11270", "actions"), ("11244", "actions"), ("3447", "actions"), ("6875", "actions"), ("8170", "actions")):
         section(f"Congress.gov H.R. {bill} (119th) {what}")
         d = fx.get(f"{CONGRESS}bill/119/hr/{bill}/{what}", {**KEY, "limit": 60}, tries=2) or {}
         rows = d.get(what) or []
         print(f"   {len(rows)} {what}", flush=True)
-        for a in rows[:40]:
+        for a in rows[:(40 if bill in ("11270", "11244") else 6)]:
             if what == "actions":
                 print(json.dumps({"date": a.get("actionDate"), "chamber": (a.get("sourceSystem") or {}).get("name"),
                                   "text": (a.get("text") or "")[:240]}), flush=True)
