@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-21T16:58:00Z'
+  author: analyst
+  title: The House debates S. 6088 and orders a recorded vote, postponed to later today; a
+    buyer takes 6,785 'before Jan 1' as debate ends
+  text: 'The Clerk''s floor log shows Brian Mast, the Foreign Affairs chair, moving at 11:01
+    AM ET to suspend the rules and pass S. 6088. At 11:43 AM ET, when debate ended, the yeas
+    and nays were ordered and the vote postponed, most likely to the vote series a floor watcher
+    puts at 4 PM ET. Nothing fires yet: passage needs two-thirds of those voting. Nine seconds
+    later one order bought about 6,785 ''before Jan 1'' contracts at 47c to 50c (about $3,343),
+    and by 11:45 AM ET sellers had taken it back to 44c; it quotes 44/47c. Our model holds
+    at 32.6%, and fair is 42.6%. Noted, not posted.'
 - when: '2026-12-20T22:58:00Z'
   author: analyst
   title: House leaders put S. 6088 on Monday's list; our House step rises to 0.8 while one
