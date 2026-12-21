@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-21T00:56:00Z'
+  author: analyst
+  title: A second sell order takes 'law before Jan 1' from 80c to 72c; it quotes 76/79c with
+    no news
+  text: 'At 6:02:51 PM ET one sell order took about 420 ''law before Jan 1'' contracts from
+    80c to 72c, 47 minutes after the 5:15 PM ET sweep to 43c. This one held: the quote is
+    76/79c, and fair goes from 83.5% to 76.4%. Nothing new in our feeds on A.11560; the only
+    new moratorium stories are local pauses (Plattsburgh, Austin''s council rules), which
+    don''t count. Hochul''s deadline is the end of Dec 23, and only her signature (with or
+    without agreed changes) or a veto moves our read. Thin trading: noted, not posted.'
 - when: '2026-12-20T22:58:00Z'
   author: analyst
   title: One order sweeps 'law before Jan 1' down to 43c; buyers restore 80c within seconds
