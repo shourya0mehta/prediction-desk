@@ -61,7 +61,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["cotton_release"]
+CHECKS = ["floor_xml", "wh_release"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -404,7 +404,7 @@ def social_routes():
 
 def floor_xml():
     import xml.etree.ElementTree as ET
-    for tag in ("20261214",):
+    for tag in ("20261221",):
         url = f"https://docs.house.gov/billsthisweek/{tag}/{tag}.xml"
         x = fx.get(url, kind="text", tries=2)
         section(f"Floor schedule {tag}: ok={x is not None} len={len(x or '')}")
@@ -711,6 +711,33 @@ def cotton_release():
     print(json.dumps(d, default=str)[:1500], flush=True)
 
 
+def wh_release():
+    # The White House's Dec 20, 2026 release on the 119th Congress: does it name
+    # the chip export bills (S. 6088) or say the President will sign them?
+    import re
+    url = ("https://www.whitehouse.gov/releases/2026/12/"
+           "president-trump-delivers-historic-results-in-the-119th-congress-caps-year-with-major-lame-duck-victories/")
+    x = fx.get(url, kind="text", tries=2)
+    section(f"{url}: ok={x is not None} len={len(x or '')}")
+    if not x:
+        return
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", x, flags=re.S | re.I)
+    t = re.sub(r"<[^>]+>", "\n", t)
+    for a, b in (("&nbsp;", " "), ("&#8217;", "'"), ("&rsquo;", "'"), ("&#8220;", '"'), ("&#8221;", '"'),
+                 ("&ldquo;", '"'), ("&rdquo;", '"'), ("&amp;", "&"), ("&#8212;", "-"), ("&mdash;", "-")):
+        t = t.replace(a, b)
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in t.split("\n")]
+    lines = [ln for ln in lines if len(ln) > 2]
+    i0 = next((i for i, ln in enumerate(lines) if re.search(r"Historic Results", ln)), 0)
+    section("Body, from the title (up to 160 lines)")
+    for ln in lines[i0:i0 + 160]:
+        print("    |", ln[:500], flush=True)
+    section("Lines naming chips, exports, AI, Nvidia or China")
+    for ln in lines:
+        if re.search(r"chip|export|semiconductor|Nvidia|artificial intelligence|\bAI\b|6088|China", ln, re.I):
+            print("   ", ln[:500], flush=True)
+
+
 def house_floor():
     import html
     import re
@@ -754,7 +781,7 @@ for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
      "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky,
      "social_routes": social_routes, "floor_xml": floor_xml, "senate_floor": senate_floor,
-     "senate_wrapup": senate_wrapup, "s6088": s6088, "cotton_release": cotton_release, "house_floor": house_floor}[name]()
+     "senate_wrapup": senate_wrapup, "s6088": s6088, "cotton_release": cotton_release, "wh_release": wh_release, "house_floor": house_floor}[name]()
 
 section("Failures")
 for f in fx.failures()[:40]:
