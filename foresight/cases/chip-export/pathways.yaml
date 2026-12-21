@@ -157,8 +157,11 @@ params:
       senator objected to passing S. 6088. A bill he neither signs nor vetoes
       dies by pocket veto when the Congress ends Jan 3. The engine spreads the
       signing day over Dec 22 to Jan 2, so about 10 in 12 signings land before
-      Jan 1.
-    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20)"
+      Jan 1. Dec 20, 8:31 PM ET: the White House's year-end release on the
+      119th Congress lists its lame-duck wins and names no chip, export or AI
+      bill (our runner read every line); silence is not a position, so no line
+      fires.
+    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET)"
   p_funding_vehicle:
     value: 0.04
     label: "The chip bills ride a December funding package directly"
