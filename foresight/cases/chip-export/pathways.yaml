@@ -5,7 +5,7 @@ summary: >
   Since Dec 20 the chip limits have a vehicle of their own: minutes before
   leaving for the year, the Senate passed S. 6088, the Export Controls
   Modernization Act, by unanimous consent, and on Dec 21 the House passed the
-  same text by two-thirds (roll call 382). It carries a binding chip limit (its
+  same text 331-0 (roll call 382). It carries a binding chip limit (its
   official title requires a license to export certain chips, and its sponsor
   says it carries the Chip Security Act's location checks), so it becomes law
   by Dec 31 only if the President signs it; a bill he neither signs nor vetoes
@@ -28,7 +28,7 @@ routes:
   - {id: fy2028_ndaa, title: "They ride the FY2028 NDAA in December 2027"}
 
 steps:
-  - {step: "The House passes S. 6088 unchanged", blockers: "Done Dec 21: passed by two-thirds at 4:34 PM ET (roll call 382), under suspension of the rules"}
+  - {step: "The House passes S. 6088 unchanged", blockers: "Done Dec 21: passed 331-0 at 4:34 PM ET (roll call 382), under suspension of the rules"}
   - {step: "S. 6088 carries a binding chip limit under Kalshi's rule", blockers: "Settled Dec 20: its title requires a license to export certain chips, and Sen. Cotton says it carries the Chip Security Act's location checks"}
   - {step: "The President signs S. 6088 by Dec 31", blockers: "The White House fought binding chip rules last year; an unsigned bill dies by pocket veto when the Congress ends Jan 3"}
   - {step: "Binding chip limits make the final NDAA text", blockers: "The White House (it got the GAIN AI Act stripped last year; the President defended Nvidia's Huang); negotiators may weaken the bills into studies, which don't count"}
@@ -86,7 +86,7 @@ params:
     label: "The House passes S. 6088, the Senate's export-controls bill, unchanged before it leaves"
     range: [0.2, 1.0]
     step: "The House passes S. 6088 unchanged"
-    blocker: "Done: the House passed it Dec 21 by two-thirds (roll call 382)"
+    blocker: "Done: the House passed it Dec 21, 331-0 (roll call 382)"
     why: >
       Dec 20: the Senate passed S. 6088, the Export Controls Modernization Act,
       by unanimous consent in its 4:12 AM ET wrap-up, then left for the year
@@ -117,10 +117,10 @@ params:
       0.9 top of the range because the news goes past it. Rep. Mast moved
       S. 6088 under suspension at 11:01 AM ET; after debate the yeas and nays
       were ordered and the vote postponed, and in the 4 PM vote series the
-      House agreed to the motion by the yeas and nays, two-thirds required
-      (roll call 382), so the House sends the Senate's text to the President
+      House agreed to the motion by the yeas and nays, two-thirds required,
+      331-0 (roll call 382), so the House sends the Senate's text to the President
       unchanged.
-    source: "Senate Daily Press (Dec 20, 4:12-4:24 AM ET entries); House floor schedule for the week of Dec 21 (runner's read, 9:39 AM ET Dec 20); Bloomberg via a Bluesky relay (9:17 AM ET Dec 20); House Bills This Week for Dec 21, docs.house.gov (S. 6088 added 3:46 PM ET Dec 20; runner's read 5:42 PM ET); The Hill, This week on the Hill (5 PM ET Dec 20); House Clerk floor log for Dec 21 (our probe's reads at 11:48 AM and 4:39 PM ET)"
+    source: "Senate Daily Press (Dec 20, 4:12-4:24 AM ET entries); House floor schedule for the week of Dec 21 (runner's read, 9:39 AM ET Dec 20); Bloomberg via a Bluesky relay (9:17 AM ET Dec 20); House Bills This Week for Dec 21, docs.house.gov (S. 6088 added 3:46 PM ET Dec 20; runner's read 5:42 PM ET); The Hill, This week on the Hill (5 PM ET Dec 20); House Clerk floor log for Dec 21 (our probe's reads at 11:48 AM, 4:39 PM and 5:38 PM ET)"
   p_alone_counts:
     value: 1.0
     label: "S. 6088 carries a binding chip export limit under Kalshi's rule"
@@ -167,8 +167,11 @@ params:
       Jan 1. Dec 20, 8:31 PM ET: the White House's year-end release on the
       119th Congress lists its lame-duck wins and names no chip, export or AI
       bill (our runner read every line); silence is not a position, so no line
-      fires.
-    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET)"
+      fires. Dec 21: a Semafor exclusive is headlined 'White House undecided
+      on chip legislation' (found by web search), and the Guardian's live blog
+      says Trump's support is uncertain (headlines only); undecided is neither
+      line, so this stays 0.5.
+    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET); Semafor and the Guardian's live blog (Dec 21; headlines only)"
   p_funding_vehicle:
     value: 0.04
     label: "The chip bills ride a December funding package directly"
@@ -190,16 +193,15 @@ params:
 playbook:
   # Dec 16 night: the third try failed under suspension, 205-216 (roll call
   # 366); the NDAA case's short-of-two-thirds line fired (p_house 0.15), so
-  # these mirror its fourth-try lines. Dec 17: the pass line's date is now
-  # Monday, Dec 21, the House's added voting day.
-  - if: "The House passes the NDAA on a fourth try before the Congress ends Jan 3"
-    set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_done": "2026-12-21"}
+  # these mirror its House lines. Dec 21: the House left for the rest of the
+  # Congress with no NDAA vote set, so the hold line fired there (p_house 0.0)
+  # and was dropped here too; the fourth-try lines became recall lines (the
+  # pass line's date is a placeholder).
+  - if: "The House is called back, or uses a pro forma session, and passes an NDAA text before the Congress ends Jan 3"
+    set: {"ndaa-fy27:p_house": 1.0, "ndaa-fy27:house_done": "2026-12-29"}
     also: [KXNDAA-26JUL-27JAN01]
-  - if: "House leaders set a fourth NDAA vote, under a new rule or with a deal that brings Democrats on board"
+  - if: "House leaders call the House back before Jan 3 to vote on an NDAA, full or slimmed-down"
     set: {"ndaa-fy27:p_house": 0.4}
-    also: [KXNDAA-26JUL-27JAN01]
-  - if: "House leaders hold the NDAA for the new Congress, or the House leaves for the year with no NDAA vote set"
-    set: {"ndaa-fy27:p_house": 0.0}
     also: [KXNDAA-26JUL-27JAN01]
   # Dec 18 evening: widened to a slimmed-down NDAA after The Hill reported one
   # gaining some traction in the Senate (7:46 PM ET; summary only).
@@ -227,7 +229,7 @@ playbook:
   # that route's three steps.
   # Dec 20, 3:46 PM ET: the listing line fired (p_alone_house 0.8). Dec 21,
   # 4:34 PM ET: the passage line fired (p_alone_house 1.0): the House passed
-  # S. 6088 by two-thirds (roll call 382), so the pull, fail and leave lines were
+  # S. 6088 331-0 (roll call 382), so the pull, fail and leave lines were
   # dropped. A signature settles 'before Jan 1' YES (post-mortem).
   # Dec 20, 8 AM ET: the line for the text showing a binding chip limit fired
   # (p_alone_counts 1.0; Congress.gov's title and Sen. Cotton's release), so both

@@ -82,29 +82,29 @@ def test_playbook_lines_move_the_right_way():
     assert base["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]
     # With the December law a clean stopgap, the NDAA moves as its own bill.
     # Dec 20: the Senate rejected it 56-42 and left for the year (pro forma
-    # sessions only), so p_senate is 0 and nothing reaches Jan 1; the two open
-    # Senate lines (a pass in a pro forma session or after a recall, 1.0; a
-    # recall vote set, 0.4) reopen it. The House and veto lines move odds only
-    # inside that reopened case, so they are bracketed there.
-    J1, D25 = "KXNDAA-26JUL-27JAN01", "KXNDAA-26JUL-26DEC25"
+    # sessions only), so p_senate is 0. Dec 21: the House left too, with no NDAA
+    # vote set (a district work period to the end of the Congress), so its hold
+    # line fired and p_house is 0. Nothing reaches Jan 1 unless both chambers
+    # come back: a Senate line (a pass in a pro forma session or after a recall,
+    # 1.0; a recall vote set, 0.4) and a House line (a recall that passes it,
+    # 1.0; a recall vote set, 0.4). One chamber alone moves nothing. The veto
+    # lines move odds only inside the reopened case, so they are bracketed there.
+    J1 = "KXNDAA-26JUL-27JAN01"
     assert base[J1] < 0.005
     sen = {"p_senate": 1.0}
-    reopen = _run(overrides={"ndaa-fy27": sen})
-    recall = _run(overrides={"ndaa-fy27": {"p_senate": 0.4}})
+    both = {**sen, "p_house": 1.0}
+    assert _run(overrides={"ndaa-fy27": sen})[J1] < 0.005
+    assert _run(overrides={"ndaa-fy27": {"p_house": 1.0}})[J1] < 0.005
+    reopen = _run(overrides={"ndaa-fy27": both})
+    recall = _run(overrides={"ndaa-fy27": {"p_senate": 0.4, "p_house": 1.0}})
+    house_recall = _run(overrides={"ndaa-fy27": {**sen, "p_house": 0.4}})
     assert reopen[J1] > recall[J1] > base[J1]
-    # A fourth House try (the third failed under suspension Dec 16, 205-216)
-    # helps; leaving it for the new Congress hurts.
-    ndaa_yes = _run(overrides={"ndaa-fy27": {**sen, "p_house": 1.0, "house_lag": [0, 0, 2]}})
-    ndaa_no = _run(overrides={"ndaa-fy27": {**sen, "p_house": 0.0}})
-    assert ndaa_yes[D25] > reopen[D25] > ndaa_no[D25]
-    # A fourth vote set under a new rule or a deal with Democrats (0.4) helps.
-    ndaa_fourth = _run(overrides={"ndaa-fy27": {**sen, "p_house": 0.4}})
-    assert ndaa_fourth[J1] > reopen[J1]
+    assert reopen[J1] > house_recall[J1] > base[J1]
     # Dec 13: the President said he may veto an NDAA that limits money for the
     # Iran war (p_veto 0.4). A pledge to sign the House text helps; binding Iran
     # limits or a firm veto vow hurt (the two open lines).
-    sign = _run(overrides={"ndaa-fy27": {**sen, "p_veto": 0.05}})
-    vow = _run(overrides={"ndaa-fy27": {**sen, "p_veto": 0.8}})
+    sign = _run(overrides={"ndaa-fy27": {**both, "p_veto": 0.05}})
+    vow = _run(overrides={"ndaa-fy27": {**both, "p_veto": 0.8}})
     assert sign[J1] > reopen[J1] > vow[J1]
     # The engine still links the cases: a December law that had carried the farm
     # bill and the NDAA would have helped both. Since Dec 18 the farm bill's own
@@ -116,13 +116,13 @@ def test_playbook_lines_move_the_right_way():
     carried_farm = _run(overrides={"shutdown-dec12": {"p_vehicle_on_time": 0.4},
                                    "farm-bill": {"p_ride_funding": 0.8, "p_alone": 0.0}})
     assert carried_farm["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]
-    # The chip curbs ride the NDAA only if the Senate line reopens it.
+    # The chip curbs ride the NDAA only if both chambers' lines reopen it.
     C1 = "KXCHIPEXPORTLAW-26NOV-27JAN01"
-    studies = _run(overrides={"ndaa-fy27": sen, "chip-export": {"p_in_ndaa": 0.03}})
+    studies = _run(overrides={"ndaa-fy27": both, "chip-export": {"p_in_ndaa": 0.03}})
     assert studies[C1] < reopen[C1]
     # Dec 20: the Senate passed S. 6088, an export-controls bill, by unanimous
     # consent before leaving, so a chip law can come on its own (X-18). Dec 21:
-    # the House passed it by two-thirds (roll call 382), so its House step is
+    # the House passed it 331-0 (roll call 382), so its House step is
     # done (1.0), like its counts step (its title requires a chip export license
     # and it carries the Chip Security Act). Only the signature is open: a
     # pledge to sign helps and opposition hurts. Undoing a settled step can only
@@ -133,8 +133,8 @@ def test_playbook_lines_move_the_right_way():
     for name in ("p_alone_house", "p_alone_counts"):
         assert _run(overrides={"chip-export": {name: 0.0}})[C1] < base[C1], name
     # Without that route, chip limits ride the NDAA, so they can never beat the
-    # NDAA by Jan 1, in the base case or with the Senate reopened.
-    for ov in ({}, {"ndaa-fy27": sen}):
+    # NDAA by Jan 1, in the base case or with both chambers reopened.
+    for ov in ({}, {"ndaa-fy27": both}):
         r = _run(overrides={**ov, "chip-export": {"p_alone_house": 0.0}})
         assert r[C1] <= r[J1] + 0.05, ov
 

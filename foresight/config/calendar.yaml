@@ -18,6 +18,9 @@ house:
   # its business at 11:23 AM ET and adjourned at 2:23 PM ET to meet at 9 AM
   # Monday (the Clerk's floor log); The Hill: "House adds voting day week of
   # Christmas as GOP scrambles to pass bills" (headline only).
+  # Dec 21: the House passed S. 6088, and at 5:02 PM ET the Speaker designated
+  # Dec 21 to the end of the 119th Congress a district work period; it next
+  # meets at 11 AM ET Dec 24 (the Clerk's floor log). No more voting days are set.
   scheduled: ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03",
               "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11",
               "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17",

@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-21T23:08:00Z'
+  author: analyst
+  title: 'The House leaves for the rest of the Congress with no NDAA vote: the House step
+    goes to 0 and both chambers are gone'
+  text: 'At 5:02 PM ET the Speaker designated the rest of the 119th Congress a district work
+    period and the House adjourned to Dec 24, after passing the chip export bill but holding
+    no NDAA vote (the Clerk''s floor log; NOTUS: the bill has officially been punted to the
+    next Congress). That fires our hold line: the House step goes from 15% to 0, and the fourth-try
+    lines become recall lines. The Senate left Dec 20 after its NDAA vote failed 56-42, so
+    a law before Jan 3 now needs both chambers called back, or both passing a text by unanimous
+    consent in pro forma sessions. Our ''before Jan 1'' model was already 0 and stays there,
+    against a 0/1c quote. The 2027 contracts ride the new Congress, where the model has only
+    Jan 25 and Mar 20 dates; their books stay wide with almost no trades.'
 - when: '2026-12-20T16:55:00Z'
   author: analyst
   title: '''Before Mar 1'' quote moves to 16/24c with no trades; no news'

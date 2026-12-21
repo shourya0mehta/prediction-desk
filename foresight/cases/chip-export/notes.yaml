@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-21T23:08:00Z'
+  author: analyst
+  title: '''Before Jan 1'' gives back most of the House-vote jump, to 45/46c, as reports say
+    the White House is undecided'
+  text: 'After the House passed S. 6088 331-0 at 4:34 PM ET, ''before Jan 1'' peaked at 54/55c,
+    then eased on light trading: a seller took about 240 contracts from 50c to 47c at 4:55
+    PM ET and small sales reached 44c by 5:26 PM ET, around one buyer''s 466 at 46-48c; it
+    quotes 45/46c at 5:53 PM ET. The new reporting on the signature points nowhere yet: a
+    Semafor exclusive is headlined ''White House undecided on chip legislation'' and the Guardian''s
+    live blog calls his support uncertain (headlines only). Undecided fires neither signing
+    line, so our sign step stays 0.5 and the model 40.7%; fair value 45.5%. The House then
+    left for the rest of the Congress, which doesn''t touch this bill: the President must
+    sign it by Dec 31 for ''before Jan 1'', and unsigned it dies by pocket veto Jan 3.'
 - when: '2026-12-21T21:45:00Z'
   author: analyst
   title: The House passes S. 6088 by two-thirds, leaving only the President's signature; our
