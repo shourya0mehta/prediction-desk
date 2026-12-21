@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-21T21:45:00Z'
+  author: analyst
+  title: The House passes S. 6088 by two-thirds, leaving only the President's signature; our
+    model rises to 40.7% as 'before Jan 1' jumps to 54/55c
+  text: 'In the 4 PM ET vote series the House passed S. 6088 under suspension, two-thirds
+    required, at 4:34 PM ET (roll call 382, per the Clerk''s floor log; tally not yet posted).
+    The text is the Senate''s, unchanged, so it goes to the President. Our passage line fired:
+    the House step goes from 0.8 to 1.0, and the ''before Jan 1'' model from 32.6% to 40.7%
+    (''before Jul 1'' 50.2% to 58.2%). The model stays below the price because our signature
+    step is a coin flip: the White House fought binding chip rules last year and has said
+    nothing on this bill. One order bought about 9,650 ''before Jan 1'' contracts from 41c
+    to 47c at 4:28 PM ET as the vote opened, and buyers took it to 59c at 4:35 PM ET; it quotes
+    54/55c. A signature by Dec 31 settles YES.'
 - when: '2026-12-21T16:58:00Z'
   author: analyst
   title: The House debates S. 6088 and orders a recorded vote, postponed to later today; a

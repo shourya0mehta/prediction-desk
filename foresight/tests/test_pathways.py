@@ -121,21 +121,17 @@ def test_playbook_lines_move_the_right_way():
     studies = _run(overrides={"ndaa-fy27": sen, "chip-export": {"p_in_ndaa": 0.03}})
     assert studies[C1] < reopen[C1]
     # Dec 20: the Senate passed S. 6088, an export-controls bill, by unanimous
-    # consent before leaving, so a chip law can come on its own (X-18). Its two
-    # open steps bracket the base case: the House passing it and a signature
-    # help; their opposites hurt. Its counts step is settled (1.0: its title
-    # requires a chip export license and it carries the Chip Security Act), so
-    # only a text that didn't count could move it, and that would hurt.
-    for name, hi, lo in (("p_alone_house", 1.0, 0.0), ("p_alone_sign", 0.85, 0.1)):
-        up = _run(overrides={"chip-export": {name: hi}})
-        down = _run(overrides={"chip-export": {name: lo}})
-        assert up[C1] > base[C1] > down[C1], name
-    assert _run(overrides={"chip-export": {"p_alone_counts": 0.0}})[C1] < base[C1]
-    # S. 6088 is on Monday's list (base 0.8). Its being pulled, or failing short
-    # of two-thirds, leaves a sliver above the House leaving without it.
-    pulled = _run(overrides={"chip-export": {"p_alone_house": 0.05}})
-    gone = _run(overrides={"chip-export": {"p_alone_house": 0.0}})
-    assert base[C1] > pulled[C1] > gone[C1]
+    # consent before leaving, so a chip law can come on its own (X-18). Dec 21:
+    # the House passed it by two-thirds (roll call 382), so its House step is
+    # done (1.0), like its counts step (its title requires a chip export license
+    # and it carries the Chip Security Act). Only the signature is open: a
+    # pledge to sign helps and opposition hurts. Undoing a settled step can only
+    # hurt.
+    up = _run(overrides={"chip-export": {"p_alone_sign": 0.85}})
+    down = _run(overrides={"chip-export": {"p_alone_sign": 0.1}})
+    assert up[C1] > base[C1] > down[C1]
+    for name in ("p_alone_house", "p_alone_counts"):
+        assert _run(overrides={"chip-export": {name: 0.0}})[C1] < base[C1], name
     # Without that route, chip limits ride the NDAA, so they can never beat the
     # NDAA by Jan 1, in the base case or with the Senate reopened.
     for ov in ({}, {"ndaa-fy27": sen}):
