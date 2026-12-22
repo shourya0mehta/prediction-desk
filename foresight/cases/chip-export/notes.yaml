@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-22T04:56:00Z'
+  author: analyst
+  title: '''Before Jan 1'' drops to 23/26c on a 70-second sweep with no story, while ''before
+    Mar 1'' firms: the bet looks like a later signature, not a veto'
+  text: 'At 10:28-10:30 PM ET one or two orders sold about 2,870 contracts, taking ''before
+    Jan 1'' from 39c to 24c; it ends at 23/26c. We found no story behind it: the items around
+    it are relays of the House vote and of the EU''s and China''s objections (headlines only),
+    and none is a White House word. ''Before Mar 1'' firmed from 86/91c to 89/91c, so the
+    market still expects a signature, only later, which is what our signing-window fix (X-19)
+    says too. No line fires: the model''s ''before Jan 1'' holds at 23.8%, and our fair falls
+    from 33.0% to 21.8% with the price. What moves it next: the White House saying Trump will
+    sign (0.85) or opposing the bill (0.1), or a signature, which settles ''before Jan 1''
+    YES only if it comes by Dec 31.'
 - when: '2026-12-22T03:10:00Z'
   author: analyst
   title: '''Before Jan 1'' slides to 37/39c on thin selling, and a fix to the model''s signing
