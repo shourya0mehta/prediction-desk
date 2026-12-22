@@ -205,7 +205,10 @@ params:
     why: >
       If it dies only for lack of floor time, the new Congress can pass the
       agreed text again quickly; if it dies over substance (Iran, a veto), a
-      new Democratic majority rewrites it, which takes months.
+      new Democratic majority rewrites it, which takes months. Dec 21:
+      Jeffries said he would discuss a narrowed-down NDAA with the incoming
+      Armed Services chair (The Washington Sun, 6:08 PM ET); no plan or date
+      yet, so no line fires and this holds.
 
 playbook:
   # When the House pass line fires, set house_done to the day the House actually

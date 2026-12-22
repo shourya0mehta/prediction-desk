@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-22T01:01:00Z'
+  author: analyst
+  title: Jeffries floats a narrowed-down NDAA for the new Congress; makers narrow the 2027
+    books with no trades
+  text: 'The Washington Sun (6:08 PM ET) says Jeffries would discuss a narrowed-down NDAA
+    with the incoming Armed Services chair. That is the first word from the incoming majority''s
+    leader on a quick path, but there is no plan or date, so the line for an early-January
+    vote (Feb 1 to 30%) does not fire and the model holds: Feb 1 2.1%, May 1 25%. With no
+    trades, makers narrowed the 2027 books: ''before Feb 1'' 14/20c, ''before Mar 1'' 18/26c,
+    ''before Apr 1'' 54/61c, ''before May 1'' 57/65c, ''before Jul 1'' 59/67c. The app now
+    prices them at midpoints instead of stale last trades, so shown prices jump 11 to 18c
+    while fair values move under 5 points. The quotes say makers expect a law in March or
+    April far more than our model does; that gap, not news, is what moved. Noted, not posted.'
 - when: '2026-12-21T23:08:00Z'
   author: analyst
   title: 'The House leaves for the rest of the Congress with no NDAA vote: the House step
