@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-22T07:01:00Z'
+  author: analyst
+  title: '''Before Jan 1'' wins back 5c to 28/30c on one buyer''s order, with no new story'
+  text: Just before 1 AM ET one order bought about 800 contracts from 27c to 34c, and 'before
+    Jan 1' settles at 28/30c, up from 23/26c after last night's sweep. The overnight chip
+    items are relays of the House vote and of Asia's and Europe's reactions (headlines only);
+    none is a White House word, so the signing step stays 0.5 and the model's 'before Jan
+    1' holds at 23.8%. Our fair rises from 21.8% to 26.5% with the price, and 'before Mar
+    1' holds at 89/92c. Since the House vote on Monday afternoon the price has run from 40c
+    to 54c, down to 23c and back to 30c, all with no word from the White House on whether
+    Trump will sign.
 - when: '2026-12-22T04:56:00Z'
   author: analyst
   title: '''Before Jan 1'' drops to 23/26c on a 70-second sweep with no story, while ''before
