@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-22T23:01:00Z'
+  author: analyst
+  title: The White House sets Wednesday for the farm bill signing; the signing-date line fires
+    and our 'law before Jan 1' model goes to 99.8%
+  text: 'A White House official told Reuters (relayed at 5:20 PM ET) that Trump will sign
+    the farm bill on Wednesday, Dec 23, and a 5:33 PM ET headline puts the signing at Mar-a-Lago.
+    That fires our playbook line for a signing date set before Dec 31: sign_lag goes from
+    [1, 4, 10] to [2, 4, 6] days after the Senate''s Dec 18 passage, so the model moves from
+    94.4% to 99.8% and fair from 96.9% to 99.2%. The market already sat at 98/100c, so the
+    price barely moves. The open lines now only lower the odds: a called-off signing with
+    no new date (-10.7 points) or one that slips past New Year''s (-94.0). The contract settles
+    YES once he signs, and the post-mortem runs then. Noted, not posted: a set date confirms
+    the path the price already held.'
 - when: '2026-12-18T17:05:00Z'
   author: Analyst
   title: Trump says the farm bill is 'soon to be signed'; no date yet

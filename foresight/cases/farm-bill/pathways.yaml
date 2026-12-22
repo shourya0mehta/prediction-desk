@@ -163,10 +163,10 @@ params:
     why: "The House passed H.R. 11270 376-43 on Dec 11 (roll call 355), before the Senate acted, so a Senate vote on that text, unchanged, sends it to the President. Until Dec 11 the engine still looked for a House sitting day on or after the Senate's vote, and the House has none after Dec 17, so a Senate vote on Friday Dec 18 counted as a miss in most runs (X-16). If the Senate changes the bill, the playbook line for that takes over."
     source: "House Clerk roll call 355 (Dec 11)"
   sign_lag:
-    value: [1, 4, 10]
+    value: [2, 4, 6]
     label: "Days from final passage to signature"
-    why: "Dec 18: kept at [1, 4, 10] days once the Senate passed the bill, so nine runs in ten have a signature by Dec 28. The 2018 farm bill was signed eight days after its final vote (House Dec 12, signed Dec 20, P.L. 115-334). The enrolled bill goes to the President once the Speaker and the Senate's presiding officer sign it, and he then has ten days, Sundays excepted. About 5% of runs still land after Dec 31, now the only way for 'law before Jan 1' to miss."
-    source: "The case file's 2018 reference (Congress.gov, P.L. 115-334); U.S. Constitution, Art. I, sec. 7"
+    why: "Dec 18: kept at [1, 4, 10] days once the Senate passed the bill, so nine runs in ten have a signature by Dec 28. The 2018 farm bill was signed eight days after its final vote (House Dec 12, signed Dec 20, P.L. 115-334). The enrolled bill goes to the President once the Speaker and the Senate's presiding officer sign it, and he then has ten days, Sundays excepted. About 5% of runs still landed after Dec 31, then the only way for 'law before Jan 1' to miss. Dec 22: set to [2, 4, 6], the playbook line 'The White House sets a signing date before Dec 31' fired: a White House official told Reuters (relayed at 5:20 PM ET) that Trump will sign the farm bill on Wednesday, Dec 23, five days after final passage, and other outlets' headlines put the signing at Mar-a-Lago. Days before today move to today, so every run now has a signature by Dec 24, inside his ten days (through Dec 30)."
+    source: "The case file's 2018 reference (Congress.gov, P.L. 115-334); U.S. Constitution, Art. I, sec. 7; Reuters via US News, 'Trump to Sign Farm Bill on Wednesday, White House Official Says' (Dec 22)"
   stay:
     value: 0.95
     label: "Congress stays past its schedule to finish a farm bill"
@@ -206,9 +206,10 @@ params:
 playbook:
   # Dec 14: the cloture line fired (p_alone 0.95); Dec 17: cloture on the bill
   # passed 92-7 (p_alone 0.99); Dec 18: the Senate passed it 88-9, unchanged
-  # (p_alone 1.0). What is left is the President's signature by Dec 31
-  # (sign_lag [1, 4, 10]).
-  - if: "The White House sets a signing date before Dec 31"
-    set: {sign_lag: [2, 4, 6]}
+  # (p_alone 1.0). Dec 22: the White House set the signing for Wednesday,
+  # Dec 23 (Reuters), so the signing-date line fired (sign_lag [2, 4, 6]).
+  # What is left is the signature itself; the open lines only lower the odds.
+  - if: "Wednesday's signing is called off with no new date"
+    set: {sign_lag: [6, 9, 14]}
   - if: "The signing slips past New Year's, or the President holds the bill"
     set: {sign_lag: [16, 20, 30]}

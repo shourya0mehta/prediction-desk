@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-22T23:01:00Z'
+  author: analyst
+  title: Trump leaves the chip bill's signing open; 'before Jan 1' drops to 14/18c after one
+    4,200-contract sale at 19c
+  text: 'CNBC (5:15 PM ET) reports that Trump left open whether he will sign S. 6088, Politico
+    says he is leaving the world guessing, and Semafor says fears of a veto are growing as
+    foreign pushback and the slide in chip stocks build. It is the first report since passage
+    of where he stands, but it is neither a pledge to sign nor a veto threat, so neither White
+    House line fires: p_alone_sign stays 0.5 and our ''before Jan 1'' model holds at 23.8%.
+    At 5:46 PM ET one order sold about 4,200 contracts at 19c, and makers then quoted 14/18c;
+    fair goes from 18.6% to 16.3%, 7.5 points below the model. ''Before Mar 1'' quotes 87/93c.
+    Not posted: the mid moved 3.5c since our last read, under the bar''s 5c for a reported
+    story.'
 - when: '2026-12-22T17:03:00Z'
   author: analyst
   title: '''Before Jan 1'' slides to 15/17c on steady selling with no White House word; fair

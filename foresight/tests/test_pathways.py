@@ -73,12 +73,14 @@ def test_playbook_lines_move_the_right_way():
     collapse = _run(overrides={"farm-bill": {"p_deal": 0.0}})
     assert deal["KXFARMBILL-26MAY-JAN01"] >= base["KXFARMBILL-26MAY-JAN01"] > collapse["KXFARMBILL-26MAY-JAN01"]
     # Dec 18: the Senate passed the farm bill 88-9, unchanged (p_alone 1.0), so its
-    # open lines are about the signature: a signing set before Dec 31 helps, one
-    # that slips past New Year's hurts, and closing the Senate route still hurts.
-    farm_soon = _run(overrides={"farm-bill": {"sign_lag": [2, 4, 6]}})
+    # open lines are about the signature. Dec 22: the White House set Wednesday
+    # Dec 23 for it, so the signing-date line fired (sign_lag [2, 4, 6] is the
+    # base); a called-off signing hurts, one that slips past New Year's hurts
+    # more, and closing the Senate route still hurts.
+    farm_off = _run(overrides={"farm-bill": {"sign_lag": [6, 9, 14]}})
     farm_late = _run(overrides={"farm-bill": {"sign_lag": [16, 20, 30]}})
     farm_no = _run(overrides={"farm-bill": {"p_alone": 0.0}})
-    assert farm_soon["KXFARMBILL-26MAY-JAN01"] > base["KXFARMBILL-26MAY-JAN01"] > farm_late["KXFARMBILL-26MAY-JAN01"]
+    assert base["KXFARMBILL-26MAY-JAN01"] > farm_off["KXFARMBILL-26MAY-JAN01"] > farm_late["KXFARMBILL-26MAY-JAN01"]
     assert base["KXFARMBILL-26MAY-JAN01"] > farm_no["KXFARMBILL-26MAY-JAN01"]
     # With the December law a clean stopgap, the NDAA moves as its own bill.
     # Dec 20: the Senate rejected it 56-42 and left for the year (pro forma
