@@ -137,6 +137,23 @@ def test_playbook_lines_move_the_right_way():
     for ov in ({}, {"ndaa-fy27": both}):
         r = _run(overrides={**ov, "chip-export": {"p_alone_house": 0.0}})
         assert r[C1] <= r[J1] + 0.05, ov
+    # X-19: the signing day comes from alone_sign_lag, days after the House's
+    # Dec 21 vote, since a President may sign up to 10 days (Sundays excepted)
+    # after presentment, into January. A later spread lowers 'before Jan 1' and
+    # leaves 'before Jul 1' alone; a build on Dec 30 has only Dec 30-31 left,
+    # and past alone_sign_cap the route adds nothing.
+    C7 = "KXCHIPEXPORTLAW-26NOV-27JUL01"
+    late = _run(overrides={"chip-export": {"alone_sign_lag": [10, 16, 22]}})
+    early = _run(overrides={"chip-export": {"alone_sign_lag": [1, 3, 8]}})
+    assert early[C1] > base[C1] > late[C1]
+    assert abs(early[C7] - base[C7]) < 1e-9 and abs(late[C7] - base[C7]) < 1e-9
+    specs = pw.load_specs(ROOT)
+    dec30 = pw.simulate(_cal(), specs, CTX, date(2026, 12, 30), 4000)["p"]
+    assert 0 < dec30[C1] < base[C1]
+    def jan20(sign):
+        ov = {"chip-export": {"p_alone_sign": sign}}
+        return pw.simulate(_cal(), specs, CTX, date(2027, 1, 20), 4000, overrides=ov)["p"][C7]
+    assert jan20(1.0) == jan20(0.0)
 
 def test_farm_senate_vote_finishes_a_bill_the_house_passed():
     # The House passed the farm bill first (Dec 11), so a Senate vote on Friday Dec 18

@@ -26,6 +26,7 @@ from __future__ import annotations
 import copy
 import math
 from datetime import date, timedelta
+from statistics import NormalDist
 from pathlib import Path
 
 import numpy as np
@@ -79,6 +80,26 @@ def lag(z: float, spec) -> int:
     a, m, b = math.log(p10 + 1), math.log(p50 + 1), math.log(p90 + 1)
     s = max((b - a) / 2.5631, 0.02)
     return max(0, int(round(math.exp(m + s * z) - 1)))
+
+
+_N01 = NormalDist()
+
+
+def lag_cdf(k: int, spec) -> float:
+    """The chance that lag() gives k days or fewer (0 below 0 days)."""
+    if k < 0:
+        return 0.0
+    p10, p50, p90 = (float(x) for x in spec)
+    a, m, b = math.log(p10 + 1), math.log(p50 + 1), math.log(p90 + 1)
+    s = max((b - a) / 2.5631, 0.02)
+    return _N01.cdf((math.log(k + 1.5) - m) / s)
+
+
+def lag_between(u: float, spec, lo: int, hi: int) -> int:
+    """A lag() draw from a uniform u, kept between lo and hi days (both counted)."""
+    a, b = lag_cdf(lo - 1, spec), lag_cdf(hi, spec)
+    q = min(max(a + u * (b - a), 1e-12), 1 - 1e-12)
+    return min(max(lag(_N01.inv_cdf(q), spec), lo), hi)
 
 
 def qdate(u: float, spec: dict) -> date:
@@ -293,12 +314,19 @@ class World:
             law, route = f["final"], "funding"
         # A chip bill passed on its own (X-18). Dec 20, 2026: the Senate passed S. 6088
         # by unanimous consent before leaving, so the House must pass the same text,
-        # the text must carry a binding chip limit, and the President must sign it
-        # before the Congress ends Jan 3 (a signing day spread over Dec 22 to Jan 2).
-        if (law is None or law >= date(2027, 1, 1)) and p.get("p_alone_house", 0) > 0 \
+        # the text must carry a binding chip limit, and the President must sign it.
+        # He has 10 days (Sundays excepted) from presentment, even after the Congress
+        # ends (X-19), so the signing day comes from alone_sign_lag, days after the
+        # House's vote (alone_cleared), never before today and never past
+        # alone_sign_cap.
+        cleared = D(p.get("alone_cleared") or "2026-12-21")
+        gone = (self.today - cleared).days
+        cap = int(p.get("alone_sign_cap", 24))
+        if (law is None or law >= date(2027, 1, 1)) and p.get("p_alone_house", 0) > 0 and gone <= cap \
                 and u[S["c_alone"]] < p["p_alone_house"] * p["p_alone_counts"] \
                 and u[S["c_alone_sign"]] < p["p_alone_sign"]:
-            d = date(2026, 12, 22) + timedelta(days=int(u[S["c_alone_date"]] * 12))
+            d = cleared + timedelta(days=lag_between(u[S["c_alone_date"]], p["alone_sign_lag"],
+                                                     max(gone, 0), cap))
             if law is None or d < law:
                 law, route = d, "standalone"
         if (law is None or law >= date(2027, 7, 1)) and u[S["c_jul"]] < p["p_new_congress_by_jul"]:

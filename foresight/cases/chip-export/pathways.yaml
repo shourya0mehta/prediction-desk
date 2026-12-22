@@ -8,8 +8,11 @@ summary: >
   same text 331-0 (roll call 382). It carries a binding chip limit (its
   official title requires a license to export certain chips, and its sponsor
   says it carries the Chip Security Act's location checks), so it becomes law
-  by Dec 31 only if the President signs it; a bill he neither signs nor vetoes
-  dies by pocket veto when the Congress ends Jan 3. The NDAA route closed when
+  only if the President signs it. He has 10 days (Sundays excepted) from the
+  day it is presented, even after the Congress ends Jan 3, so a signature can
+  slip into January and miss 'before Jan 1'; if it reaches him after Dec 22,
+  as is likely, a bill he neither signs nor vetoes dies by pocket veto. The
+  NDAA route closed when
   the Senate rejected that bill and left. Last year the White House got a chip
   provision stripped from the final NDAA.
 primary: KXCHIPEXPORTLAW-26NOV-27JAN01
@@ -30,7 +33,7 @@ routes:
 steps:
   - {step: "The House passes S. 6088 unchanged", blockers: "Done Dec 21: passed 331-0 at 4:34 PM ET (roll call 382), under suspension of the rules"}
   - {step: "S. 6088 carries a binding chip limit under Kalshi's rule", blockers: "Settled Dec 20: its title requires a license to export certain chips, and Sen. Cotton says it carries the Chip Security Act's location checks"}
-  - {step: "The President signs S. 6088 by Dec 31", blockers: "The White House fought binding chip rules last year; an unsigned bill dies by pocket veto when the Congress ends Jan 3"}
+  - {step: "The President signs S. 6088 by Dec 31", blockers: "The White House fought binding chip rules last year, and it is reported undecided; he has 10 days (Sundays excepted) from presentment, so a signature can slip into January"}
   - {step: "Binding chip limits make the final NDAA text", blockers: "The White House (it got the GAIN AI Act stripped last year; the President defended Nvidia's Huang); negotiators may weaken the bills into studies, which don't count"}
   - {step: "The NDAA passes both chambers", blockers: "The Senate rejected it 56-42 on Dec 20 and left for the year (see the NDAA paths)"}
   - {step: "The President signs the NDAA by Dec 31", blockers: "A veto over chip language would push past the Jan 1 contract"}
@@ -150,7 +153,7 @@ params:
     source: "Congress.gov API (our probe, 6:12 and 7:55 AM ET Dec 20); Sen. Cotton's release (Dec 20); The Hill (Dec 19); Kalshi trades and rules (Dec 20)"
   p_alone_sign:
     value: 0.5
-    label: "The President signs a standalone chip bill before the Congress ends Jan 3"
+    label: "The President signs S. 6088 (in December or January)"
     crux: true
     range: [0.2, 0.8]
     step: "The President signs S. 6088 by Dec 31"
@@ -161,10 +164,10 @@ params:
       himself 'a free-market person' on chip sales to China (Dec 14). For: Vice
       President Vance urged Congress to strengthen export controls (Dec 7), the
       Nvidia smuggling case has the administration on the defensive, and no
-      senator objected to passing S. 6088. A bill he neither signs nor vetoes
-      dies by pocket veto when the Congress ends Jan 3. The engine spreads the
-      signing day over Dec 22 to Jan 2, so about 10 in 12 signings land before
-      Jan 1. Dec 20, 8:31 PM ET: the White House's year-end release on the
+      senator objected to passing S. 6088. Since Dec 21 (X-19) this is the
+      chance he signs at all, from today on; when he signs comes from
+      alone_sign_lag, which puts about half of signings by Dec 31. Dec 20,
+      8:31 PM ET: the White House's year-end release on the
       119th Congress lists its lame-duck wins and names no chip, export or AI
       bill (our runner read every line); silence is not a position, so no line
       fires. Dec 21: a Semafor exclusive is headlined 'White House undecided
@@ -172,6 +175,35 @@ params:
       says Trump's support is uncertain (headlines only); undecided is neither
       line, so this stays 0.5.
     source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET); Semafor and the Guardian's live blog (Dec 21; headlines only)"
+  alone_cleared: "2026-12-21"
+  alone_sign_lag:
+    value: [4, 12, 24]
+    label: "Days from the House's Dec 21 vote to the President's signature of S. 6088, if he signs (p10, p50, p90 before the Jan 14 cap)"
+    step: "The President signs S. 6088 by Dec 31"
+    why: >
+      Dec 21 (X-19): until now the engine put every signature between Dec 22
+      and Jan 2, as if he had to sign before the Congress ends Jan 3. He has 10
+      days (Sundays excepted) from presentment and may sign after the Congress
+      adjourns (Edwards v. United States, 1932), and bills cleared in a
+      Congress's last days often wait into January: the Social Security
+      Fairness Act cleared Dec 21, 2024 and was signed Jan 5, 2025; the Evidence
+      Act cleared Dec 22, 2018 and was signed Jan 14, 2019;
+      Biden signed a batch of 117th-Congress bills on Jan 5, 2023. A bill a
+      President wants can go fast (the First Step Act was signed Dec 21, 2018,
+      the day after it cleared), and this White House is reported undecided.
+      With the Jan 14 cap, the spread puts about 49 in 100 signings by Dec 31,
+      a tenth by Dec 26 and nine in ten by Jan 10. Kalshi's ladder agrees:
+      'before Jan 1' at 37/39c against 'before Mar 1' at 86/91c puts fewer than
+      half of the market's signings before Jan 1. The engine never places a
+      signature before today or after alone_sign_cap. Presented by Dec 22, an
+      unsigned bill would become law on Jan 2; the engine leaves that out, since
+      both chambers' presiding officers must first sign the enrolled bill and
+      they next meet Dec 24.
+    source: "U.S. Constitution, Art. I, sec. 7; Edwards v. United States, 286 U.S. 482 (1932); AP (Jan 5, 2025) on the Social Security Fairness Act; P.L. 115-435 (signed Jan 14, 2019); White House release of bills signed Jan 5, 2023; Kalshi quotes at 9:52 PM ET Dec 21"
+  alone_sign_cap:
+    value: 24
+    label: "The last day a signature can come, in days after Dec 21 (Jan 14)"
+    why: "A bill presented in the Congress's last days, by about Jan 2, gives the President until about Jan 14 (10 days, Sundays excepted); the Evidence Act, cleared Dec 22, 2018, was signed Jan 14, 2019."
   p_funding_vehicle:
     value: 0.04
     label: "The chip bills ride a December funding package directly"

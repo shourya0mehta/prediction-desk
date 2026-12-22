@@ -297,6 +297,13 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-19
+    date: '2026-12-21'
+    title: The chip model put every signature of S. 6088 between Dec 22 and Jan 2, though a President may sign up to 10 days (Sundays excepted) after presentment, even once the Congress has ended
+    cost: "From Dec 20 (X-18) the standalone route spread the signing day evenly over Dec 22 to Jan 2, so about 10 in 12 signings counted for 'before Jan 1'. Bills cleared in a Congress's last days often wait into January (the Social Security Fairness Act cleared Dec 21, 2024 and was signed Jan 5, 2025; the Evidence Act cleared Dec 22, 2018 and was signed Jan 14, 2019). After the House passed S. 6088 on Dec 21, the model's 'before Jan 1' read 40.7% where its own signing odds (0.5) support about 24%, and the fair carried 0.3 of that gap in log-odds: 39.0% instead of 33.0% in the 9:38 PM ET Dec 21 run. Published runs from Dec 20 to that run carried it."
+    cause: "X-18 assumed the President must sign before the Congress ends Jan 3. The Constitution counts 10 days, Sundays excepted, from presentment, and the Supreme Court allowed signing after Congress adjourns (Edwards v. United States, 1932); only a bill left unsigned and unvetoed dies once the Congress ends."
+    done: "chip() in model/pathways.py now draws the signing day from new chip params: alone_sign_lag, days after the House's vote (alone_cleared, Dec 21), p10/p50/p90 [4, 12, 24], and alone_sign_cap, 24 days (Jan 14). The draw is never before today (so the date does not drift as days pass with no signature, the X-17 flaw) and never past the cap, and the route adds nothing once the cap has passed. With the cap, about 49 in 100 signings land by Dec 31, close to Kalshi's ladder ('before Jan 1' 37/39c against 'before Mar 1' 86/91c). p_alone_sign now means the President signs at all, from today on. Helpers lag_cdf() and lag_between() invert lag()."
+    checked: "Rebuilt on the 9:52 PM ET Dec 21 bundle: chip 'before Jan 1' model 40.7% to 23.8%, fair 39.0% to 33.0%; 'before Jul 1' and 'before Jan 1, 2028' and every other case's model and fair are unchanged. A new test checks that a later spread lowers 'before Jan 1' and leaves 'before Jul 1' unchanged, that a build on Dec 30 keeps only Dec 30-31, and that past the cap the route adds nothing; the 9 path tests pass."
   - id: X-18
     date: '2026-12-20'
     title: The chip model had no route for a chip bill passed on its own, so it read near zero once the NDAA died, even after the Senate passed an export-controls bill

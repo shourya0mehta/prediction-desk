@@ -1,17 +1,17 @@
 notes:
-- when: '2026-12-22T03:01:00Z'
+- when: '2026-12-22T03:10:00Z'
   author: analyst
-  title: '''Before Jan 1'' slides to 37/39c on thin evening selling; the new stories are foreign
-    objections, not the White House'
-  text: 'Sellers took ''before Jan 1'' from 45/46c to 37/39c after 8 PM ET: about 139 contracts
-    at 45-43c, then one order of 343 from 43c to 40c at 9:12 PM ET, five minutes after a Benzinga
-    story that the bill drew Europe''s ire. A buyer then took about 744 at 39-41c just before
-    10 PM ET. The evening''s other chip stories are China''s warnings that it will retaliate
-    if Trump signs (Tom''s Hardware, UPI, Free Malaysia Today; headlines only). None is a
-    word from the White House, so the signing step stays 0.5 and the model''s ''before Jan
-    1'' holds at 40.7%; our fair falls from 43.7% to 39.0% with the price. Next: the White
-    House saying Trump will sign (0.85) or opposing the bill (0.1). Only a signature by Dec
-    31 settles ''before Jan 1'' YES.'
+  title: '''Before Jan 1'' slides to 37/39c on thin selling, and a fix to the model''s signing
+    window takes our fair to 33.0%'
+  text: 'Sellers took ''before Jan 1'' from 45/46c to 37/39c after 8 PM ET, about 510 contracts
+    in all, then a buyer took about 744 at 39-41c just before 10 PM ET. The evening''s stories
+    are foreign objections: China warns it will retaliate if Trump signs (Tom''s Hardware,
+    UPI, Free Malaysia Today), and Benzinga says the bill drew Europe''s ire (headlines only).
+    With no White House word, the signing step stays 0.5. Separately, we fixed the model (X-19):
+    it had every signature by Jan 2, but the President has 10 days (Sundays excepted) from
+    presentment, even after the Congress ends, and late-December bills often wait into January.
+    About half of signings now land by Dec 31, so the model''s ''before Jan 1'' goes from
+    40.7% to 23.8% and our fair from 43.7% to 33.0% (39.0% from the price alone).'
 - when: '2026-12-21T23:08:00Z'
   author: analyst
   title: '''Before Jan 1'' gives back most of the House-vote jump, to 45/46c, as reports say
