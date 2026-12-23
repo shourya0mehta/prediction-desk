@@ -1,4 +1,10 @@
 notes:
+- when: '2026-12-23T18:57:00Z'
+  author: Analyst
+  title: '''Shutdown on Mar 20'' narrows to 31/37c and passes the Liquidity gate; no trades'
+  text: Makers narrowed 'shutdown on Mar 20' to 31/37c from 31/38c with no trades, so its
+    6c spread passes the Liquidity gate again (3 of 5 gates); 'at least one shutdown by Dec
+    31, 2027' is 58/59c (fair 58.8%). That follows the quotes, not news. Noted, not posted.
 - when: '2026-12-23T17:43:00Z'
   author: Analyst
   title: Makers restore the 'at least one shutdown by Dec 31, 2027' bid; Mar 20 eases on a
