@@ -452,6 +452,15 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-12
+    date: 2026-12-23
+    name: "Post-mortem: the farm bill ladder (3 contracts)"
+    window: "Kalshi's three farm bill law contracts (before Jan 1, Apr 1 and Jul 1, 2027), one read a day from Nov 28, each taken by the first run after midnight UTC, about 7:50 PM ET the evening before. The negotiated bill came out Dec 6; the House passed it as H.R. 11270 376-43 on Dec 11, the Senate invoked cloture 83-6 on Dec 14 and 92-7 on Dec 17 and passed it 88-9 on Dec 18, and Trump signed it at Mar-a-Lago on the afternoon of Dec 23 (The Hill and UPI, relayed at 4:44-4:45 PM ET). Kalshi had not ruled at 4:58 PM ET."
+    bar: "Protocol step 12 (set Nov 28): Brier of fair value and market at T-7 and T-1. T-7 is the read at about 7:50 PM ET Dec 16 (dated Dec 17), between the two Senate cloture votes; T-1 is the read at about 7:50 PM ET Dec 22 (dated Dec 23), the evening after the White House set the signing."
+    result: "All three pay YES, pending Kalshi's ruling. At T-7 the market was closer on all three: before Jan 1, market 96c (Brier 0.0016), fair value 92.8% (0.0052), path model 83.1% (0.0286); before Apr 1, 97c (0.0009), 95.2% (0.0023), 90.4% (0.0091); before Jul 1, 95.5c (0.0020), 94.5% (0.0030), 92.6% (0.0055). At T-1 all three were within 0.0001 of a perfect score, fair value and the model a hair ahead (before Jan 1: market 99c, fair 99.2%, model 99.8%). Over the 26 daily reads the market averaged 0.3087, 0.1991 and 0.1610, fair value 0.3381, 0.2421 and 0.1964, and the model 0.3510, 0.2837 and 0.2377 (25 reads). No ledger lines on this case; fair value came from the path model and the history lab's calibration. At T-7 the model still held three discounts the market had dropped after the 83-6 cloture vote: a 5% chance the Senate would not pass the bill (p_alone 0.95), a vote slipping into a weekend the Senate might not stay for (stay 0.30), and a signature after Dec 31 (sign_lag [1, 4, 10])."
+    verdict: failed
+    led_to: "One event of three correlated contracts, so no weights change. The stay discount had its evidence by Dec 15 (posts and AgWeb's headline that the Senate would not go home until it passed the bill) but moved only after midnight Dec 18: set a step's odds from a leader's stated plan when it is reported, not once the schedule is already slipping."
+    files: "ledger/calls.jsonl on foresight-data; model/pathways.py farm(); cases/farm-bill/pathways.yaml, timeline.yaml and notes.yaml"
   - id: T-11
     date: 2026-12-12
     name: "Post-mortem: the Dec 12 shutdown contract"

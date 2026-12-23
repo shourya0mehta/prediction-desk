@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-23T22:00:00Z'
+  author: Analyst
+  title: Trump signs the farm bill; all three contracts pay YES once Kalshi rules
+  text: 'The Hill and UPI report that Trump signed H.R. 11270 at Mar-a-Lago this afternoon
+    (relayed at 4:44-4:45 PM ET), so ''law before Jan 1'', ''before Apr 1'' and ''before Jul
+    1'' all pay YES; Kalshi had not ruled at 4:58 PM ET (99/100c). Post-mortem (T-12): at
+    T-7, the Dec 16 evening read, the market was closer on all three (before Jan 1: market
+    96c, Brier 0.0016; fair 92.8%, 0.0052; model 83.1%, 0.0286). At T-1 all three were within
+    0.0001 of perfect. Over 26 daily reads the market led on every contract. The model trailed
+    because it kept discounts for the Senate''s remaining steps that the market dropped after
+    the 83-6 cloture vote. One event, so no weights change.'
 - when: '2026-12-22T23:01:00Z'
   author: analyst
   title: The White House sets Wednesday for the farm bill signing; the signing-date line fires
