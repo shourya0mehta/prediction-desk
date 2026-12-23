@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-23T17:43:00Z'
+  author: Analyst
+  title: The Examiner says a constitutional quirk could let Trump block the chip bill without
+    a veto; we already count a pocket veto as a veto
+  text: 'The Washington Examiner (12:08 PM ET; headline only) says a constitutional quirk
+    could let Trump block the bill without a veto, which reads as a pocket veto during the
+    holiday adjournment. We count any veto, pocket or regular, as blocking it: our model gives
+    even odds that he blocks it if he doesn''t sign, against about one in six in the market
+    (''before Mar 1'' 82/88c, fair 78.0%; model 58.2%). The White House has said nothing new,
+    and the Journal retitled its interview again. Offers at 8-10c drew about 11,400 ''before
+    Jan 1'' buys (about $1,014); it quotes 8/10c (fair 7.8%; model 9.0%). Noted, not posted:
+    analysis, not White House word.'
 - when: '2026-12-23T15:05:00Z'
   author: Analyst
   title: One order sells about 2,540 'before Jan 1' at 12c; the morning's stories restate
