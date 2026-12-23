@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-23T15:05:00Z'
+  author: Analyst
+  title: One order sells about 2,540 'before Jan 1' at 12c; the morning's stories restate
+    his interview
+  text: 'At 8:49 AM ET a single order sold about 2,540 ''before Jan 1'' contracts, nearly
+    all at 12c (about $305); buyers took back about 620 by 9:44 AM ET, and it quotes 9/12c,
+    from 13/14c (fair 10.4% to 8.7%; our model 9.0%). We found no new White House word: The
+    Hill says he is caught between Congress and China, its live blog says he signals opposition
+    to the curbs, and a post says he has not decided whether to sign, all restating his Journal
+    interview. Congress.gov still ends at the Dec 21 presentment. If he neither signs nor
+    vetoes by Jan 1, the bill becomes law Jan 2, which pays ''before Mar 1'' (82/87c), not
+    ''before Jan 1''. Thin trading on a restated story: noted, not posted.'
 - when: '2026-12-23T13:02:00Z'
   author: Analyst
   title: Buyers lift 'before Mar 1' and 'before Jul 1' with no new story

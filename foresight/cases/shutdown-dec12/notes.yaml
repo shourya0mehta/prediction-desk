@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-23T15:05:00Z'
+  author: Analyst
+  title: Makers pull the 'at least one shutdown by Dec 31, 2027' bid; fair follows the 57c
+    last trade
+  text: 'With no trades, makers moved ''at least one shutdown by Dec 31, 2027'' to 24/57c
+    from 46/58c. A spread over 25c makes the app use the last trade, 57c, so fair goes from
+    54.0% to 57.7%. ''Shutdown on Mar 20'' briefly narrowed to 33/39c, passing the Liquidity
+    gate at our read, then went back to 31/39c. We found no new funding story. Quote moves
+    with no trades: noted, not posted.'
 - when: '2026-12-15T16:58:00Z'
   author: Analyst
   title: '''Shutdown on Mar 20'' quotes fall to 18/25c with no trades'
