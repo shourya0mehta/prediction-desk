@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-23T02:55:00Z'
+  author: Analyst
+  title: '''Before Jul 1'' falls 9c on thin selling after Trump''s reservations; ''before
+    Jan 1'' fair 17.2%'
+  text: 'Sellers took about 120 ''before Jul 1'' contracts at 78-79c between 8:58 and 9:05
+    PM ET, about $95, and makers cut its quote to 72/83c from 79/94c, so its midpoint fell
+    9c and its fair value 8 points, to 69.5%. ''Before Mar 1'' eased to 76/83c. These later
+    dates price whether Trump signs at all, and they keep drifting down after the Journal''s
+    report of his reservations. ''Before Jan 1'' rose to 18/21c on about 45 contracts bought
+    at 20-22c; fair is 17.2% and our model stays 19.0%. We found no new White House word;
+    the Global Times says China''s chip industry body urged strong countermeasures (headline
+    only). Not posted: thin trading after a story already posted, and no move reached the
+    bar.'
 - when: '2026-12-23T01:06:00Z'
   author: analyst
   title: Trump voices reservations about the chip bill and says 'We'll see' on signing; p_alone_sign
