@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-23T06:57:00Z'
+  author: Analyst
+  title: '''Before Jul 1'' rises 8c to 84/88c on about 310 contracts bought; no presentment
+    recorded yet'
+  text: 'Buyers took about 310 ''before Jul 1'' contracts at 83-85c between 11:53 PM and 12:25
+    AM ET, about $265, lifting it to 84/88c from 73/83c: its midpoint rose 8c and fair value
+    7 points, to 77.1%. That puts it back above ''before Mar 1'' (79/83c), as a later date
+    must be, so we read it as thin repricing, not news. ''Before Jan 1'' is 15/18c (fair 15.4%;
+    our model 19.0%). The Hill''s headline that Trump warned the bill could drive stocks down
+    ''substantially'' comes from his Journal interview, already in p_alone_sign 0.4. Congress.gov
+    lists no presentment through Dec 22: if the bill reaches him later, it dies unless he
+    signs. Not posted: thin trading with no new story.'
 - when: '2026-12-23T05:01:00Z'
   author: Analyst
   title: One order sells about 3,390 'before Jan 1' at 15-19c with no story; fair 14.7%, model
