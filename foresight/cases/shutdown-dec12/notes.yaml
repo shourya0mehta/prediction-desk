@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-23T21:08:00Z'
+  author: Analyst
+  title: '''Shutdown on Mar 20'' trades two ways at 30-38c and fails the Liquidity gate again
+    at 31/38c'
+  text: About 270 'shutdown on Mar 20' contracts changed hands in small lots at 30-38c between
+    2:15 and 3:05 PM ET, ending at 31c, and makers quote 31/38c (fair 34.0% to 34.5%). Its
+    7c spread fails the Liquidity gate again (2 of 5 gates); 'at least one shutdown by Dec
+    31, 2027' holds 58/59c. That follows the quotes, not news. Noted, not posted.
 - when: '2026-12-23T18:57:00Z'
   author: Analyst
   title: '''Shutdown on Mar 20'' narrows to 31/37c and passes the Liquidity gate; no trades'

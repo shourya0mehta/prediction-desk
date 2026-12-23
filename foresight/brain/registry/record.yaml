@@ -297,6 +297,13 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-21
+    date: '2026-12-23'
+    title: Four case-file source ids were each defined twice, so the YAML loader kept the later copy and earlier entries listed the wrong source
+    cost: "PyYAML keeps the last of two equal keys in a mapping without a warning. In the chip case, CGS6088B named both the Dec 23 runner read that dated the S. 6088 presentment Dec 21 and, further down, the Dec 20 Congress.gov record of Sen. Cotton's bill, so the app listed the Dec 20 record under five Dec 23 entries, including the one that fired X-20, and under the Jan 1 deadline. In the farm case, MURFB1 put a Dec 11 relay of Sen. Murray under the Dec 14 entry where she says she votes for the bill, and AWA1 put a Dec 3 Animal Wellness Action headline under the Dec 6 entry on the Prop 12 override leaving the deal; in the shutdown case, NMX1 put a Dec 3 Newsmax headline under the Dec 6 entry on Ukraine aid. Published runs carried them from Dec 6 (shutdown, farm), Dec 14 (farm) and the 5:38 AM ET Dec 23 run (chip). No price, model or fair value read these ids; only the sources the app lists under those entries were wrong."
+    cause: "Each run adds its new sources at the top of the case's sources block, and nothing checked that a new id was unused; the case-file test read the files with yaml.safe_load, which drops the earlier copy silently."
+    done: "Renamed the copy added later in each pair (chip CGS6088B to CGS6088D for the Dec 23 runner read, farm MURFB1 to MURFB2 and AWA1 to AWA2, shutdown NMX1 to NMX2) and pointed their own entries at the new ids. test_case_files_are_consistent now loads each timeline with a safe loader that refuses a repeated key in any mapping, so a reused id fails the test."
+    checked: "The new test failed on the old files, naming chip CGS6088B, farm MURFB1 and shutdown NMX1 (it reports a file's first repeat; a scan of every sources block found the fourth, farm AWA1), and passes after the renames. The case-file, link, watched-page and registry tests and the 28 notes, pathways, site and signals tests pass; a rebuild on the same bundle changes no price, model or fair value."
   - id: X-20
     date: '2026-12-23'
     title: The chip model let an unsigned S. 6088 die by pocket veto and let a signature come as late as Jan 14, though the bill was presented Dec 21, so his last day is Jan 1 and doing nothing makes it law

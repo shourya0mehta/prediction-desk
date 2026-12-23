@@ -172,14 +172,36 @@ def test_registry_has_no_comma_split_values():
     assert out == []
 
 
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """safe_load that refuses a mapping with a repeated key. PyYAML keeps the last
+    copy without a word, so a reused source id silently re-points earlier events (X-21)."""
+
+
+def _unique_mapping(loader, node, deep=False):
+    seen = set()
+    for k, _ in node.value:
+        key = loader.construct_object(k, deep=deep)
+        if key in seen:
+            raise yaml.constructor.ConstructorError(None, None, f"duplicate key {key!r}", k.start_mark)
+        seen.add(key)
+    return loader.construct_mapping(node, deep)
+
+
+_UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _unique_mapping)
+
+
 def test_case_files_are_consistent():
-    # Hand-curated case files: every timeline source id resolves, dates parse,
-    # directions and links use the annotator's words, a reviewed rule has its
-    # note, and past-case tables have the columns the app shows.
+    # Hand-curated case files: every timeline source id resolves and is defined
+    # once, dates parse, directions and links use the annotator's words, a
+    # reviewed rule has its note, and past-case tables have the columns the app shows.
     from datetime import date
     bad = []
     for d in sorted((ROOT / "cases").iterdir()):
-        tl = yaml.safe_load(open(d / "timeline.yaml")) if (d / "timeline.yaml").exists() else {}
+        try:
+            tl = yaml.load(open(d / "timeline.yaml"), Loader=_UniqueKeyLoader) if (d / "timeline.yaml").exists() else {}
+        except yaml.constructor.ConstructorError as e:
+            bad.append(f"{d.name}: {e.problem} {e.problem_mark}")
+            tl = yaml.safe_load(open(d / "timeline.yaml"))
         ids = set((tl or {}).get("sources") or {})
         for e in (tl or {}).get("events", []) + (tl or {}).get("upcoming", []):
             date.fromisoformat(str(e["date"]))

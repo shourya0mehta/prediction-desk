@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-23T21:08:00Z'
+  author: Analyst
+  title: One order sells 'before Jan 1, 2028' from 55c to 50c with no ACA story
+  text: 'At 3:17 PM ET one order sold about 920 ''before Jan 1, 2028'' contracts from 55c
+    down to 50c (about $460), and it now quotes 50/51c (fair 51.1% to 47.3%). That gives back
+    most of a rise from late Dec 21, when about 220 bought at 56-57c, which we had not logged.
+    We found no ACA story behind either move; the only new item is an AJMC piece on the new
+    Congress and the Medicaid cuts. A thin book moving with no story is not a signal, so no
+    line fires and our model holds 38.0%. What would move us: the President saying he would
+    sign an extension, or a dated House vote on one. Noted, not posted.'
 - when: '2026-12-21T21:05:00Z'
   author: Analyst
   title: WSJ says House Democrats will vote early in 2027 on the credits; one buyer lifts

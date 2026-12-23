@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-23T21:08:00Z'
+  author: Analyst
+  title: The Times' Iranian-drones report circulates; one order sells about 5,080 'before
+    Jan 1' at 8-7c
+  text: The New York Times reported on Dec 22 that Nvidia chips were found in Iranian drones
+    used against US forces; we missed it then, and today Sen. Hickenlooper cites it for stronger
+    controls. It is pressure to sign, not word from the White House, so p_alone_sign stays
+    0.1 and the model holds 'before Jan 1' at 9.0%. At 3:59 PM ET one order sold about 5,080
+    'before Jan 1' contracts at 8c and 7c (about $360), and makers refilled at 8/9c. 'Before
+    Jul 1' firmed to 87/88c (fair 81.6%). Congress.gov still ends at the Dec 21 presentment;
+    a signature, a veto or a pocket-veto claim would be post-worthy.
 - when: '2026-12-23T17:43:00Z'
   author: Analyst
   title: The Examiner says a constitutional quirk could let Trump block the chip bill without
