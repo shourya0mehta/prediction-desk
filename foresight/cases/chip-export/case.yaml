@@ -99,6 +99,14 @@ reference_class:
       - {when: "FY2027", setup: "Three committee-passed House bills in a proposed Senate manager's amendment, none in the House bill; Johnson, Schumer and Jeffries back them; no White House position found", outcome: "Open: final text expected in December"}
     takeaway: "The one recent test went against the chip language: a Senate-only provision the White House opposed was left out of the final text. This year the backing is broader in both parties and a scandal is pushing it, so the swing factor is the White House. The 'What the prices imply' card shows how sure the market is that the language survives."
 
+# S. 6088's Congress.gov actions, read by the runner (added Dec 23, 2026).
+# Presentment decides what silence does (X-19): presented by Dec 22, an
+# unsigned bill becomes law Jan 2; presented later, it dies by pocket veto
+# unless he signs within his ten days. Terms already listed at the first
+# read are not news (D-31); read the page's present list for its status.
+watch_urls:
+  - {name: "Congress.gov actions for S. 6088", url: "https://api.congress.gov/v3/bill/119/s/6088/actions?api_key=DEMO_KEY&format=json&limit=50", view_url: "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions", look_for: ["Presented to President", "Signed by President", "Became Public Law", "Pocket Vetoed", "Vetoed by President"]}
+
 # This market can pay before Jan 1 only if a law carrying chip language is
 # signed by Dec 31, and the NDAA is the likely carrier. The build divides the
 # two prices (analysis/build.py case_links).

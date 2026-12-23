@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-23T05:01:00Z'
+  author: Analyst
+  title: One order sells about 3,390 'before Jan 1' at 15-19c with no story; fair 14.7%, model
+    19.0%
+  text: 'At 11:34 PM ET a single order sold about 3,390 ''before Jan 1'' contracts from 19c
+    down to 15c, about $510, and it quoted 14/17c at our 11:52 PM ET read, from 18/21c, so
+    fair fell from 17.2% to 14.7%. We found no story behind it: no new White House word, and
+    the late feed items are AP''s report of China''s warning and explainers. Small buys held
+    ''before Mar 1'' at 78/82c and ''before Jul 1'' at 73/83c, so the market still expects
+    a signature, only after Dec 31. GovInfo lists the enrolled bill but we found no presentment
+    date, so our runner now reads S. 6088''s Congress.gov actions: presented after Dec 22,
+    an unsigned bill dies. Our model stays 19.0% after midnight. Not posted: a 4c sweep with
+    no story.'
 - when: '2026-12-23T02:55:00Z'
   author: Analyst
   title: '''Before Jul 1'' falls 9c on thin selling after Trump''s reservations; ''before
