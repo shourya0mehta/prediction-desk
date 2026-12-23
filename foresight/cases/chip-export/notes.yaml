@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-23T23:11:00Z'
+  author: Analyst
+  title: Truce extended and veto headlines, but no new White House word on S. 6088
+  text: 'Bessent says the US and China will extend their trade truce by six months, and headlines
+    frame it around Trump''s pending decision on S. 6088. The LA Times headlines a growing
+    willingness to veto, and Semafor says a Republican senator is pushing a trade carveout
+    to win him over. We could read neither story, and neither headline reports a veto or a
+    pledge, so no line fires: p_alone_sign 0.1 and p_alone_veto 0.5 hold, and the model stays
+    9.0% for ''before Jan 1'', 58.2% for ''before Mar 1'' and 64.0% for ''before Jul 1''.
+    The market still prices a law after Jan 1 well above our model (''before Mar 1'' 83/88c).
+    His 10 days end Jan 1; a veto, a signature or a White House word is post-worthy.'
 - when: '2026-12-23T21:08:00Z'
   author: Analyst
   title: The Times' Iranian-drones report circulates; one order sells about 5,080 'before
