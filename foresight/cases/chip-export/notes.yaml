@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-23T01:06:00Z'
+  author: analyst
+  title: Trump voices reservations about the chip bill and says 'We'll see' on signing; p_alone_sign
+    0.5 to 0.4, 'before Jan 1' model 23.8% to 19.0%
+  text: The Wall Street Journal reports (5:40 PM ET) that Trump expressed reservations about
+    S. 6088 and, per Newsquawk, warned it could harm the domestic chip industry; asked whether
+    he will sign, he said 'We'll see' (ABC, Reuters), and Politico calls him undecided. That
+    is not opposition or a veto threat, so the 0.1 line does not fire, but it is his own lean
+    against signing, so p_alone_sign goes from 0.5 to 0.4, inside its 0.2-0.8 range. Our 'before
+    Jan 1' model falls from 23.8% to 19.0%; the market quotes 16/19c and fair is 16.0%. 'Before
+    Mar 1', the market's read on whether he signs at all, fell from 87/93c to 79/85c after
+    one order sold about 1,180 contracts down to 75c at 7:44 PM ET. A pledge to sign would
+    take the model to 41.2%; opposition or a veto threat to 4.8%.
 - when: '2026-12-22T23:01:00Z'
   author: analyst
   title: Trump leaves the chip bill's signing open; 'before Jan 1' drops to 14/18c after one

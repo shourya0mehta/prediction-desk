@@ -152,7 +152,7 @@ params:
       Security Act as their example.
     source: "Congress.gov API (our probe, 6:12 and 7:55 AM ET Dec 20); Sen. Cotton's release (Dec 20); The Hill (Dec 19); Kalshi trades and rules (Dec 20)"
   p_alone_sign:
-    value: 0.5
+    value: 0.4
     label: "The President signs S. 6088 (in December or January)"
     crux: true
     range: [0.2, 0.8]
@@ -173,8 +173,17 @@ params:
       fires. Dec 21: a Semafor exclusive is headlined 'White House undecided
       on chip legislation' (found by web search), and the Guardian's live blog
       says Trump's support is uncertain (headlines only); undecided is neither
-      line, so this stays 0.5.
-    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET); Semafor and the Guardian's live blog (Dec 21; headlines only)"
+      line, so this stays 0.5. Dec 22, evening: set to 0.4. The Wall Street
+      Journal (5:40 PM ET; an exclusive, read through its headline and
+      Newsquawk's and Investing.com's headlines) says Trump expressed
+      reservations about the bill and warned it could harm the domestic chip
+      industry; asked whether he will sign it, he said 'We'll see' (ABC News,
+      6:44 PM ET; Reuters, 7:35 PM ET), and Politico (6:54 PM ET) calls him
+      undecided. He did not say he opposes S. 6088 or threaten a veto, so the
+      0.1 line does not fire, but his own words now lean against signing.
+      'Before Mar 1', which prices whether he signs at all, fell from 87/93c
+      to 79/85c on the news.
+    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET); Semafor and the Guardian's live blog (Dec 21; headlines only); The Wall Street Journal, 'Trump Expresses Reservations About Bill Restricting Chip Exports', with Newsquawk's and Investing.com's summaries, ABC News, Reuters and Politico (Dec 22; headlines only)"
   alone_cleared: "2026-12-21"
   alone_sign_lag:
     value: [4, 12, 24]
