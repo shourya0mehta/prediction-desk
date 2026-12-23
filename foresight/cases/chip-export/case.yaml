@@ -100,10 +100,12 @@ reference_class:
     takeaway: "The one recent test went against the chip language: a Senate-only provision the White House opposed was left out of the final text. This year the backing is broader in both parties and a scandal is pushing it, so the swing factor is the White House. The 'What the prices imply' card shows how sure the market is that the language survives."
 
 # S. 6088's Congress.gov actions, read by the runner (added Dec 23, 2026).
-# Presentment decides what silence does (X-19): presented by Dec 22, an
-# unsigned bill becomes law Jan 2; presented later, it dies by pocket veto
-# unless he signs within his ten days. Terms already listed at the first
-# read are not news (D-31); read the page's present list for its status.
+# Presentment decides what silence does. Congress.gov dates it Dec 21 (read
+# 5:43 AM ET Dec 23), so his 10 days (Sundays excepted) end Jan 1 and a bill
+# he neither signs nor vetoes becomes law after Jan 1 (X-20); a last day after
+# the Congress ends Jan 3 would have meant a pocket veto (X-19). Terms already
+# listed at the first read are not news (D-31); read the page's present list
+# for its status.
 watch_urls:
   - {name: "Congress.gov actions for S. 6088", url: "https://api.congress.gov/v3/bill/119/s/6088/actions?api_key=DEMO_KEY&format=json&limit=50", view_url: "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions", look_for: ["Presented to President", "Signed by President", "Became Public Law", "Pocket Vetoed", "Vetoed by President"]}
 

@@ -56,8 +56,9 @@ SLOTS = (
     "r_perm", "r_229", "r_alone", "r_alone27",
 )
 # Slots added after the fixed block above. They are drawn after it, so every
-# older draw stays the same (X-18): the chip case's standalone-bill route.
-EXTRA_SLOTS = ("c_alone", "c_alone_sign", "c_alone_date")
+# older draw stays the same (X-18): the chip case's standalone-bill route, and
+# whether the President vetoes that bill if he does not sign it (X-20).
+EXTRA_SLOTS = ("c_alone", "c_alone_sign", "c_alone_date", "c_alone_veto")
 S = {k: i for i, k in enumerate(SLOTS + EXTRA_SLOTS)}
 
 
@@ -100,6 +101,17 @@ def lag_between(u: float, spec, lo: int, hi: int) -> int:
     a, b = lag_cdf(lo - 1, spec), lag_cdf(hi, spec)
     q = min(max(a + u * (b - a), 1e-12), 1 - 1e-12)
     return min(max(lag(_N01.inv_cdf(q), spec), lo), hi)
+
+
+def sign_window_end(presented: date) -> date:
+    """The President's last day to sign or veto a bill: 10 days, Sundays excepted,
+    after the day it is presented (Constitution, Art. I, sec. 7)."""
+    d, k = presented, 0
+    while k < 10:
+        d += timedelta(days=1)
+        if d.weekday() != 6:
+            k += 1
+    return d
 
 
 def qdate(u: float, spec: dict) -> date:
@@ -318,17 +330,29 @@ class World:
         # He has 10 days (Sundays excepted) from presentment, even after the Congress
         # ends (X-19), so the signing day comes from alone_sign_lag, days after the
         # House's vote (alone_cleared), never before today and never past
-        # alone_sign_cap.
+        # alone_sign_cap. Once the presentment day is known (alone_presented), his
+        # last day is fixed (X-20): a signature comes by then, and if he neither
+        # signs nor vetoes it the bill becomes law without his signature the next
+        # day, unless that last day falls after the Congress ends Jan 3 (a pocket
+        # veto). p_alone_veto is the chance he vetoes it when he does not sign.
         cleared = D(p.get("alone_cleared") or "2026-12-21")
         gone = (self.today - cleared).days
         cap = int(p.get("alone_sign_cap", 24))
-        if (law is None or law >= date(2027, 1, 1)) and p.get("p_alone_house", 0) > 0 and gone <= cap \
-                and u[S["c_alone"]] < p["p_alone_house"] * p["p_alone_counts"] \
-                and u[S["c_alone_sign"]] < p["p_alone_sign"]:
-            d = cleared + timedelta(days=lag_between(u[S["c_alone_date"]], p["alone_sign_lag"],
-                                                     max(gone, 0), cap))
-            if law is None or d < law:
-                law, route = d, "standalone"
+        end = sign_window_end(D(p["alone_presented"])) if p.get("alone_presented") else None
+        if end is not None:
+            cap = min(cap, (end - cleared).days)
+        if (law is None or law >= date(2027, 1, 1)) and p.get("p_alone_house", 0) > 0 \
+                and u[S["c_alone"]] < p["p_alone_house"] * p["p_alone_counts"]:
+            d = None
+            if u[S["c_alone_sign"]] < p["p_alone_sign"]:
+                if gone <= cap:
+                    d, r = cleared + timedelta(days=lag_between(u[S["c_alone_date"]], p["alone_sign_lag"],
+                                                                max(gone, 0), cap)), "standalone"
+            elif end is not None and end < END_119 and self.today <= end + timedelta(days=1) \
+                    and u[S["c_alone_veto"]] >= p.get("p_alone_veto", 1.0):
+                d, r = end + timedelta(days=1), "unsigned"
+            if d is not None and (law is None or d < law):
+                law, route = d, r
         if (law is None or law >= date(2027, 7, 1)) and u[S["c_jul"]] < p["p_new_congress_by_jul"]:
             d = date(2027, 1, 20) + timedelta(days=int(u[S["c_jul_date"]] * 160))
             if law is None or d < law:

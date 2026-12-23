@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-23T11:10:00Z'
+  author: Analyst
+  title: Trump warns the chip bill would likely cause a trade war; presented Dec 21, it becomes
+    law after Jan 1 unless he vetoes it
+  text: 'The Journal now headlines its interview with Trump warning the bill would likely
+    cause a trade war; relays quote him saying signing it would ''likely cause a large-scale
+    trade war, and worse''. The opposition line fired: p_alone_sign 0.4 to 0.1. Congress.gov
+    now dates the presentment Dec 21, so his 10 days, Sundays excepted, end Jan 1, before
+    the Congress ends: if he neither signs nor vetoes it, it becomes law, which Kalshi counts.
+    We had assumed a pocket veto, so the model gains that route (X-20) and now prices ''before
+    Mar 1''. Whether he vetoes is the crux: we start at even odds (p_alone_veto 0.5); the
+    market implies about one in four. Model and fair: ''before Jan 1'' 9.0% and 10.9% (14/15c),
+    ''before Mar 1'' 58.2% and 73.0% (76/82c), ''before Jul 1'' 64.0% and 79.4% (83/87c).'
 - when: '2026-12-23T06:57:00Z'
   author: Analyst
   title: '''Before Jul 1'' rises 8c to 84/88c on about 310 contracts bought; no presentment

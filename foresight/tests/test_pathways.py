@@ -126,11 +126,12 @@ def test_playbook_lines_move_the_right_way():
     # consent before leaving, so a chip law can come on its own (X-18). Dec 21:
     # the House passed it 331-0 (roll call 382), so its House step is
     # done (1.0), like its counts step (its title requires a chip export license
-    # and it carries the Chip Security Act). Only the signature is open: a
-    # pledge to sign helps and opposition hurts. Undoing a settled step can only
-    # hurt.
+    # and it carries the Chip Security Act). Only the President is open. Dec 23:
+    # the opposition line fired (p_alone_sign 0.1), so a pledge to sign helps
+    # and a veto, or word that he will let it become law unsigned, leaves no
+    # signature for 'before Jan 1'. Undoing a settled step can only hurt.
     up = _run(overrides={"chip-export": {"p_alone_sign": 0.85}})
-    down = _run(overrides={"chip-export": {"p_alone_sign": 0.1}})
+    down = _run(overrides={"chip-export": {"p_alone_sign": 0.0}})
     assert up[C1] > base[C1] > down[C1]
     for name in ("p_alone_house", "p_alone_counts"):
         assert _run(overrides={"chip-export": {name: 0.0}})[C1] < base[C1], name
@@ -156,6 +157,27 @@ def test_playbook_lines_move_the_right_way():
         ov = {"chip-export": {"p_alone_sign": sign}}
         return pw.simulate(_cal(), specs, CTX, date(2027, 1, 20), 4000, overrides=ov)["p"][C7]
     assert jan20(1.0) == jan20(0.0)
+    # X-20: Congress.gov dates S. 6088's presentment Dec 21, so his 10 days
+    # (Sundays excepted) end Jan 1, and a bill he neither signs nor vetoes
+    # becomes law the next day: too late for 'before Jan 1', in time for every
+    # later date. A veto leaves only the new Congress. Had it reached him Dec 24,
+    # his last day would fall after the Congress ends Jan 3 and an unsigned bill
+    # would die by pocket veto, as if vetoed.
+    assert pw.sign_window_end(date(2026, 12, 21)) == date(2027, 1, 1)
+    assert pw.sign_window_end(date(2026, 12, 18)) == date(2026, 12, 30)
+    C3 = "KXCHIPEXPORTLAW-26NOV-27MAR01"
+    veto = _run(overrides={"chip-export": {"p_alone_veto": 1.0}})
+    let = _run(overrides={"chip-export": {"p_alone_veto": 0.0}})
+    assert let[C1] == base[C1] == veto[C1]
+    for t in (C3, C7):
+        assert let[t] > base[t] > veto[t], t
+    assert let[C3] > 0.999
+    pocket = _run(overrides={"chip-export": {"alone_presented": "2026-12-24", "p_alone_veto": 0.0}})
+    assert pocket == veto
+    # The two veto lines: a veto, and word that he will let it become law unsigned.
+    vetoed = _run(overrides={"chip-export": {"p_alone_sign": 0.0, "p_alone_veto": 1.0}})
+    unsigned = _run(overrides={"chip-export": {"p_alone_sign": 0.0, "p_alone_veto": 0.0}})
+    assert vetoed[C3] < base[C3] < unsigned[C3] and vetoed[C1] < base[C1] and unsigned[C1] < base[C1]
 
 def test_farm_senate_vote_finishes_a_bill_the_house_passed():
     # The House passed the farm bill first (Dec 11), so a Senate vote on Friday Dec 18
