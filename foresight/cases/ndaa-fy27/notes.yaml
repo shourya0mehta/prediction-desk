@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-24T08:59:00Z'
+  author: Analyst
+  title: Pulled asks lift 'before Mar 1' to 35%; no trades or news
+  text: 'At our 3:52 AM ET read makers had pulled the asks on two of the NDAA''s 2027 contracts:
+    ''before Mar 1'' quoted 25/45c, from 25/31c, so its mid and our fair value rose from 28%
+    to 35%; ''before Feb 1'' quoted 4/62c, from 16/21c, so the app now reads its last trade,
+    20c (fair 8.6% to 9.3%). Neither has traded since our last read, and our feeds carry no
+    NDAA news overnight: both chambers have left, and the new Congress convenes Jan 3. Read
+    these as quote artifacts until makers return.'
 - when: '2026-12-23T21:08:00Z'
   author: Analyst
   title: A maker trims NDAA 'before Mar 1, 2027' to 26/31c; no trades, no recall

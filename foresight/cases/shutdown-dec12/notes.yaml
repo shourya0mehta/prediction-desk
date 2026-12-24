@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-24T08:59:00Z'
+  author: Analyst
+  title: '''At least 2 shutdowns in 2027'' jumps to 55.8% on a pulled quote, not trading'
+  text: 'Makers pulled quotes on the 2027 shutdown-count ladder before dawn: at our 3:52 AM
+    ET read ''at least 2'' quoted 10/87c, from 30/38c, and nothing in the ladder has traded
+    in the past day. Past a 25c spread the app reads the last trade, so it shows 65c for ''at
+    least 2'' against 57c for ''at least one'', which cannot hold, since two shutdowns include
+    one, and our fair value for ''at least 2'' rose from 32.5% to 55.8%. Treat it as a quote
+    artifact until makers return; the last two-sided quote put it near 34c. ''Shutdown on
+    Mar 20'' is steady at 31/34c (fair 32.5%). Nothing in our feeds moved the funding outlook;
+    Congress is out until Jan 3.'
 - when: '2026-12-24T05:00:00Z'
   author: Analyst
   title: '''Shutdown on Mar 20'' passes the Liquidity gate again on a narrower quote'

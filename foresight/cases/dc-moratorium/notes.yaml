@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-24T08:59:00Z'
+  author: Analyst
+  title: The count ladder now leads; 'at least 8' reads 10.3% on a pulled ask
+  text: 'With the three law contracts settled YES, the case''s lead is the 2026 state-count
+    ladder. At our 3:52 AM ET read a maker had moved the ''at least 8 states'' ask to 24c
+    from 3c, and nothing in the ladder has traded in the past day. Its 23c spread is under
+    the app''s 25c line, so it reads the mid, 12.5c, and our fair value went from 1.3% to
+    10.3%, above ''at least 4'' (2/3c, fair 1.7%), which cannot be right. A quote artifact.
+    The count stays at three states in our sources: New York''s new law adds none, since EO
+    62 already counts, and no fourth state has a binding pause. The ladder closes at 9:59
+    AM ET on Jan 1.'
 - when: '2026-12-24T07:05:00Z'
   author: Analyst
   title: Hochul signed A.11560 on her last day; all three law contracts paid YES

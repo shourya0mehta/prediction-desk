@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-24T08:59:00Z'
+  author: Analyst
+  title: A pulled ask on 'before Mar 1'; no trades or news
+  text: At our 3:52 AM ET read makers had moved the 'before Mar 1, 2027' ask to 68c from 17c,
+    with no trades in the past day. Past a 25c spread the app reads the last trade, 13c, so
+    our fair value eased from 15.5% to 13%. The lead, 'before Jan 1, 2028', holds 52/55c (fair
+    49.6%). No ACA news overnight; the crux is still whether Trump would sign an extension
+    that the incoming Democratic Congress sends him.
 - when: '2026-12-23T21:08:00Z'
   author: Analyst
   title: One order sells 'before Jan 1, 2028' from 55c to 50c with no ACA story
