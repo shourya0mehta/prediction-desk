@@ -14,7 +14,8 @@ summary: >
   stand since both chambers have left, or do neither, and it becomes law
   without his signature once Jan 1 ends, in time for every later contract. He
   told the Wall Street Journal that signing it would likely cause a
-  large-scale trade war. The NDAA route closed when the Senate rejected that
+  large-scale trade war, but on Dec 24 he told NBC News that, despite his
+  misgivings, he will sign it. The NDAA route closed when the Senate rejected that
   bill and left. Last year the White House got a chip
   provision stripped from the final NDAA.
 primary: KXCHIPEXPORTLAW-26NOV-27JAN01
@@ -37,7 +38,7 @@ routes:
 steps:
   - {step: "The House passes S. 6088 unchanged", blockers: "Done Dec 21: passed 331-0 at 4:34 PM ET (roll call 382), under suspension of the rules"}
   - {step: "S. 6088 carries a binding chip limit under Kalshi's rule", blockers: "Settled Dec 20: its title requires a license to export certain chips, and Sen. Cotton says it carries the Chip Security Act's location checks"}
-  - {step: "The President signs S. 6088 by Dec 31", blockers: "He told the Wall Street Journal that signing it would likely cause a large-scale trade war; the White House fought binding chip rules last year; his 10 days (Sundays excepted) from its Dec 21 presentment end Jan 1"}
+  - {step: "The President signs S. 6088 by Dec 31", blockers: "He told NBC News on Dec 24 that he will sign it 'soon', despite misgivings (on Dec 22 he told the Wall Street Journal it would likely cause a large-scale trade war); his 10 days (Sundays excepted) from its Dec 21 presentment end Jan 1, and only a signature by Dec 31 pays 'before Jan 1'"}
   - {step: "If he does not sign S. 6088, he does not veto it either, so it becomes law without his signature after Jan 1", blockers: "A veto by Jan 1 would likely stand, since both chambers have left until the Congress ends Jan 3"}
   - {step: "Binding chip limits make the final NDAA text", blockers: "The White House (it got the GAIN AI Act stripped last year; the President defended Nvidia's Huang); negotiators may weaken the bills into studies, which don't count"}
   - {step: "The NDAA passes both chambers", blockers: "The Senate rejected it 56-42 on Dec 20 and left for the year (see the NDAA paths)"}
@@ -157,10 +158,10 @@ params:
       Security Act as their example.
     source: "Congress.gov API (our probe, 6:12 and 7:55 AM ET Dec 20); Sen. Cotton's release (Dec 20); The Hill (Dec 19); Kalshi trades and rules (Dec 20)"
   p_alone_sign:
-    value: 0.1
+    value: 0.85
     label: "The President signs S. 6088 (by Jan 1, his last day)"
     crux: true
-    range: [0.05, 0.8]
+    range: [0.05, 1.0]
     step: "The President signs S. 6088 by Dec 31"
     blocker: "The White House"
     why: >
@@ -196,8 +197,17 @@ params:
       has given now argues against signing, though he has not threatened a
       veto and relays still call him noncommittal. Since Congress.gov dates the
       presentment Dec 21, a bill he does not sign becomes law after Jan 1
-      unless he vetoes it (p_alone_veto, X-20).
-    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET); Semafor and the Guardian's live blog (Dec 21; headlines only); The Wall Street Journal, 'Trump Expresses Reservations About Bill Restricting Chip Exports', with Newsquawk's and Investing.com's summaries, ABC News, Reuters and Politico (Dec 22; headlines only); the Journal's retitled exclusive, a Bluesky relay of its quotes and CNBC, 'Trump reportedly warns AI chip export curbs risk major trade war' (Dec 23; headlines only)"
+      unless he vetoes it (p_alone_veto, X-20). Dec 24, 12:41 PM ET: the
+      playbook line fired, 0.1 to 0.85, and the range widens to hold it.
+      Trump told NBC News that, despite his misgivings, he will sign the
+      export controls Congress passed unanimously (NBC's post, 12:41 PM ET;
+      its story, 12:38 PM ET, headline only); relays quote him saying he will
+      sign it 'soon' and 'I'm not going to do a veto', and Reuters (1:05 PM
+      ET) carried NBC's report. 'Before Jan 1' went from 9c to 73c within
+      minutes. Not higher: he has not signed or named a day, he still says it
+      can cause lots of problems, and China threatens countermeasures. When
+      he signs still comes from alone_sign_lag.
+    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET); Semafor and the Guardian's live blog (Dec 21; headlines only); The Wall Street Journal, 'Trump Expresses Reservations About Bill Restricting Chip Exports', with Newsquawk's and Investing.com's summaries, ABC News, Reuters and Politico (Dec 22; headlines only); the Journal's retitled exclusive, a Bluesky relay of its quotes and CNBC, 'Trump reportedly warns AI chip export curbs risk major trade war' (Dec 23; headlines only); NBC News, 'Trump will sign sweeping export controls bill despite reservations' (Dec 24, 12:38 PM ET; headline and NBC's Bluesky post), Reuters (1:05 PM ET) and Bluesky relays of his quotes (Dec 24)"
   alone_cleared: "2026-12-21"
   # Dec 23 (X-20): Congress.gov's actions for S. 6088 (our runner, 5:43 AM ET)
   # list "Presented to President." dated Dec 21, from both the House's floor
@@ -205,7 +215,7 @@ params:
   # Jan 1 (model/pathways.py sign_window_end).
   alone_presented: "2026-12-21"
   p_alone_veto:
-    value: 0.5
+    value: 0.2
     label: "If he does not sign S. 6088, he vetoes it rather than let it become law without his signature"
     crux: true
     range: [0.2, 0.9]
@@ -226,7 +236,12 @@ params:
       331-0 and by unanimous consent, days before Democrats take both
       chambers. We start at even odds. Kalshi prices about 0.26: 'before Mar 1'
       at 76/81c against 'before Jan 1' at 14/15c (our 5:51 AM ET read).
-    source: "Congress.gov API, S. 6088 actions (our runner, 5:43 AM ET Dec 23); U.S. Constitution, Art. I, sec. 7; Kalshi's rules for KXCHIPEXPORTLAW; The Wall Street Journal, 'Trump Says Bill Restricting Chip Exports to China Will Likely Cause Trade War' (its Dec 22 exclusive, retitled Dec 23), and CNBC (Dec 23; headlines only); Semafor, 'Fears grow Trump may veto export control bills' (Dec 22; headline only); PBS NewsHour and Axios on his first vetoes (Dec 31, 2025); Kalshi quotes at 5:51 AM ET Dec 23"
+      Dec 24: set to 0.2, the bottom of its range. Trump told NBC News he will
+      sign it, and relays quote him: 'I'm not going to do a veto.' If no
+      signature comes by Jan 1, a missed day is now likelier than a reversal,
+      and an unsigned bill becomes law. Not lower: two days ago he called the
+      bill a likely trade-war trigger, and he has not signed.
+    source: "Congress.gov API, S. 6088 actions (our runner, 5:43 AM ET Dec 23); U.S. Constitution, Art. I, sec. 7; Kalshi's rules for KXCHIPEXPORTLAW; The Wall Street Journal, 'Trump Says Bill Restricting Chip Exports to China Will Likely Cause Trade War' (its Dec 22 exclusive, retitled Dec 23), and CNBC (Dec 23; headlines only); Semafor, 'Fears grow Trump may veto export control bills' (Dec 22; headline only); PBS NewsHour and Axios on his first vetoes (Dec 31, 2025); Kalshi quotes at 5:51 AM ET Dec 23; NBC News (Dec 24, 12:38 PM ET; headline and NBC's Bluesky post) and Bluesky relays of his quotes (Dec 24)"
   alone_sign_lag:
     value: [4, 12, 24]
     label: "Days from the House's Dec 21 vote to the President's signature of S. 6088, if he signs (p10, p50, p90 before the Jan 14 cap)"
@@ -323,12 +338,17 @@ playbook:
   # that signing would likely cause a large-scale trade war. Congress.gov dates
   # the presentment Dec 21, so a bill he does not sign becomes law after Jan 1
   # unless he vetoes it (X-20); the veto lines replace the fired line.
-  - if: "The White House says the President will sign S. 6088"
-    set: {p_alone_sign: 0.85}
-  - if: "He vetoes S. 6088, or the White House says he will"
-    set: {p_alone_sign: 0.0, p_alone_veto: 1.0}
-  - if: "The White House says he will let S. 6088 become law without signing it"
+  # Dec 24, 12:41 PM ET: the signing line fired (p_alone_sign 0.85) after he told
+  # NBC News he will sign S. 6088; relays quote "I'm not going to do a veto"
+  # (p_alone_veto 0.2). The open lines: a signature by Dec 31, a slip to his last
+  # day or past it (a Jan 1 signature pays the same contracts as an unsigned law),
+  # and a reversal.
+  - if: "He signs S. 6088 by Dec 31, or the White House sets a signing before Jan 1"
+    set: {p_alone_sign: 1.0, alone_sign_lag: [3, 4, 7]}
+  - if: "He signs it on Jan 1, his last day, or lets it become law without his signature"
     set: {p_alone_sign: 0.0, p_alone_veto: 0.0}
+  - if: "He reverses and vetoes S. 6088, or the White House says he will"
+    set: {p_alone_sign: 0.0, p_alone_veto: 1.0}
   # Dec 13: the President said he may veto an NDAA that limits money for the
   # Iran war (NDAA p_veto 0.4). These lines bracket that from the chip side.
   - if: "The White House says the President will sign the NDAA without binding Iran limits"

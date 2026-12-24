@@ -129,8 +129,10 @@ def test_playbook_lines_move_the_right_way():
     # and it carries the Chip Security Act). Only the President is open. Dec 23:
     # the opposition line fired (p_alone_sign 0.1), so a pledge to sign helps
     # and a veto, or word that he will let it become law unsigned, leaves no
-    # signature for 'before Jan 1'. Undoing a settled step can only hurt.
-    up = _run(overrides={"chip-export": {"p_alone_sign": 0.85}})
+    # signature for 'before Jan 1'. Undoing a settled step can only hurt. Dec 24:
+    # the signing line fired (p_alone_sign 0.85; he told NBC News he will sign),
+    # so the open up line is a signature set before Jan 1.
+    up = _run(overrides={"chip-export": {"p_alone_sign": 1.0, "alone_sign_lag": [3, 4, 7]}})
     down = _run(overrides={"chip-export": {"p_alone_sign": 0.0}})
     assert up[C1] > base[C1] > down[C1]
     for name in ("p_alone_house", "p_alone_counts"):
