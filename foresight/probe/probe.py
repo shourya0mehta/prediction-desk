@@ -21,6 +21,10 @@ Read-only. Pick the checks to run in CHECKS.
              and Assembly sites: can the runner read them, which status words
              (delivered to governor, signed, vetoed) already appear, and the
              bill's action list
+  ny_gov     Governor Hochul's newsroom: the latest release titles, then the
+             text of each data-center release (A.11560 was signed Dec 23, 2026
+             as Chapter 595 with approval memo 110): what the deal with
+             lawmakers changes, and dates, sizes and sunsets
   farm_bills  this year's farm bills (H.R. 7567, S. 5526) and past lame-duck
              farm bill outcomes from Congress.gov actions: the 2018 law, the
              2012 and 2024 bills that stalled, and the laws that extended
@@ -61,7 +65,7 @@ import yaml
 sys.path.insert(0, ".")
 from foresight.collect.http import Fetcher  # noqa: E402
 
-CHECKS = ["ny_bill"]
+CHECKS = ["ny_gov"]
 
 fx = Fetcher(timeout=30)
 APPVIEW = "https://public.api.bsky.app/xrpc/"
@@ -263,6 +267,49 @@ def ny_bill():
         i = low.find("actions")
         print("   around 'actions':", t[max(0, i - 100):i + 1500] if i >= 0 else "(none)", flush=True)
         print("   start:", t[:500], flush=True)
+
+
+NY_GOV = "https://www.governor.ny.gov"
+NY_GOV_PAGES = [NY_GOV + "/news/first-statewide-moratorium-new-hyperscale-data-centers-launched-governor-kathy-hochul"]
+
+
+def ny_gov():
+    import re
+    import html as _html
+
+    def lines_of(raw):
+        t = re.sub(r"(?is)<(script|style|noscript).*?</\1>", " ", raw)
+        t = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</h\d>|</div>|</time>", "\n", t)
+        t = _html.unescape(re.sub(r"<[^>]+>", " ", t))
+        return [ln for ln in (re.sub(r"\s+", " ", x).strip() for x in t.split("\n")) if len(ln) > 2]
+
+    raw = fx.get(NY_GOV + "/news", kind="text", tries=2)
+    section(f"{NY_GOV}/news: ok={raw is not None} len={len(raw or '')}")
+    links = []
+    if raw:
+        for m in re.finditer(r'href="((?:https://www\.governor\.ny\.gov)?/news/[^"#?]+)"[^>]*>(.*?)</a>', raw, flags=re.S):
+            title = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))).strip()
+            href = m.group(1) if m.group(1).startswith("http") else NY_GOV + m.group(1)
+            if title and href not in [h for h, _ in links]:
+                links.append((href, title))
+        for href, title in links[:40]:
+            print("   ", title[:170], "|", href[len(NY_GOV):], flush=True)
+        dated = [ln for ln in lines_of(raw) if re.search(r"(?i)\b(November|December) \d{1,2}, 2026\b", ln)]
+        print("    dates on the page:", " / ".join(dated[:20])[:1200], flush=True)
+    pages = list(NY_GOV_PAGES)
+    for href, title in links:
+        if re.search(r"(?i)data cent|moratorium|hyperscale", title) and href not in pages:
+            pages.append(href)
+    for url in pages[:4]:
+        x = fx.get(url, kind="text", tries=2)
+        section(f"{url}: ok={x is not None} len={len(x or '')}")
+        if not x:
+            continue
+        ls = lines_of(x)
+        print("    dates:", " / ".join(ln for ln in ls if re.search(r"(?i)\b(November|December) \d{1,2}, 2026\b", ln))[:600], flush=True)
+        i0 = next((i for i, ln in enumerate(ls) if re.search(r"(?i)hochul today", ln)), 0)
+        for ln in ls[max(0, i0 - 4):i0 + 110]:
+            print("    |", ln[:700], flush=True)
 
 
 # (label, congress, type, number): this year's two bills, then past farm
@@ -779,7 +826,7 @@ def house_floor():
 
 for name in CHECKS:
     {"law_dates": law_dates, "bill_actions": bill_actions, "final_texts": final_texts, "watch_pages": watch_pages,
-     "baaja_text": baaja_text, "ny_bill": ny_bill, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky,
+     "baaja_text": baaja_text, "ny_bill": ny_bill, "ny_gov": ny_gov, "farm_bills": farm_bills, "aca_bills": aca_bills, "bluesky": bluesky,
      "social_routes": social_routes, "floor_xml": floor_xml, "senate_floor": senate_floor,
      "senate_wrapup": senate_wrapup, "s6088": s6088, "cotton_release": cotton_release, "wh_release": wh_release, "house_floor": house_floor}[name]()
 
