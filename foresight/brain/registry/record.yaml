@@ -452,6 +452,15 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-13
+    date: 2026-12-24
+    name: "Post-mortem: the state moratorium law ladder (3 contracts)"
+    window: "Kalshi's three 'state enacts data center moratorium legislation' contracts (before Jan 1, 2027, Jul 1, 2027 and Jan 1, 2028), one read a day from Nov 28, each taken by the first run after midnight UTC, about 7:50 PM ET the evening before. New York's A.11560 passed both houses Jun 4 and reached Hochul Dec 11; from Dec 16 reports had her pushing to weaken it, and she signed it on her last day, Dec 23, as Chapter 595 with approval memo 110 (Assembly action list). The price moved at 12:09 AM ET Dec 24; Kalshi closed all three at 12:18 AM ET and finalized them YES by 12:48 AM ET."
+    bar: "Protocol step 12 (set Nov 28): Brier of fair value and market at T-7 and T-1. T-7 is the read at about 7:50 PM ET Dec 16 (dated Dec 17); T-1 is the read at about 7:50 PM ET Dec 22 (dated Dec 23), the evening before her deadline day. The last read, at 7:42 PM ET Dec 23 (dated Dec 24), came four and a half hours before the move."
+    result: "All three paid YES. This watch case had no path model, so fair value was the history lab's calibration of the price. Before Jan 1, 2027: at T-7 the market was 79c (Brier 0.0441) and fair value 78.3% (0.0470); at T-1, 73c (0.0729) against 72.4% (0.0761); at the last read, 75c (0.0625) against 74.9% (0.0631). Over the 27 daily reads the market scored 0.2382 and fair value 0.2468: the calibration sat 0.1 to 5.7 points under the price on 23 reads and above it on 4 (Dec 5, 12, 19 and 20). The later two contracts had no history table that far out, so fair value equaled the price from Nov 29: before Jul 1, 2027, 88.5c at T-7 (0.0132) and 83c at T-1 (0.0289), and 0.0597 for fair value against 0.0607 for the market over 27 reads, from its Nov 28 read of 62.5% against 59c; before Jan 1, 2028, 93c (0.0049) and 90.5c (0.0090), 0.0119 against 0.0127. The lead contract fell from 83.5c on the Dec 20 read to 73c on Dec 23 as reports had her seeking changes; our case file counted a signature with agreed changes as YES, and Kalshi settled the signature YES. No ledger lines on this case."
+    verdict: failed
+    led_to: "One event of three correlated contracts, so no weights change. The calibration's small downward shading cost it on the lead contract at both scored reads. What moved the price at 12:09 AM ET is not in our feeds: our runner's 11:43 PM ET read of the Assembly page still showed no action, so watch the governor's own announcements as well as the legislature's action list for the next state bill."
+    files: "ledger/calls.jsonl on foresight-data; analysis/build.py track_record; cases/dc-moratorium/case.yaml, timeline.yaml and notes.yaml"
   - id: T-12
     date: 2026-12-23
     name: "Post-mortem: the farm bill ladder (3 contracts)"

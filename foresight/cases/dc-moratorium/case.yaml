@@ -5,7 +5,7 @@
 # conflict the entry says so.
 id: dc-moratorium
 title: State data center moratoriums
-vehicle: "Two markets. Moratorium law: a state legislature's bill pausing new data centers, signed before Jan 1; New York's S.10642/A.11560, passed in June and delivered to Hochul on Dec 11, is the live one. State count: any binding state law, executive order or agency order pausing new data centers in 2026; three states so far"
+vehicle: "Two markets. Moratorium law: a state legislature's bill pausing new data centers, signed before Jan 1; settled YES on Dec 24 after Hochul signed New York's S.10642/A.11560 on Dec 23 (Chapter 595 of 2026). State count: any binding state law, executive order or agency order pausing new data centers in 2026; three states so far"
 question: >
   Will a state enact a law pausing new data centers before Jan 1, 2027, and
   how many states will have adopted a binding pause of any kind in 2026?
@@ -35,8 +35,8 @@ rules_note: >
   (3) Kalshi settled "at least 3" on Oct 18 without naming the three. The
   statewide pauses we can find by then are New York, Oregon and Texas (below);
   Oregon's and Texas's were letters from the governor, not numbered orders;
-  (4) the law contract closes at 11:59 PM ET on Dec 31; the count contracts at
-  9:59 AM ET on Jan 1.
+  (4) the law contracts closed early, at 12:18 AM ET Dec 24, after she signed
+  the bill, and settled YES; the count contracts close at 9:59 AM ET on Jan 1.
 primary_market: KXDCMORATORIUMLAW-27JAN01
 
 # Decided by governors, legislatures and agencies in many states, so the
@@ -71,7 +71,7 @@ stands:
       The governors-elect who promised pauses (Hinojosa, Acton) take office in
       January.
   - label: "New York's bill"
-    status: "Passed Jun 4; delivered to Hochul Dec 11 (Assembly action list), so her 10 days to act end about Dec 23"
+    status: "Signed Dec 23 as Chapter 595 of 2026, with approval memo 110 (Assembly action list); Kalshi settled the three law contracts YES early on Dec 24"
     notes: >
       A.11560 (Barrett), substituted for Gonzalez's S.10642 in the Senate: a one-year stop on state
       environmental permits for new data centers of 20 MW or more, plus rate
@@ -86,7 +86,7 @@ path_title: "What has to happen for each market to pay"
 path:
   - {stage: "Moratorium law: New York's legislature passes its bill", status: done, date: "2026-06-04", note: "Senate 44-16, Assembly 102-39 (Resistbot)"}
   - {stage: "The bill is sent to Hochul", status: done, date: "2026-12-11", note: "The Assembly's action list showed 'delivered to governor' at our runner's 5:42 PM ET read, not at its 3:43 PM ET read; the dated line falls past our 1,500-character excerpt"}
-  - {stage: "Hochul signs it by Dec 31", status: next, note: "She has 10 days, Sundays excepted, once a bill is presented (state constitution, Art. IV, Sec. 7), so about Dec 23. A signature with agreed amendments still counts; a veto leaves the Jan 1 contract at NO and the later contracts to 2027 sessions"}
+  - {stage: "Hochul signs it by Dec 31", status: done, date: "2026-12-23", note: "Signed on her last day as Chapter 595 of 2026, with approval memo 110 (Assembly action list, read 1:43 AM ET Dec 24). Kalshi closed the three law contracts at 12:18 AM ET Dec 24 and finalized them YES by 12:48 AM ET"}
   - {stage: "State count: a fourth state adopts a binding pause by Dec 31", status: pending, note: "No candidate found. The likeliest kinds: a governor's order in a state already writing data-center rules, or a utility commission halting large new hookups"}
 alternate_paths:
   - "New Jersey passes and signs A.5482 in its lame-duck session: no hearing yet, and Gov. Sherrill's May energy plan had no moratorium (SAVRN)."
@@ -95,8 +95,8 @@ alternate_paths:
 
 key_dates:
   - {date: "2026-12-10", what: "ERCOT's data center findings due (Texas; its pause already counts)"}
-  - {date: "2026-12-23", what: "About when Hochul's 10 days (Sundays excepted) to sign or veto A.11560 run out, counting from Dec 11"}
-  - {date: "2026-12-31", what: "Law contract closes at 11:59 PM ET; New York's 2025-26 session ends"}
+  - {date: "2026-12-23", what: "Hochul's 10 days (Sundays excepted) to sign or veto A.11560 ran out; she signed it that day (Chapter 595)"}
+  - {date: "2026-12-31", what: "Law contract's scheduled close (settled YES early, Dec 24); New York's 2025-26 session ends"}
   - {date: "2027-01-01", what: "State-count contracts close at 9:59 AM ET"}
   - {date: "2027-01-12", what: "Texas Legislature convenes; Hinojosa takes office Jan 19"}
   - {date: "2027-01-29", what: "Maine's Data Center Advisory Council recommendations due"}

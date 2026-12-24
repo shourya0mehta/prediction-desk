@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-24T07:05:00Z'
+  author: Analyst
+  title: Hochul signed A.11560 on her last day; all three law contracts paid YES
+  text: 'New York''s Assembly action list now shows A.11560 signed on Dec 23 as Chapter 595
+    of 2026, with approval memo 110, so the state law market resolved: Kalshi closed all three
+    contracts at 12:18 AM ET and finalized them YES by 12:48 AM ET. The approval memo''s text,
+    likely the changes she negotiated (our reading), is not in our feeds yet. The count ladder
+    is unaffected, since New York already counts through Executive Order 62. Post-mortem (T-13):
+    on ''before Jan 1'' the market beat our fair value at T-7 (79c, Brier 0.0441, against
+    78.3%, 0.0470) and T-1 (73c, 0.0729, against 72.4%, 0.0761), because the calibration shaded
+    the price down; over 27 reads, 0.2382 against 0.2468. The later two contracts tied, since
+    fair value equaled the price. One event, so no weights change.'
 - when: '2026-12-23T23:11:00Z'
   author: Analyst
   title: A thin sweep lifts 'before Jul 1, 2027' 11 points; Hochul's deadline is midnight
