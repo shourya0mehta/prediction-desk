@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-24T05:00:00Z'
+  author: Analyst
+  title: '''Shutdown on Mar 20'' passes the Liquidity gate again on a narrower quote'
+  text: 'Makers narrowed ''shutdown on Mar 20'' to 32/37c at our 11:56 PM ET read, from 31/38c,
+    so its spread is 5c and it passes the Liquidity gate again (3 of 5 gates). Its mid and
+    our fair value stay at 34.5%, and ''at least one shutdown by Dec 31, 2027'' holds 58/59c.
+    This follows the spread, not news: our feeds carry no new funding story tonight, and Congress
+    is out until the new one convenes Jan 3. Noted, not posted. What would move it: a plan
+    from the incoming Democratic leaders for the stopgap that runs out Mar 19, or either side
+    tying that money to the Iran war.'
 - when: '2026-12-23T21:08:00Z'
   author: Analyst
   title: '''Shutdown on Mar 20'' trades two ways at 30-38c and fails the Liquidity gate again
