@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-24T12:57:00Z'
+  author: Analyst
+  title: Makers reprice 'at least one shutdown in 2027' to 65.5c; no trades
+  text: 'At our 7:54 AM ET read ''at least one shutdown by Dec 31, 2027'' quoted 63/68c, up
+    from 58/59c two hours earlier, with no trades in the past day (last trade 57c). Its mid
+    moved 7c and our fair value from 58.8% to 64.1%. Nothing in our feeds explains it: no
+    funding story, Congress out until Jan 3, and ''shutdown on Mar 20'' unchanged at 31/36c
+    (fair 33.5%). A maker repricing on a thin book; it becomes news only if trades follow
+    or a leader sets terms for the Mar 19 deadline.'
 - when: '2026-12-24T10:54:00Z'
   author: Analyst
   title: 'Quotes restored: ''at least 2 shutdowns in 2027'' back to 32.9%'
