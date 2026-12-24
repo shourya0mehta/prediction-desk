@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-24T00:48:00Z'
+  author: Analyst
+  title: 'Two venues disagree on a veto: Kalshi buys ''before Mar 1'' to 88-91c while a relay
+    puts a veto at 66%'
+  text: 'Buyers took about 177 ''before Mar 1'' contracts at 88-91c at 7:10 PM ET, so it quotes
+    87/89c (fair 78.5% to 80.8%), pricing a law after Jan 1 as very likely. The same evening
+    Implied News put ''Trump vetoes chip export bill'' at 66%, a market our feed does not
+    price; both cannot be right unless that market counts a pocket-veto claim as a veto. New
+    tonight: Sen. Ricketts wants tariff relief for allies hit by Chinese retaliation if Trump
+    signs (Semafor), and Trump announced the truce extension himself, saying it avoids further
+    tensions. No veto, pledge or White House word on S. 6088, so p_alone_sign 0.1 and p_alone_veto
+    0.5 hold; model ''before Mar 1'' 58.2%. His 10 days end Jan 1.'
 - when: '2026-12-23T23:11:00Z'
   author: Analyst
   title: Truce extended and veto headlines, but no new White House word on S. 6088
