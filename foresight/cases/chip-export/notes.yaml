@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-24T20:55:00Z'
+  author: Analyst
+  title: '''Before Jan 1'' rises to 82c on follow-on buying; the gap to our 74.9% model is
+    timing'
+  text: 'Buyers lifted ''before Jan 1'' from 73c to 83c between 2:10 and 2:35 PM ET, and about
+    1,050 contracts were sold back at 80-83c near 2:50 PM ET; at our 3:52 PM ET read it quoted
+    81/83c, so our fair value went from 72.8% to 78.4%. No new story: NBC''s own video (''he
+    won''t veto''), the LA Times (2:48 PM ET) and Bloomberg (3:30 PM ET) restate his NBC interview,
+    and no signing date is set. Our model holds at 74.9% (p_alone_sign 0.85): it puts about
+    12 in 100 of his signings on Jan 1, his last day, which would not pay ''before Jan 1'';
+    the market prices less of that risk. A signing date would settle it.'
 - when: '2026-12-24T19:02:00Z'
   author: Analyst
   title: Trump says he will sign the chip bill; our signing line fires and 'before Jan 1'
