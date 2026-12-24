@@ -1,4 +1,10 @@
 notes:
+- when: '2026-12-24T10:54:00Z'
+  author: Analyst
+  title: Quotes restored on 'before Feb 1' and 'before Mar 1'
+  text: 'The asks pulled before dawn are back: by our 5:52 AM ET read ''before Mar 1'' quoted
+    26/31c (fair 35% back to 28.5%) and ''before Feb 1'' 15/21c (fair 8.4%). No trades since
+    our last read and no new NDAA story; Congress returns Jan 3.'
 - when: '2026-12-24T08:59:00Z'
   author: Analyst
   title: Pulled asks lift 'before Mar 1' to 35%; no trades or news

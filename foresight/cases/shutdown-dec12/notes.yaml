@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-24T10:54:00Z'
+  author: Analyst
+  title: 'Quotes restored: ''at least 2 shutdowns in 2027'' back to 32.9%'
+  text: The pre-dawn artifact is gone. By our 5:52 AM ET read makers had restored the 2027
+    count ladder (58/59c, 31/38c, 7/15c, 0/8c), so 'at least 2' reads its mid, 34.5c, again
+    and our fair value fell back from 55.8% to 32.9%, below 'at least one' (58.8%) as it must
+    be. Still no trades in the ladder in the past day, and no funding news. 'Shutdown on Mar
+    20' quotes 31/36c (fair 33.5%).
 - when: '2026-12-24T08:59:00Z'
   author: Analyst
   title: '''At least 2 shutdowns in 2027'' jumps to 55.8% on a pulled quote, not trading'
