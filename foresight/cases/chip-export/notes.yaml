@@ -3,15 +3,15 @@ notes:
   author: Analyst
   title: Kalshi adds 'before Dec 26', 'Dec 28' and 'Dec 30'; the market expects an earlier
     signing than our model
-  text: 'Kalshi opened three nearer contracts at 11:39-11:40 PM ET: law before Dec 26 (a signature
-    on Christmas Day), before Dec 28 and before Dec 30. At our 11:53 PM ET read they quoted
-    22/40c, 54/68c and 67/81c, with 20 contracts traded at 28c. We added them to the chip
-    model. Its signing-day spread, set Dec 22 from past signing lags and not changed after
-    the ''soon'' reports, gives 12.6%, 31.6% and 53.9% against mids of 31c, 61c and 74c. It
-    carries low confidence (weight 0.2), so our fair values are 26.2%, 51.6% and 69.3%. Around
-    the listing, sellers put about 7,300 ''before Jan 1'' contracts into a resting 80c bid
-    that held (79/82c after). No signing date is set; Congress.gov still lists ''Presented
-    to President'' at our 11:43 PM ET read.'
+  text: 'Kalshi opened three nearer contracts at 11:39-11:40 PM ET: law before Dec 26 (a Christmas
+    Day signature), Dec 28 and Dec 30. At our 11:53 PM ET read they quoted 22/40c, 54/68c
+    and 67/81c; 20 contracts traded at 28c. We added them to the chip model. Its signing-day
+    spread, set Dec 22 from past signing lags and not changed after the ''soon'' reports,
+    gives 7.9%, 28.0% and 52.0% as of Christmas Day, against mids of 31c, 61c and 74c. At
+    low confidence (weight 0.2), our fair values are 23.8%, 50.5% and 68.9%. With Dec 24 gone
+    unsigned, the model''s ''before Jan 1'' eases from 74.9% to 74.2%. Sellers put about 7,300
+    ''before Jan 1'' contracts into a resting 80c bid that held (79/82c after). No signing
+    date is set.'
 - when: '2026-12-24T20:55:00Z'
   author: Analyst
   title: '''Before Jan 1'' rises to 82c on follow-on buying; the gap to our 74.9% model is
