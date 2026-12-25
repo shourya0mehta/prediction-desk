@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-25T06:40:00Z'
+  author: Analyst
+  title: The new nearer rungs fall toward our model overnight on small trades; no signing
+    date
+  text: Overnight, two 100-contract orders sold 'before Dec 26' (a Christmas Day signature)
+    at 25c and 13c, and makers lowered 'before Dec 28' and 'before Dec 30' with no trades.
+    At our 1:38 AM ET read they quoted 1/20c, 39/59c and 54/72c (mids 10.5c, 49c and 63c),
+    so our fair values went from 23.8% to 8.9%, 50.5% to 42.5% and 68.9% to 57.8%. Our model,
+    unchanged at 7.9%, 28.0% and 52.0%, still expects a later signing than these prices, but
+    the gap narrowed. 'Before Jan 1' held at 79/80c (fair 76.9%, model 74.2%). No new story
+    and no signing date; Congress.gov still lists 'Presented to President' at 1:28 AM ET.
+    These books are a few hours old and thin.
 - when: '2026-12-25T04:55:00Z'
   author: Analyst
   title: Kalshi adds 'before Dec 26', 'Dec 28' and 'Dec 30'; the market expects an earlier
