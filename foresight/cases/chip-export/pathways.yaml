@@ -22,6 +22,9 @@ primary: KXCHIPEXPORTLAW-26NOV-27JAN01
 needs: law
 
 contracts:
+  - {ticker: KXCHIPEXPORTLAW-26NOV-26DEC26, event: chip_law, before: "2026-12-26", label: "Before Dec 26, 2026", confidence: low, confidence_why: "Whether he signs on Christmas Day; our signing-day spread comes from past signing lags, and no signing date is set"}
+  - {ticker: KXCHIPEXPORTLAW-26NOV-26DEC28, event: chip_law, before: "2026-12-28", label: "Before Dec 28, 2026", confidence: low, confidence_why: "Whether he signs by Dec 27; no signing date is set"}
+  - {ticker: KXCHIPEXPORTLAW-26NOV-26DEC30, event: chip_law, before: "2026-12-30", label: "Before Dec 30, 2026", confidence: low, confidence_why: "Whether he signs by Dec 29; no signing date is set"}
   - {ticker: KXCHIPEXPORTLAW-26NOV-27JAN01, event: chip_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "One step left: the President's signature by Dec 31"}
   - {ticker: KXCHIPEXPORTLAW-26NOV-27MAR01, event: chip_law, before: "2027-03-01", label: "Before Mar 1, 2027", confidence: medium, confidence_why: "Whether S. 6088 becomes law at all: his signature by Jan 1, or no veto"}
   - {ticker: KXCHIPEXPORTLAW-26NOV-27JUL01, event: chip_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: medium, confidence_why: "Whether S. 6088 becomes law (his signature, or no veto, by Jan 1), then what a new Congress does"}
