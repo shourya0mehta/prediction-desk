@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-25T09:28:00Z'
+  author: Analyst
+  title: '''Before Dec 28'' falls to 39c on one 80-contract sale before dawn; no story'
+  text: At 3:20 AM ET one order sold 80 'before Dec 28' contracts at 39c, that rung's first
+    trade, and makers now quote 30/49c (mid 39.5c), so our fair value went from 42.5% to 35.3%;
+    our model is unchanged at 28.0%. 'Before Dec 26', a Christmas Day signature, traded 30
+    contracts at 1c (1/15c; fair 6.6%, model 7.9%), 'before Dec 30' quotes 55/73c with no
+    trades (fair 58.3%, model 52.0%), and 'before Jan 1' holds at 79/80c (fair 76.9%, model
+    74.2%). No new story and no signing date; Congress.gov still lists 'Presented to President'
+    at our 4:15 AM ET read. These are small trades in books opened last night.
 - when: '2026-12-25T06:40:00Z'
   author: Analyst
   title: The new nearer rungs fall toward our model overnight on small trades; no signing
