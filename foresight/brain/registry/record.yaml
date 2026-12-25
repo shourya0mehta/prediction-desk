@@ -452,6 +452,15 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-14
+    date: 2026-12-25
+    name: "Post-mortem: the NDAA 'law before Dec 25' contract"
+    window: "Kalshi's 'NDAA becomes law before Dec 25, 2026' contract, one read a day from Nov 28, each taken by the first run after midnight UTC, about 7:50 PM ET the evening before. Conservatives sank the House's NDAA-FISA rule 197-224 on Dec 10; a second rule failed 212-216 on Dec 15, and the bill itself failed 205-216 under suspension on Dec 16. Senate cloture failed 56-42 on Dec 20, and the House left on Dec 21 with no fourth vote. Kalshi closed the contract at 10 AM ET Dec 25 and finalized it NO at 10:45 AM ET."
+    bar: "Protocol step 12 (set Nov 28): Brier of fair value and market at T-7 and T-1. T-7 is the read at about 7:50 PM ET Dec 17 (dated Dec 18); T-1 is the read at about 7:50 PM ET Dec 23 (dated Dec 24)."
+    result: "Paid NO. At T-7 the market was 7.5c (Brier 0.0056), fair value 4.1% (0.0017) and the path model 1.9% (0.0004); at T-1 all three scored under 0.0001 (0.5c, 0.08% and 0%). Over all 28 daily reads (the app's track record) the market scored 0.2061 and fair value 0.1995; over the 27 from Nov 29, when the model began, the market scored 0.1976, fair value 0.1893 and the model 0.2185. The model ran 7 to 18 points above the price from Dec 2 to Dec 9 (0.5354 against the market's 0.3772 over those eight reads), then 24 to 36 points below it from Dec 12 to Dec 15, after the first rule failed, while the price held at 34-46c (0.0160 against 0.1817; fair value 0.0931). The Dec 1 and Dec 15 contracts had already settled NO."
+    verdict: passed
+    led_to: "One contract of a correlated ladder (the Jan 1, 2027 contract and later ones stay open), so no weights change. The model ran too high before the floor votes and well below the price once the first rule failed; fair value, blending the two, beat the price at T-7 and over the contract's life. Both chambers are gone for the 119th Congress; the open lines are a recall of both and, after Jan 3, the new Congress."
+    files: "ledger/calls.jsonl on foresight-data; analysis/build.py track_record; model/pathways.py; cases/ndaa-fy27/pathways.yaml, timeline.yaml and notes.yaml"
   - id: T-13
     date: 2026-12-24
     name: "Post-mortem: the state moratorium law ladder (3 contracts)"

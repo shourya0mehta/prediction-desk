@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-25T16:40:00Z'
+  author: Analyst
+  title: '''Law before Dec 25'' settles NO; fair value beat the price over the contract''s
+    life'
+  text: Kalshi finalized the NDAA 'before Dec 25' contract NO at 10:45 AM ET, after both chambers
+    left without passing the bill. In our post-mortem (T-14), fair value's Brier score over
+    28 daily reads was 0.1995 against the market's 0.2061 (lower is better), and the path
+    model's 0.2185 over 27. The model ran 7 to 18 points above the price from Dec 2 to Dec
+    9, before the floor votes, then 24 to 36 points below it from Dec 12 to Dec 15, after
+    the first rule failed, while the price held at 34-46c. At T-7 (Dec 17 evening) the market
+    was 7.5c, fair value 4.1% and the model 1.9%. The app now leads with 'before Feb 1, 2027'
+    (15/21c, fair 8.4%); Jan 1 needs a recall of both chambers.
 - when: '2026-12-24T10:54:00Z'
   author: Analyst
   title: Quotes restored on 'before Feb 1' and 'before Mar 1'
