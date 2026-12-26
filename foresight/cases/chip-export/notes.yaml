@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-26T02:45:00Z'
+  author: Analyst
+  title: A 100-contract sale takes 'before Dec 30' to 57/65c
+  text: At 8:02 PM ET one order sold 100 'before Dec 30' contracts at 66c, matching the size
+    of the 100 bought at 76c at 1:53 PM ET, and makers then quoted 57/65c (fair 62.5% to 56.9%,
+    model 52.0%). 'Before Jan 1' holds 78/79c (fair 76.4%). We found no story, and Congress.gov
+    still lists the bill as presented at 9:30 PM ET. 'Before Dec 26' (10/16c) closes at 11:59
+    PM ET. Thin book; not posted.
 - when: '2026-12-26T00:58:00Z'
   author: Analyst
   title: A 1,000-contract sale and a lower offer pull the near rungs down on Christmas evening
