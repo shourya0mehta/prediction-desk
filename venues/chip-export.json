@@ -1,0 +1,24 @@
+{
+ "as_of": {
+  "utc": "2026-12-26T22:59:11+00:00",
+  "ts": 1798325951
+ },
+ "items": [
+  {
+   "venue": "PredictIt",
+   "question": "Will the US government take a stake in Nvidia before 2028?: Will the US government take a stake in Nvidia before 2028?",
+   "p": 0.5,
+   "bid": null,
+   "ask": null,
+   "url": "https://www.predictit.org/markets/detail/9176/Will-the-US-government-take-a-stake-in-Nvidia-before-2028"
+  },
+  {
+   "venue": "PredictIt",
+   "question": "Will Trump sign the Export Controls Modernization Act?: Will Trump sign the Export Controls Modernization Act?",
+   "p": 0.0,
+   "bid": 0.98,
+   "ask": 0.98,
+   "url": "https://www.predictit.org/markets/detail/9205/Will-Trump-sign-the-Export-Controls-Modernization-Act"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "as_of": {
+  "utc": "2026-12-26T22:59:11+00:00",
+  "ts": 1798325951
+ },
+ "items": [
+  {
+   "venue": "PredictIt",
+   "question": "Will there be another Senate vacancy in 2026?: Will there be another Senate vacancy in 2026?",
+   "p": 0.02,
+   "bid": 0.020000000000000018,
+   "ask": 0.02,
+   "url": "https://www.predictit.org/markets/detail/8877/Will-there-be-another-Senate-vacancy-in-2026"
+  },
+  {
+   "venue": "PredictIt",
+   "question": "Will there be a Supreme Court vacancy in 2026?: Will there be a Supreme Court vacancy in 2026?",
+   "p": 0.01,
+   "bid": 0.010000000000000009,
+   "ask": 0.01,
+   "url": "https://www.predictit.org/markets/detail/9060/Will-there-be-a-Supreme-Court-vacancy-in-2026"
+  },
+  {
+   "venue": "PredictIt",
+   "question": "Will there be a Supreme Court vacancy in 2027?: Will there be a Supreme Court vacancy in 2027?",
+   "p": 0.41,
+   "bid": 0.5700000000000001,
+   "ask": 0.57,
+   "url": "https://www.predictit.org/markets/detail/9085/Will-there-be-a-Supreme-Court-vacancy-in-2027"
+  },
+  {
+   "venue": "PredictIt",
+   "question": "Will there be another Senate vacancy before 2028?: Will there be another Senate vacancy before 2028?",
+   "p": 0.0,
+   "bid": 0.96,
+   "ask": 0.96,
+   "url": "https://www.predictit.org/markets/detail/9182/Will-there-be-another-Senate-vacancy-before-2028"
+  }
+ ]
+}

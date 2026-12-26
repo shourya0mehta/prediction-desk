@@ -1,0 +1,463 @@
+{
+ "as_of": {
+  "utc": "2026-12-26T22:55:24+00:00",
+  "ts": 1798325724
+ },
+ "sections": {
+  "polymarket_active": 3503,
+  "venues": {
+   "predictit_markets": 169
+  },
+  "polymarket": {
+   "leaderboard": 60,
+   "wallets": 38,
+   "trades_variant": [
+    "condition",
+    500
+   ],
+   "trades_dead": false,
+   "trades_shape": [
+    "data",
+    "pagination",
+    "pagination:has_more,limit,next_cursor,offset"
+   ]
+  },
+  "voteview_H": {
+   "members": 453,
+   "rolls": 743,
+   "last_date": "2026-12-21"
+  },
+  "voteview_S": {
+   "members": 106,
+   "rolls": 999,
+   "last_date": "2026-12-20"
+  },
+  "legislators": 537,
+  "senate_menu": {
+   "votes": 340,
+   "permitting_hits": 1
+  },
+  "analog_rolls_baaja": 5,
+  "analog_rolls_shutdown-dec12": 0,
+  "analog_rolls_ndaa-fy27": 0,
+  "analog_rolls_chip-export": 0,
+  "analog_rolls_dc-moratorium": 0,
+  "analog_rolls_ratepayer": 0,
+  "analog_rolls_farm-bill": 0,
+  "analog_rolls_aca-subsidies": 0,
+  "analog_rolls_dem-leader": 0,
+  "caucus_pages": {
+   "New Democrat Coalition": 42618,
+   "Blue Dog Coalition": 72780,
+   "Problem Solvers Caucus": 51339,
+   "Progressive Caucus": 61797,
+   "Freedom Caucus": 146213,
+   "Main Street Caucus": 21535,
+   "Republican Governance Group": 51261,
+   "Conservative Climate Caucus": 14293,
+   "Western Caucus": 10748
+  },
+  "pvi": "ok (435 districts)",
+  "floor_weeks": [
+   "20261221"
+  ],
+  "watched_pages": 8,
+  "bills": 0,
+  "feeds": {
+   "Roll Call": "ok",
+   "Politico Congress": "ok",
+   "Politico Energy": "ok",
+   "The Hill House": "ok",
+   "The Hill Senate": "ok",
+   "The Hill Energy": "ok",
+   "Axios": "ok",
+   "Punchbowl": "ok",
+   "Utility Dive": "ok",
+   "Canary Media": "ok",
+   "Heatmap": "ok",
+   "Latitude Media": "ok",
+   "Semafor": "ok",
+   "Washington Examiner": "ok",
+   "Deseret News Politics": "ok",
+   "House Rules Committee": "ok",
+   "Majority Leader": "ok"
+  },
+  "bluesky": {
+   "accounts": 34,
+   "verified": 34,
+   "posts": 1450,
+   "routes": {
+    "appview": 34
+   }
+  },
+  "statements_baaja": {
+   "members": 30,
+   "with_items": 16
+  }
+ },
+ "requests": 869,
+ "ok": 392,
+ "failed": 477,
+ "failures": [
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=106618226234420575464925687803810655149328378581404930412306724975458754634939&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 36,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=106618226234420575464925687803810655149328378581404930412306724975458754634939&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=106618226234420575464925687803810655149328378581404930412306724975458754634939&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=50852204896231294661068085082316124719712684824266258070886011702008498007694&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=50852204896231294661068085082316124719712684824266258070886011702008498007694&interval=max",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=50852204896231294661068085082316124719712684824266258070886011702008498007694&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=36610457746288203875544141716681407804807028876055094181268489431621043471792&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=36610457746288203875544141716681407804807028876055094181268489431621043471792&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=36610457746288203875544141716681407804807028876055094181268489431621043471792&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 11,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=8781040884557970043785631399155319542805399428491575221955377071543175275668&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=8781040884557970043785631399155319542805399428491575221955377071543175275668&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=8781040884557970043785631399155319542805399428491575221955377071543175275668&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=26662675793238429543504979093533148807508912044335475290141618294513348284343&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=26662675793238429543504979093533148807508912044335475290141618294513348284343&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=26662675793238429543504979093533148807508912044335475290141618294513348284343&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=115603878174150811618447941192599049926356806319917129996196303503477286364867&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=115603878174150811618447941192599049926356806319917129996196303503477286364867&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=115603878174150811618447941192599049926356806319917129996196303503477286364867&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=916652542787015485687061399240227024282948971589640746479868246882796456492&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=916652542787015485687061399240227024282948971589640746479868246882796456492&interval=max",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=916652542787015485687061399240227024282948971589640746479868246882796456492&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=8601474761739494662879132877571233419511374108958084174727177012285914530506&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=8601474761739494662879132877571233419511374108958084174727177012285914530506&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=8601474761739494662879132877571233419511374108958084174727177012285914530506&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=32700215204209116751053656040332762739695330052569450682144620803664717202717&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=32700215204209116751053656040332762739695330052569450682144620803664717202717&interval=max",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=32700215204209116751053656040332762739695330052569450682144620803664717202717&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=90656391761607005861649783890429315182314608627222900375426304171629602482520&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 11,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=90656391761607005861649783890429315182314608627222900375426304171629602482520&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=90656391761607005861649783890429315182314608627222900375426304171629602482520&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=108057506352452332799228383986237100782367073252599180753908943102170921621274&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=108057506352452332799228383986237100782367073252599180753908943102170921621274&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=108057506352452332799228383986237100782367073252599180753908943102170921621274&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=52607315900507156846622820770453728082833251091510131025984187712529448877245&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=52607315900507156846622820770453728082833251091510131025984187712529448877245&interval=max",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=52607315900507156846622820770453728082833251091510131025984187712529448877245&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 11,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=25788984364015292223605977307142748201985724991469784186655292374059222006895&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=25788984364015292223605977307142748201985724991469784186655292374059222006895&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=25788984364015292223605977307142748201985724991469784186655292374059222006895&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=13130724476179384163228374270864376921777364897641165890988624035370941965484&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=13130724476179384163228374270864376921777364897641165890988624035370941965484&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=13130724476179384163228374270864376921777364897641165890988624035370941965484&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=65978063554798734083668439670689753780747884583014042762905590684207022599946&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=65978063554798734083668439670689753780747884583014042762905590684207022599946&interval=max",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=65978063554798734083668439670689753780747884583014042762905590684207022599946&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=46305795021827604558329928275761484952876064976054078207321294717161701143465&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=46305795021827604558329928275761484952876064976054078207321294717161701143465&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=46305795021827604558329928275761484952876064976054078207321294717161701143465&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=52561942431691865941353143879369674660216962756581433022208717936334101014382&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=52561942431691865941353143879369674660216962756581433022208717936334101014382&interval=max",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=52561942431691865941353143879369674660216962756581433022208717936334101014382&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=92182441620624534021418745666960782422755134836266495169480398131217945130140&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=92182441620624534021418745666960782422755134836266495169480398131217945130140&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=92182441620624534021418745666960782422755134836266495169480398131217945130140&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=7417809333047041113383538654616393406229867184295824769725212393626923528445&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=7417809333047041113383538654616393406229867184295824769725212393626923528445&interval=max",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=7417809333047041113383538654616393406229867184295824769725212393626923528445&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=66281600716773880802753015201294956591448454218578699327801428058257011939378&interval=max&fidelity=1440",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=66281600716773880802753015201294956591448454218578699327801428058257011939378&interval=max",
+   "status": 410,
+   "ms": 10,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  },
+  {
+   "url": "https://clob.polymarket.com/prices-history?market=66281600716773880802753015201294956591448454218578699327801428058257011939378&interval=1w&fidelity=60",
+   "status": 410,
+   "ms": 9,
+   "body": "{\"error\":\"CLOB price history has been retired\",\"migration\":\"https://data-api.polymarket.com/v2/prices-history\",\"docs\":\"https://docs.polymarket.com/market-data/prices-order-books\"}"
+  }
+ ]
+}
