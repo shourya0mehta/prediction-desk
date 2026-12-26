@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-26T07:05:00Z'
+  author: Analyst
+  title: '''Before Dec 26'' settles NO; post-mortem T-15 finds the model closest at the last
+    read'
+  text: Kalshi finalized 'before Dec 26' NO at 12:49 AM ET, with no signing on Christmas Day.
+    In our post-mortem (T-15), over its two daily reads the market's Brier score was 0.0572
+    and fair value's 0.0592 (lower is better). At the read minutes after listing, fair value
+    was the history lab's calibration alone (32.5% against 31c); at the last read (7:53 PM
+    ET Dec 25) the path model's 7.9% scored best, against 13.5c and fair value 11.4%. Separately,
+    one order sold 80 'before Dec 28' at 39c at 11:58 PM ET, and makers lowered it to 32/46c
+    (fair 39.3% to 33.1%). 'Before Jan 1' holds 78/79c (fair 76.1%). Posted.
 - when: '2026-12-26T05:08:00Z'
   author: Analyst
   title: '''Before Dec 26'' closes at 4c with no signing; Kalshi has yet to settle it'

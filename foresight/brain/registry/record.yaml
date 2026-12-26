@@ -452,6 +452,15 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-15
+    date: 2026-12-26
+    name: "Post-mortem: the chip law 'before Dec 26' rung"
+    window: "Kalshi's 'chip export law before Dec 26, 2026' contract, which paid only for a Christmas Day signature of S. 6088 (presented Dec 21; Trump said on Dec 24 that he would sign it). Kalshi listed it at 11:39 PM ET Dec 24, so it had two daily reads, each taken by the runner's first build after midnight UTC: 11:53 PM ET Dec 24 (dated Dec 25), minutes after listing, and 7:53 PM ET Dec 25 (dated Dec 26). Sellers took it from 28c to 1c before dawn on Christmas; it traded 9-14c through the day, closed at 11:59 PM ET Dec 25 at a last trade of 4c with no signing reported, and Kalshi finalized it NO at 12:49 AM ET Dec 26."
+    bar: "Protocol step 12 (set Nov 28): Brier of fair value and market at T-7 and T-1. The rung lived about a day, so there is no T-7; T-1 is the read at 11:53 PM ET Dec 24 (dated Dec 25), and the last read came about four hours before the close."
+    result: "Paid NO. At T-1 the market was 31c (Brier 0.0961) and fair value 32.5% (0.1053), from the history lab's one-day table alone: the rung joined the case's pathways at 12:03 AM ET Dec 25, ten minutes after that read, so the path model had no value in it. At the last read the market was 13.5c (0.0182), fair value 11.4% (0.0131) and the model 7.9% (0.0062). Over both reads the market scored 0.0572 and fair value 0.0592. The model's first value was 12.6% at 11:58 PM ET Dec 24, while it still counted Dec 24 as open for a signing; from midnight ET it held 7.9% all Christmas Day: p_alone_sign 0.85 times the share of its signing-lag spread (p10 4 days, median 12, p90 24 after Dec 21) that falls on Dec 25."
+    verdict: failed
+    led_to: "One rung of a correlated ladder (Dec 28, Dec 30, Jan 1 and later stay open), so no weights change. Fair value lost at T-1 because it was the calibration alone, which nudged 31c up to 32.5%; once the model joined, it priced a Christmas Day signature at 7.9% while the market traded at 9-14c, and it scored best at the last read. Add a newly listed rung to pathways.yaml in the run that sees the listing, before the runner's next build writes its first ledger line."
+    files: "ledger/calls.jsonl on foresight-data; analysis/build.py track_record; model/pathways.py lag_cdf; cases/chip-export/pathways.yaml, timeline.yaml and notes.yaml"
   - id: T-14
     date: 2026-12-25
     name: "Post-mortem: the NDAA 'law before Dec 25' contract"
