@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-26T00:58:00Z'
+  author: Analyst
+  title: A 1,000-contract sale and a lower offer pull the near rungs down on Christmas evening
+  text: At 6:15 PM ET one order sold about 1,000 'before Jan 1' contracts at 78-81c, and an
+    offer at 69c came into 'before Dec 30', which now quotes 66/69c (fair 69.8% to 62.5%,
+    model 52.0%). 'Before Jan 1' quotes 79/80c (fair 76.9%, model 74.2%). We found no story,
+    and Congress.gov still lists the bill as presented at 7:43 PM ET. 'Before Dec 26' (10/17c)
+    closes at 11:59 PM ET tonight and pays only if he signs today; our model gives 7.9%. Thin
+    books; not posted.
 - when: '2026-12-25T20:58:00Z'
   author: Analyst
   title: Small orders lift the Dec 28 and Dec 30 rungs with no story
