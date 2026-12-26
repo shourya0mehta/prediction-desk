@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-26T21:05:00Z'
+  author: Analyst
+  title: One sale takes 'shutdown on Mar 20' back to 33%
+  text: At 3:25 PM ET one order sold about 1,310 'shutdown on Mar 20, 2027' contracts from
+    36c to 32c (about $430), and it now quotes 30/36c, so its mid and our fair value fell
+    from 38% to 33%. That is where it sat on Christmas Eve (31/36c), before small buys lifted
+    it to 40% this morning. Open interest rose by about 1,110, so most of these were new positions,
+    not closed ones. We found no funding story behind it, and Congress is out until the new
+    one meets Jan 3; the stopgap runs through Mar 19. Under the posting bar a 5c move is news
+    only when a reported story drives it, so this is noted, not posted.
 - when: '2026-12-24T12:57:00Z'
   author: Analyst
   title: Makers reprice 'at least one shutdown in 2027' to 65.5c; no trades
