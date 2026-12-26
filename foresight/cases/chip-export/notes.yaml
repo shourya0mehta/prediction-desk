@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-26T05:08:00Z'
+  author: Analyst
+  title: '''Before Dec 26'' closes at 4c with no signing; Kalshi has yet to settle it'
+  text: '''Before Dec 26'' closed at 11:59 PM ET with a last trade of 4c, after sellers took
+    about 134 contracts from 10c to 4c between 9:42 and 10:49 PM ET. We found no report of
+    a signing on Dec 25, and Congress.gov still lists the bill as presented at 11:43 PM ET.
+    Kalshi has posted no result yet; we will run the post-mortem when it settles. With Christmas
+    Day passed, our model moved ''Dec 28'' from 28.0% to 22.4% and ''Dec 30'' from 52.0% to
+    48.5%. ''Before Jan 1'' quotes 78/79c (fair 76.1%, model 73.2%). Thin books; not posted.'
 - when: '2026-12-26T02:45:00Z'
   author: Analyst
   title: A 100-contract sale takes 'before Dec 30' to 57/65c
