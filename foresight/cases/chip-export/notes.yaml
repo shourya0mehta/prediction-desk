@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-26T17:00:00Z'
+  author: Analyst
+  title: A thin sale and lower quotes take 'before Dec 28' to 19/36c; buyers add to 'before
+    Jan 1'
+  text: At 10:43 AM ET 15 'before Dec 28' contracts sold at 21c and makers lowered it to 19/36c,
+    so its mid fell 8c to 27.5c and our fair value went from 29.8% to 24.9%; our model gives
+    22.4% for a signing by the end of Sunday, Dec 27. Buyers took about 257 'before Jan 1'
+    at 77c around 10 AM ET; it quotes 76/79c (fair 75.6%, model 73.2%). We found no story,
+    and Congress.gov still lists the bill as presented at 11:44 AM ET. Thin book; not posted.
 - when: '2026-12-26T07:05:00Z'
   author: Analyst
   title: '''Before Dec 26'' settles NO; post-mortem T-15 finds the model closest at the last
