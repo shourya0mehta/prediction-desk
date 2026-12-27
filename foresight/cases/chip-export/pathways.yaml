@@ -165,7 +165,7 @@ params:
       Security Act as their example.
     source: "Congress.gov API (our probe, 6:12 and 7:55 AM ET Dec 20); Sen. Cotton's release (Dec 20); The Hill (Dec 19); Kalshi trades and rules (Dec 20)"
   p_alone_sign:
-    value: 0.85
+    value: 0.6
     label: "The President signs S. 6088 (by Jan 1, his last day)"
     crux: true
     range: [0.05, 1.0]
@@ -213,8 +213,19 @@ params:
       ET) carried NBC's report. 'Before Jan 1' went from 9c to 73c within
       minutes. Not higher: he has not signed or named a day, he still says it
       can cause lots of problems, and China threatens countermeasures. When
-      he signs still comes from alone_sign_lag.
-    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET); Semafor and the Guardian's live blog (Dec 21; headlines only); The Wall Street Journal, 'Trump Expresses Reservations About Bill Restricting Chip Exports', with Newsquawk's and Investing.com's summaries, ABC News, Reuters and Politico (Dec 22; headlines only); the Journal's retitled exclusive, a Bluesky relay of its quotes and CNBC, 'Trump reportedly warns AI chip export curbs risk major trade war' (Dec 23; headlines only); NBC News, 'Trump will sign sweeping export controls bill despite reservations' (Dec 24, 12:38 PM ET; headline and NBC's Bluesky post), Reuters (1:05 PM ET) and Bluesky relays of his quotes (Dec 24)"
+      he signs still comes from alone_sign_lag. Dec 27, 1:31 PM ET: set to
+      0.6. Axios reports (an exclusive; our runner's feed summary) that the
+      White House is privately warning Republican members of Congress that
+      the chip-export bill makes a Chinese attack on Taiwan 'inevitable', and
+      that a text sent on Trump's behalf over the holidays sought an
+      emergency meeting with House and Senate members, saying the bill had
+      turned China hostile. 'Before Jan 1' fell from 81/82c to 52/61c within
+      ten minutes. His own staff now argue against the bill he promised to
+      sign, so a signature is less likely. Not lower: he has not taken back
+      that promise or threatened a veto, Axios does not say whether the text
+      came before or after it, and 'before Mar 1' sellers at 95-98c met
+      buyers at 99c.
+    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET); Semafor and the Guardian's live blog (Dec 21; headlines only); The Wall Street Journal, 'Trump Expresses Reservations About Bill Restricting Chip Exports', with Newsquawk's and Investing.com's summaries, ABC News, Reuters and Politico (Dec 22; headlines only); the Journal's retitled exclusive, a Bluesky relay of its quotes and CNBC, 'Trump reportedly warns AI chip export curbs risk major trade war' (Dec 23; headlines only); NBC News, 'Trump will sign sweeping export controls bill despite reservations' (Dec 24, 12:38 PM ET; headline and NBC's Bluesky post), Reuters (1:05 PM ET) and Bluesky relays of his quotes (Dec 24); Axios, 'Exclusive: White House warns chip bill makes Chinese attack on Taiwan \"inevitable\"' (Dec 27, 1:31 PM ET; our runner's feed summary)"
   alone_cleared: "2026-12-21"
   # Dec 23 (X-20): Congress.gov's actions for S. 6088 (our runner, 5:43 AM ET)
   # list "Presented to President." dated Dec 21, from both the House's floor
@@ -247,7 +258,10 @@ params:
       sign it, and relays quote him: 'I'm not going to do a veto.' If no
       signature comes by Jan 1, a missed day is now likelier than a reversal,
       and an unsigned bill becomes law. Not lower: two days ago he called the
-      bill a likely trade-war trigger, and he has not signed.
+      bill a likely trade-war trigger, and he has not signed. Dec 27: kept at
+      0.2 after Axios reported the White House warning lawmakers that the
+      bill makes a Chinese attack on Taiwan 'inevitable' (see p_alone_sign):
+      no one has threatened a veto, and 'before Mar 1' held near 95/99c.
     source: "Congress.gov API, S. 6088 actions (our runner, 5:43 AM ET Dec 23); U.S. Constitution, Art. I, sec. 7; Kalshi's rules for KXCHIPEXPORTLAW; The Wall Street Journal, 'Trump Says Bill Restricting Chip Exports to China Will Likely Cause Trade War' (its Dec 22 exclusive, retitled Dec 23), and CNBC (Dec 23; headlines only); Semafor, 'Fears grow Trump may veto export control bills' (Dec 22; headline only); PBS NewsHour and Axios on his first vetoes (Dec 31, 2025); Kalshi quotes at 5:51 AM ET Dec 23; NBC News (Dec 24, 12:38 PM ET; headline and NBC's Bluesky post) and Bluesky relays of his quotes (Dec 24)"
   alone_sign_lag:
     value: [4, 12, 24]
@@ -349,7 +363,9 @@ playbook:
   # NBC News he will sign S. 6088; relays quote "I'm not going to do a veto"
   # (p_alone_veto 0.2). The open lines: a signature by Dec 31, a slip to his last
   # day or past it (a Jan 1 signature pays the same contracts as an unsigned law),
-  # and a reversal.
+  # and a reversal. Dec 27, 1:31 PM ET: no line fired, but p_alone_sign went 0.85
+  # to 0.6 after Axios reported the White House privately warning Republican
+  # lawmakers that the bill makes a Chinese attack on Taiwan "inevitable".
   - if: "He signs S. 6088 by Dec 31, or the White House sets a signing before Jan 1"
     set: {p_alone_sign: 1.0, alone_sign_lag: [3, 4, 7]}
   - if: "He signs it on Jan 1, his last day, or lets it become law without his signature"
