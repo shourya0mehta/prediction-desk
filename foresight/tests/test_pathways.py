@@ -126,21 +126,35 @@ def test_playbook_lines_move_the_right_way():
     # consent before leaving, so a chip law can come on its own (X-18). Dec 21:
     # the House passed it 331-0 (roll call 382), so its House step is
     # done (1.0), like its counts step (its title requires a chip export license
-    # and it carries the Chip Security Act). Only the President is open. Dec 23:
-    # the opposition line fired (p_alone_sign 0.1), so a pledge to sign helps
-    # and a veto, or word that he will let it become law unsigned, leaves no
-    # signature for 'before Jan 1'. Undoing a settled step can only hurt. Dec 24:
-    # the signing line fired (p_alone_sign 0.85; he told NBC News he will sign),
-    # so the open up line is a signature set before Jan 1.
-    up = _run(overrides={"chip-export": {"p_alone_sign": 1.0, "alone_sign_lag": [3, 4, 7]}})
-    down = _run(overrides={"chip-export": {"p_alone_sign": 0.0}})
-    assert up[C1] > base[C1] > down[C1]
+    # and it carries the Chip Security Act). Only the President is open. Dec 27:
+    # the line for letting it become law unsigned fired (he said he will not
+    # sign it but will let it move forward), so the base has p_alone_sign 0 and
+    # p_alone_veto 0: no signature for 'before Jan 1', law on Jan 2 for every
+    # later date. The two open lines bracket it: a signature after all helps
+    # 'before Jan 1', a veto after all hurts 'before Mar 1'. The route's
+    # mechanics are checked from the mixed state before the line fired.
+    C3 = "KXCHIPEXPORTLAW-26NOV-27MAR01"
+    assert base[C1] < 0.005 and base[C3] > 0.999
+    signs = _run(overrides={"chip-export": {"p_alone_sign": 1.0, "alone_sign_lag": [3, 4, 7]}})
+    vetoes = _run(overrides={"chip-export": {"p_alone_veto": 1.0}})
+    assert signs[C1] > base[C1] and vetoes[C3] < base[C3]
+    mid = {"p_alone_sign": 0.5, "p_alone_veto": 0.2}
+
+    def chip(**kw):
+        return _run(overrides={"chip-export": {**mid, **kw}})
+    cbase = chip()
+    # A pledge to sign helps and a veto, or word that he will let it become law
+    # unsigned, leaves no signature for 'before Jan 1'. Undoing a settled step
+    # can only hurt.
+    up = chip(p_alone_sign=1.0, alone_sign_lag=[3, 4, 7])
+    down = chip(p_alone_sign=0.0)
+    assert up[C1] > cbase[C1] > down[C1]
     for name in ("p_alone_house", "p_alone_counts"):
-        assert _run(overrides={"chip-export": {name: 0.0}})[C1] < base[C1], name
+        assert chip(**{name: 0.0})[C1] < cbase[C1], name
     # Without that route, chip limits ride the NDAA, so they can never beat the
     # NDAA by Jan 1, in the base case or with both chambers reopened.
     for ov in ({}, {"ndaa-fy27": both}):
-        r = _run(overrides={**ov, "chip-export": {"p_alone_house": 0.0}})
+        r = _run(overrides={**ov, "chip-export": {**mid, "p_alone_house": 0.0}})
         assert r[C1] <= r[J1] + 0.05, ov
     # X-19: the signing day comes from alone_sign_lag, days after the House's
     # Dec 21 vote, since a President may sign up to 10 days (Sundays excepted)
@@ -148,13 +162,13 @@ def test_playbook_lines_move_the_right_way():
     # leaves 'before Jul 1' alone; a build on Dec 30 has only Dec 30-31 left,
     # and past alone_sign_cap the route adds nothing.
     C7 = "KXCHIPEXPORTLAW-26NOV-27JUL01"
-    late = _run(overrides={"chip-export": {"alone_sign_lag": [10, 16, 22]}})
-    early = _run(overrides={"chip-export": {"alone_sign_lag": [1, 3, 8]}})
-    assert early[C1] > base[C1] > late[C1]
-    assert abs(early[C7] - base[C7]) < 1e-9 and abs(late[C7] - base[C7]) < 1e-9
+    late = chip(alone_sign_lag=[10, 16, 22])
+    early = chip(alone_sign_lag=[1, 3, 8])
+    assert early[C1] > cbase[C1] > late[C1]
+    assert abs(early[C7] - cbase[C7]) < 1e-9 and abs(late[C7] - cbase[C7]) < 1e-9
     specs = pw.load_specs(ROOT)
-    dec30 = pw.simulate(_cal(), specs, CTX, date(2026, 12, 30), 4000)["p"]
-    assert 0 < dec30[C1] < base[C1]
+    dec30 = pw.simulate(_cal(), specs, CTX, date(2026, 12, 30), 4000, overrides={"chip-export": mid})["p"]
+    assert 0 < dec30[C1] < cbase[C1]
     def jan20(sign):
         ov = {"chip-export": {"p_alone_sign": sign}}
         return pw.simulate(_cal(), specs, CTX, date(2027, 1, 20), 4000, overrides=ov)["p"][C7]
@@ -167,19 +181,18 @@ def test_playbook_lines_move_the_right_way():
     # would die by pocket veto, as if vetoed.
     assert pw.sign_window_end(date(2026, 12, 21)) == date(2027, 1, 1)
     assert pw.sign_window_end(date(2026, 12, 18)) == date(2026, 12, 30)
-    C3 = "KXCHIPEXPORTLAW-26NOV-27MAR01"
-    veto = _run(overrides={"chip-export": {"p_alone_veto": 1.0}})
-    let = _run(overrides={"chip-export": {"p_alone_veto": 0.0}})
-    assert let[C1] == base[C1] == veto[C1]
+    veto = chip(p_alone_veto=1.0)
+    let = chip(p_alone_veto=0.0)
+    assert let[C1] == cbase[C1] == veto[C1]
     for t in (C3, C7):
-        assert let[t] > base[t] > veto[t], t
+        assert let[t] > cbase[t] > veto[t], t
     assert let[C3] > 0.999
-    pocket = _run(overrides={"chip-export": {"alone_presented": "2026-12-24", "p_alone_veto": 0.0}})
+    pocket = chip(alone_presented="2026-12-24", p_alone_veto=0.0)
     assert pocket == veto
     # The two veto lines: a veto, and word that he will let it become law unsigned.
-    vetoed = _run(overrides={"chip-export": {"p_alone_sign": 0.0, "p_alone_veto": 1.0}})
-    unsigned = _run(overrides={"chip-export": {"p_alone_sign": 0.0, "p_alone_veto": 0.0}})
-    assert vetoed[C3] < base[C3] < unsigned[C3] and vetoed[C1] < base[C1] and unsigned[C1] < base[C1]
+    vetoed = chip(p_alone_sign=0.0, p_alone_veto=1.0)
+    unsigned = chip(p_alone_sign=0.0, p_alone_veto=0.0)
+    assert vetoed[C3] < cbase[C3] < unsigned[C3] and vetoed[C1] < cbase[C1] and unsigned[C1] < cbase[C1]
 
 def test_farm_senate_vote_finishes_a_bill_the_house_passed():
     # The House passed the farm bill first (Dec 11), so a Senate vote on Friday Dec 18

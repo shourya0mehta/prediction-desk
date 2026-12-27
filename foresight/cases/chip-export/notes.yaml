@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-27T23:05:00Z'
+  author: Analyst
+  title: 'Trump won''t sign S. 6088 but lets it become law: ''before Jan 1'' 1/3c, ''before
+    Jan 5'' 88/99c'
+  text: 'At about 4:25 PM ET Trump said he will not sign the export-controls bill but will
+    let it move forward, three days after promising to sign it; he did not threaten a veto.
+    ''Before Jan 1'' fell from 40/44c to 1/3c in ten minutes on about 12,000 contracts, before
+    any outlet ran the story. This is our playbook line for an unsigned law, so we set the
+    chance he signs and the chance he vetoes to 0: ''before Jan 1'' and ''before Jan 2'' go
+    to 0 in the model, and ''before Jan 5'' and every later rung to 100%. His ten days end
+    Jan 1, so it becomes law Jan 2; AP says Jan. 1, and ''before Jan 2'' at 9/15c is the market''s
+    price on that reading. What could still move it: a signature after all by Dec 31, or a
+    veto after all. Posted.'
 - when: '2026-12-27T21:05:00Z'
   author: Analyst
   title: '''Before Jan 1'' falls to 28c, then 40/44c, as Axios prints the White House message''s
