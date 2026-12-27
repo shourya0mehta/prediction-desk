@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-27T05:10:00Z'
+  author: Analyst
+  title: Three more date contracts; 'before Jan 2' adds a signing on his last day
+  text: 'Kalshi added ''before Dec 31'', ''before Jan 2'' and ''before Jan 5'' late Saturday
+    evening. ''Before Jan 2'' pays if he signs by Jan 1, his last day, so it is ''before Jan
+    1'' plus a New Year''s Day signature; ''before Jan 5'' also pays if he lets the bill become
+    law unsigned on Jan 2. None has traded, so their fair values in the app rest on makers''
+    wide quotes (81/99c and 88/99c). Our model gives 84.9% and 97.1%, against 71.4% for ''before
+    Jan 1'': it puts about 13 points on a Jan 1 signature, because the signing-day spread
+    we use leans late. After midnight ''before Dec 28'' needs a Sunday signing (model 13.75%).'
 - when: '2026-12-27T03:05:00Z'
   author: Analyst
   title: Kalshi lists 'before Dec 29'; its 45% fair is a placeholder until it trades
