@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-27T09:05:00Z'
+  author: Analyst
+  title: '''Before Dec 28'' falls to 5/19c: the market doubts a Sunday signing'
+  text: 'Between 2:48 and 2:52 AM ET three orders traded about 320 ''before Dec 28'' contracts,
+    the last selling 100 at 5-7c; it now quotes 5/19c, and our fair value fell from 20.1%
+    to 11.7%. No story explains it: Congress.gov still shows the bill only as presented, and
+    no signing date has been reported. The contract needs a signature today, a Sunday. Our
+    model gives 13.75% because it spreads the signing day over the calendar and treats a Sunday
+    like any weekday, so it sits above the price. The lead contract, ''before Jan 1'', holds
+    at 81/82c (fair 77.2%). Not posted: thin overnight trading in a side contract with no
+    news.'
 - when: '2026-12-27T05:10:00Z'
   author: Analyst
   title: Three more date contracts; 'before Jan 2' adds a signing on his last day
