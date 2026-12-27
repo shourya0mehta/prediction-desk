@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-27T03:05:00Z'
+  author: Analyst
+  title: Kalshi lists 'before Dec 29'; its 45% fair is a placeholder until it trades
+  text: Kalshi opened 'before Dec 29' at 9:49 PM ET, paying on a signing by the end of Monday,
+    Dec 28. Our runner read it three minutes later with an empty book (1c/99c), and by about
+    10 PM ET one maker quoted 40/60c, with no trades. The app's market price for it is that
+    50c midpoint, so its fair value, 45.1%, is mostly a placeholder. Our model, which we added
+    it to this run, gives 35.1%, between 'before Dec 28' (22.4%) and 'before Dec 30' (48.5%).
+    Elsewhere, one order bought about 1,250 'before Jan 1' at 84-87c at 8:15 PM ET; it quotes
+    83/87c (fair 80.1%). No signing story.
 - when: '2026-12-26T17:00:00Z'
   author: Analyst
   title: A thin sale and lower quotes take 'before Dec 28' to 19/36c; buyers add to 'before
