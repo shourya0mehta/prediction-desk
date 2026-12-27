@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-27T17:05:00Z'
+  author: Analyst
+  title: A first trade lifts 'before Dec 29' to 39/46c; no story
+  text: 'One order bought 50 ''before Dec 29'' contracts at 45c at 11:27 AM ET, the contract''s
+    first trade, and our fair value rose from 32.3% to 38.1%. Makers also raised bids on ''before
+    Dec 30'', ''Dec 31'', ''Jan 2'' and ''Jan 5'' by 2 to 9 cents. No story explains it: there
+    is still no reported signing date, and Congress.gov shows the bill only as presented.
+    The market now prices a signing by Monday near 42% (mid) against our model''s 27.9%; ''before
+    Jan 1'' is unchanged at 81/82c (fair 77.2%). Not posted: a $23 order in a side contract,
+    no news.'
 - when: '2026-12-27T11:05:00Z'
   author: Analyst
   title: '''Before Dec 29'' reprices to 27/47c without a trade'
