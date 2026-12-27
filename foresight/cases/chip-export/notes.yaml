@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-27T11:05:00Z'
+  author: Analyst
+  title: '''Before Dec 29'' reprices to 27/47c without a trade'
+  text: 'Makers lowered ''before Dec 29'' to 27/47c from 40/59c overnight, after the selling
+    that took ''before Dec 28'' to about 5c. Neither move came with a story, and ''before
+    Dec 29'' has still never traded, so its 32.8% fair value (from 42.8%) rests on quotes
+    alone. It pays only if he signs by Monday. Our model gives 27.9%; like the price, it puts
+    most of the chance of a signing later in the week, and ''before Jan 1'' holds at 81/82c
+    (fair 77.2%). Not posted: a side contract, no trades, no news.'
 - when: '2026-12-27T09:05:00Z'
   author: Analyst
   title: '''Before Dec 28'' falls to 5/19c: the market doubts a Sunday signing'
