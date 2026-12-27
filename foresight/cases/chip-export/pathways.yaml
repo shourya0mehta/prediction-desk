@@ -30,6 +30,9 @@ contracts:
   - {ticker: KXCHIPEXPORTLAW-26NOV-27JAN01, event: chip_law, before: "2027-01-01", label: "Before Jan 1, 2027", confidence: medium, confidence_why: "One step left: the President's signature by Dec 31"}
   - {ticker: KXCHIPEXPORTLAW-26NOV-27JAN02, event: chip_law, before: "2027-01-02", label: "Before Jan 2, 2027", confidence: medium, confidence_why: "His signature by Jan 1, his last day; a bill he neither signs nor vetoes becomes law Jan 2, too late for this contract"}
   - {ticker: KXCHIPEXPORTLAW-26NOV-27JAN05, event: chip_law, before: "2027-01-05", label: "Before Jan 5, 2027", confidence: medium, confidence_why: "Whether S. 6088 becomes law at all: his signature by Jan 1, or no veto, so it becomes law Jan 2"}
+  - {ticker: KXCHIPEXPORTLAW-26NOV-27JAN10, event: chip_law, before: "2027-01-10", label: "Before Jan 10, 2027", confidence: medium, confidence_why: "Whether S. 6088 becomes law at all: his signature by Jan 1, or no veto, so it becomes law Jan 2"}
+  - {ticker: KXCHIPEXPORTLAW-26NOV-27JAN20, event: chip_law, before: "2027-01-20", label: "Before Jan 20, 2027", confidence: medium, confidence_why: "Whether S. 6088 becomes law at all: his signature by Jan 1, or no veto, so it becomes law Jan 2"}
+  - {ticker: KXCHIPEXPORTLAW-26NOV-27FEB01, event: chip_law, before: "2027-02-01", label: "Before Feb 1, 2027", confidence: medium, confidence_why: "Whether S. 6088 becomes law (his signature, or no veto, by Jan 1); after a veto, only a quick new bill in the new Congress"}
   - {ticker: KXCHIPEXPORTLAW-26NOV-27MAR01, event: chip_law, before: "2027-03-01", label: "Before Mar 1, 2027", confidence: medium, confidence_why: "Whether S. 6088 becomes law at all: his signature by Jan 1, or no veto"}
   - {ticker: KXCHIPEXPORTLAW-26NOV-27JUL01, event: chip_law, before: "2027-07-01", label: "Before Jul 1, 2027", confidence: medium, confidence_why: "Whether S. 6088 becomes law (his signature, or no veto, by Jan 1), then what a new Congress does"}
   - {ticker: KXCHIPEXPORTLAW-26NOV-28JAN01, event: chip_law, before: "2028-01-01", label: "Before Jan 1, 2028", confidence: low, confidence_why: "A year out; mostly the FY2028 NDAA"}
@@ -165,7 +168,7 @@ params:
       Security Act as their example.
     source: "Congress.gov API (our probe, 6:12 and 7:55 AM ET Dec 20); Sen. Cotton's release (Dec 20); The Hill (Dec 19); Kalshi trades and rules (Dec 20)"
   p_alone_sign:
-    value: 0.6
+    value: 0.5
     label: "The President signs S. 6088 (by Jan 1, his last day)"
     crux: true
     range: [0.05, 1.0]
@@ -224,8 +227,19 @@ params:
       sign, so a signature is less likely. Not lower: he has not taken back
       that promise or threatened a veto, Axios does not say whether the text
       came before or after it, and 'before Mar 1' sellers at 95-98c met
-      buyers at 99c.
-    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET); Semafor and the Guardian's live blog (Dec 21; headlines only); The Wall Street Journal, 'Trump Expresses Reservations About Bill Restricting Chip Exports', with Newsquawk's and Investing.com's summaries, ABC News, Reuters and Politico (Dec 22; headlines only); the Journal's retitled exclusive, a Bluesky relay of its quotes and CNBC, 'Trump reportedly warns AI chip export curbs risk major trade war' (Dec 23; headlines only); NBC News, 'Trump will sign sweeping export controls bill despite reservations' (Dec 24, 12:38 PM ET; headline and NBC's Bluesky post), Reuters (1:05 PM ET) and Bluesky relays of his quotes (Dec 24); Axios, 'Exclusive: White House warns chip bill makes Chinese attack on Taiwan \"inevitable\"' (Dec 27, 1:31 PM ET; our runner's feed summary)"
+      buyers at 99c. Dec 27, 3:26 PM ET: set to 0.5. Axios retitled its
+      exclusive on the same link ('Trump warns chip bill could lead to World
+      War III') and quotes the message's full text: it says a fight with
+      China over the bill could end 'literally, in World War III', asserts
+      that Taiwan is part of China and repeats the call for an emergency
+      meeting. Signing now means signing a bill a message sent in his name
+      calls a path to world war, so even odds. Not lower: he still has not
+      taken back his Dec 24 promise, a Bluesky relay (3:39 PM ET; not
+      confirmed) says the White House press office calls the bill a
+      codification of his existing policy, and the message blames Congress
+      rather than threatening a veto. 'Before Jan 1' traded down to 28c and
+      then quoted 40/44c.
+    source: "CNBC and Bloomberg (Dec 7); G-20 remarks (Dec 14); Senate Daily Press (Dec 20); White House release 'President Trump Delivers Historic Results in the 119th Congress' (Dec 20; runner read 9:58 PM ET); Semafor and the Guardian's live blog (Dec 21; headlines only); The Wall Street Journal, 'Trump Expresses Reservations About Bill Restricting Chip Exports', with Newsquawk's and Investing.com's summaries, ABC News, Reuters and Politico (Dec 22; headlines only); the Journal's retitled exclusive, a Bluesky relay of its quotes and CNBC, 'Trump reportedly warns AI chip export curbs risk major trade war' (Dec 23; headlines only); NBC News, 'Trump will sign sweeping export controls bill despite reservations' (Dec 24, 12:38 PM ET; headline and NBC's Bluesky post), Reuters (1:05 PM ET) and Bluesky relays of his quotes (Dec 24); Axios, 'Exclusive: White House warns chip bill makes Chinese attack on Taiwan \"inevitable\"' (Dec 27, 1:31 PM ET; our runner's feed summary), retitled 'Exclusive: Trump warns chip bill could lead to World War III' (3:26 PM ET; feed summary quoting the message's full text); a Bluesky relay on the White House press office (3:39 PM ET; not confirmed)"
   alone_cleared: "2026-12-21"
   # Dec 23 (X-20): Congress.gov's actions for S. 6088 (our runner, 5:43 AM ET)
   # list "Presented to President." dated Dec 21, from both the House's floor
@@ -262,6 +276,9 @@ params:
       0.2 after Axios reported the White House warning lawmakers that the
       bill makes a Chinese attack on Taiwan 'inevitable' (see p_alone_sign):
       no one has threatened a veto, and 'before Mar 1' held near 95/99c.
+      Kept at 0.2 after the message's full text (3:26 PM ET): it blames
+      Congress and asks for a meeting but does not threaten a veto; 'before
+      Mar 1' quotes 88/100c.
     source: "Congress.gov API, S. 6088 actions (our runner, 5:43 AM ET Dec 23); U.S. Constitution, Art. I, sec. 7; Kalshi's rules for KXCHIPEXPORTLAW; The Wall Street Journal, 'Trump Says Bill Restricting Chip Exports to China Will Likely Cause Trade War' (its Dec 22 exclusive, retitled Dec 23), and CNBC (Dec 23; headlines only); Semafor, 'Fears grow Trump may veto export control bills' (Dec 22; headline only); PBS NewsHour and Axios on his first vetoes (Dec 31, 2025); Kalshi quotes at 5:51 AM ET Dec 23; NBC News (Dec 24, 12:38 PM ET; headline and NBC's Bluesky post) and Bluesky relays of his quotes (Dec 24)"
   alone_sign_lag:
     value: [4, 12, 24]
@@ -366,6 +383,8 @@ playbook:
   # and a reversal. Dec 27, 1:31 PM ET: no line fired, but p_alone_sign went 0.85
   # to 0.6 after Axios reported the White House privately warning Republican
   # lawmakers that the bill makes a Chinese attack on Taiwan "inevitable".
+  # 3:26 PM ET: 0.6 to 0.5 when Axios quoted the message's full text ("World
+  # War III"; Taiwan part of China); still no line fired.
   - if: "He signs S. 6088 by Dec 31, or the White House sets a signing before Jan 1"
     set: {p_alone_sign: 1.0, alone_sign_lag: [3, 4, 7]}
   - if: "He signs it on Jan 1, his last day, or lets it become law without his signature"
