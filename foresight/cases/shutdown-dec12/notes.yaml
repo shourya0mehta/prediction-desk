@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-28T23:05:00Z'
+  author: Analyst
+  title: '''Shutdown on Mar 20'' crosses 50c on a $1,540 order, up 22 points since last night'
+  text: At 5:45 PM ET one order bought about 2,664 'shutdown on Mar 20, 2027' contracts at 50-61c
+    (about $1,540), and about 628 were sold back at 52-54c half a minute later; open interest
+    rose from about 6,370 to 8,865. It quotes 53/58c at our 5:52 PM ET read, from 45/50c, so
+    its mid and fair value (it has no model) rose 8 points, to 55.5%, and 22 points since 31/36c
+    last night. We found no story at the time of the order and none that names the March 19
+    deadline, when most agencies' stopgap funding ends. The day's federal news is Trump's overnight
+    strikes on Cuba; headlines say Democrats, who take over Congress Jan 3, plan war powers
+    votes and a budget fight to stop them (Tilt; Semafor; headlines only). Posted.
 - when: '2026-12-28T15:05:00Z'
   author: Analyst
   title: One thin order lifts 'shutdown on Mar 20' to 43.5%; no federal story

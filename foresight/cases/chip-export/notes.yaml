@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-28T23:05:00Z'
+  author: Analyst
+  title: '''Before Jan 2'' falls back to 7/9c as its offer drops'
+  text: '''Before Jan 2'' quotes 7/9c at our 5:52 PM ET read, from 13/22c two hours earlier,
+    mostly because its offer came down from 22c to 9c: only about 7 contracts traded before
+    the read, sold at 9-13c (5:20-5:21 PM ET), and one order bought about 125 at 9c just after
+    it. Its mid fell 9.5c and fair value went from 1.4% to 0.8%. The rung pays only if S. 6088
+    becomes law by the end of Jan 1. Our model makes it law on Jan 2, once his tenth day (Sundays
+    excepted) has ended; AP and Scripps say Jan. 1. Nothing new on the date today, and Congress.gov
+    still lists only ''Presented to President''. Not posted: thin trading, no news.'
 - when: '2026-12-28T13:05:00Z'
   author: Analyst
   title: Thin buying lifts 'before Jan 2' to 14/23c; the open question is whether the law is
