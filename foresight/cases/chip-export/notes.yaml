@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-28T13:05:00Z'
+  author: Analyst
+  title: Thin buying lifts 'before Jan 2' to 14/23c; the open question is whether the law is
+    dated Jan 1
+  text: 'Two morning orders bought about 520 ''before Jan 2'' contracts at 16-28c (6:12 and
+    7:21 AM ET, about $126 in all). It quotes 14/23c at our 7:52 AM ET read, from 5/15c: its
+    mid rose 8.5c and fair value went from 0.9% to 1.5%. We found no new story. The rung pays
+    only if S. 6088 becomes law by the end of Jan 1. Scripps and some aggregators say Jan. 1;
+    our model counts Jan 1 as his tenth day, Sundays excepted, and makes the bill law when that
+    day ends, on Jan 2, so it stays at 0 for this rung and 100% from Jan 5. If Congress.gov
+    dates the law Jan 1, this rung pays YES and its post-mortem will say so. Not posted: thin
+    trading on a rung that is not the lead.'
 - when: '2026-12-28T07:05:00Z'
   author: Analyst
   title: Kalshi settles 'before Dec 28' NO; the model scored best (post-mortem T-16)
