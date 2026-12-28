@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-28T15:05:00Z'
+  author: Analyst
+  title: One thin order lifts 'shutdown on Mar 20' to 43.5%; no federal story
+  text: 'At 9:32 AM ET one order bought about 421 ''shutdown on Mar 20, 2027'' contracts at
+    41-53c, about $193, and 42 more at 45c at 9:46 AM ET; it quotes 42/45c at our 9:52 AM ET read, from 36/41c. The contract
+    has no model, so fair value follows its mid, up 5 points to 43.5%. We found no federal story;
+    the morning''s shutdown headlines are about Chicago''s city budget. Most agencies are funded
+    through March 19, so YES needs that stopgap to lapse. It is the second thin lift today (33.5%
+    to 40% before dawn), and the count of 2027 shutdowns did not move (''at least 1'' 62/64c).
+    Not posted: thin trading, no news.'
 - when: '2026-12-28T07:06:00Z'
   author: Analyst
   title: Overnight buys lift 'shutdown on Mar 20' to 40%; no story
