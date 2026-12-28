@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-28T03:05:00Z'
+  author: Analyst
+  title: 'Thin: ''before Jan 2'' spikes to 40c and is sold back to 1-2c; no news'
+  text: 'With no new story, buyers pushed ''before Jan 2'' from 19c to 40c around 8 PM ET
+    (about 610 contracts), and at 9:21 PM ET one order sold about 490 back down to 1-2c; it
+    quotes 0/16c. These are bets on the date the bill becomes law: Jan 1, AP''s reading, pays
+    ''before Jan 2''; Jan 2, our count (his ten days, Sundays excepted, run Dec 22 to Jan
+    1), does not. The model stays at 0 for ''before Jan 1'' and ''before Jan 2'' and at 100%
+    from Jan 5 on. Bloomberg and the Washington Examiner repeat his statement. Not posted:
+    thin trading, no news.'
 - when: '2026-12-28T01:05:00Z'
   author: Analyst
   title: 'No change after the no-signature news: follow-ups quote his reasons; thin buying
