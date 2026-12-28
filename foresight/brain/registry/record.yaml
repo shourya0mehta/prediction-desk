@@ -452,6 +452,15 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-16
+    date: 2026-12-28
+    name: "Post-mortem: the chip law 'before Dec 28' rung"
+    window: "Kalshi's 'chip export law before Dec 28, 2026' contract, which paid only if S. 6088 (presented Dec 21) became law by Dec 27: in practice a signature by Sunday. Kalshi listed it at 11:40 PM ET Dec 24, the day Trump told NBC he would sign, so it had four daily reads, each taken by the runner's first build after midnight UTC: 11:53 PM ET Dec 24 (dated Dec 25), minutes after listing, then about 7:50 PM ET on Dec 25, 26 and 27 (dated Dec 26-28). It fell from 61c to 52c over Christmas and to 23c by the evening of Dec 26; on Dec 27 Axios reported the White House warning lawmakers against the bill (1:31 PM ET), and at about 4:25 PM ET Trump said he would not sign it but would let it become law. The rung closed at 11:59 PM ET Dec 27 with no signature and Kalshi finalized it NO at 12:13 AM ET Dec 28."
+    bar: "Protocol step 12 (set Nov 28): Brier of fair value and market at T-7 and T-1. The rung lived three days, so there is no T-7; T-1 is the read at about 7:50 PM ET Dec 26 (dated Dec 27). The last read came about four hours before the close."
+    result: "Paid NO. At T-1 the market was 23c (Brier 0.0529), fair value 23.0% (0.0527) and the model 22.4% (0.0501). Over all four reads the market scored 0.1739 and fair value 0.1476; over the three from Dec 26, when the model had joined, the market scored 0.1078, fair value 0.0830 and the model 0.0429. On Christmas evening the model priced a signature by Dec 27 at 28.0% against a 52c market: p_alone_sign 0.85 times the share of its signing-lag spread (p10 4 days, median 12, p90 24 after Dec 21) that falls by Dec 27. At the last read, after the unsigned-law line fired, the market was 0.5c, fair value 0.1% and the model 0."
+    verdict: passed
+    led_to: "One rung of a correlated ladder (Dec 29 through Jan 2 and the later rungs stay open), so no weights change. The model read his Dec 24 promise as a signature likely late in his ten days and scored best on every read; fair value gives it 0.2 weight on this low-confidence rung, so fair value beat the market over the rung's life but only by a hair at T-1, when the price had already fallen to the model. The first read came minutes after listing, before the run added the rung to the model, as with the Dec 26 rung (T-15)."
+    files: "ledger/calls.jsonl on foresight-data; analysis/build.py track_record; model/pathways.py chip() and lag_cdf; cases/chip-export/pathways.yaml, timeline.yaml and notes.yaml"
   - id: T-15
     date: 2026-12-26
     name: "Post-mortem: the chip law 'before Dec 26' rung"

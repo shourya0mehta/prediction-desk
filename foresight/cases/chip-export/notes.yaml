@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-28T07:05:00Z'
+  author: Analyst
+  title: Kalshi settles 'before Dec 28' NO; the model scored best (post-mortem T-16)
+  text: The rung paid only for a signature by Sunday; none came, and Kalshi finalized it NO
+    at 12:13 AM ET. At the day-before read the market was 23c, fair value 23.0% and the model
+    22.4%, so the model scored best and fair value edged the market. Over the rung's four daily
+    reads the market scored 0.1739 and fair value 0.1476; the model, which joined after the
+    first read, scored 0.0429 over three. From Christmas evening the model priced a signature
+    by Dec 27 well under the market (28.0% against 52c), reading his Dec 24 promise as a signature
+    likely late in his ten days. The track record now holds 99 resolved contracts. The rest
+    of the ladder is unchanged. Posted.
 - when: '2026-12-28T05:05:00Z'
   author: Analyst
   title: 'Thin: ''before Jan 1'' slips to 0/1c; no news'
