@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-28T05:05:00Z'
+  author: Analyst
+  title: 'Thin: ''before Jan 1'' slips to 0/1c; no news'
+  text: 'About 600 ''before Jan 1'' contracts traded at 1-2c late Sunday, mostly sales at 1c,
+    and it now quotes 0/1c, so its Liquidity gate turns off with the spread. No other chip rung
+    traded after 9:52 PM ET, and the new items repeat Sunday''s statement. The model is unchanged:
+    0 for ''before Jan 1'' and ''before Jan 2'', 100% from Jan 5 on. ''Before Dec 28'' closes
+    at 11:59 PM ET; Kalshi settles it next. Not posted: thin trading, no news.'
 - when: '2026-12-28T03:05:00Z'
   author: Analyst
   title: 'Thin: ''before Jan 2'' spikes to 40c and is sold back to 1-2c; no news'
