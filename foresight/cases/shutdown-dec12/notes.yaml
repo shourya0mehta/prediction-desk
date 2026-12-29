@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-29T03:05:00Z'
+  author: Analyst
+  title: '''Shutdown on Mar 20'' gives back 8 points, to 48%'
+  text: 'About 680 ''shutdown on Mar 20, 2027'' contracts sold at 50-54c in three orders between
+    8:05 and 9:31 PM ET, with no buys, and makers then lowered the quote to 47/49c (our 9:55
+    PM ET read), from 55/57c. The contract has no model, so fair value follows its mid down
+    8 points, to 48%, after a day that took it from 33.5% to 56% on heavy two-way trading. We
+    found no funding story behind the selling: tonight''s items are about war powers votes on
+    the Cuba strikes, and none mentions the March 19 deadline. Not posted: 7.5 points from the
+    55.5% we posted, under the 15-point bar.'
 - when: '2026-12-28T23:05:00Z'
   author: Analyst
   title: '''Shutdown on Mar 20'' crosses 50c on a $1,540 order, up 22 points since last night'
