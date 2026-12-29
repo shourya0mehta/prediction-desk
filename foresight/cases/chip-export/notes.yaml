@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-29T15:05:00Z'
+  author: Analyst
+  title: 'Thin: one seller takes ''before Jan 2'' down to 8/10c, closer to our 0.9%'
+  text: 'One order sold about 117 ''before Jan 2'' contracts at 11-13c at 8:27 AM ET, about
+    $13, and the quote reset to 8/10c from 15/23c, so the mid fell 10c. It is thin trading with
+    no news behind it, and it moves the price toward our fair value (0.9%) and model (0). The
+    rung pays only if S. 6088 is law by Jan 1. Counting 10 days from presentment on Dec 21,
+    Sundays excepted, the last day for a veto is Jan 1, so our model has the bill becoming law
+    on Jan 2. AP and Scripps wrote ''Jan. 1'', the reading that would pay this rung; if Congress.gov
+    dates the law Jan 1, our model is wrong here. Rungs from Jan 5 on bid 85-98c (fair about
+    99%). Not posted: thin, and under the bar.'
 - when: '2026-12-29T07:05:00Z'
   author: Analyst
   title: Kalshi settles 'before Dec 29' NO; both scored reads came after the price had moved
