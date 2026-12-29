@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-29T11:05:00Z'
+  author: Analyst
+  title: Makers keep lowering NDAA bids with no trades; 'before Jul 1' falls 5 points
+  text: 'No NDAA rung from ''before Feb 1'' to ''before Jul 1, 2027'' traded after the overnight
+    selling ended at 2:34 AM ET, but makers kept lowering their bids. At our 5:52 AM ET read
+    ''before Jul 1'' quotes 54/61c, from 62/63c, so its fair value, which follows the mid because
+    the rung has no model, fell 5 points to 57.5%. ''Before Feb 1'' quotes 7/11c (fair 4.5%;
+    model 2.1%), while ''before May 1'' firmed to 48/54c. We found no new story: the one new
+    item repeats The Hill''s Dec 22 report that a bloc of House Republicans wants Congress back
+    to pass the bill, and no recall has been called. Thin, on quotes alone; not posted.'
 - when: '2026-12-29T09:05:00Z'
   author: Analyst
   title: Thin overnight selling lowers the NDAA ladder; no story behind it
