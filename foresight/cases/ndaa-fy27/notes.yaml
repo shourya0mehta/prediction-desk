@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-29T09:05:00Z'
+  author: Analyst
+  title: Thin overnight selling lowers the NDAA ladder; no story behind it
+  text: 'Between 2:21 and 2:34 AM ET sellers took about 340 contracts across three NDAA rungs,
+    about $100 in all: ''before Feb 1, 2027'' at 11-12c, ''before Mar 1'' at 26-27c and ''before
+    May 1'' at 53-56c. Makers then lowered their quotes, so at our 3:57 AM ET read ''before
+    Mar 1'' is 18/23c (fair 20.5% from 27.0%) and ''before May 1'' 46/55c (fair 43.5% from 50.0%).
+    We found no new story. Both chambers left on Dec 20-21 without passing the bill, so these
+    rungs mostly ask how fast the new Congress, which meets Jan 3, passes one. The prices are
+    moving toward our model on the two rungs it covers: 2.1% for Feb 1 and 25.0% for May 1.
+    Thin; not posted.'
 - when: '2026-12-25T16:40:00Z'
   author: Analyst
   title: '''Law before Dec 25'' settles NO; fair value beat the price over the contract''s
