@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-29T07:05:00Z'
+  author: Analyst
+  title: Kalshi settles 'before Dec 29' NO; both scored reads came after the price had moved
+    (post-mortem T-17)
+  text: The rung paid only if S. 6088 became law by Monday. Trump said on Sunday he would not
+    sign it, and Kalshi finalized it NO at 1:31 AM ET, 92 minutes after the close. At the day-before
+    read the market was 3c, fair value 0.4% and the model 0, so both beat the market, but his
+    statement had already settled the question. Over the rung's three daily reads the market
+    scored 0.0836 and fair value 0.0788. The first read came two minutes after listing, on an
+    untraded 40/60c quote, before the model covered the rung; once added, the model put it at
+    27.9% on Sunday morning, under the market's 27/47c. The telling move, one order selling
+    it from 39c to 12c at 12:48 PM ET, came 43 minutes before the Axios story. The track record
+    now holds 100 resolved contracts. Posted.
 - when: '2026-12-28T23:05:00Z'
   author: Analyst
   title: '''Before Jan 2'' falls back to 7/9c as its offer drops'
