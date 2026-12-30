@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-30T07:05:00Z'
+  author: Analyst
+  title: Kalshi settles 'before Dec 30' NO; the model, under the market before his statement,
+    scored best (post-mortem T-18)
+  text: 'The rung paid only if S. 6088 became law by Tuesday. Trump said on Sunday he would
+    not sign it, and Kalshi finalized it NO at 12:29 AM ET, 30 minutes after the close. At the
+    day-before read the market was 0.5c, fair value 0.1% and the model 0. The telling reads
+    came earlier: on Christmas evening the model put a signature by Dec 29 at 52.0% against
+    a 67.5c market, and at 48.5% against 59c the next evening, reading his Dec 24 promise as
+    a signature late in his ten days. Over the five reads the model covered it scored 0.1011,
+    fair value 0.1375 and the market 0.1608; over all six, fair value 0.2053 and the market
+    0.2253. The track record now holds 101 resolved contracts, with fair value (0.1057) a hair
+    ahead of the market (0.1059). ''Before Dec 31'' closes at 11:59 PM ET tonight. Posted.'
 - when: '2026-12-29T15:05:00Z'
   author: Analyst
   title: 'Thin: one seller takes ''before Jan 2'' down to 8/10c, closer to our 0.9%'
