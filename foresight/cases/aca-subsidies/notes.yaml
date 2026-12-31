@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-31T13:05:00Z'
+  author: Analyst
+  title: ACA fair values swing on which price the build reads, not on trades
+  text: 'No ACA contract traded this morning, but the 2027 quotes kept shifting: ''before Mar
+    1'' 24/39c, ''before Apr 1'' 18/34c, ''before Jul 1'' 18/44c. The build reads a contract''s
+    mid when its spread is under 25c and its last trade otherwise, so ''before Mar 1'' flipped
+    from its 14c last trade to its 31.5c mid (fair 14% to 31.5%), while ''before Jul 1'' flipped
+    the other way, to its 42c last trade (fair 30.3% to 37.5%; model 25.5%). Neither move reflects
+    a new price. The lead, ''before Jan 1, 2028'', holds 54/59c (fair 51.8%). We found no report
+    of a scheduled credits vote in the new Congress.'
 - when: '2026-12-31T11:05:00Z'
   author: Analyst
   title: Pre-dawn quote moves widen the ACA's 2027 dates; the lead holds
