@@ -158,3 +158,32 @@ def test_case_terms_match_whole_words():
     assert not matches({"title": "A snapshot of the academy"}, terms)
     assert matches({"title": "NEPA overhaul in the permitting bill"}, terms)
     assert matches({"title": "Ohio rejects new data centers"}, terms) and matches({"title": "SNAP cuts"}, terms)
+
+
+def test_compare_reads_reports_a_contract_that_settled_between_reads(tmp_path: Path, capsys):
+    # X-22: the build drops a settled contract from the fair rows, so the
+    # comparison must report it from the old rows instead of losing it.
+    import importlib.util
+    path = Path(__file__).resolve().parents[1] / "analyst" / "compare_reads.py"
+    spec = importlib.util.spec_from_file_location("compare_reads", path)
+    cr = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cr)
+    lead = {"ticker": "LEAD", "subtitle": "Lead", "bid": 0.5, "ask": 0.52, "fair": 0.51}
+    rung = {"ticker": "RUNG", "subtitle": "Exactly 2", "bid": 0.99, "ask": 0.995, "fair": 0.997}
+    old = {"primary": "LEAD", "fair": [lead, rung],
+           "markets": [{"ticker": "LEAD", "status": "active", "result": ""},
+                       {"ticker": "RUNG", "status": "active", "result": ""}]}
+    new = {"primary": "LEAD", "fair": [lead],
+           "markets": [{"ticker": "LEAD", "status": "active", "result": ""},
+                       {"ticker": "RUNG", "status": "finalized", "result": "yes",
+                        "close_time": "2026-12-31T15:13:13Z"}]}
+    for name, case in (("old", old), ("new", new)):
+        (tmp_path / name / "cases").mkdir(parents=True)
+        (tmp_path / name / "index.json").write_text(json.dumps({"cases": [{"id": "x"}]}))
+        (tmp_path / name / "cases" / "x.json").write_text(json.dumps(case))
+    cr.main(str(tmp_path / "old"), str(tmp_path / "new"))
+    out = capsys.readouterr().out
+    assert "SETTLED YES (RUNG" in out and "POST-WORTHY MOVES:\n" in out
+    assert out.count("SETTLED") == 2                                   # the case line and the post list
+    cr.main(str(tmp_path / "new"), str(tmp_path / "new"))              # next run: reported once only
+    assert "SETTLED" not in capsys.readouterr().out

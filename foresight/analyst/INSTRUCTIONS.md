@@ -107,6 +107,9 @@ Then, for each case in `$FD/site/index.json` and `site/cases/<id>.json`:
   worth one line on why (rules, fees, staleness or a real disagreement).
 - A market resolved: run the post-mortem (protocol step 12) and record it; the
   track record (`site/track.json`) scores market, model and fair value.
+  compare_reads.py marks it `SETTLED` (a `POST`) once, in the run whose read
+  first sees it settled, because the build then drops it from the fair rows;
+  a contract can close early, before its listed date (X-22).
 - The history band on each contract (`fair[].history_band`): how settled
   Kalshi policy markets at the same price and distance from their scheduled
   close resolved, with a 95% range. Say when the price sits outside that range

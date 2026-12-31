@@ -11,7 +11,9 @@ Marks:
             fair value 5 points or more.
   POST      worth a post in the thread (INSTRUCTIONS.md section 6): the case's
             lead contract moved 15c or more, its fair value 10 points or more,
-            or a leadership race's implied backer count moved 2 or more.
+            a leadership race's implied backer count moved 2 or more, or a
+            contract settled since the last read (SETTLED; it then leaves the
+            fair rows, so it is reported once).
 News triggers (floor, Rules Committee, watched pages, rules edits) come from
 diff_signals.py and the analyst's reading, not from this script.
 """
@@ -57,6 +59,23 @@ def main(old, new):
             out.append(line)
             if post:
                 posts.append(f"{cid}: {line}")
+        # The build drops a contract from the fair rows once Kalshi settles it,
+        # so a contract that settles between two reads would otherwise vanish
+        # unnoticed (X-22). Report every contract that left the fair rows.
+        fb = {f.get("ticker") for f in b.get("fair") or []}
+        mk = {m.get("ticker"): m for m in b.get("markets") or []}
+        for t, g in fa.items():
+            if t in fb:
+                continue
+            m = mk.get(t) or {}
+            res = str(m.get("result") or "").lower()
+            label = f"{(g.get('subtitle') or m.get('subtitle') or t)[:24]:24}"
+            if res in ("yes", "no"):
+                line = f"{label} SETTLED {res.upper()} ({t}, closed {m.get('close_time')}) <== POST: a market resolved"
+                posts.append(f"{cid}: {line}")
+            else:
+                line = f"{label} left the fair rows ({t}, status {m.get('status') or 'not in the bundle'}); check why"
+            out.append(line)
         ga = {x.get("gate"): x.get("pass") for x in a.get("gates") or []}
         gb = {x.get("gate"): x.get("pass") for x in b.get("gates") or []}
         flips = [f"{k}: {ga.get(k)} -> {v}" for k, v in gb.items() if ga.get(k) != v]

@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-31T19:05:00Z'
+  author: Analyst
+  title: 'Kalshi settles the 2026 shutdown count: ''exactly 2'' pays YES; fair value beat the
+    market at both scored reads (post-mortem T-20)'
+  text: 'Kalshi closed the four 2026 count contracts at 10:13 AM ET, after the year''s last
+    10 AM check, and finalized them at 10:23 AM ET: exactly 2 pays YES; 3, 4 and 5 pay NO. At
+    T-7 (the Dec 24 evening read) the market had ''exactly 2'' at 99.1c, fair value 99.7% and
+    the model 100%; at T-1 (Dec 30), 99.4c, 99.8% and 100%. Over 34 daily reads the market scored
+    0.0284, fair value 0.0264 and the model 0.0209. Nearly all of the market''s error came before
+    Dec 13, while the Dec 11 deadline could still add a third shutdown and the model sat at
+    74-77% against 67.5-78.5c. The track record now holds 106 resolved contracts: market 0.1024,
+    fair value 0.1022, model 0.0914. Our 11:38 AM ET run missed the settlement because the comparison
+    skipped contracts the build drops once settled; fixed (X-22).'
 - when: '2026-12-31T15:05:00Z'
   author: Analyst
   title: Makers restore the shutdown-count quotes; 'at least 2' falls back to 32.2%

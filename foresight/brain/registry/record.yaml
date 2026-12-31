@@ -297,6 +297,13 @@ decisions:
     why: "Quick-return policy bets play to Shourya's strength and keep them informed about moves that hit the stock market too."
 
 incidents:
+  - id: X-22
+    date: '2026-12-31'
+    title: compare_reads.py looked only at the contracts still in the new fair rows, so a contract Kalshi settled between two reads vanished without a mark
+    cost: "Kalshi closed its four 'how many shutdowns in 2026' contracts at 10:13 AM ET Dec 31, after the year's last 10 AM check and a day before their listed Jan 1 close, and finalized them at 10:23 AM ET (exactly 2 YES; 3, 4 and 5 NO). The build drops a settled contract from the fair rows, so the 11:38 AM ET run, whose 11:51 AM ET read was the first to see them settled, printed nothing for them, posted nothing and left the post-mortem undone. The 1:38 PM ET run found the settlement by hand, about three hours after it (T-20). The chip rungs had settled at their listed closes, which each run watched for by hand."
+    cause: "compare_reads.py built its lines from the new bundle's fair rows alone; a contract in the old rows and missing from the new was never looked up."
+    done: "compare_reads.py now walks the old fair rows too. A contract that left the new rows is marked SETTLED YES or NO, with its ticker and close time, and counted as post-worthy (a market resolved) when the new bundle's markets list carries its result; otherwise it is reported as having left the fair rows, with its status. Since the build drops it from then on, each settlement is marked once. INSTRUCTIONS.md section 2 says so, and a new test, test_compare_reads_reports_a_contract_that_settled_between_reads, builds two bundles a settlement apart."
+    checked: "Replayed over the nine bundle pairs from 5:53 PM ET Dec 30 to 11:53 AM ET Dec 31, it marks the chip 'before Dec 31' rung SETTLED NO in the 1:38 AM ET pair (handled by hand that run) and the four count contracts in the 11:38 AM ET pair, and nothing else. The new test fails on the old script and passes on the new one; the case-file, link, watched-page and registry tests and the 29 notes, pathways, site and signals tests pass."
   - id: X-21
     date: '2026-12-23'
     title: Four case-file source ids were each defined twice, so the YAML loader kept the later copy and earlier entries listed the wrong source
@@ -452,6 +459,15 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-20
+    date: 2026-12-31
+    name: "Post-mortem: the 2026 shutdown count ladder (4 contracts)"
+    window: "Kalshi's four 'how many government shutdowns in 2026' contracts (exactly 2, 3, 4 and 5), one read a day from Nov 28, each taken by the runner's first build after midnight UTC, about 7:50 PM ET the evening before. They count distinct shutdowns, with status checked at 10 AM ET each day. 2026 had two by spring (Jan 31 to Feb 3, and the DHS-only lapse Feb 14 to Apr 30), so only a third lapse could change the answer, and the year's last funding deadline was Dec 11: the House passed a stopgap through March 19 on Dec 9 (344-74), the Senate on Dec 11 (82-14), and Trump signed it Saturday, Dec 12, after midnight, with no shutdown at the 10 AM check (T-11). Kalshi closed the four at 10:13 AM ET Dec 31, after the year's last 10 AM check and a day before their listed Jan 1 close, and finalized them at 10:23 AM ET. About 48,450, 42,670, 5,020 and 2,140 contracts traded in their lives; exactly 2 last traded at 99.1c."
+    bar: "Protocol step 12 (set Nov 28): Brier of fair value and market at T-7 and T-1, counted from the listed Jan 1 close. T-7 is the read at about 7:50 PM ET Dec 24 (dated Dec 25); T-1 is the read at about 7:50 PM ET Dec 30 (dated Dec 31), the last, about 14 hours before the final check."
+    result: "Exactly 2 paid YES; 3, 4 and 5 paid NO. At T-7, exactly 2: market 99.1c (Brier 0.0001), fair value 99.7% (under 0.0001), model 100% (0); exactly 3: market 0.75c (0.0001), fair value 0.1% (under 0.0001), model 0; exactly 4 and 5: 0.4c and 0.95c against fair values of 0.1% and a model of 0. At T-1, exactly 2: 99.4c (under 0.0001), 99.8% (under 0.0001) and 100% (0); 3, 4 and 5: 0.35c, 0.3c and 1c against fair values of 0.1% or less and a model of 0. Over the 34 daily reads the market scored 0.0284, 0.0254, 0.0002 and 0.0003, fair value 0.0264, 0.0231 and under 0.0001 on the last two, and the model 0.0209, 0.0200, 0 and 0 (33 reads; the first had no model). The 15 reads through Dec 12 hold 99.7% of the market's error on exactly 2: from Nov 29 to Dec 10 the model put it at 74.1-76.8% against a 67.5-78.5c market, closer on 8 of 12 reads (fair value on 5). From the Dec 13 read, with no deadline left in 2026, the model gave exactly 2 100% while the market held 97.75-99.45c; fair value, at 99.5-99.8%, was closer than the market on all 19 of those reads for all four contracts."
+    verdict: passed
+    led_to: "One event of four correlated contracts, and the deadline that decided it was scored in T-11, so no weights change. After Dec 12 the ladder carried no news, yet the market kept 0.5-2.25c on a third shutdown to the end; fair value and the model gained on each of those reads, but the scores were made before Dec 13. Kalshi closed the four a day before their listed close, and our 11:38 AM ET run, the first to read them settled, missed it: the build drops a settled contract from the fair rows, and compare_reads.py read only those (X-22). The track record now holds 106 resolved contracts: market 0.1024, fair value 0.1022, model 0.0914."
+    files: "ledger/calls.jsonl on foresight-data; analysis/build.py track_record; analyst/compare_reads.py; model/pathways.py shutdowns_2026; cases/shutdown-dec12/case.yaml, pathways.yaml, timeline.yaml and notes.yaml"
   - id: T-19
     date: 2026-12-31
     name: "Post-mortem: the chip law 'before Dec 31' rung"
