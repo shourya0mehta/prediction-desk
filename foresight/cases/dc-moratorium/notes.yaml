@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-31T09:05:00Z'
+  author: Analyst
+  title: '''At least 4 states'' reads 11.7% on a pulled offer, not a trade'
+  text: 'Before dawn a maker moved the only offer on ''at least 4 states with a data-center
+    pause in 2026'' from 4c to 25c, leaving a 0/25c book. The build reads that book''s 12.5c
+    mid, so our fair value jumped from 0.9% to 11.7%, though the contract last traded at 1c
+    and nothing traded overnight. Nothing in the count changed: ''at least 3'' settled YES in
+    October, and neither our feed nor a web search shows a fourth state acting before the year
+    ends. The new stories are Maryland lawmakers'' 2027 plans and Sitka''s local permit pause,
+    neither of which counts. The ladder stops trading at 9:59 AM ET Jan 1, and its post-mortem
+    follows settlement. A fourth state''s order today would change this; we see none pending.'
 - when: '2026-12-24T15:00:00Z'
   author: Analyst
   title: 'What New York''s signed law does: a pause through 2027 under a last-minute deal'

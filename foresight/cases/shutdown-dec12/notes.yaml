@@ -1,4 +1,16 @@
 notes:
+- when: '2026-12-31T09:05:00Z'
+  author: Analyst
+  title: Makers pull the top shutdown-count offers; a chief-of-staff change brings no funding
+    news
+  text: 'Before dawn makers pulled the offers on the top of the 2027 shutdown-count ladder with
+    no trades: ''at least 3 shutdowns by Dec 31, 2027'' quotes 8/51c (from 8/14c) and ''at least
+    4'' 0/81c (from 0/8c). Their mids jumped, but the build reads their last trades past a 25c
+    spread and blends in the model, so our fair values barely moved (11.1% and 2.5%). ''Shutdown
+    on Mar 20'' holds 55/58c (fair 56.5%). Separately, Trump named Stephen Miller White House
+    chief of staff in place of Susie Wiles on Wednesday evening (ABC, headline only); no report
+    we found ties it to the March 20 deadline, and we can''t tie the overnight buys to it. What
+    would move this: a topline deal or a new Democratic demand in the new Congress.'
 - when: '2026-12-29T03:05:00Z'
   author: Analyst
   title: '''Shutdown on Mar 20'' gives back 8 points, to 48%'

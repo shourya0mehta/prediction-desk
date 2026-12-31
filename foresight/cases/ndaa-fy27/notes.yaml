@@ -1,4 +1,15 @@
 notes:
+- when: '2026-12-31T09:05:00Z'
+  author: Analyst
+  title: Pre-dawn quote pulls widen the NDAA's 2027 ladder; no trades and no news
+  text: 'Between 1:55 and 3:57 AM ET no NDAA contract traded, but makers pulled quotes across
+    the 2027 dates: ''before Mar 1'' went from 18/23c to 2/45c, ''before Apr 1'' from 36/42c
+    to 36/75c, ''before Jul 1'' from 55/61c to 55/90c and ''before Feb 1'' from 7/11c to 1/11c.
+    Past a 25c spread the build falls back to each contract''s last trade, so ''before Mar 1''
+    now reads 26%, ''before Apr 1'' 37% and ''before Jul 1'' 67%; those are old prints, not
+    new prices. The headline contract switched to ''before Mar 1'' and three gates flipped for
+    the same reason. On Dec 24 a similar pull reversed by dawn. What would matter instead: a
+    schedule for an FY27 NDAA in the new Congress.'
 - when: '2026-12-29T11:05:00Z'
   author: Analyst
   title: Makers keep lowering NDAA bids with no trades; 'before Jul 1' falls 5 points
