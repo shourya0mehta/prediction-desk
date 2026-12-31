@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-31T11:05:00Z'
+  author: Analyst
+  title: NDAA quotes reshuffle again before dawn; 'before Feb 1' is back as the headline
+  text: 'Makers kept moving NDAA quotes with no trades: by 5:50 AM ET ''before Feb 1'' quotes
+    3/19c, ''before Mar 1'' 2/23c, ''before Apr 1'' 17/60c, ''before May 1'' 14/81c and ''before
+    Jul 1'' 7/99c. With ''before Mar 1'' back under a 25c spread, it reads its 12.5c mid instead
+    of an old 26c trade, so the headline returned to ''before Feb 1'' (fair 5.4%, model 2.1%)
+    and two of the gates that flipped at 4 AM ET flipped back. The later dates still read last
+    trades. A Stars and Stripes recap of the NDAA''s failure adds nothing new. None of this
+    is news; these books usually refill after dawn.'
 - when: '2026-12-31T09:05:00Z'
   author: Analyst
   title: Pre-dawn quote pulls widen the NDAA's 2027 ladder; no trades and no news

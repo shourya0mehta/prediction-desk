@@ -1,4 +1,14 @@
 notes:
+- when: '2026-12-31T11:05:00Z'
+  author: Analyst
+  title: '''At least 2 shutdowns in 2027'' reads 55.8% on an old trade after makers pull bids'
+  text: 'Makers pulled the bids on the 2027 shutdown-count ladder before dawn, with no trades:
+    ''at least one'' quotes 7/69c and ''at least 2'' 0/37c. Past a 25c spread the build falls
+    back to each contract''s last trade, so ''at least 2'' takes an old 65c print and its fair
+    value jumps from 32.9% to 55.8%, while ''at least one'' reads 61.4%; the model still says
+    59.7% and 28.3%. The same pull hit this ladder on Dec 24 and reversed by mid-morning. ''Shutdown
+    on Mar 20'' is steady at 56/58c (fair 57%) on 43 contracts traded. Nothing here is news;
+    no funding story came overnight.'
 - when: '2026-12-31T09:05:00Z'
   author: Analyst
   title: Makers pull the top shutdown-count offers; a chief-of-staff change brings no funding

@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-31T11:05:00Z'
+  author: Analyst
+  title: Pre-dawn quote moves widen the ACA's 2027 dates; the lead holds
+  text: 'Before dawn makers moved the ACA ladder''s 2027 quotes with no trades: ''before Mar
+    1'' now 17/46c, ''before Apr 1'' 22/36c and ''before Jul 1'' 20/44c, from 13/16c, 27/38c
+    and 39/44c. ''Before Jul 1'' reads its 32c mid, so its fair value falls from 37.2% to 30.3%;
+    ''before Mar 1'' reads its 14c last trade past the 25c line. The lead, ''before Jan 1, 2028'',
+    holds 54/59c (fair 51.8%, model 38%). No ACA story overnight. These are thin books; a reported
+    deal or a Trump statement on the credits is what would move them.'
 - when: '2026-12-27T21:06:00Z'
   author: Analyst
   title: One buyer lifts 'before Apr 1, 2027' to 38/43c; no story
