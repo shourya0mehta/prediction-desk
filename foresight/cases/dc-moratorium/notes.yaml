@@ -1,4 +1,12 @@
 notes:
+- when: '2026-12-31T15:05:00Z'
+  author: Analyst
+  title: '''At least 4 states'' is back near 1% as the offer returns'
+  text: 'The 25c offer that lifted ''at least 4 states'' to an 11.7% fair overnight was replaced
+    by a 5c offer by mid-morning, with no trades, so the fair value is back at 1.1%; ''at least
+    7'' fell back to 0.9% the same way. The count is unchanged: ''at least 3'' settled YES in
+    October and no fourth state has acted. The ladder stops trading at 9:59 AM ET Jan 1; its
+    post-mortem follows Kalshi''s settlement.'
 - when: '2026-12-31T09:05:00Z'
   author: Analyst
   title: '''At least 4 states'' reads 11.7% on a pulled offer, not a trade'

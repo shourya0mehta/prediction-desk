@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-31T15:05:00Z'
+  author: Analyst
+  title: A 584-contract sale takes 'before Apr 1' to 18/26c; the other quotes are back
+  text: One order sold about 584 'before Apr 1, 2027' contracts at 24c at 9:15 AM ET (about
+    $140), after 65 more at 25c earlier in the hour; it quotes 18/26c, fair 22%. Makers also
+    restored the other 2027 quotes they had moved overnight, so 'before Mar 1' reads its 13.5c
+    mid again (fair 13.5% from 31.5%) and 'before Jul 1' reads 33.9%. The lead, 'before Jan
+    1, 2028', is 54/55c (fair 50.3%, model 38%). No ACA story came with the sale; we found no
+    report of a scheduled credits vote.
 - when: '2026-12-31T13:05:00Z'
   author: Analyst
   title: ACA fair values swing on which price the build reads, not on trades

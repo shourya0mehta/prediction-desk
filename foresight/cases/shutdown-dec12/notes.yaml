@@ -1,4 +1,13 @@
 notes:
+- when: '2026-12-31T15:05:00Z'
+  author: Analyst
+  title: Makers restore the shutdown-count quotes; 'at least 2' falls back to 32.2%
+  text: 'As on Dec 24, the quotes pulled before dawn were back by mid-morning with no count
+    trades: ''at least one shutdown in 2027'' 63/69c, ''at least 2'' 30/37c, ''at least 3''
+    8/15c, ''at least 4'' 0/8c. With spreads under 25c the build reads mids again, so ''at least
+    2'' falls from 55.8% to 32.2%, near its evening level, and ''at least one'' reads 64.5%.
+    ''Shutdown on Mar 20'' holds 57/58c (fair 57.5%) on a few small trades at 55-61c. No funding
+    story this morning.'
 - when: '2026-12-31T11:05:00Z'
   author: Analyst
   title: '''At least 2 shutdowns in 2027'' reads 55.8% on an old trade after makers pull bids'
