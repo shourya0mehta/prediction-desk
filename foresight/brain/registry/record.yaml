@@ -452,6 +452,15 @@ rules:
   - Nothing gains weight in the fair value without a scored record.
 
 experiments:
+  - id: T-19
+    date: 2026-12-31
+    name: "Post-mortem: the chip law 'before Dec 31' rung"
+    window: "Kalshi's 'chip export law before Dec 31, 2026' contract, which paid only if S. 6088 (presented Dec 21) became law by Dec 30: in practice a signature by Wednesday. Kalshi listed it at about 9:51-9:56 PM ET Dec 26, so it had five daily reads, each taken by the runner's first build after midnight UTC: minutes after listing (dated Dec 27), then about 7:50-7:55 PM ET on Dec 27 through Dec 30 (dated Dec 28-31). It did not trade until 2:52 PM ET Dec 27, when one order sold 100 at 33c after the White House's Taiwan warning; after Trump said at about 4:25 PM ET that he would not sign the bill but would let it become law, it traded at 23-25c, then 4c and 1c that evening. Buyers took about 370 at 4-7c on Dec 28, and it last traded at 1c at 8:13 PM ET Dec 29. It closed at 11:59 PM ET Dec 30 with no signature (about 516 contracts in its life) and Kalshi finalized it NO at 12:19 AM ET Dec 31."
+    bar: "Protocol step 12 (set Nov 28): Brier of fair value and market at T-7 and T-1. The rung lived four days, so there is no T-7; T-1 is the read at about 7:55 PM ET Dec 29 (dated Dec 30). The last read came about four hours before the close."
+    result: "Paid NO. At T-1 the market was 2c (Brier 0.0004), fair value 0.3% (under 0.0001) and the model 0 (0). Over all five reads the market scored 0.1104 and fair value 0.1108; over the four from Dec 28, when the model had joined, the market scored 0.0011, fair value under 0.0001 and the model 0. The first read came minutes after listing and a day before his statement, while the rung had no trade and no model: the market there was 74c and fair value, the history lab's calibration of it, 74.4%. That one read is nearly all of both five-read scores. From the Dec 28 read on, the market was 0.5-5.5c, fair value 0.1-1.1% and the model 0."
+    verdict: passed
+    led_to: "One rung of a correlated ladder (Jan 1, Jan 2 and the later rungs stay open), so no weights change. The rung says little about the model, which joined only after his statement; from then on fair value and the model beat the market on every read, as on the Dec 30 rung (T-18), while on the untraded first read fair value lost to the market by a hair. The track record now holds 102 resolved contracts: market 0.1059, fair value 0.1058, model 0.1076. Kalshi finalized this rung 20 minutes after the close (earlier rungs: 14 to 92 minutes)."
+    files: "ledger/calls.jsonl on foresight-data; analysis/build.py track_record; model/pathways.py chip() and lag_cdf; cases/chip-export/pathways.yaml, timeline.yaml and notes.yaml"
   - id: T-18
     date: 2026-12-30
     name: "Post-mortem: the chip law 'before Dec 30' rung"

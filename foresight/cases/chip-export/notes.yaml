@@ -1,4 +1,17 @@
 notes:
+- when: '2026-12-31T07:05:00Z'
+  author: Analyst
+  title: Kalshi settles 'before Dec 31' NO; after Trump's statement every read beat the market
+    (post-mortem T-19)
+  text: 'The rung paid only if S. 6088 became law by Wednesday, and Kalshi finalized it NO at
+    12:19 AM ET, 20 minutes after the close. At the day-before read the market was 2c, fair
+    value 0.3% and the model 0. Its first read came minutes after it listed on Dec 26, a day
+    before Trump said he would not sign, at 74c with no trade yet and fair value 74.4%; that
+    read is nearly all of the five-read scores, market 0.1104 and fair value 0.1108. Over the
+    four reads after his statement, which the model covered, the market scored 0.0011, fair
+    value under 0.0001 and the model 0. The track record now holds 102 resolved contracts: market
+    0.1059, fair value 0.1058, model 0.1076. ''Before Jan 1'' closes at 11:59 PM ET tonight;
+    our count makes the bill law on Jan 2, so we expect it to pay NO.'
 - when: '2026-12-30T07:05:00Z'
   author: Analyst
   title: Kalshi settles 'before Dec 30' NO; the model, under the market before his statement,
