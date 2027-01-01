@@ -1,4 +1,15 @@
 notes:
+- when: '2027-01-01T23:05:00Z'
+  author: Analyst
+  title: The House rules package sets up a vote on restoring the credits; the Senate and Trump
+    remain the crux
+  text: House Democrats posted the bills their rules package, H. Res. 5, provides for consideration
+    in the new Congress, and the Restoring Healthcare Tax Credits for Working Families Act is
+    on the list (no number yet), alongside H.R. 1, the Protecting Healthcare and Lowering Costs
+    Act of 2027. It is the first named vehicle for the credits in 2027 and makes early House
+    passage likely, which our path model already assumed. A law still needs 60 Senate votes
+    (six Republicans) or a reconciliation bill, and Trump's signature, so no value changes.
+    'Before Jan 1, 2028' quotes 50/53c (fair value 48%, model 38%); 'before Mar 1, 2027' 8/12c.
 - when: '2027-01-01T07:05:00Z'
   author: Analyst
   title: Kalshi settles 'before Jan 1, 2027' NO; fair value sat below the market on every read

@@ -5,7 +5,7 @@
 # (aca_bills).
 id: aca-subsidies
 title: ACA enhanced subsidies extended
-vehicle: "No live bill in the lame duck. The enhanced credits lapsed on Dec 31, 2025. The House passed a three-year extension (H.R. 1834) 230-196 on Jan 8, 2026; the Senate never took it up. Democrats take both chambers on Jan 3 and say restoring the credits comes first"
+vehicle: "The Restoring Healthcare Tax Credits for Working Families Act (no number yet) is among the bills that H. Res. 5, the House rules package for the 120th Congress, provides for consideration (House floor page, Jan 1, 2027). The lame duck had no live bill, and the enhanced credits lapsed on Dec 31, 2025. The House passed a three-year extension (H.R. 1834) 230-196 on Jan 8, 2026; the Senate never took it up. Democrats take both chambers on Jan 3 and say restoring the credits comes first"
 question: >
   When will a law extending or reinstating the enhanced ACA premium tax
   credits be signed? Kalshi asks before Jan 1, 2027, Jul 1, 2027 and Jan 1,
@@ -77,7 +77,7 @@ alternate_paths:
 key_dates:
   - {date: "2026-12-11", what: "Government funding runs out at 11:59 PM ET; the credits are not expected in the stopgap"}
   - {date: "2027-01-01", what: "Kalshi's Jan 1, 2027 contract's scheduled close at 10 AM ET (closed early, at 12:22 AM ET, and settled NO at 12:52 AM ET)"}
-  - {date: "2027-01-03", what: "Democrats take control of both chambers"}
+  - {date: "2027-01-03", what: "Democrats take control of both chambers; once the House adopts its rules package, H. Res. 5, the credits bill can come to the floor whenever leadership schedules it"}
   - {date: "2027-01-15", what: "Open enrollment ends in most states (CBS)"}
   - {date: "2027-07-01", what: "Kalshi's Jul 1, 2027 contract closes at 10 AM ET"}
 
