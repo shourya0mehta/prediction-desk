@@ -1,4 +1,17 @@
 notes:
+- when: '2027-01-01T07:05:00Z'
+  author: Analyst
+  title: Kalshi settles the state count NO from 'at least 4' up; fair value beat the market
+    at both scored reads (post-mortem T-22)
+  text: 'Kalshi closed ''at least 4'' through ''at least 8'' at 12:25 AM ET, nine and a half
+    hours before their listed close, and finalized all five NO at 12:35 AM ET: no fourth state
+    adopted a binding data-center pause in 2026 by its count. At T-7 ''at least 4'' was 2c against
+    a fair value of 1.3%; at T-1, 2c against 0.9%; fair value was lower on all five contracts
+    at both reads. Over 35 reads the market scored 0.0846 on ''at least 4'' and fair value 0.0811,
+    nearly all of it in the reads through Dec 12, which gave a fourth state 22.5-55c; on ''at
+    least 5'' the calibration, which sat above the price in early December, lost narrowly (0.0386
+    against 0.0373). The case has no open contracts left. The track record now holds 114 resolved
+    contracts: market 0.1002, fair value 0.0999, model 0.0972.'
 - when: '2026-12-31T15:05:00Z'
   author: Analyst
   title: '''At least 4 states'' is back near 1% as the offer returns'

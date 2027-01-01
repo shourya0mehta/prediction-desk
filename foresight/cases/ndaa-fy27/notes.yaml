@@ -1,4 +1,17 @@
 notes:
+- when: '2027-01-01T07:05:00Z'
+  author: Analyst
+  title: Kalshi settles 'law before Jan 1, 2027' NO; passed at T-7 and T-1, but the market won
+    over the contract's life (post-mortem T-24)
+  text: 'Kalshi closed the contract at 12:23 AM ET, nine and a half hours before its listed
+    close, and finalized it NO at 12:53 AM ET. Both scored reads came after both chambers had
+    left: at T-7 the market was 1c, fair value 0.14% and the model 0; at T-1, 0.5c, 0.08% and
+    0, so it passes the protocol''s bar. Over all 35 reads, though, the market scored 0.2078,
+    fair value 0.2257 and the model 0.2491. Before the House first voted on the rule, the model
+    put passage at 61-88% against a 57.5-75.5c market, leaning on 16 years in which no final
+    NDAA text failed; after that vote it ran below the price and scored best. The track record
+    now holds 114 resolved contracts: market 0.1002, fair value 0.0999, model 0.0972. ''Before
+    Feb 1'' quotes 8/14c.'
 - when: '2026-12-31T15:05:00Z'
   author: Analyst
   title: NDAA quotes are back after the overnight pulls; 'before Feb 1' holds 5.4%

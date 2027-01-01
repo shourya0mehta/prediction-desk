@@ -1,4 +1,17 @@
 notes:
+- when: '2027-01-01T07:05:00Z'
+  author: Analyst
+  title: Kalshi settles 'before Jan 1' NO; fair value and the model beat the market at both
+    scored reads (post-mortem T-21)
+  text: 'The lead rung paid only if a chip export law, in practice S. 6088, was enacted by Thursday;
+    Kalshi finalized it NO at 12:31 AM ET, 32 minutes after the close. At T-7, the Dec 24 evening
+    read taken hours after Trump told NBC he would sign, the market was 77.5c, fair value 76.1%
+    and the model 74.9%; all three were badly wrong when he reversed on Dec 27. At T-1 the market
+    was 0.5c, fair value 0.08% and the model 0. Over 35 daily reads the market scored 0.2236,
+    fair value 0.2063 and the model 0.1812, and the model beat the market in every stretch.
+    The track record now holds 114 resolved contracts: market 0.1002, fair value 0.0999, model
+    0.0972. ''Before Jan 2'' closes at 11:59 PM ET tonight; our count makes the bill law on
+    Jan 2, so we expect it to pay NO.'
 - when: '2026-12-31T07:05:00Z'
   author: Analyst
   title: Kalshi settles 'before Dec 31' NO; after Trump's statement every read beat the market

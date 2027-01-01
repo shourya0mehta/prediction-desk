@@ -76,7 +76,7 @@ alternate_paths:
 
 key_dates:
   - {date: "2026-12-11", what: "Government funding runs out at 11:59 PM ET; the credits are not expected in the stopgap"}
-  - {date: "2027-01-01", what: "Kalshi's Jan 1, 2027 contract closes at 10 AM ET"}
+  - {date: "2027-01-01", what: "Kalshi's Jan 1, 2027 contract's scheduled close at 10 AM ET (closed early, at 12:22 AM ET, and settled NO at 12:52 AM ET)"}
   - {date: "2027-01-03", what: "Democrats take control of both chambers"}
   - {date: "2027-01-15", what: "Open enrollment ends in most states (CBS)"}
   - {date: "2027-07-01", what: "Kalshi's Jul 1, 2027 contract closes at 10 AM ET"}

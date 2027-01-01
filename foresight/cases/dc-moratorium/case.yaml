@@ -5,7 +5,7 @@
 # conflict the entry says so.
 id: dc-moratorium
 title: State data center moratoriums
-vehicle: "Two markets. Moratorium law: a state legislature's bill pausing new data centers, signed before Jan 1; settled YES on Dec 24 after Hochul signed New York's S.10642/A.11560 on Dec 23 (Chapter 595 of 2026). State count: any binding state law, executive order or agency order pausing new data centers in 2026; three states so far"
+vehicle: "Two markets. Moratorium law: a state legislature's bill pausing new data centers, signed before Jan 1; settled YES on Dec 24 after Hochul signed New York's S.10642/A.11560 on Dec 23 (Chapter 595 of 2026). State count: any binding state law, executive order or agency order pausing new data centers in 2026; settled NO from 'at least 4' up on Jan 1, 2027, at three states"
 question: >
   Will a state enact a law pausing new data centers before Jan 1, 2027, and
   how many states will have adopted a binding pause of any kind in 2026?
@@ -36,7 +36,8 @@ rules_note: >
   statewide pauses we can find by then are New York, Oregon and Texas (below);
   Oregon's and Texas's were letters from the governor, not numbered orders;
   (4) the law contracts closed early, at 12:18 AM ET Dec 24, after she signed
-  the bill, and settled YES; the count contracts close at 9:59 AM ET on Jan 1.
+  the bill, and settled YES; the count contracts, listed to close at 9:59 AM
+  ET on Jan 1, closed at 12:25 AM ET that day and settled NO at 12:35 AM ET.
 primary_market: KXDCMORATORIUMLAW-27JAN01
 
 # Decided by governors, legislatures and agencies in many states, so the
@@ -97,7 +98,7 @@ key_dates:
   - {date: "2026-12-10", what: "ERCOT's data center findings due (Texas; its pause already counts)"}
   - {date: "2026-12-23", what: "Hochul's 10 days (Sundays excepted) to sign or veto A.11560 ran out; she signed it that day (Chapter 595)"}
   - {date: "2026-12-31", what: "Law contract's scheduled close (settled YES early, Dec 24); New York's 2025-26 session ends"}
-  - {date: "2027-01-01", what: "State-count contracts close at 9:59 AM ET"}
+  - {date: "2027-01-01", what: "State-count contracts' scheduled close at 9:59 AM ET (closed early, at 12:25 AM ET, and settled NO at 12:35 AM ET)"}
   - {date: "2027-01-12", what: "Texas Legislature convenes; Hinojosa takes office Jan 19"}
   - {date: "2027-01-29", what: "Maine's Data Center Advisory Council recommendations due"}
 
