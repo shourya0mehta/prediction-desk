@@ -1,4 +1,17 @@
 notes:
+- when: '2027-01-02T07:05:00Z'
+  author: Analyst
+  title: 'S. 6088 became law Jan 2: Kalshi settles ''before Jan 2'' NO and the seven later rungs
+    YES (post-mortems T-25 and T-26)'
+  text: 'Trump neither signed nor vetoed the bill, so it became law unsigned when his ten days
+    ended with Jan 1. Kalshi finalized ''before Jan 2'' NO and the seven later rungs YES by
+    1:59 AM ET, before Congress.gov listed a public law. Our model had put the law date at Jan
+    2 since the Dec 28 read; some reports said Jan. 1. T-25 passed: at T-1 ''before Jan 2''
+    was 10c, fair value 0.95% and the model 0. T-26 failed by a hair: at T-1 fair value beat
+    the market on all seven rungs (0.00005 against 0.0021), but at T-7 the three rungs then
+    listed scored 0.00044 for fair value against the market''s 0.00042. The track record now
+    holds 122 resolved contracts: market 0.0967, fair value 0.0965, model 0.082. The chip case
+    has no open contracts.'
 - when: '2027-01-01T07:05:00Z'
   author: Analyst
   title: Kalshi settles 'before Jan 1' NO; fair value and the model beat the market at both

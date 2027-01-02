@@ -86,7 +86,7 @@ key_dates:
   - {date: "2026-12-03", what: "Huang before Senate Banking (reported by The Hill)"}
   - {date: "2026-12-04", what: "Reagan National Defense Forum; the NDAA's final text is expected around then"}
   - {date: "2026-12-11", what: "Government funding runs out at 11:59 PM ET"}
-  - {date: "2026-12-31", what: "Kalshi's 'before Jan 1' contract closes at 11:59 PM ET"}
+  - {date: "2026-12-31", what: "Kalshi's 'before Jan 1' contract closes at 11:59 PM ET; no signature came, and Kalshi settled it NO at 12:31 AM ET Jan 1"}
   - {date: "2027-01-03", what: "119th Congress ends; Democrats take control of both chambers"}
 
 reference_class:
