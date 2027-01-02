@@ -28,7 +28,7 @@ rules_note: >
 primary_market: KXACAEXT-26JAN-28
 
 senate:
-  control: "Republicans 53-47 until Jan 3; Democrats won at least 54 seats for the 120th Congress (CBS, Nov 4)"
+  control: "Republicans 53-47 until Jan 3; Democrats won 56 seats for the 120th Congress, flipping nine (AP, Nov 18)"
   notes: >
     On Dec 11, 2025 both parties' bills failed 51-48 against the 60-vote bar:
     the Democrats' three-year extension drew four Republicans (Collins, Hawley,
@@ -40,7 +40,7 @@ senate:
     H.R. 1834 reached the Senate calendar on Feb 10 and never got a vote.
     Thune voted against the three-year extension. From Jan 3,
     Democrats hold the majority but fewer than 60 seats, so a standalone bill
-    still needs at least six Republicans; budget reconciliation needs only a
+    still needs four Republicans; budget reconciliation needs only a
     majority, since the credits are tax law (our reading).
 house:
   control: "Republican majority in a lame duck; Democrats won at least 237 seats for 2027 (CBS, Nov 4)"
@@ -65,7 +65,7 @@ white_house:
 
 path_title: "What has to happen for the credits to come back by Jan 1, 2028"
 path:
-  - {stage: "Democrats take both chambers", status: next, date: "2027-01-03", note: "At least 237 House and 54 Senate seats; open enrollment ends Jan 15 in most states, so advocates want action within days"}
+  - {stage: "Democrats take both chambers", status: next, date: "2027-01-03", note: "At least 237 House and 56 Senate seats; open enrollment ends Jan 15 in most states, so advocates want action within days"}
   - {stage: "The House passes a reinstatement", status: pending, note: "Jeffries promises it first; the House passed a three-year version 230-196 in January"}
   - {stage: "The Senate passes it", status: pending, note: "Sixty votes for a standalone bill (four Republicans voted yes in December), or a majority in budget reconciliation"}
   - {stage: "Trump signs it", status: pending, note: "The crux: he has threatened a veto, but floated a two-year version with income limits in 2025, and a scaled-back extension counts for Kalshi"}

@@ -25,7 +25,7 @@ routes:
 steps:
   - {step: "Democrats take both chambers", blockers: "None: Jan 3, 2027"}
   - {step: "The House passes an extension", blockers: "None expected: Jeffries promises it first"}
-  - {step: "The Senate passes it", blockers: "60 votes for a standalone bill (six Republicans), or a simple majority through budget reconciliation"}
+  - {step: "The Senate passes it", blockers: "60 votes for a standalone bill (four Republicans, with Democrats at 56 seats), or a simple majority through budget reconciliation"}
   - {step: "The President signs it", blockers: "The crux. He threatened a veto in January 2026 but floated a two-year extension with income limits in November 2025; a scaled-back version counts"}
 
 params:
